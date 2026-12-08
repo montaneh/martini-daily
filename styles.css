@@ -302,6 +302,8 @@ a { color: inherit; }
 
 .site-footer { display: flex; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1.25rem, 5vw, 5.8rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .site-footer p { margin: 0; }
+.site-footer-brand { display: flex; align-items: center; gap: .35rem; }
+.site-footer-brand svg { flex: none; }
 .scrim { display: none; }
 
 @media (max-width: 900px) {
