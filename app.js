@@ -15,6 +15,7 @@
     category: "all",
     topic: "",
     query: "",
+    source: "",
     archiveExpanded: false,
     showFavorites: false
   };
@@ -135,6 +136,7 @@
     const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
     const issue = params.get("date");
     state.showFavorites = params.get("view") === "favorites";
+    state.source = params.get("source") ?? "";
     const category = params.get("category");
     const query = params.get("q");
     if (categoryById[category]) state.category = category;
@@ -153,6 +155,7 @@
       if (state.category !== "all") params.set("category", state.category);
       if (state.topic) params.set("topic", state.topic);
       if (state.query) params.set("q", state.query);
+      if (state.source) params.set("source", state.source);
     }
     const separator = isLocalFile ? "#" : "?";
     const next = params.size ? `${window.location.pathname}${separator}${params}` : window.location.pathname;
@@ -162,6 +165,7 @@
   function getVisibleArticles() {
     const normalizedQuery = state.query.toLocaleLowerCase("zh-CN");
     return currentEdition.articles.filter((article) => {
+      if (state.source && article.source !== state.source) return false;
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
       const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, article.podcast?.participants, ...article.tags]
@@ -178,7 +182,7 @@
       ...data.categories.map((category) => ({ ...category, count: categoryCounts[category.id] || 0 }))
     ];
     $("#category-list").innerHTML = rows.map((row) => {
-      const active = !state.showFavorites && state.category === row.id;
+      const active = !state.showFavorites && !state.source && state.category === row.id;
       return `
         <button class="filter-item ${active ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${active}">
           <span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>
@@ -259,14 +263,19 @@
   }
 
   function renderSources() {
-    const counts = currentEdition.articles.reduce((acc, article) => {
-      acc[article.source] = (acc[article.source] || 0) + 1;
-      return acc;
-    }, {});
-    $("#source-list").innerHTML = Object.entries(counts)
+    const counts = new Map();
+    for (const { source } of currentEdition.articles) {
+      counts.set(source, (counts.get(source) ?? 0) + 1);
+    }
+    $("#source-list").innerHTML = [...counts]
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([source, count]) => `<div><span>${source}</span><span>${count}</span></div>`)
-      .join("");
+      .map(([source, count]) => `
+        <button class="source-item" type="button" data-source="${escapeHtml(source)}"
+          aria-pressed="${source === state.source}" aria-controls="section-stack">
+          <span>${escapeHtml(source)}</span><span>${count}</span>
+        </button>
+      `).join("");
+    $("#selected-source").textContent = state.source;
   }
 
   function renderHero() {
@@ -711,6 +720,7 @@
     const details = [
       state.category !== "all" ? categoryById[state.category].name : null,
       state.topic || null,
+      state.source ? `来源 ${state.source}` : null,
       state.query ? `“${state.query}”` : null
     ].filter(Boolean).join(" · ");
     $("#result-label").textContent = details
@@ -719,11 +729,20 @@
   }
 
   function render() {
+    if (state.source && !currentEdition.articles.some(({ source }) => source === state.source)) {
+      state.source = "";
+    }
+    if (state.source) {
+      state.category = "all";
+      state.topic = "";
+      state.query = "";
+    }
     syncUrl();
     renderCategoryList();
     renderArchiveList();
     $(".issue-hero").hidden = state.showFavorites;
     $(".sources-section").hidden = state.showFavorites;
+    $("#source-filter-bar").hidden = state.showFavorites || !state.source;
     $("#section-stack").hidden = state.showFavorites;
     $("#favorites-panel").hidden = !state.showFavorites;
     if (state.showFavorites) {
@@ -778,7 +797,16 @@
     state.category = "all";
     state.topic = "";
     state.query = "";
+    state.source = "";
     render();
+  }
+
+  function focusResults() {
+    const heading = $("#section-stack .section-heading h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
   }
 
   function setSidebar(open) {
@@ -809,12 +837,29 @@
       return;
     }
 
+    const sourceButton = event.target.closest("#source-list [data-source]");
+    if (sourceButton) {
+      const { source } = sourceButton.dataset;
+      const inMenu = document.body.classList.contains("sidebar-open");
+      state.source = state.source === source ? "" : source;
+      render();
+      setSidebar(false);
+      if (inMenu) {
+        focusResults();
+      } else {
+        [...$("#source-list").children].find((button) => button.dataset.source === source)?.focus({ preventScroll: true });
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     const categoryButton = event.target.closest("[data-category]");
     const dateButton = event.target.closest("[data-date]");
     const topicButton = event.target.closest("[data-topic]");
     if (categoryButton) {
       state.showFavorites = false;
       state.category = categoryButton.dataset.category;
+      state.source = "";
       state.topic = "";
       render();
       setSidebar(false);
@@ -834,6 +879,7 @@
     event.preventDefault();
     state.showFavorites = false;
     state.query = $("#site-search").value.trim();
+    state.source = "";
     render();
     setSidebar(false);
   });
@@ -862,6 +908,11 @@
   $("#favorites-login").addEventListener("click", (event) => window.MartiniProfile?.requestLogin(event.currentTarget));
   $("#favorites-import").addEventListener("click", importBrowserFavorites);
   $("#archive-toggle").addEventListener("click", toggleArchive);
+  $("#source-filter-clear").addEventListener("click", () => {
+    state.source = "";
+    render();
+    focusResults();
+  });
   $("#empty-reset").addEventListener("click", resetFilters);
   $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
   $("#next-issue").addEventListener("click", () => selectIssue(currentEdition.issue.nextDate));
