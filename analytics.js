@@ -34,6 +34,7 @@
   const panel = document.createElement("section");
   panel.className = "martini-analytics-panel";
   panel.id = "analytics-preferences-panel";
+  panel.hidden = true;
   panel.setAttribute("aria-labelledby", "analytics-preferences-title");
   panel.innerHTML = `
     <h2 id="analytics-preferences-title">访问统计偏好</h2>
@@ -68,7 +69,7 @@
   function updatePreference() {
     const saved = readPreference();
     const gpc = navigator.globalPrivacyControl === true;
-    panel.hidden = !preferenceOpen && (Boolean(saved.decision) || gpc);
+    panel.hidden = !preferenceOpen;
     preference.setAttribute("aria-expanded", String(!panel.hidden));
     allow.disabled = gpc;
     allow.textContent = saved.decision === "accepted" ? "继续参与" : "同意统计";
