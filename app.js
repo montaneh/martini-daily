@@ -130,7 +130,6 @@
     $("#issue-index").textContent = `ISSUE ${issue.number}`;
     $("#issue-title").textContent = formatIssueDate(state.issueDate);
     $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(state.issueDate))} · ${sections} 个栏目 · ${issueArticles.length} 条内容`;
-    document.title = `${formatIssueDate(state.issueDate)} | ${data.site.title}`;
 
     const index = data.issues.findIndex((item) => item.date === state.issueDate);
     $("#prev-issue").disabled = index === data.issues.length - 1;
@@ -425,6 +424,7 @@
     if (event.key === "Escape") setSidebar(false);
   });
 
+  document.title = data.site.title;
   parseUrlState();
   render();
 })();
