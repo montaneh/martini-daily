@@ -580,11 +580,6 @@
     syncFavoriteControls();
     $("#site-search").value = state.query;
     hasRendered = true;
-    window.MartiniAnalytics?.showEdition({
-      issueDate: currentEdition.issue.date,
-      category: state.category,
-      favorites: state.showFavorites
-    });
   }
 
   async function selectIssue(date, scroll = true) {

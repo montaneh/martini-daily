@@ -207,7 +207,6 @@
 
   controls.hidden = false;
   showView("month", latestMonth);
-  window.MartiniAnalytics?.showArchive();
   if (window.MartiniFavorites) {
     window.MartiniFavorites.subscribe(refreshFavoriteCounts);
     refreshFavoriteCounts();

@@ -456,7 +456,7 @@ a { color: inherit; }
 .favorites-empty { margin: 0; padding: 1.25rem; border: 1px dashed #8a8a8a; border-radius: .7rem; color: var(--muted); }
 .favorite-issue-link { color: var(--muted); font-weight: 700; text-underline-offset: .2em; }
 
-.site-footer { display: flex; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1.25rem, 5vw, 5.8rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1.25rem, 5vw, 5.8rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .site-footer p { margin: 0; }
 .scrim { display: none; }
 
@@ -485,7 +485,7 @@ a { color: inherit; }
   .mobile-brand { --logo-height: var(--mobile-control-height); --logo-size: 1.404rem; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
-  .site-footer { align-items: center; gap: .75rem; }
+  .site-footer { gap: .75rem; }
   .site-footer p:last-child { white-space: nowrap; }
 }
 
