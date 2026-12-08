@@ -14,7 +14,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 品牌字标
 
-「马天尼」的三字字标采用自绘的几何窄体，笔画重量、前倾角度和字面高度与 Barlow Condensed 800 Italic 的「DAILY」配合。两组字体按字符范围使用同一网页字体名称，随站点提供。[中文字形源码](./fonts/build-han-wordmark.py) · [Barlow](https://github.com/jpt/barlow) · [OFL-Barlow.txt](./fonts/OFL-Barlow.txt)
+「马天尼」的三字字标采用自绘的几何窄体，与 Barlow Condensed 800 Italic 的「DAILY」共用字高、基线和 7° 前倾角。两组字体按字符范围使用同一网页字体名称，随站点提供。[中文字形源码](./fonts/build-han-wordmark.py) · [Barlow](https://github.com/jpt/barlow) · [OFL-Barlow.txt](./fonts/OFL-Barlow.txt)
 
 ## 已实现
 

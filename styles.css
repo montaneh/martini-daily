@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Martini Wordmark";
-  src: url("./fonts/martini-condensed-wordmark.woff2") format("woff2");
+  src: url("./fonts/martini-condensed-wordmark.woff2?v=20261208-unified") format("woff2");
   font-style: italic;
   font-weight: 800;
   font-display: swap;
@@ -101,7 +101,7 @@ a { color: inherit; }
 
 .brand-mark {
   --logo-height: 1.65rem;
-  --logo-size: .82rem;
+  --logo-size: .984rem;
   display: inline-flex;
   width: fit-content;
   height: var(--logo-height);
@@ -122,20 +122,17 @@ a { color: inherit; }
 }
 .brand-glass img { display: block; width: 82%; height: auto; }
 .brand-wordmark {
-  display: inline-flex;
+  display: block;
   align-self: center;
-  align-items: baseline;
-  gap: .22em;
-  padding-inline: .44em .54em;
+  padding-inline: .36em .43em;
   font-family: "Martini Wordmark", "Avenir Next Condensed", "Arial Narrow", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: var(--logo-size);
   font-style: italic;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: .01em;
 }
-.brand-daily { font-size: 1.2em; }
-.brand { --logo-height: var(--sidebar-logo-height); --logo-size: 1.7rem; }
+.brand-daily { margin-inline-start: .09em; }
+.brand { --logo-height: var(--sidebar-logo-height); --logo-size: 2.04rem; }
 .brand-note {
   container-type: inline-size;
   display: grid;
@@ -369,14 +366,14 @@ a { color: inherit; }
   .sidebar { padding-top: 2.25rem; visibility: hidden; transform: translateX(-102%); transition: transform .25s ease, visibility .25s; box-shadow: 20px 0 60px rgba(0,0,0,.18); }
   .sidebar-open .sidebar { visibility: visible; transform: translateX(0); }
   .brand-lockup { gap: .5rem; }
-  .brand { --logo-height: clamp(2.1rem, 11.75vw, 2.35rem); --logo-size: clamp(.92rem, 5.65vw, 1.45rem); }
+  .brand { --logo-height: clamp(2.1rem, 11.75vw, 2.35rem); --logo-size: clamp(1.104rem, 6.78vw, 1.74rem); }
   .sidebar-close { display: block; flex: none; }
   .scrim { position: fixed; inset: 0; z-index: 20; border: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .sidebar-open .scrim { display: block; opacity: 1; pointer-events: auto; }
   .sidebar-open { overflow: hidden; }
   .main-content { margin-left: 0; }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0 1.25rem; border-bottom: 1px solid var(--line); background: white; }
-  .mobile-brand { --logo-height: 2.15rem; --logo-size: 1.17rem; }
+  .mobile-brand { --logo-height: 2.15rem; --logo-size: 1.404rem; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
   .content-toolbar { display: flex; justify-content: flex-end; padding: 1.45rem clamp(1.25rem, 4vw, 5rem) 0; }
