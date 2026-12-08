@@ -139,18 +139,6 @@ a { color: inherit; }
 .source-list div { display: flex; justify-content: space-between; gap: .8rem; color: var(--muted); font-size: .78rem; line-height: 1.4; }
 .source-list span:last-child { color: var(--ink); font-weight: 750; }
 
-.method-note {
-  display: flex;
-  gap: .65rem;
-  margin-top: 2rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: .8rem;
-  background: var(--paper);
-}
-.method-note p { margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.55; }
-.method-dot { width: .55rem; height: .55rem; margin-top: .35rem; flex: none; border-radius: 50%; background: var(--ink); }
-
 .main-content { min-width: 0; margin-left: var(--sidebar-width); }
 .mobile-bar { display: none; }
 
