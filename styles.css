@@ -94,7 +94,9 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .brand img { width: clamp(1.25rem, 3vw, 1.75rem); height: auto; }
-.brand-note { max-width: 15rem; margin: 1.5rem 0 2rem; color: var(--muted); font-size: .92rem; }
+.brand-note { container-type: inline-size; margin: 1.5rem 0 2rem; color: var(--muted); font-size: .92rem; }
+.brand-note span { display: block; white-space: nowrap; }
+.brand-note-cn { font-size: .6875rem; font-size: min(.75rem, 4.65cqi); }
 
 .sidebar-close { display: none; width: 2.7rem; padding: 0; font-size: 1.55rem; line-height: 1; }
 
