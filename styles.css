@@ -150,7 +150,7 @@ a { color: inherit; }
 .brand-note-en { color: var(--ink); font-size: .9rem; font-weight: 730; letter-spacing: .01em; }
 .brand-note-cn { font-size: .6875rem; font-size: min(.75rem, 4.8cqi); }
 
-.sidebar-close { display: none; width: 2.7rem; padding: 0; font-size: 1.55rem; line-height: 1; }
+.sidebar-close { display: none; padding: 0; font-size: 1.55rem; line-height: 1; }
 
 .search-box {
   padding-block: 1.4rem 1.65rem;
@@ -367,20 +367,28 @@ a { color: inherit; }
 .scrim { display: none; }
 
 @media (max-width: 900px) {
-  :root { --sidebar-width: min(90vw, 23rem); }
+  :root { --sidebar-width: min(90vw, 23rem); --mobile-control-height: 2.7rem; }
   .sidebar { padding-top: 2.25rem; visibility: hidden; transform: translateX(-102%); transition: transform .25s ease, visibility .25s; box-shadow: 20px 0 60px rgba(0,0,0,.18); }
   .sidebar-open .sidebar { visibility: visible; transform: translateX(0); }
   .sidebar-brand { display: block; min-height: 0; margin-bottom: 1.65rem; }
   .brand-note { margin-top: .88rem; }
   .brand-lockup { gap: .5rem; }
-  .brand { --logo-height: clamp(2.1rem, 11.75vw, 2.35rem); --logo-size: clamp(1.104rem, 6.78vw, 1.74rem); }
-  .sidebar-close { display: block; flex: none; }
+  .brand-mark {
+    display: inline-grid;
+    grid-template-columns: calc(var(--logo-height) - 2px) max-content;
+    width: max-content;
+  }
+  .brand-glass img { width: calc((var(--logo-height) - 2px) * .82); }
+  .brand-wordmark { padding-inline-end: .32em; }
+  .brand { --logo-height: var(--mobile-control-height); --logo-size: clamp(1.05rem, 6.5vw, 1.74rem); }
+  .sidebar-close { display: block; flex: none; width: var(--mobile-control-height); }
+  .sidebar-close, .menu-button { height: var(--mobile-control-height); }
   .scrim { position: fixed; inset: 0; z-index: 20; border: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .sidebar-open .scrim { display: block; opacity: 1; pointer-events: auto; }
   .sidebar-open { overflow: hidden; }
   .main-content { margin-left: 0; }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0 1.25rem; border-bottom: 1px solid var(--line); background: white; }
-  .mobile-brand { --logo-height: 2.15rem; --logo-size: 1.404rem; }
+  .mobile-brand { --logo-height: var(--mobile-control-height); --logo-size: 1.404rem; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
   .content-toolbar { display: flex; justify-content: flex-end; padding: 1.45rem clamp(1.25rem, 4vw, 5rem) 0; }
