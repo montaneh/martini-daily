@@ -8,7 +8,7 @@
     <link rel="icon" href="./images/wine-glass-oil.png?v=20261208-green" type="image/png" />
     <title>日期归档 | 马天尼DAILY</title>
     <link rel="stylesheet" href="./styles.css?v=20261208-date-archive" />
-    <link rel="stylesheet" href="./archive.css?v=20261208-calendar-views" />
+    <link rel="stylesheet" href="./archive.css?v=20261208-favorites" />
   </head>
   <body class="calendar-page">
     <header class="calendar-header">
@@ -30,7 +30,7 @@
           <button type="button" id="calendar-prev" aria-label="上个月"><span aria-hidden="true">‹</span></button>
           <button type="button" id="calendar-next" aria-label="下个月"><span aria-hidden="true">›</span></button>
         </div>
-        <span class="calendar-legend">已发布</span>
+        <span class="calendar-legend">已发布<span class="calendar-legend-detail">，收藏越多颜色越深</span></span>
         <div class="calendar-views" role="group" aria-label="日历视图">
           <button type="button" id="calendar-view-month" aria-label="月视图" aria-pressed="true">月</button>
           <button type="button" id="calendar-view-year" aria-label="年视图" aria-pressed="false">年</button>
@@ -45,6 +45,7 @@
     </main>
     <script src="./data/archive.js"></script>
     <script src="./archive-gestures.js?v=20261208-calendar-views"></script>
-    <script src="./archive.js?v=20261208-calendar-views"></script>
+    <script src="./favorites.js?v=20261208-favorites"></script>
+    <script src="./archive.js?v=20261208-favorites"></script>
   </body>
 </html>

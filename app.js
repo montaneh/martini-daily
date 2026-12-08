@@ -1,5 +1,6 @@
 (function () {
   const data = window.MARTINI_DAILY_DATA;
+  const favorites = window.MartiniFavorites;
   const $ = (selector) => document.querySelector(selector);
   const latestDate = data.issues[0].date;
   const legacyArchive = !Number.isInteger(data.articleCount);
@@ -12,7 +13,8 @@
     category: "all",
     topic: "",
     query: "",
-    archiveExpanded: false
+    archiveExpanded: false,
+    showFavorites: false
   };
 
   const categoryById = Object.fromEntries(data.categories.map((item) => [item.id, item]));
@@ -39,6 +41,12 @@
   let archivePending = false;
   let archiveFailed = false;
   const pendingFiles = new Map();
+  let favoriteIds = new Set();
+  let favoriteRecords = null;
+  let renderedFavorites;
+  let favoritesStatus = "loading";
+  let favoritesRequest = 0;
+  const pendingFavorites = new Set();
 
   const isLocalFile = window.location.protocol === "file:";
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
@@ -104,6 +112,7 @@
   function parseUrlState() {
     const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
     const issue = params.get("date");
+    state.showFavorites = params.get("view") === "favorites";
     const category = params.get("category");
     const query = params.get("q");
     if (categoryById[category]) state.category = category;
@@ -115,10 +124,14 @@
 
   function syncUrl() {
     const params = new URLSearchParams();
-    if (currentEdition.issue.date !== latestDate) params.set("date", currentEdition.issue.date);
-    if (state.category !== "all") params.set("category", state.category);
-    if (state.topic) params.set("topic", state.topic);
-    if (state.query) params.set("q", state.query);
+    if (state.showFavorites) {
+      params.set("view", "favorites");
+    } else {
+      if (currentEdition.issue.date !== latestDate) params.set("date", currentEdition.issue.date);
+      if (state.category !== "all") params.set("category", state.category);
+      if (state.topic) params.set("topic", state.topic);
+      if (state.query) params.set("q", state.query);
+    }
     const separator = isLocalFile ? "#" : "?";
     const next = params.size ? `${window.location.pathname}${separator}${params}` : window.location.pathname;
     window.history.replaceState({}, "", next);
@@ -142,11 +155,14 @@
       { id: "all", name: "全部内容", count: data.articleCount ?? data.articles.length },
       ...data.categories.map((category) => ({ ...category, count: categoryCounts[category.id] || 0 }))
     ];
-    $("#category-list").innerHTML = rows.map((row) => `
-      <button class="filter-item ${state.category === row.id ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${state.category === row.id}">
-        <span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>
-      </button>
-    `).join("");
+    $("#category-list").innerHTML = rows.map((row) => {
+      const active = !state.showFavorites && state.category === row.id;
+      return `
+        <button class="filter-item ${active ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${active}">
+          <span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>
+        </button>
+      `;
+    }).join("");
   }
 
   function renderTopicFilter() {
@@ -301,7 +317,17 @@
     };
   }
 
-  function articleCard(article) {
+  function favoriteButton(article) {
+    const saved = favoriteIds.has(article.id);
+    return `
+      <button class="button favorite-toggle" type="button" data-favorite aria-pressed="${saved}" aria-label="收藏：${escapeHtml(article.title)}">
+        <span class="favorite-star" aria-hidden="true">${saved ? "★" : "☆"}</span><span>收藏</span>
+      </button>
+      <span class="favorite-feedback" role="status"></span>
+    `;
+  }
+
+  function articleCard(article, inFavorites = false) {
     const book = article.book;
     const podcast = article.podcast;
     const prompt = book ? bookAnalysisPrompt(article) : podcast ? podcastAnalysisPrompt(article) : "";
@@ -315,14 +341,18 @@
     const supportingLink = article.supportingSource ? `
       <a class="supporting-link" href="${article.supportingSource.url}" target="_blank" rel="noopener noreferrer">${article.supportingSource.label}</a>
     ` : "";
+    const issueLink = inFavorites ? `
+      <a class="favorite-issue-link" href="${escapeHtml(window.location.pathname)}${isLocalFile ? "#" : "?"}date=${article.issueDate}">收录于 ${formatShortDate(article.issueDate)}</a>
+    ` : "";
     return `
-      <article class="article-card${book ? " is-book" : ""}" data-article-id="${article.id}">
+      <article class="article-card${book ? " is-book" : ""}" data-article-id="${escapeHtml(article.id)}">
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
             <time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>
             ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
             <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
+            ${issueLink}
           </div>
           <h3>${article.title}</h3>
           ${book ? `<p class="book-details">${book.author} · ${book.edition} · ISBN ${book.isbn}</p>` : ""}
@@ -335,12 +365,108 @@
               ${analysis?.link || ""}
               ${episodeLink}
               ${supportingLink}
+              ${favoriteButton(article)}
             </div>
             ${analysis?.disclosure || ""}
           </div>
         </div>
       </article>
     `;
+  }
+
+  function addCardVisuals(container, articles) {
+    const byId = new Map(articles.map((article) => [article.id, article]));
+    for (const card of container.querySelectorAll(".article-card")) {
+      addSourceVisual(card, byId.get(card.dataset.articleId));
+    }
+  }
+
+  function syncFavoriteControls() {
+    $("#favorites-count").textContent = favoriteIds.size;
+    $("#favorites-open").setAttribute("aria-pressed", String(state.showFavorites));
+    const container = $(state.showFavorites ? "#favorite-list" : "#section-stack");
+    for (const button of container.querySelectorAll("[data-favorite]")) {
+      const { articleId } = button.closest(".article-card").dataset;
+      const saved = favoriteIds.has(articleId);
+      button.setAttribute("aria-pressed", String(saved));
+      if (pendingFavorites.has(articleId)) button.setAttribute("aria-busy", "true");
+      else button.removeAttribute("aria-busy");
+      button.querySelector(".favorite-star").textContent = saved ? "★" : "☆";
+    }
+  }
+
+  function renderFavoritesPanel() {
+    const message = $("#favorites-empty");
+    message.textContent = favoritesStatus === "unavailable" ? "暂时无法读取收藏。请检查浏览器的网站存储设置后再试。" :
+      favoriteRecords === null ? "正在加载收藏…" :
+      favoriteRecords.length ? "" : "还没有收藏。点击推荐内容旁的星标，即可加入精选。";
+    message.hidden = !message.textContent;
+    if (renderedFavorites === favoriteRecords) return;
+    renderedFavorites = favoriteRecords;
+
+    const list = $("#favorite-list");
+    const focusedCard = document.activeElement?.closest(".article-card");
+    const focusIndex = Array.from(list.children).indexOf(focusedCard);
+    const articles = (favoriteRecords ?? []).map((record) => record.article);
+    list.innerHTML = articles.map((article) => articleCard(article, true)).join("");
+    addCardVisuals(list, articles);
+    if (focusIndex >= 0) {
+      const sameCard = Array.from(list.children).find((card) => card.dataset.articleId === focusedCard.dataset.articleId);
+      const card = sameCard ?? list.children[Math.min(focusIndex, list.children.length - 1)];
+      (card?.querySelector("[data-favorite]") ?? $("#favorites-title")).focus({ preventScroll: true });
+    }
+  }
+
+  async function refreshFavorites() {
+    const request = ++favoritesRequest;
+    const withArticles = state.showFavorites;
+    try {
+      const records = await (withArticles ? favorites.list() : favorites.metadata());
+      if (request !== favoritesRequest) return;
+      favoriteIds = new Set(records.map(({ id }) => id));
+      if (withArticles) {
+        const unchanged = favoriteRecords?.length === records.length && records.every(({ id, savedAt }, index) =>
+          favoriteRecords[index].id === id && favoriteRecords[index].savedAt === savedAt
+        );
+        if (!unchanged) favoriteRecords = records;
+      } else {
+        favoriteRecords = null;
+      }
+      favoritesStatus = "ready";
+    } catch {
+      if (request !== favoritesRequest) return;
+      favoritesStatus = "unavailable";
+    }
+    if (state.showFavorites) renderFavoritesPanel();
+    syncFavoriteControls();
+  }
+
+  async function toggleFavorite(button) {
+    const { articleId } = button.closest(".article-card").dataset;
+    if (pendingFavorites.has(articleId)) return;
+    const article = state.showFavorites ? favoriteRecords?.find(({ id }) => id === articleId)?.article :
+      currentEdition.articles.find(({ id }) => id === articleId);
+    if (!article) return;
+
+    const feedback = button.nextElementSibling;
+    feedback.textContent = "";
+    pendingFavorites.add(articleId);
+    syncFavoriteControls();
+    try {
+      if (favoritesStatus !== "ready") await refreshFavorites();
+      if (favoritesStatus !== "ready") throw new Error("收藏数据库不可用");
+      const save = !favoriteIds.has(articleId);
+      await favorites.set(article, save);
+      if (save) favoriteIds.add(articleId);
+      else favoriteIds.delete(articleId);
+      $("#favorites-status").textContent = save ? "已加入精选" : "已取消收藏";
+    } catch {
+      feedback.textContent = "收藏操作未完成，请稍后重试。";
+      $("#favorites-status").textContent = feedback.textContent;
+    } finally {
+      pendingFavorites.delete(articleId);
+      syncFavoriteControls();
+    }
   }
 
   function addSourceVisual(card, article) {
@@ -413,14 +539,11 @@
           </div>
           <span class="section-count">${String(articles.length).padStart(2, "0")}</span>
         </div>
-        <div class="article-list">${articles.map(articleCard).join("")}</div>
+        <div class="article-list">${articles.map((article) => articleCard(article)).join("")}</div>
       </section>
     `).join("");
 
-    const articlesById = new Map(visible.map((article) => [article.id, article]));
-    for (const card of $("#section-stack").querySelectorAll(".article-card")) {
-      addSourceVisual(card, articlesById.get(card.dataset.articleId));
-    }
+    addCardVisuals($("#section-stack"), visible);
 
     $("#empty-state").hidden = visible.length > 0;
     const details = [
@@ -436,11 +559,23 @@
   function render() {
     syncUrl();
     renderCategoryList();
-    renderTopicFilter();
     renderArchiveList();
-    renderSources();
-    renderHero();
-    renderSections();
+    $(".issue-hero").hidden = state.showFavorites;
+    $(".sources-section").hidden = state.showFavorites;
+    $("#section-stack").hidden = state.showFavorites;
+    $("#favorites-panel").hidden = !state.showFavorites;
+    if (state.showFavorites) {
+      $("#topic-filter").hidden = true;
+      $("#empty-state").hidden = true;
+      $("#result-label").textContent = "";
+      renderFavoritesPanel();
+    } else {
+      renderTopicFilter();
+      renderSources();
+      renderHero();
+      renderSections();
+    }
+    syncFavoriteControls();
     $("#site-search").value = state.query;
     hasRendered = true;
   }
@@ -470,12 +605,14 @@
     }
 
     currentEdition = edition;
+    state.showFavorites = false;
     if (status) status.textContent = "";
     render();
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function resetFilters() {
+    state.showFavorites = false;
     state.category = "all";
     state.topic = "";
     state.query = "";
@@ -489,6 +626,11 @@
   }
 
   document.addEventListener("click", async (event) => {
+    const favorite = event.target.closest("[data-favorite]");
+    if (favorite) {
+      await toggleFavorite(favorite);
+      return;
+    }
     const copyButton = event.target.closest("[data-copy-prompt]");
     if (copyButton) {
       const panel = copyButton.closest(".analysis-prompt");
@@ -509,6 +651,7 @@
     const dateButton = event.target.closest("[data-date]");
     const topicButton = event.target.closest("[data-topic]");
     if (categoryButton) {
+      state.showFavorites = false;
       state.category = categoryButton.dataset.category;
       state.topic = "";
       render();
@@ -527,6 +670,7 @@
 
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
+    state.showFavorites = false;
     state.query = $("#site-search").value.trim();
     render();
     setSidebar(false);
@@ -538,6 +682,20 @@
     }
   });
   $("#clear-filters").addEventListener("click", resetFilters);
+  $("#favorites-open").addEventListener("click", () => {
+    state.showFavorites = !state.showFavorites;
+    if (state.showFavorites) {
+      issueSelection += 1;
+      $("#issue-load-status").textContent = "";
+    }
+    render();
+    setSidebar(false);
+    if (state.showFavorites) {
+      refreshFavorites();
+      $("#favorites-title").focus();
+    }
+    window.scrollTo({ top: 0 });
+  });
   $("#archive-toggle").addEventListener("click", toggleArchive);
   $("#empty-reset").addEventListener("click", resetFilters);
   $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
@@ -555,14 +713,17 @@
     $("#archive-all").href = "./archive.html?from=daily";
   }
   const requestedDate = parseUrlState();
-  if (requestedDate && requestedDate !== latestDate) selectIssue(requestedDate, false);
+  if (!state.showFavorites && requestedDate && requestedDate !== latestDate) selectIssue(requestedDate, false);
   else render();
+  favorites?.subscribe(refreshFavorites);
+  refreshFavorites();
 
   if ("ResizeObserver" in window) {
     const issueHero = $(".issue-hero");
     const sidebar = $("#sidebar");
     new ResizeObserver(() => {
-      sidebar.style.setProperty("--issue-hero-height", `${issueHero.getBoundingClientRect().height}px`);
+      const height = issueHero.getBoundingClientRect().height;
+      if (height) sidebar.style.setProperty("--issue-hero-height", `${height}px`);
     }).observe(issueHero, { box: "border-box" });
   }
 })();

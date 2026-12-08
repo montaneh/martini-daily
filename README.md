@@ -68,7 +68,9 @@ GitHub Pages 从 `main` 分支根目录发布已导出的静态资源。
 
 ## 更新机制与限制
 
-首页的 `data.js` 包含最新一期正文、近 7 天的日期索引和分类统计。点击 `show more` 时读取 `data/three-months.js`，进入完整日历时读取 `data/archive.js`。这些索引只含日期、期号等期次信息。往期正文从 `data/issues/` 按期次读取。SQLite 用于维护与导出归档，公开站点由 GitHub Pages 提供静态资源。
+首页的 `data.js` 包含最新一期正文、近 7 天的日期索引和分类统计。点击 `show more` 时读取 `data/three-months.js`，点击 `ALL` 进入完整日历时读取 `data/archive.js`。这些索引只含日期、期号等期次信息。往期正文从 `data/issues/` 按期次读取。SQLite 用于维护与导出归档，公开站点由 GitHub Pages 提供静态资源。
+
+星标收藏单独保存在当前浏览器的 IndexedDB 数据库 `martini-daily-favorites`。短地址和正式站点在同一浏览器中共用收藏。首页和日历只读取收藏索引，打开「精选」后读取收藏的卡片快照。保存和取消收藏会更新期次日期的绿色深浅。收藏不跨设备同步，清除该站点的浏览器数据会清除收藏。
 
 ## 内容来源说明
 

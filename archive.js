@@ -55,6 +55,7 @@
   const monthPeriods = years.flatMap((year) => monthsForYear(year).reverse());
   const periodName = (key) => key.length === 4 ? `${Number(key)}年` :
     `${Number(key.slice(0, 4))}年${Number(key.slice(5))}月`;
+  const issueLinkLabel = (date) => `阅读${periodName(date.slice(0, 7))}${Number(date.slice(8))}日的日报`;
 
   let view;
   let periodKeys;
@@ -62,6 +63,8 @@
   let activeIndex;
   let rememberedMonth = latestMonth;
   let scrollFrame;
+  let favoriteCounts = new Map();
+  let favoriteRequest = 0;
 
   function renderMonth(month, compact = false) {
     const dates = issuesByMonth.get(month);
@@ -80,7 +83,7 @@
         const date = `${month}-${String(day).padStart(2, "0")}`;
         if (!dates?.has(date)) return `<td><span>${day}</span></td>`;
 
-        return `<td><a href="${home}${separator}date=${date}" aria-label="阅读${label}${day}日的日报"><time datetime="${date}">${day}</time></a></td>`;
+        return `<td><a href="${home}${separator}date=${date}" data-issue-date="${date}" aria-label="${issueLinkLabel(date)}"><time datetime="${date}">${day}</time></a></td>`;
       }).join("");
       return `<tr>${cells}</tr>`;
     }).join("");
@@ -121,6 +124,44 @@
     viewport.scrollTo({ top: viewport.scrollTop + top - viewport.clientTop, behavior });
   }
 
+  function updateDateFavoriteStyles() {
+    for (const link of periods.querySelectorAll("a[data-issue-date]")) {
+      const date = link.dataset.issueDate;
+      const count = favoriteCounts.get(date) ?? 0;
+      if (count === Number(link.dataset.favoriteCount || 0)) continue;
+      const baseLabel = issueLinkLabel(date);
+      if (count > 0) {
+        const note = `${count} 条收藏`;
+        link.dataset.favoriteCount = String(count);
+        link.toggleAttribute("data-favorite-dark", count >= 6);
+        link.style.setProperty("--favorite-depth", `${100 * count / (count + 4)}%`);
+        link.setAttribute("aria-label", `${baseLabel}，${note}`);
+        link.setAttribute("title", note);
+      } else {
+        link.removeAttribute("data-favorite-count");
+        link.removeAttribute("data-favorite-dark");
+        link.removeAttribute("title");
+        link.style.removeProperty("--favorite-depth");
+        link.setAttribute("aria-label", baseLabel);
+      }
+    }
+  }
+
+  async function refreshFavoriteCounts() {
+    const request = ++favoriteRequest;
+    try {
+      const records = await window.MartiniFavorites.metadata();
+      if (request !== favoriteRequest) return;
+      const counts = new Map();
+      for (const { issueDate } of records) counts.set(issueDate, (counts.get(issueDate) ?? 0) + 1);
+      if (!counts.size && !favoriteCounts.size) return;
+      favoriteCounts = counts;
+      updateDateFavoriteStyles();
+    } catch {
+      // Keep the calendar usable when browser storage is unavailable.
+    }
+  }
+
   function showView(targetView, month) {
     const focusWasInCalendar = periods.contains(document.activeElement);
     view = targetView;
@@ -133,6 +174,7 @@
       </section>
     `).join("");
     panels = Array.from(periods.children);
+    if (favoriteCounts.size) updateDateFavoriteStyles();
     activeIndex = undefined;
     const index = periodKeys.indexOf(view === "month" ? month : month.slice(0, 4));
     monthButton.setAttribute("aria-pressed", String(view === "month"));
@@ -165,6 +207,10 @@
 
   controls.hidden = false;
   showView("month", latestMonth);
+  if (window.MartiniFavorites) {
+    window.MartiniFavorites.subscribe(refreshFavoriteCounts);
+    refreshFavoriteCounts();
+  }
   viewport.addEventListener("scroll", () => {
     if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateVisiblePeriod);
   }, { passive: true });
