@@ -37,6 +37,16 @@
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
 
+## 播客选题
+
+五个栏目都可选播客单集。标注节目、嘉宾、首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
+
+- **新兴科技**。[The a16z Show](https://a16z.com/podcasts/a16z-show/)。
+- **脑认知科学**。[Speaking of Psychology（APA）](https://www.apa.org/news/podcasts/speaking-of-psychology)、[The BRAIN Podcast](https://academic.oup.com/brain/pages/podcast)。
+- **音乐科技与乐器**。[Tape Notes](https://tapenotes.co.uk/)、[Sound On Sound Podcasts](https://www.soundonsound.com/sos-podcasts)。
+- **时尚文化与艺术品**。[The BoF Podcast](https://www.businessoffashion.com/podcasts/)、[Immaterial（The Met）](https://www.metmuseum.org/perspectives/series/immaterial-podcast)。
+- **瑜伽**。[The Yogic Studies Podcast（历史与哲学）](https://podcast.yogicstudies.com/)、[Yoga Research & Beyond（科学）](https://www.julesmitchell.com/podcast/)、[Fitt Insider（商业）](https://insider.fitt.co/podcast/)。
+
 ## 配图出处
 
 公开版配图的署名、出处和使用条款与对应条目一同记录在 `data.js` 中。论文图表和书封按原比例完整展示。MIT News 照片按来源允许的方式作显示裁切。品牌档案照、相关人物肖像及其他研究图表在卡片来源行注明实际出处与对应关系。可嵌入媒体由对应平台播放，并保留平台原有控件。
