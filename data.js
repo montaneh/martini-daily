@@ -190,14 +190,14 @@ window.MARTINI_DAILY_DATA = {
       id: "sound-on-sound-wavetable-podcast",
       image: {
         embed: "https://www.youtube-nocookie.com/embed/kRe9hGWqdMM",
-        alt: "Sound On Sound 波表合成单集官方视频封面",
-        credit: "Sound On Sound · 官方节目封面",
+        alt: "Sound On Sound 波表合成单集的官方视频封面",
+        credit: "Sound On Sound · 官方视频封面",
         license: "https://support.google.com/youtube/answer/171780"
       },
       issueDate: "2026-12-08",
       category: "music-tech",
       title: "波表合成怎么用单周期波形做出动态音色？",
-      summary: "合成器工程师 Bob Coover 和作曲人 Anthony Marinelli 解释音色如何在多个单周期波形之间渐变。从波形插值听到硬件调制，适合想把合成原理用进声音设计的人。",
+      summary: "合成器工程师 Bob Coover 和作曲人 Anthony Marinelli 解释音色如何在多个单周期波形之间渐变。可以从音频 11:08 听波形渐变，或跳到 30:05 听如何用实体控件做音色变化。",
       source: "Sound On Sound Electronic Music",
       sourceType: "播客",
       publishedAt: "2026-09-04",
@@ -207,7 +207,7 @@ window.MARTINI_DAILY_DATA = {
       podcast: {
         participants: "Julian Rodgers 对谈 Bob Coover 与 Anthony Marinelli",
         duration: "45 分钟",
-        listenUrl: "https://www.youtube.com/watch?v=kRe9hGWqdMM"
+        listenUrl: "https://share.transistor.fm/e/abe3463b"
       },
       tags: ["播客", "波表合成", "单周期波形", "合成器", "声音设计"]
     },
