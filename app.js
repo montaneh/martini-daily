@@ -6,10 +6,15 @@
     issueDate: data.issues[0].date,
     category: "all",
     topic: "",
-    query: ""
+    query: "",
+    archiveExpanded: false
   };
 
   const categoryById = Object.fromEntries(data.categories.map((item) => [item.id, item]));
+  const issueCounts = new Map();
+  for (const { issueDate } of data.articles) {
+    issueCounts.set(issueDate, (issueCounts.get(issueDate) || 0) + 1);
+  }
   const isLocalFile = window.location.protocol === "file:";
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
@@ -25,6 +30,12 @@
   });
   const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
     weekday: "long",
+    timeZone: data.site.timezone
+  });
+  const archiveDateFormatter = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     timeZone: data.site.timezone
   });
 
@@ -101,15 +112,37 @@
     `).join("") : "";
   }
 
+  function archiveDateRange(expanded) {
+    // Read today's calendar date in the site's timezone, then use UTC for day arithmetic.
+    const parts = archiveDateFormatter.formatToParts(new Date());
+    const { year, month, day } = Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+    const today = new Date(Date.UTC(year, month - 1, day));
+    let first = new Date(Date.UTC(year, month - 1, day - 6));
+    if (expanded) {
+      const earlierMonth = month - 1 - 3;
+      const lastDay = new Date(Date.UTC(year, earlierMonth + 1, 0)).getUTCDate();
+      first = new Date(Date.UTC(year, earlierMonth, Math.min(day, lastDay)));
+    }
+    return { first: first.toISOString().slice(0, 10), today: today.toISOString().slice(0, 10) };
+  }
+
   function renderArchiveList() {
-    $("#archive-list").innerHTML = data.issues.map((issue) => {
-      const count = data.articles.filter((article) => article.issueDate === issue.date).length;
+    const expanded = state.archiveExpanded;
+    const { first, today } = archiveDateRange(expanded);
+    const issues = data.issues.filter(({ date }) => first <= date && date <= today);
+    const rows = issues.map(({ date }) => {
+      const active = state.issueDate === date;
       return `
-        <button class="archive-item ${state.issueDate === issue.date ? "is-active" : ""}" type="button" data-date="${issue.date}">
-          <span>${formatShortDate(issue.date)}</span><span>${count}</span>
+        <button class="archive-item ${active ? "is-active" : ""}" type="button" data-date="${date}" aria-current="${active ? "date" : "false"}">
+          <span>${formatShortDate(date)}</span><span>${issueCounts.get(date) || 0}</span>
         </button>
       `;
     }).join("");
+    $("#archive-list").innerHTML = rows || `<p class="archive-empty">近 ${expanded ? "3 个月" : "7 天"}暂无新一期</p>`;
+    const toggle = $("#archive-toggle");
+    toggle.textContent = expanded ? "show less" : "show more";
+    toggle.setAttribute("aria-expanded", String(expanded));
+    $("#archive-all").hidden = !expanded;
   }
 
   function renderSources() {
@@ -413,6 +446,10 @@
     }
   });
   $("#clear-filters").addEventListener("click", resetFilters);
+  $("#archive-toggle").addEventListener("click", () => {
+    state.archiveExpanded = !state.archiveExpanded;
+    renderArchiveList();
+  });
   $("#empty-reset").addEventListener("click", resetFilters);
   $("#prev-issue").addEventListener("click", () => changeIssue(1));
   $("#next-issue").addEventListener("click", () => changeIssue(-1));
@@ -425,6 +462,9 @@
   });
 
   document.title = data.site.title;
+  if (/^\/daily\/?$/.test(window.location.pathname)) {
+    $("#archive-all").href = "./archive.html?from=daily";
+  }
   parseUrlState();
   render();
 
