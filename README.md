@@ -14,7 +14,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 品牌字标
 
-中文使用从 Hanzi Writer / Make Me a Hanzi 的 Arphic 楷体字形制作的三字字标。英文使用 Barlow Condensed 800 Italic 的五字母子集。两组字体随站点提供。[中文字形来源](https://github.com/chanind/hanzi-writer-data#license) · [ARPHICPL.TXT](./fonts/ARPHICPL.TXT) · [Barlow](https://github.com/jpt/barlow) · [OFL-Barlow.txt](./fonts/OFL-Barlow.txt)
+「马天尼」的三字字标采用自绘的几何窄体，笔画重量、前倾角度和字面高度与 Barlow Condensed 800 Italic 的「DAILY」配合。两组字体按字符范围使用同一网页字体名称，随站点提供。[中文字形源码](./fonts/build-han-wordmark.py) · [Barlow](https://github.com/jpt/barlow) · [OFL-Barlow.txt](./fonts/OFL-Barlow.txt)
 
 ## 已实现
 

@@ -1,14 +1,14 @@
 @font-face {
-  font-family: "Martini Han";
-  src: url("./fonts/martini-kai-wordmark.woff2") format("woff2");
-  font-style: normal;
+  font-family: "Martini Wordmark";
+  src: url("./fonts/martini-condensed-wordmark.woff2") format("woff2");
+  font-style: italic;
   font-weight: 800;
   font-display: swap;
   unicode-range: U+5929, U+5C3C, U+9A6C;
 }
 
 @font-face {
-  font-family: "Martini Daily";
+  font-family: "Martini Wordmark";
   src: url("./fonts/barlow-condensed-800-italic-wordmark.woff2") format("woff2");
   font-style: italic;
   font-weight: 800;
@@ -127,12 +127,14 @@ a { color: inherit; }
   align-items: baseline;
   gap: .22em;
   padding-inline: .44em .54em;
+  font-family: "Martini Wordmark", "Avenir Next Condensed", "Arial Narrow", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: var(--logo-size);
+  font-style: italic;
   font-weight: 800;
   line-height: 1;
+  letter-spacing: .01em;
 }
-.brand-name { font-family: "Martini Han", "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif; letter-spacing: .015em; -webkit-text-stroke: .012em currentColor; }
-.brand-daily { font-family: "Martini Daily", "Avenir Next Condensed", "Arial Narrow", sans-serif; font-size: 1.2em; font-style: italic; letter-spacing: .01em; }
+.brand-daily { font-size: 1.2em; }
 .brand { --logo-height: var(--sidebar-logo-height); --logo-size: 1.7rem; }
 .brand-note {
   container-type: inline-size;
