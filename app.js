@@ -702,7 +702,6 @@
   $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
   $("#next-issue").addEventListener("click", () => selectIssue(currentEdition.issue.nextDate));
   $("#menu-button").addEventListener("click", () => setSidebar(true));
-  $("#mobile-filter").addEventListener("click", () => setSidebar(true));
   $("#sidebar-close").addEventListener("click", () => setSidebar(false));
   $("#scrim").addEventListener("click", () => setSidebar(false));
   document.addEventListener("keydown", (event) => {

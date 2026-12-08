@@ -331,7 +331,6 @@ a { color: inherit; }
 .issue-nav button:disabled { border-color: #656565; color: #aeaeae; background: #303030; cursor: not-allowed; }
 .issue-nav button:focus-visible { outline-color: var(--button); }
 
-.content-toolbar { display: none; }
 .topic-filter:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -481,8 +480,6 @@ a { color: inherit; }
   .mobile-brand { --logo-height: var(--mobile-control-height); --logo-size: 1.404rem; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
-  .content-toolbar { display: flex; justify-content: flex-end; padding: 1.45rem clamp(1.25rem, 4vw, 5rem) 0; }
-  .filter-trigger { display: inline-flex; align-items: center; padding-inline: .75rem; }
   .site-footer { align-items: center; gap: .75rem; }
   .site-footer p:last-child { white-space: nowrap; }
 }
@@ -493,7 +490,6 @@ a { color: inherit; }
   .issue-meta { flex-direction: column; align-items: flex-start; }
   .issue-meta p { font-size: .76rem; }
   .issue-nav button { min-height: 2.75rem; padding-inline: .5rem; font-size: .75rem; }
-  .content-toolbar { padding-top: 1.6rem; }
   .content-section { padding-top: 2.6rem; }
   .article-card.has-image, .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr); }
   .card-visual { width: 100%; min-height: 0; aspect-ratio: 16 / 9; }
