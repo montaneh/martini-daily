@@ -51,6 +51,4 @@ GitHub Pages 从 `main` 分支根目录发布。新一期由编辑选材、核�
 
 日报优先收录学术期刊、研究机构、官方项目、博物馆、出版社和有专业采编能力的媒体。X、YouTube 与播客条目注明发布方，原文和配图条款随条目记录。 [编辑与来源说明](./SOURCES.md)
 
-公开站点按匿名浏览会话估算访客与栏目访问量。账号收藏与访问统计分别存储。
-
 「马天尼」的三字字标采用自绘几何窄体，与 Barlow Condensed 800 Italic 的「DAILY」共用字高、基线和 7° 前倾角。两组字体随站点提供。 [中文字形源码](./fonts/build-han-wordmark.py) · [Barlow](https://github.com/jpt/barlow) · [字体许可证](./fonts/OFL-Barlow.txt)
