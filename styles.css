@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Martini Han";
+  src: url("./fonts/martini-kai-wordmark.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+5929, U+5C3C, U+9A6C;
+}
+
+@font-face {
+  font-family: "Martini Daily";
+  src: url("./fonts/barlow-condensed-800-italic-wordmark.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+0041, U+0044, U+0049, U+004C, U+0059;
+}
+
 :root {
   --ink: #151515;
   --paper: #f5f5f5;
@@ -8,8 +26,7 @@
   --button-border: #4b7b34;
   --button-ink: #142713;
   --sidebar-width: 19rem;
-  --brand-size: clamp(1.65rem, 3vw, 2.5rem);
-  --brand-leading: 1.15;
+  --sidebar-logo-height: 2.75rem;
   --issue-padding: clamp(.9rem, 1.6vw, 1.4rem);
   --issue-row-gap: .45rem;
   --issue-label-height: 1.155rem;
@@ -69,7 +86,7 @@ a { color: inherit; }
   padding: 2.25rem 1.75rem;
   padding-top: calc(
     var(--issue-padding) + var(--issue-label-height) + var(--issue-row-gap)
-    + (var(--issue-date-size) * var(--issue-date-leading) - var(--brand-size) * var(--brand-leading)) / 2
+    + (var(--issue-date-size) * var(--issue-date-leading) - var(--sidebar-logo-height)) / 2
   );
   border-right: 1px solid var(--line);
   background: #fff;
@@ -77,26 +94,57 @@ a { color: inherit; }
 
 .brand-lockup {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.brand-mark { display: inline-flex; align-items: center; gap: .35rem; }
-.brand-mark img { display: block; flex: none; }
-
-.brand {
-  font-size: var(--brand-size);
-  font-weight: 800;
-  letter-spacing: -.05em;
-  line-height: var(--brand-leading);
+.brand-mark {
+  --logo-height: 1.65rem;
+  --logo-size: .82rem;
+  display: inline-flex;
+  width: fit-content;
+  height: var(--logo-height);
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: .32rem;
+  background: var(--ink);
+  color: var(--button);
   text-decoration: none;
   white-space: nowrap;
 }
-.brand img { width: clamp(1.25rem, 3vw, 1.75rem); height: auto; }
-.brand-note { container-type: inline-size; margin: 1.5rem 0 2rem; color: var(--muted); font-size: .92rem; }
-.brand-note span { display: block; white-space: nowrap; }
-.brand-note-cn { font-size: .6875rem; font-size: min(.75rem, 4.65cqi); }
+.brand-glass {
+  display: grid;
+  flex: 0 0 var(--logo-height);
+  place-items: center;
+  background: var(--paper);
+}
+.brand-glass img { display: block; width: 82%; height: auto; }
+.brand-wordmark {
+  display: inline-flex;
+  align-self: center;
+  align-items: baseline;
+  gap: .22em;
+  padding-inline: .44em .54em;
+  font-size: var(--logo-size);
+  font-weight: 800;
+  line-height: 1;
+}
+.brand-name { font-family: "Martini Han", "Songti SC", STSong, "Noto Serif CJK SC", SimSun, serif; letter-spacing: .015em; -webkit-text-stroke: .012em currentColor; }
+.brand-daily { font-family: "Martini Daily", "Avenir Next Condensed", "Arial Narrow", sans-serif; font-size: 1.2em; font-style: italic; letter-spacing: .01em; }
+.brand { --logo-height: var(--sidebar-logo-height); --logo-size: 1.7rem; }
+.brand-note {
+  container-type: inline-size;
+  display: grid;
+  gap: .28rem;
+  margin: .88rem 0 1.65rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.brand-note span { white-space: nowrap; }
+.brand-note-en { color: var(--ink); font-size: .9rem; font-weight: 730; letter-spacing: .01em; }
+.brand-note-cn { font-size: .6875rem; font-size: min(.75rem, 4.8cqi); }
 
 .sidebar-close { display: none; width: 2.7rem; padding: 0; font-size: 1.55rem; line-height: 1; }
 
@@ -327,13 +375,14 @@ a { color: inherit; }
   .sidebar { padding-top: 2.25rem; visibility: hidden; transform: translateX(-102%); transition: transform .25s ease, visibility .25s; box-shadow: 20px 0 60px rgba(0,0,0,.18); }
   .sidebar-open .sidebar { visibility: visible; transform: translateX(0); }
   .brand-lockup { gap: .5rem; }
+  .brand { --logo-height: clamp(2.1rem, 11.75vw, 2.35rem); --logo-size: clamp(.92rem, 5.65vw, 1.45rem); }
   .sidebar-close { display: block; flex: none; }
   .scrim { position: fixed; inset: 0; z-index: 20; border: 0; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
   .sidebar-open .scrim { display: block; opacity: 1; pointer-events: auto; }
   .sidebar-open { overflow: hidden; }
   .main-content { margin-left: 0; }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0 1.25rem; border-bottom: 1px solid var(--line); background: white; }
-  .mobile-brand { font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+  .mobile-brand { --logo-height: 2.15rem; --logo-size: 1.17rem; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
   .filter-trigger { display: inline-flex; align-items: center; padding-inline: .75rem; }

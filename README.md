@@ -12,6 +12,10 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 然后访问 `http://127.0.0.1:4173`。
 
+## 品牌字标
+
+中文使用从 Hanzi Writer / Make Me a Hanzi 的 Arphic 楷体字形制作的三字字标。英文使用 Barlow Condensed 800 Italic 的五字母子集。两组字体随站点提供。[中文字形来源](https://github.com/chanind/hanzi-writer-data#license) · [ARPHICPL.TXT](./fonts/ARPHICPL.TXT) · [Barlow](https://github.com/jpt/barlow) · [OFL-Barlow.txt](./fonts/OFL-Barlow.txt)
+
 ## 已实现
 
 - 桌面固定侧栏、移动端抽屉式菜单
