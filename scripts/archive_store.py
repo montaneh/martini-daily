@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Maintain the SQLite archive and build the static assets used by the site."""
+
+import argparse
+import json
+import os
+import re
+import sqlite3
+import sys
+from calendar import monthrange
+from contextlib import contextmanager
+from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+PROJECT = Path(__file__).resolve().parents[1]
+DATABASE = PROJECT / "storage" / "archive.sqlite3"
+SCHEMA = """
+CREATE TABLE site (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    payload TEXT NOT NULL
+);
+CREATE TABLE categories (
+    id TEXT PRIMARY KEY NOT NULL,
+    position INTEGER UNIQUE NOT NULL,
+    payload TEXT NOT NULL
+);
+CREATE TABLE issues (
+    date TEXT PRIMARY KEY NOT NULL,
+    payload TEXT NOT NULL
+);
+CREATE TABLE articles (
+    id TEXT PRIMARY KEY NOT NULL,
+    issue_date TEXT NOT NULL REFERENCES issues(date) ON DELETE CASCADE,
+    category TEXT NOT NULL REFERENCES categories(id),
+    position INTEGER UNIQUE NOT NULL,
+    payload TEXT NOT NULL
+);
+CREATE INDEX articles_by_issue ON articles(issue_date, position);
+CREATE INDEX articles_by_category ON articles(category);
+"""
+
+
+def json_text(value):
+    return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def read_document(path):
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(document, dict):
+        raise ValueError("The input must be a JSON object.")
+    return document
+
+
+def string_field(record, field):
+    value = record[field]
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"{field} must be a nonempty string.")
+    return value
+
+
+def iso_date(value):
+    parsed = date.fromisoformat(value)
+    if parsed.isoformat() != value:
+        raise ValueError(f"Expected a date in YYYY-MM-DD format, got {value!r}.")
+    return parsed
+
+
+def issue_date(issue):
+    string_field(issue, "number")
+    if not isinstance(issue["note"], str):
+        raise ValueError("An issue note must be a string.")
+    return iso_date(string_field(issue, "date")).isoformat()
+
+
+def article_row(article, position):
+    issue = iso_date(string_field(article, "issueDate")).isoformat()
+    for field in ("title", "summary", "source", "sourceType", "evidence", "url"):
+        string_field(article, field)
+    iso_date(string_field(article, "publishedAt"))
+    if not isinstance(article["tags"], list) or not all(isinstance(tag, str) for tag in article["tags"]):
+        raise ValueError("Article tags must be an array of strings.")
+    return (string_field(article, "id"), issue, string_field(article, "category"), position, json_text(article))
+
+
+@contextmanager
+def connect(path, mode="rw"):
+    db = sqlite3.connect(f"{path.resolve().as_uri()}?mode={mode}", uri=True)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA foreign_keys = ON")
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+def check_integrity(db):
+    if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
+        raise ValueError("The archive failed the SQLite integrity check.")
+    if db.execute("PRAGMA foreign_key_check").fetchone():
+        raise ValueError("An article references an unknown issue or category.")
+
+
+def migrate(source, destination):
+    document = read_document(source)
+    site = document["site"]
+    string_field(site, "title")
+    string_field(site, "timezone")
+    categories = [
+        (string_field(category, "id"), position, json_text(category))
+        for position, category in enumerate(document["categories"])
+    ]
+    issues = [(issue_date(issue), json_text(issue)) for issue in document["issues"]]
+    articles = [article_row(article, position) for position, article in enumerate(document["articles"])]
+    if not issues:
+        raise ValueError("The legacy archive must contain at least one issue.")
+    if destination.exists():
+        raise ValueError(f"The database already exists: {destination}")
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=destination.parent) as temporary:
+        staged = Path(temporary) / "archive.sqlite3"
+        with connect(staged, "rwc") as db, db:
+            db.executescript("PRAGMA page_size = 2048;\n" + SCHEMA)
+            db.execute("INSERT INTO site VALUES (1, ?)", (json_text(site),))
+            db.executemany("INSERT INTO categories VALUES (?, ?, ?)", categories)
+            db.executemany("INSERT INTO issues VALUES (?, ?)", issues)
+            db.executemany("INSERT INTO articles VALUES (?, ?, ?, ?, ?)", articles)
+            check_integrity(db)
+        # Publish the complete database without replacing a pre-existing archive.
+        os.link(staged, destination)
+
+
+def upsert_issue(database, source):
+    document = read_document(source)
+    issue = document["issue"]
+    day = issue_date(issue)
+    if not isinstance(document["articles"], list):
+        raise ValueError("articles must be an array.")
+    rows = [article_row(article, position) for position, article in enumerate(document["articles"])]
+    if any(row[1] != day for row in rows):
+        raise ValueError(f"Each article's issueDate must match {day}.")
+
+    with connect(database) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            """INSERT INTO issues(date, payload) VALUES (?, ?)
+               ON CONFLICT(date) DO UPDATE SET payload = excluded.payload""",
+            (day, json_text(issue)),
+        )
+        db.execute("DELETE FROM articles WHERE issue_date = ?", (day,))
+        offset = db.execute("SELECT COALESCE(MAX(position), -1) + 1 FROM articles").fetchone()[0]
+        db.executemany(
+            "INSERT INTO articles VALUES (?, ?, ?, ?, ?)",
+            [(article_id, day, category, offset + position, payload) for article_id, _, category, position, payload in rows],
+        )
+        site = json.loads(db.execute("SELECT payload FROM site WHERE id = 1").fetchone()[0])
+        site["updatedAt"] = max(site.get("updatedAt", day), day)
+        db.execute("UPDATE site SET payload = ? WHERE id = 1", (json_text(site),))
+
+
+def read_articles(db, day):
+    return [
+        json.loads(row["payload"])
+        for row in db.execute("SELECT payload FROM articles WHERE issue_date = ? ORDER BY position", (day,))
+    ]
+
+
+def read_issue(database, day):
+    day = iso_date(day).isoformat()
+    with connect(database, "ro") as db:
+        db.execute("BEGIN")
+        row = db.execute("SELECT payload FROM issues WHERE date = ?", (day,)).fetchone()
+        if row is None:
+            raise ValueError(f"No published issue exists on {day}.")
+        return {"issue": json.loads(row["payload"]), "articles": read_articles(db, day)}
+
+
+def read_index(db):
+    rows = list(db.execute("""
+        SELECT issues.payload, COUNT(articles.id) AS article_count
+        FROM issues LEFT JOIN articles ON articles.issue_date = issues.date
+        GROUP BY issues.date
+        ORDER BY issues.date DESC
+    """))
+    issues = [dict(json.loads(row["payload"]), count=row["article_count"]) for row in rows]
+    for index, issue in enumerate(issues):
+        issue["previousDate"] = issues[index + 1]["date"] if index + 1 < len(issues) else None
+        issue["nextDate"] = issues[index - 1]["date"] if index else None
+    return issues
+
+
+def earlier_month(day, count):
+    year, month = divmod(day.year * 12 + day.month - 1 - count, 12)
+    return day.replace(year=year, month=month + 1, day=min(day.day, monthrange(year, month + 1)[1]))
+
+
+def write_script(path, key, payload, preamble=""):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        "// Generated from the archive SQLite database. Rebuild with scripts/archive_store.py export.\n"
+        f"{preamble}window.{key} = {json_text(payload)};\n",
+        encoding="utf-8",
+    )
+
+
+def export_archive(database, output):
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as temporary:
+        stage = Path(temporary)
+        with connect(database) as db, db:
+            # Serialize exports with issue updates so an older snapshot cannot overwrite a newer one.
+            db.execute("BEGIN IMMEDIATE")
+            check_integrity(db)
+            issues = read_index(db)
+            if not issues:
+                raise ValueError("Cannot publish an archive without an issue.")
+            site = json.loads(db.execute("SELECT payload FROM site WHERE id = 1").fetchone()[0])
+            categories = [
+                json.loads(row["payload"])
+                for row in db.execute("SELECT payload FROM categories ORDER BY position")
+            ]
+            counts = dict(db.execute("SELECT category, COUNT(*) FROM articles GROUP BY category"))
+            latest = iso_date(issues[0]["date"])
+            seven_days = (latest - timedelta(days=6)).isoformat()
+            three_months = earlier_month(latest, 3).isoformat()
+
+            editions = []
+            for issue in issues:
+                day = issue["date"]
+                path = Path("data", "issues", f"{day}.js")
+                write_script(
+                    stage / path,
+                    f"MARTINI_DAILY_ISSUES[{json_text(day)}]",
+                    {"issue": issue, "articles": read_articles(db, day)},
+                    "window.MARTINI_DAILY_ISSUES = window.MARTINI_DAILY_ISSUES || Object.create(null);\n",
+                )
+                editions.append(path)
+
+            recent = Path("data", "three-months.js")
+            archive = Path("data", "archive.js")
+            write_script(stage / recent, "MARTINI_ARCHIVE_RECENT", [issue for issue in issues if issue["date"] >= three_months])
+            write_script(stage / archive, "MARTINI_ARCHIVE_ALL", issues)
+            write_script(stage / "data.js", "MARTINI_DAILY_DATA", {
+                "site": site,
+                "categories": categories,
+                "issues": [issue for issue in issues if issue["date"] >= seven_days],
+                "articles": read_articles(db, latest.isoformat()),
+                "categoryCounts": counts,
+                "articleCount": sum(counts.values()),
+            })
+
+            # Write individual issues before exposing them in the indices.
+            for path in [*editions, recent, archive, Path("data.js")]:
+                destination = output / path
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                (stage / path).replace(destination)
+            current_editions = {path.name for path in editions}
+            for path in (output / "data" / "issues").glob("*.js"):
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.js", path.name) and path.name not in current_editions:
+                    path.unlink()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", type=Path, default=DATABASE, help="SQLite archive location")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("migrate", help="initialize a database from the original site data JSON").add_argument("source", type=Path)
+    commands.add_parser("upsert-issue", help="insert or replace one issue and all of its articles").add_argument("source", type=Path)
+    commands.add_parser("read-issue", help="print an existing issue and its articles as editable JSON").add_argument("date")
+    commands.add_parser("export", help="regenerate the browser's issue and index files").add_argument("--output", type=Path, default=PROJECT)
+    args = parser.parse_args()
+
+    try:
+        if args.command == "migrate":
+            migrate(args.source, args.database)
+        elif args.command == "upsert-issue":
+            upsert_issue(args.database, args.source)
+        elif args.command == "read-issue":
+            print(json.dumps(read_issue(args.database, args.date), ensure_ascii=False, indent=2))
+        elif args.command == "export":
+            export_archive(args.database, args.output)
+    except (OSError, KeyError, TypeError, ValueError, sqlite3.Error) as error:
+        parser.exit(1, f"Archive error: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

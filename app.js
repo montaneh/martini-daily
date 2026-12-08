@@ -1,9 +1,14 @@
 (function () {
   const data = window.MARTINI_DAILY_DATA;
   const $ = (selector) => document.querySelector(selector);
+  const latestDate = data.issues[0].date;
+  const legacyArchive = !Number.isInteger(data.articleCount);
+  const categoryCounts = data.categoryCounts ?? data.articles.reduce((counts, article) => {
+    counts[article.category] = (counts[article.category] || 0) + 1;
+    return counts;
+  }, {});
 
   const state = {
-    issueDate: data.issues[0].date,
     category: "all",
     topic: "",
     query: "",
@@ -11,10 +16,30 @@
   };
 
   const categoryById = Object.fromEntries(data.categories.map((item) => [item.id, item]));
-  const issueCounts = new Map();
-  for (const { issueDate } of data.articles) {
-    issueCounts.set(issueDate, (issueCounts.get(issueDate) || 0) + 1);
+  const issueCache = new Map([[latestDate, { issue: data.issues[0], articles: data.articles }]]);
+  if (legacyArchive) {
+    // The formerly bundled editions remain usable if the data file is still in cache.
+    data.issues.forEach((issue, index) => {
+      const articles = data.articles.filter((article) => article.issueDate === issue.date);
+      issueCache.set(issue.date, {
+        issue: {
+          ...issue,
+          count: articles.length,
+          previousDate: data.issues[index + 1]?.date,
+          nextDate: data.issues[index - 1]?.date
+        },
+        articles
+      });
+    });
   }
+
+  let currentEdition = issueCache.get(latestDate);
+  let issueSelection = 0;
+  let hasRendered = false;
+  let archivePending = false;
+  let archiveFailed = false;
+  const pendingFiles = new Map();
+
   const isLocalFile = window.location.protocol === "file:";
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
@@ -43,21 +68,54 @@
   const formatIssueDate = (value) => dateFormatter.format(toDate(value));
   const formatShortDate = (value) => shortDateFormatter.format(toDate(value)).replaceAll("/", ".");
 
+  function isIsoDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(`${value}T00:00:00Z`);
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }
+
+  function requestDataScript(path, read) {
+    const available = read();
+    if (available !== undefined) return Promise.resolve(available);
+    if (pendingFiles.has(path)) return pendingFiles.get(path);
+
+    // Classic scripts also load when the local preview is opened via file://.
+    const request = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      const finish = (result) => {
+        script.remove();
+        if (result === undefined) reject(new Error(`无法加载 ${path}`));
+        else resolve(result);
+      };
+      script.addEventListener("load", () => finish(read()), { once: true });
+      script.addEventListener("error", () => finish(), { once: true });
+      script.src = path;
+      document.head.append(script);
+    }).finally(() => pendingFiles.delete(path));
+    pendingFiles.set(path, request);
+    return request;
+  }
+
+  function readRecentArchive() {
+    const issues = window.MARTINI_ARCHIVE_RECENT;
+    return Array.isArray(issues) ? issues : undefined;
+  }
+
   function parseUrlState() {
     const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
     const issue = params.get("date");
     const category = params.get("category");
     const query = params.get("q");
-    if (data.issues.some((item) => item.date === issue)) state.issueDate = issue;
     if (categoryById[category]) state.category = category;
     const topic = params.get("topic");
     if (categoryById[state.category]?.topics?.includes(topic)) state.topic = topic;
     if (query) state.query = query.trim();
+    return isIsoDate(issue) ? issue : null;
   }
 
   function syncUrl() {
     const params = new URLSearchParams();
-    if (state.issueDate !== data.issues[0].date) params.set("date", state.issueDate);
+    if (currentEdition.issue.date !== latestDate) params.set("date", currentEdition.issue.date);
     if (state.category !== "all") params.set("category", state.category);
     if (state.topic) params.set("topic", state.topic);
     if (state.query) params.set("q", state.query);
@@ -66,13 +124,9 @@
     window.history.replaceState({}, "", next);
   }
 
-  function getIssueArticles() {
-    return data.articles.filter((article) => article.issueDate === state.issueDate);
-  }
-
   function getVisibleArticles() {
     const normalizedQuery = state.query.toLocaleLowerCase("zh-CN");
-    return getIssueArticles().filter((article) => {
+    return currentEdition.articles.filter((article) => {
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
       const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, article.podcast?.participants, ...article.tags]
@@ -84,13 +138,9 @@
   }
 
   function renderCategoryList() {
-    const counts = data.articles.reduce((acc, article) => {
-      acc[article.category] = (acc[article.category] || 0) + 1;
-      return acc;
-    }, {});
     const rows = [
-      { id: "all", name: "全部内容", count: data.articles.length },
-      ...data.categories.map((category) => ({ ...category, count: counts[category.id] || 0 }))
+      { id: "all", name: "全部内容", count: data.articleCount ?? data.articles.length },
+      ...data.categories.map((category) => ({ ...category, count: categoryCounts[category.id] || 0 }))
     ];
     $("#category-list").innerHTML = rows.map((row) => `
       <button class="filter-item ${state.category === row.id ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${state.category === row.id}">
@@ -128,25 +178,50 @@
 
   function renderArchiveList() {
     const expanded = state.archiveExpanded;
-    const { first, today } = archiveDateRange(expanded);
-    const issues = data.issues.filter(({ date }) => first <= date && date <= today);
-    const rows = issues.map(({ date }) => {
-      const active = state.issueDate === date;
+    const expandedIndex = expanded ? (legacyArchive ? data.issues : readRecentArchive()) : undefined;
+    const { first, today } = archiveDateRange(Boolean(expandedIndex));
+    const issues = (expandedIndex ?? data.issues).filter(({ date }) => first <= date && date <= today);
+    const rows = issues.map(({ date, count }) => {
+      const active = currentEdition.issue.date === date;
       return `
         <button class="archive-item ${active ? "is-active" : ""}" type="button" data-date="${date}" aria-current="${active ? "date" : "false"}">
-          <span>${formatShortDate(date)}</span><span>${issueCounts.get(date) || 0}</span>
+          <span>${formatShortDate(date)}</span><span>${count ?? issueCache.get(date)?.articles.length ?? 0}</span>
         </button>
       `;
     }).join("");
-    $("#archive-list").innerHTML = rows || `<p class="archive-empty">近 ${expanded ? "3 个月" : "7 天"}暂无新一期</p>`;
+    $("#archive-list").innerHTML = rows || `<p class="archive-empty">近 ${expandedIndex ? "3 个月" : "7 天"}暂无新一期</p>`;
     const toggle = $("#archive-toggle");
     toggle.textContent = expanded ? "show less" : "show more";
     toggle.setAttribute("aria-expanded", String(expanded));
     $("#archive-all").hidden = !expanded;
+    const status = $("#archive-load-status");
+    if (status) {
+      status.textContent = expanded && archivePending ? "正在加载近 3 个月的归档…" :
+        expanded && archiveFailed ? "归档暂时无法加载，收起后可重试。" : "";
+    }
+  }
+
+  async function toggleArchive() {
+    state.archiveExpanded = !state.archiveExpanded;
+    if (!state.archiveExpanded || legacyArchive || readRecentArchive()) {
+      renderArchiveList();
+      return;
+    }
+    archivePending = true;
+    archiveFailed = false;
+    renderArchiveList();
+    try {
+      await requestDataScript("./data/three-months.js", readRecentArchive);
+    } catch {
+      archiveFailed = true;
+    } finally {
+      archivePending = false;
+      renderArchiveList();
+    }
   }
 
   function renderSources() {
-    const counts = getIssueArticles().reduce((acc, article) => {
+    const counts = currentEdition.articles.reduce((acc, article) => {
       acc[article.source] = (acc[article.source] || 0) + 1;
       return acc;
     }, {});
@@ -157,16 +232,13 @@
   }
 
   function renderHero() {
-    const issue = data.issues.find((item) => item.date === state.issueDate);
-    const issueArticles = getIssueArticles();
-    const sections = new Set(issueArticles.map((article) => article.category)).size;
+    const { issue, articles } = currentEdition;
+    const sections = new Set(articles.map((article) => article.category)).size;
     $("#issue-index").textContent = `ISSUE ${issue.number}`;
-    $("#issue-title").textContent = formatIssueDate(state.issueDate);
-    $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(state.issueDate))} · ${sections} 个栏目 · ${issueArticles.length} 条内容`;
-
-    const index = data.issues.findIndex((item) => item.date === state.issueDate);
-    $("#prev-issue").disabled = index === data.issues.length - 1;
-    $("#next-issue").disabled = index === 0;
+    $("#issue-title").textContent = formatIssueDate(issue.date);
+    $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(issue.date))} · ${sections} 个栏目 · ${articles.length} 条内容`;
+    $("#prev-issue").disabled = !issue.previousDate;
+    $("#next-issue").disabled = !issue.nextDate;
   }
 
   function bookAnalysisPrompt(article) {
@@ -370,15 +442,37 @@
     renderHero();
     renderSections();
     $("#site-search").value = state.query;
+    hasRendered = true;
   }
 
-  function changeIssue(direction) {
-    const index = data.issues.findIndex((item) => item.date === state.issueDate);
-    const next = data.issues[index + direction];
-    if (!next) return;
-    state.issueDate = next.date;
+  async function selectIssue(date, scroll = true) {
+    if (!isIsoDate(date)) return;
+    const selection = ++issueSelection;
+    const status = $("#issue-load-status");
+    let edition = issueCache.get(date);
+
+    if (!edition) {
+      if (status) status.textContent = `正在加载 ${formatIssueDate(date)}的日报…`;
+      try {
+        edition = await requestDataScript(`./data/issues/${date}.js`, () => {
+          const loaded = window.MARTINI_DAILY_ISSUES?.[date];
+          if (loaded?.issue?.date === date && Array.isArray(loaded.articles)) return loaded;
+          return undefined;
+        });
+        issueCache.set(date, edition);
+      } catch {
+        if (selection !== issueSelection) return;
+        if (!hasRendered) render();
+        if (status) status.textContent = `${formatIssueDate(date)}的日报暂时无法加载，请稍后重试。`;
+        return;
+      }
+      if (selection !== issueSelection) return;
+    }
+
+    currentEdition = edition;
+    if (status) status.textContent = "";
     render();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function resetFilters() {
@@ -426,10 +520,8 @@
       Array.from($("#topic-filter").children).find((button) => button.dataset.topic === state.topic)?.focus();
     }
     if (dateButton) {
-      state.issueDate = dateButton.dataset.date;
-      render();
       setSidebar(false);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      selectIssue(dateButton.dataset.date);
     }
   });
 
@@ -446,13 +538,10 @@
     }
   });
   $("#clear-filters").addEventListener("click", resetFilters);
-  $("#archive-toggle").addEventListener("click", () => {
-    state.archiveExpanded = !state.archiveExpanded;
-    renderArchiveList();
-  });
+  $("#archive-toggle").addEventListener("click", toggleArchive);
   $("#empty-reset").addEventListener("click", resetFilters);
-  $("#prev-issue").addEventListener("click", () => changeIssue(1));
-  $("#next-issue").addEventListener("click", () => changeIssue(-1));
+  $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
+  $("#next-issue").addEventListener("click", () => selectIssue(currentEdition.issue.nextDate));
   $("#menu-button").addEventListener("click", () => setSidebar(true));
   $("#mobile-filter").addEventListener("click", () => setSidebar(true));
   $("#sidebar-close").addEventListener("click", () => setSidebar(false));
@@ -465,8 +554,9 @@
   if (/^\/daily\/?$/.test(window.location.pathname)) {
     $("#archive-all").href = "./archive.html?from=daily";
   }
-  parseUrlState();
-  render();
+  const requestedDate = parseUrlState();
+  if (requestedDate && requestedDate !== latestDate) selectIssue(requestedDate, false);
+  else render();
 
   if ("ResizeObserver" in window) {
     const issueHero = $(".issue-hero");

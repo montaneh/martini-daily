@@ -27,9 +27,10 @@
     <main class="calendar-frame calendar-main">
       <div class="calendar-months" id="calendar-months"></div>
       <p id="calendar-empty" hidden>暂无归档期次。</p>
+      <p id="calendar-error" role="status" hidden>归档暂时无法加载，请刷新页面重试。</p>
       <noscript><p>请启用 JavaScript 以查看归档。</p></noscript>
     </main>
-    <script src="./data.js?v=20261208-category-order"></script>
-    <script src="./archive.js?v=20261208"></script>
+    <script src="./data/archive.js"></script>
+    <script src="./archive.js?v=20261208-archive-db"></script>
   </body>
 </html>

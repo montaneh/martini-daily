@@ -33,7 +33,16 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 数据维护
 
-资讯数据位于 `data.js` 的 `articles` 数组中。新增内容时需要提供：
+完整归档保存在 `storage/archive.sqlite3` 中。一份期次 JSON 包含 `issue` 和 `articles`，其中 `issue` 填写 `date`、`number` 和 `note`。发布新一期时执行：
+
+```bash
+python3 scripts/archive_store.py upsert-issue path/to/issue.json
+python3 scripts/archive_store.py export
+```
+
+编辑已有期次时，用 `python3 scripts/archive_store.py read-issue YYYY-MM-DD > issue.json` 导出其 JSON。修改后按相同方式写回。每次写回包含该期完整的文章列表。
+
+`articles` 数组中的条目需要提供：
 
 - `issueDate`：收录进哪一期日报
 - `category`：五个固定分类之一
@@ -53,11 +62,13 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 发布
 
-GitHub Pages 从 `main` 分支根目录发布。直接维护分支中的静态文件即可，无需构建步骤。
+GitHub Pages 从 `main` 分支根目录发布已导出的静态资源。
+
+发布期次时一并提交 SQLite 文件与导出的数据资源。短网址和正式站点共用这些资源。
 
 ## 更新机制与限制
 
-当前版本是人工核验的静态策展原型：筛选、搜索、归档与链接均可运行，但**没有接入定时抓取、RSS、数据库或自动发布**。如后续实现聚合，建议采用“候选源抓取 → 去重 → 日期与原链校验 → 证据标签 → 人工审核 → 发布”的流程，避免把抓取成功误当作事实核验。
+首页的 `data.js` 包含最新一期正文、近 7 天的日期索引和分类统计。点击 `show more` 时读取 `data/three-months.js`，进入完整日历时读取 `data/archive.js`。这些索引只含日期、期号等期次信息。往期正文从 `data/issues/` 按期次读取。SQLite 用于维护与导出归档，公开站点由 GitHub Pages 提供静态资源。
 
 ## 内容来源说明
 

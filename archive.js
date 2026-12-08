@@ -1,11 +1,22 @@
 (function () {
-  const { issues } = window.MARTINI_DAILY_DATA;
   const isLocalFile = window.location.protocol === "file:";
   const fromDaily = new URLSearchParams(window.location.search).get("from") === "daily";
   const home = !isLocalFile && fromDaily ? "/daily/" : "./index.html";
   const separator = isLocalFile ? "#" : "?";
 
   for (const link of document.querySelectorAll("[data-archive-home]")) link.href = home;
+
+  function isIssueDate(date) {
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+    const parsed = new Date(`${date}T00:00:00Z`);
+    return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date;
+  }
+
+  const issues = window.MARTINI_ARCHIVE_ALL;
+  if (!Array.isArray(issues) || issues.some((issue) => !isIssueDate(issue?.date))) {
+    document.querySelector("#calendar-error").hidden = false;
+    return;
+  }
 
   const issuesByMonth = new Map();
   for (const { date } of issues) {
