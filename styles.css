@@ -205,10 +205,23 @@ a { color: inherit; }
 .filter-item.is-active, .archive-item.is-active { color: var(--button-ink); background: var(--button); font-weight: 760; }
 
 .archive-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .55rem; }
-.archive-actions .button { padding: .43rem .65rem; font-size: .84rem; font-weight: 680; }
-.archive-actions .archive-toggle { border-color: var(--line); background: white; color: var(--ink); }
-.archive-actions .archive-toggle:hover { background: var(--paper); }
-.archive-actions a { text-decoration: none; }
+.archive-actions .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 5.65rem;
+  padding: .43rem .65rem;
+  border-color: var(--line);
+  color: var(--ink);
+  background: white;
+  font-size: .84rem;
+  font-weight: 680;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.archive-actions .button:hover { background: var(--paper); }
+.archive-actions .button[hidden] { display: none; }
 .archive-empty { margin: .3rem 0; color: var(--muted); font-size: .85rem; }
 .archive-load-status, .issue-load-status { margin: 0; color: var(--muted); font-size: .85rem; }
 .archive-load-status:not(:empty) { margin-block: .3rem; }
