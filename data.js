@@ -8,9 +8,9 @@ window.MARTINI_DAILY_DATA = {
   categories: [
     { id: "emerging-tech", name: "新兴科技", short: "TECH" },
     { id: "brain-cognition", name: "脑认知科学", short: "MIND", topics: ["研究资讯", "书籍推荐"] },
+    { id: "yoga-science", name: "瑜伽", short: "YOGA", topics: ["科学", "商业", "哲学"] },
     { id: "music-tech", name: "音乐科技与乐器", short: "SOUND" },
-    { id: "fashion-art", name: "时尚与艺术品", short: "FORM" },
-    { id: "yoga-science", name: "瑜伽", short: "YOGA", topics: ["科学", "商业", "哲学"] }
+    { id: "fashion-art", name: "时尚与艺术品", short: "FORM" }
   ],
   issues: [
     { date: "2026-12-08", number: "001", note: "今日策展" },
