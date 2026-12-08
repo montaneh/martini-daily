@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="按月份查阅马天尼DAILY的全部期次。" />
+    <meta name="description" content="按月历或全年总览查阅马天尼DAILY的全部期次。" />
     <meta name="theme-color" content="#151515" />
     <link rel="icon" href="./images/wine-glass-oil.png?v=20261208-green" type="image/png" />
     <title>日期归档 | 马天尼DAILY</title>
     <link rel="stylesheet" href="./styles.css?v=20261208-date-archive" />
-    <link rel="stylesheet" href="./archive.css?v=20261208" />
+    <link rel="stylesheet" href="./archive.css?v=20261208-calendar-views" />
   </head>
   <body class="calendar-page">
     <header class="calendar-header">
@@ -18,19 +18,33 @@
             <span class="brand-glass"><img src="./images/wine-glass-oil.png?v=20261208-green" width="28" height="28" alt="" /></span>
             <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
           </a>
+          <h1>日期归档</h1>
           <a class="button calendar-return" href="./index.html" data-archive-home>返回最新一期</a>
         </div>
-        <h1>日期归档</h1>
-        <p>选择绿色日期阅读对应期次。</p>
       </div>
     </header>
-    <main class="calendar-frame calendar-main">
-      <div class="calendar-months" id="calendar-months"></div>
-      <p id="calendar-empty" hidden>暂无归档期次。</p>
-      <p id="calendar-error" role="status" hidden>归档暂时无法加载，请刷新页面重试。</p>
-      <noscript><p>请启用 JavaScript 以查看归档。</p></noscript>
+    <main class="calendar-main">
+      <div class="calendar-frame calendar-controls" id="calendar-controls" hidden>
+        <h2 id="calendar-period-label" aria-live="polite" aria-atomic="true"></h2>
+        <div class="calendar-step" role="group" aria-label="切换日期范围">
+          <button type="button" id="calendar-prev" aria-label="上个月"><span aria-hidden="true">‹</span></button>
+          <button type="button" id="calendar-next" aria-label="下个月"><span aria-hidden="true">›</span></button>
+        </div>
+        <span class="calendar-legend">已发布</span>
+        <div class="calendar-views" role="group" aria-label="日历视图">
+          <button type="button" id="calendar-view-month" aria-label="月视图" aria-pressed="true">月</button>
+          <button type="button" id="calendar-view-year" aria-label="年视图" aria-pressed="false">年</button>
+        </div>
+      </div>
+      <div class="calendar-viewport" id="calendar-viewport" data-view="month" role="region" aria-label="归档日历" tabindex="0">
+        <div id="calendar-periods"></div>
+        <p class="calendar-frame calendar-message" id="calendar-empty" hidden>暂无归档期次。</p>
+        <p class="calendar-frame calendar-message" id="calendar-error" role="status" hidden>归档暂时无法加载，请刷新页面重试。</p>
+        <noscript><p class="calendar-frame calendar-message">请启用 JavaScript 以查看归档。</p></noscript>
+      </div>
     </main>
     <script src="./data/archive.js"></script>
-    <script src="./archive.js?v=20261208-archive-db"></script>
+    <script src="./archive-gestures.js?v=20261208-calendar-views"></script>
+    <script src="./archive.js?v=20261208-calendar-views"></script>
   </body>
 </html>

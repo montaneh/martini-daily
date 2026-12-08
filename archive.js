@@ -6,6 +6,15 @@
 
   for (const link of document.querySelectorAll("[data-archive-home]")) link.href = home;
 
+  const viewport = document.querySelector("#calendar-viewport");
+  const periods = document.querySelector("#calendar-periods");
+  const controls = document.querySelector("#calendar-controls");
+  const periodLabel = document.querySelector("#calendar-period-label");
+  const previous = document.querySelector("#calendar-prev");
+  const next = document.querySelector("#calendar-next");
+  const monthButton = document.querySelector("#calendar-view-month");
+  const yearButton = document.querySelector("#calendar-view-year");
+
   function isIssueDate(date) {
     if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
     const parsed = new Date(`${date}T00:00:00Z`);
@@ -15,6 +24,10 @@
   const issues = window.MARTINI_ARCHIVE_ALL;
   if (!Array.isArray(issues) || issues.some((issue) => !isIssueDate(issue?.date))) {
     document.querySelector("#calendar-error").hidden = false;
+    return;
+  }
+  if (!issues.length) {
+    document.querySelector("#calendar-empty").hidden = false;
     return;
   }
 
@@ -29,40 +42,154 @@
     `<th scope="col" abbr="星期${day}">${day}</th>`
   ).join("");
 
-  function renderMonth(month, dates) {
-    const [year, number] = month.split("-").map(Number);
+  const publishedMonths = [...issuesByMonth.keys()].sort().reverse();
+  const latestMonth = publishedMonths[0];
+  const firstYear = Number(publishedMonths.at(-1).slice(0, 4));
+  const latestYear = Number(latestMonth.slice(0, 4));
+  const years = Array.from({ length: latestYear - firstYear + 1 }, (_, index) =>
+    String(latestYear - index).padStart(4, "0")
+  );
+  const monthsForYear = (year) => Array.from({ length: 12 }, (_, index) =>
+    `${year}-${String(index + 1).padStart(2, "0")}`
+  );
+  const monthPeriods = years.flatMap((year) => monthsForYear(year).reverse());
+  const periodName = (key) => key.length === 4 ? `${Number(key)}年` :
+    `${Number(key.slice(0, 4))}年${Number(key.slice(5))}月`;
+
+  let view;
+  let periodKeys;
+  let panels;
+  let activeIndex;
+  let rememberedMonth = latestMonth;
+  let scrollFrame;
+
+  function renderMonth(month, compact = false) {
+    const dates = issuesByMonth.get(month);
+    const label = periodName(month);
     const firstDay = new Date(`${month}-01T00:00:00Z`);
     const lastDay = new Date(firstDay);
     lastDay.setUTCMonth(firstDay.getUTCMonth() + 1, 0);
     const days = lastDay.getUTCDate();
     const offset = (firstDay.getUTCDay() + 6) % 7;
-    const weeks = Math.ceil((offset + days) / 7);
+    const weeks = compact ? 6 : Math.ceil((offset + days) / 7);
     const rows = Array.from({ length: weeks }, (_, week) => {
       const cells = Array.from({ length: 7 }, (_, column) => {
         const day = week * 7 + column - offset + 1;
         if (day < 1 || day > days) return '<td class="calendar-padding"></td>';
 
         const date = `${month}-${String(day).padStart(2, "0")}`;
-        if (!dates.has(date)) return `<td><span>${day}</span></td>`;
+        if (!dates?.has(date)) return `<td><span>${day}</span></td>`;
 
-        const label = `阅读${year}年${number}月${day}日的日报`;
-        return `<td><a href="${home}${separator}date=${date}" aria-label="${label}"><time datetime="${date}">${day}</time></a></td>`;
+        return `<td><a href="${home}${separator}date=${date}" aria-label="阅读${label}${day}日的日报"><time datetime="${date}">${day}</time></a></td>`;
       }).join("");
       return `<tr>${cells}</tr>`;
     }).join("");
 
     return `
       <table class="calendar-month">
-        <caption>${year}年${number}月</caption>
+        <caption>${label}</caption>
         <thead><tr>${weekdayHeadings}</tr></thead>
         <tbody>${rows}</tbody>
       </table>
     `;
   }
 
-  const months = [...issuesByMonth.keys()].sort().reverse();
-  document.querySelector("#calendar-months").innerHTML = months.map((month) =>
-    renderMonth(month, issuesByMonth.get(month))
-  ).join("");
-  document.querySelector("#calendar-empty").hidden = months.length > 0;
+  function renderYear(year) {
+    const months = monthsForYear(year).map((month, index) => `
+      <section class="calendar-year-month" data-month="${month}">
+        <button class="calendar-month-open" type="button" data-open-month="${month}" aria-label="打开${periodName(month)}月历">${index + 1}月</button>
+        ${renderMonth(month, true)}
+      </section>
+    `).join("");
+    return `<div class="calendar-year-grid">${months}</div>`;
+  }
+
+  function setActive(index) {
+    if (activeIndex === index) return;
+    activeIndex = index;
+    const key = periodKeys[index];
+    if (view === "month") rememberedMonth = key;
+    periodLabel.textContent = periodName(key);
+    previous.disabled = index === panels.length - 1;
+    next.disabled = index === 0;
+  }
+
+  function goToPeriod(index, behavior = "auto") {
+    const panel = panels[index];
+    if (!panel) return;
+    const top = panel.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+    viewport.scrollTo({ top: viewport.scrollTop + top - viewport.clientTop, behavior });
+  }
+
+  function showView(targetView, month) {
+    const focusWasInCalendar = periods.contains(document.activeElement);
+    view = targetView;
+    rememberedMonth = month;
+    viewport.dataset.view = view;
+    periodKeys = view === "month" ? monthPeriods : years;
+    periods.innerHTML = periodKeys.map((key) => `
+      <section class="calendar-period" data-period="${key}" aria-label="${periodName(key)}">
+        ${view === "month" ? renderMonth(key) : renderYear(key)}
+      </section>
+    `).join("");
+    panels = Array.from(periods.children);
+    activeIndex = undefined;
+    const index = periodKeys.indexOf(view === "month" ? month : month.slice(0, 4));
+    monthButton.setAttribute("aria-pressed", String(view === "month"));
+    yearButton.setAttribute("aria-pressed", String(view === "year"));
+    previous.setAttribute("aria-label", view === "month" ? "上个月" : "上一年");
+    next.setAttribute("aria-label", view === "month" ? "下个月" : "下一年");
+    setActive(index);
+    goToPeriod(index);
+    if (focusWasInCalendar) viewport.focus({ preventScroll: true });
+  }
+
+  function updateVisiblePeriod() {
+    scrollFrame = undefined;
+    const center = viewport.getBoundingClientRect().top + viewport.clientHeight / 2;
+    let first = 0;
+    let last = panels.length - 1;
+    while (first < last) {
+      const middle = Math.ceil((first + last) / 2);
+      if (panels[middle].getBoundingClientRect().top <= center) first = middle;
+      else last = middle - 1;
+    }
+    setActive(first);
+  }
+
+  function monthInActiveYear() {
+    const year = periodKeys[activeIndex];
+    if (rememberedMonth.startsWith(`${year}-`)) return rememberedMonth;
+    return publishedMonths.find((month) => month.startsWith(`${year}-`)) ?? `${year}-01`;
+  }
+
+  controls.hidden = false;
+  showView("month", latestMonth);
+  viewport.addEventListener("scroll", () => {
+    if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateVisiblePeriod);
+  }, { passive: true });
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const movePeriod = (direction) => {
+    goToPeriod(activeIndex + direction, reducedMotion.matches ? "auto" : "smooth");
+  };
+  previous.addEventListener("click", () => movePeriod(1));
+  next.addEventListener("click", () => movePeriod(-1));
+  monthButton.addEventListener("click", () => {
+    if (view === "year") showView("month", monthInActiveYear());
+  });
+  yearButton.addEventListener("click", () => {
+    if (view === "month") showView("year", rememberedMonth);
+  });
+  periods.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-open-month]");
+    if (button) showView("month", button.dataset.openMonth);
+  });
+
+  window.addArchivePinchZoom?.(viewport, (direction, x, y) => {
+    if (direction === "out" && view === "month") showView("year", rememberedMonth);
+    if (direction === "in" && view === "year") {
+      const monthTile = document.elementFromPoint(x, y)?.closest(".calendar-year-month");
+      showView("month", monthTile?.dataset.month ?? monthInActiveYear());
+    }
+  });
 })();
