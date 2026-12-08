@@ -64,7 +64,7 @@
     return getIssueArticles().filter((article) => {
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
-      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, ...article.tags]
+      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, article.podcast?.participants, ...article.tags]
         .join(" ")
         .toLocaleLowerCase("zh-CN");
       const queryMatches = !normalizedQuery || haystack.includes(normalizedQuery);
@@ -178,8 +178,13 @@
 
   function articleCard(article) {
     const book = article.book;
+    const podcast = article.podcast;
     const analysis = book ? bookAnalysisActions(article) : null;
-    const primaryLabel = book ? "查看书籍" : "阅读原文";
+    const primaryLabel = podcast ? "收听本集" : (book ? "查看书籍" : "阅读原文");
+    const primaryUrl = podcast?.listenUrl || article.url;
+    const episodeLink = podcast && primaryUrl !== article.url ? `
+      <a class="supporting-link" href="${article.url}" target="_blank" rel="noopener noreferrer">单集详情</a>
+    ` : "";
     const tagMarkup = article.tags.map((tag) => `<span>${tag}</span>`).join("");
     const supportingLink = article.supportingSource ? `
       <a class="supporting-link" href="${article.supportingSource.url}" target="_blank" rel="noopener noreferrer">${article.supportingSource.label}</a>
@@ -195,12 +200,14 @@
           </div>
           <h3>${article.title}</h3>
           ${book ? `<p class="book-details">${book.author} · ${book.edition} · ISBN ${book.isbn}</p>` : ""}
+          ${podcast ? `<p class="podcast-details">${podcast.participants} · ${podcast.duration}</p>` : ""}
           <p class="card-summary">${article.summary}</p>
           <div class="card-footer">
             <div class="tag-list" aria-label="关键词">${tagMarkup}</div>
             <div class="card-links">
-              <a class="original-link button" href="${article.url}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
+              <a class="original-link button" href="${primaryUrl}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
               ${analysis?.link || ""}
+              ${episodeLink}
               ${supportingLink}
             </div>
             ${analysis?.disclosure || ""}

@@ -2,7 +2,7 @@
 
 核验日期：2026-12-08（Asia/Shanghai）
 
-本清单记录 20 条资讯和 3 本书的来源、日期与内容类型。日报页面顶部的期次日期用于策展归档。卡片日期对应原文发布、节目播出、讲座举行时间或所列版本的出版日期。
+本清单记录 20 条资讯、3 本书和 5 集播客的来源、日期与内容类型。日报页面顶部的期次日期用于策展归档。卡片日期对应原文发布、节目播出、讲座举行时间或所列版本的出版日期。
 
 | 分类 | 标题简写 | 原始来源 | 发布日期 | 证据类型 |
 | --- | --- | --- | --- | --- |
@@ -38,6 +38,14 @@
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
 
 ## 播客选题
+
+| 分类 | 单集 | 原始来源与收听 | 首发日期 |
+| --- | --- | --- | --- |
+| 新兴科技 | AI 写作检测 | [The a16z Show](https://a16z.com/podcast/why-chatgpt-and-claude-still-dont-write-like-humans/)、[收听](https://player.simplecast.com/f3af5f95-e6a7-464a-b42f-2d50daf046ff)、[投资披露](https://a16z.com/announcement/investing-in-pangram/) | 2026-12-03 |
+| 脑认知科学 | 大脑与计算 | [Brain Inspired #251](https://braininspired.co/podcast/251/)、[收听](https://www.youtube.com/watch?v=bD-GJkbNnBw)、[文字稿](https://www.thetransmitter.org/brain-inspired/brains-arent-computational-machines-so-what-are-they/) | 2026-12-02 |
+| 音乐科技与乐器 | 波表合成 | [Sound On Sound](https://www.soundonsound.com/techniques/wavetable-synthesis-sos-podcast)、[收听](https://www.youtube.com/watch?v=kRe9hGWqdMM) | 2026-09-04 |
+| 时尚与艺术品 | 石材与雕塑修复 | [Immaterial · The Met](https://www.metmuseum.org/perspectives/immaterial-stone)、[收听](https://omny.fm/shows/immaterial/stone)、[馆藏原图](https://www.metmuseum.org/art/collection/search/197822) | 2024-06-04 |
+| 瑜伽 · 哲学 | 瑜伽与技术 | [The Yogic Studies Podcast #56](https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence)、[收听](https://podcast.yogicstudies.com/1046752/episodes/19459842-56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence) | 2026-07-13 |
 
 五个栏目都可选播客单集。标注节目、嘉宾、首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
 

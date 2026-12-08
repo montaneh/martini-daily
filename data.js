@@ -128,6 +128,143 @@ window.MARTINI_DAILY_DATA = {
       tags: ["瑜伽", "情绪福祉", "系统综述", "证据质量"]
     },
     {
+      id: "a16z-ai-writing-podcast",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/2q3hhDDmgpQ",
+        alt: "The a16z Show 本集官方视频封面",
+        credit: "The a16z Show · 官方节目封面",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
+      issueDate: "2026-12-08",
+      category: "emerging-tech",
+      title: "识别 AI 写作为什么容易误判？",
+      summary: "Pangram 联合创始人 Max Spero 解释检测工具如何综合全文的弱信号，以及训练数据污染如何影响判断。学校和出版机构需要怎样权衡误判的代价，是这集最值得听的部分。a16z 是 Pangram 的投资方。",
+      source: "The a16z Show",
+      sourceType: "播客",
+      publishedAt: "2026-12-03",
+      evidence: "播客 · 投资方访谈",
+      peerReviewed: false,
+      url: "https://a16z.com/podcast/why-chatgpt-and-claude-still-dont-write-like-humans/",
+      supportingSource: {
+        label: "a16z 投资披露",
+        url: "https://a16z.com/announcement/investing-in-pangram/"
+      },
+      podcast: {
+        participants: "Olivia Moore 对谈 Max Spero",
+        duration: "51 分钟",
+        listenUrl: "https://player.simplecast.com/f3af5f95-e6a7-464a-b42f-2d50daf046ff?color=F0ECE3&dark=false"
+      },
+      tags: ["播客", "AI 写作", "训练数据", "误判"]
+    },
+    {
+      id: "brain-inspired-computation-podcast",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/bD-GJkbNnBw",
+        alt: "Brain Inspired 第 251 集官方视频封面",
+        credit: "Brain Inspired · 官方节目封面",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
+      issueDate: "2026-12-08",
+      category: "brain-cognition",
+      topic: "研究资讯",
+      title: "大脑是计算机器吗？三位研究者的交锋",
+      summary: "两位神经科学家和一位科学哲学家讨论「计算」能否解释从感知到情绪的脑活动。听三人如何定义计算，也就能理解为什么他们会提出不同的研究问题。",
+      source: "Brain Inspired #251",
+      sourceType: "播客",
+      publishedAt: "2026-12-02",
+      evidence: "播客 · 研究者对谈",
+      peerReviewed: false,
+      url: "https://braininspired.co/podcast/251/",
+      supportingSource: {
+        label: "节目文字稿",
+        url: "https://www.thetransmitter.org/brain-inspired/brains-arent-computational-machines-so-what-are-they/"
+      },
+      podcast: {
+        participants: "Paul Middlebrooks 对谈 Luiz Pessoa、Xaq Pitkow 与 Luis Favela",
+        duration: "88 分钟",
+        listenUrl: "https://www.youtube.com/watch?v=bD-GJkbNnBw"
+      },
+      tags: ["播客", "计算神经科学", "科学哲学", "感知", "情绪"]
+    },
+    {
+      id: "sound-on-sound-wavetable-podcast",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/kRe9hGWqdMM",
+        alt: "Sound On Sound 波表合成单集官方视频封面",
+        credit: "Sound On Sound · 官方节目封面",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
+      issueDate: "2026-12-08",
+      category: "music-tech",
+      title: "波表合成怎么用单周期波形做出动态音色？",
+      summary: "合成器工程师 Bob Coover 和作曲人 Anthony Marinelli 解释音色如何在多个单周期波形之间渐变。从波形插值听到硬件调制，适合想把合成原理用进声音设计的人。",
+      source: "Sound On Sound Electronic Music",
+      sourceType: "播客",
+      publishedAt: "2026-09-04",
+      evidence: "播客 · 长听",
+      peerReviewed: false,
+      url: "https://www.soundonsound.com/techniques/wavetable-synthesis-sos-podcast",
+      podcast: {
+        participants: "Julian Rodgers 对谈 Bob Coover 与 Anthony Marinelli",
+        duration: "45 分钟",
+        listenUrl: "https://www.youtube.com/watch?v=kRe9hGWqdMM"
+      },
+      tags: ["播客", "波表合成", "单周期波形", "合成器", "声音设计"]
+    },
+    {
+      id: "met-immaterial-stone-podcast",
+      image: {
+        src: "https://images.metmuseum.org/CRDImages/es/web-large/DP338629.jpg",
+        alt: "Tullio Lombardo 的大理石雕像《亚当》，大都会艺术博物馆藏",
+        credit: "The Met · 馆藏开放原图",
+        page: "https://www.metmuseum.org/art/collection/search/197822",
+        license: "https://www.metmuseum.org/hubs/open-access",
+        display: "contain"
+      },
+      issueDate: "2026-12-08",
+      category: "fashion-art",
+      title: "《亚当》摔碎后，大都会博物馆如何用十二年修好它？",
+      summary: "这座文艺复兴时期的大理石雕像于 2002 年摔碎。两位藏品修复师回忆如何找齐、比对碎片，凭雕刻留下的工具痕迹辨认它们原来所在的位置，直到雕像重新展出。",
+      source: "Immaterial · The Met",
+      sourceType: "播客",
+      publishedAt: "2024-06-04",
+      evidence: "播客 · 长听",
+      peerReviewed: false,
+      url: "https://www.metmuseum.org/perspectives/immaterial-stone",
+      podcast: {
+        participants: "Camille Dungy 对谈 The Met 修复师 Carolyn Riccardelli、Jack Soultanian 等",
+        duration: "43 分钟",
+        listenUrl: "https://omny.fm/shows/immaterial/stone"
+      },
+      tags: ["播客", "艺术品修复", "大理石", "雕塑", "文艺复兴"]
+    },
+    {
+      id: "yogic-studies-yoga-machine-podcast",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/gJ5ZrlBu78s",
+        alt: "The Yogic Studies Podcast 第 56 集官方视频封面",
+        credit: "Yogic Studies · 官方节目封面",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
+      issueDate: "2026-12-08",
+      category: "yoga-science",
+      topic: "哲学",
+      title: "瑜伽也可以是一种技术吗？从古典练习到智能设备",
+      summary: "瑜伽研究者 Mark Singleton 从梵语词义讲起，把古典瑜伽对身体能力的追求与今天的智能设备放在一起看，追问把练习当作技术时，有哪些修行目标容易被忽略。本集也介绍了嘉宾的课程。",
+      source: "The Yogic Studies Podcast #56",
+      sourceType: "播客",
+      publishedAt: "2026-07-13",
+      evidence: "播客 · 长听",
+      peerReviewed: false,
+      url: "https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence",
+      podcast: {
+        participants: "Seth Powell 对谈 Mark Singleton",
+        duration: "55 分钟",
+        listenUrl: "https://podcast.yogicstudies.com/1046752/episodes/19459842-56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence"
+      },
+      tags: ["播客", "瑜伽哲学", "瑜伽史", "智能设备", "身体训练"]
+    },
+    {
       id: "ultrasound-wristband",
       image: {
         license: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
