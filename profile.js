@@ -16,20 +16,37 @@
   dialog.setAttribute("aria-describedby", "profile-detail");
   dialog.innerHTML = `
     <div class="profile-dialog-body">
-      <button class="profile-close" type="button" aria-label="关闭账号窗口">×</button>
-      ${avatar}
-      <h2 id="profile-title">登录马天尼DAILY</h2>
-      <p id="profile-detail">登录后可以收藏和同步内容。</p>
+      <header class="profile-dialog-header">
+        <span class="brand-mark profile-dialog-brand" role="img" aria-label="马天尼DAILY">
+          <span class="brand-glass"><img src="./images/wine-glass-oil.png?v=20261208-green" width="24" height="24" alt="" /></span>
+          <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
+        </span>
+        <button class="profile-close" type="button" aria-label="关闭账号窗口">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15"/></svg>
+        </button>
+      </header>
+      <div class="profile-dialog-identity">
+        ${avatar}
+        <div>
+          <h2 id="profile-title">登录账号</h2>
+          <p id="profile-detail">登录后可跨设备同步收藏。</p>
+        </div>
+      </div>
       <p id="profile-status" class="profile-status" role="status"></p>
-      <button id="profile-action" class="button" type="button">使用 GitHub 登录</button>
+      <button id="profile-action" class="button profile-dialog-action" type="button">
+        <span class="profile-action-label">使用 GitHub 登录</span>
+      </button>
     </div>`;
   document.body.append(dialog);
 
   const close = dialog.querySelector(".profile-close");
   const action = dialog.querySelector("#profile-action");
   const status = dialog.querySelector("#profile-status");
+  const dialogAvatar = dialog.querySelector(".profile-avatar");
+  const actionLabel = action.querySelector(".profile-action-label");
   let initiator = null;
-  let loginReason = "登录后可以在账号中同步收藏。";
+  const defaultLoginReason = "登录后可跨设备同步收藏。";
+  let loginReason = defaultLoginReason;
   let busy = false;
   let pendingStar = null;
   const pendingStarKey = "martini-daily-pending-star";
@@ -46,7 +63,7 @@
   }
 
   function updateAvatar(container, url) {
-    const image = container.querySelector("img");
+    const image = container.querySelector(".profile-avatar img");
     const fallback = container.querySelector(".profile-fallback");
     if (image.getAttribute("src") === url) return;
     image.hidden = true;
@@ -56,7 +73,7 @@
   }
 
   for (const container of [...triggers, dialog]) {
-    const image = container.querySelector("img");
+    const image = container.querySelector(".profile-avatar img");
     const fallback = container.querySelector(".profile-fallback");
     image.addEventListener("load", () => {
       if (!image.hasAttribute("src")) return;
@@ -82,14 +99,16 @@
       updateAvatar(trigger, url);
     }
     updateAvatar(dialog, url);
-    dialog.querySelector("#profile-title").textContent = profile ? name : "登录马天尼DAILY";
+    dialogAvatar.hidden = !profile;
+    dialog.toggleAttribute("data-authenticated", Boolean(profile));
+    dialog.querySelector("#profile-title").textContent = profile ? name : "登录账号";
     dialog.querySelector("#profile-detail").textContent = profile ? `GitHub · @${profile.login}` : loginReason;
     status.textContent = !configured ? "当前版本尚未接入登录服务。" : account.getError?.() || "";
-    action.textContent = profile ? "退出登录" : "使用 GitHub 登录";
+    actionLabel.textContent = profile ? "退出登录" : "使用 GitHub 登录";
     action.disabled = busy || !configured;
   }
 
-  function open(opener, reason = "登录后可以在账号中同步收藏。", favorite) {
+  function open(opener, reason = defaultLoginReason, favorite) {
     initiator = opener;
     loginReason = reason;
     pendingStar = favorite ? { id: favorite.id, issueDate: favorite.issueDate } : null;
