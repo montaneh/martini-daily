@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#151515" />
     <link rel="icon" href="./images/wine-glass-oil.png?v=20261208-green" type="image/png" />
     <title>马天尼DAILY</title>
-    <link rel="stylesheet" href="./styles.css?v=20261208-wordmark" />
+    <link rel="stylesheet" href="./styles.css?v=20261208-clean-content" />
   </head>
   <body>
     <div class="site-shell">
@@ -82,10 +82,10 @@
           </nav>
         </section>
 
-        <section class="content-toolbar" aria-live="polite">
-          <p id="result-label"></p>
+        <p id="result-label" class="sr-only" role="status"></p>
+        <div class="content-toolbar">
           <button class="button filter-trigger" id="mobile-filter" type="button">筛选与归档</button>
-        </section>
+        </div>
 
         <nav class="topic-filter" id="topic-filter" aria-label="栏目主题" hidden></nav>
         <div class="section-stack" id="section-stack"></div>
