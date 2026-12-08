@@ -21,10 +21,12 @@ window.MARTINI_DAILY_DATA = {
     {
       id: "gemini-robotics-er-16",
       image: {
-        embed: "https://www.youtube-nocookie.com/embed/kBwxmlI2yHQ",
-        alt: "Google DeepMind 发布页所附的 Boston Dynamics Spot 仪表巡检演示",
-        credit: "Boston Dynamics · 发布页原始演示",
-        license: "https://support.google.com/youtube/answer/171780"
+        src: "https://upload.wikimedia.org/wikipedia/commons/7/7a/BD_Spot_Milan_2022.jpg",
+        alt: "Google DeepMind 发布页提到的波士顿动力 Spot 四足机器人",
+        credit: "Saggittarius A · Spot 设备资料照（2022）· CC BY-SA 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:BD_Spot_Milan_2022.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        display: "contain"
       },
       issueDate: "2026-12-08",
       category: "emerging-tech",
@@ -367,11 +369,11 @@ window.MARTINI_DAILY_DATA = {
     {
       id: "cnn-ai-wearables",
       image: {
-        src: "https://upload.wikimedia.org/wikipedia/commons/8/81/Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
-        alt: "CNN 报道中提到的 Ray-Ban Meta 智能眼镜系列及充电盒",
-        credit: "CCadio · Ray-Ban Meta 早期款资料照 · CC BY 4.0",
-        page: "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
-        license: "https://creativecommons.org/licenses/by/4.0/",
+        src: "./images/plaud-notepin-s.jpg",
+        alt: "CNN 实测的 Plaud NotePin S 及其腕带、夹扣和挂绳",
+        credit: "Plaud · NotePin S 官方媒体原图",
+        page: "https://www.plaud.ai/pages/plaud-media-kit-download",
+        license: "https://www.plaud.ai/pages/plaud-media-kit-download",
         display: "contain"
       },
       issueDate: "2026-12-08",
@@ -485,10 +487,12 @@ window.MARTINI_DAILY_DATA = {
     {
       id: "book-seven-sins-of-memory",
       image: {
-        embed: "https://www.youtube-nocookie.com/embed/G9x2Xa8LZP8",
-        alt: "Daniel L. Schacter 在哈佛讲解《The Seven Sins of Memory》二十周年修订版",
-        credit: "Harvard Law School · Petrie-Flom Center · 修订版作者讲座",
-        license: "https://petrieflom.law.harvard.edu/events/details/book-talk-the-seven-sins-of-memory-updated-edition/"
+        src: "https://books.google.com/books/content?id=ffQNzgEACAAJ&printsec=frontcover&img=1&zoom=1",
+        alt: "《The Seven Sins of Memory》Mariner Books 2021 年修订版原封面",
+        credit: "Mariner Books / Mark Robinson · Google 图书版封面",
+        page: "https://books.google.com/books?id=ffQNzgEACAAJ",
+        license: "https://developers.google.com/books/docs/dynamic-links",
+        display: "contain"
       },
       issueDate: "2026-12-08",
       category: "brain-cognition",
