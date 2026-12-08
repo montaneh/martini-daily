@@ -1,6 +1,8 @@
 (function () {
   const data = window.MARTINI_DAILY_DATA;
-  const favorites = window.MartiniFavorites;
+  const account = window.MartiniAccount;
+  const favorites = window.MartiniAccountFavorites;
+  const localFavorites = window.MartiniFavorites;
   const $ = (selector) => document.querySelector(selector);
   const latestDate = data.issues[0].date;
   const legacyArchive = !Number.isInteger(data.articleCount);
@@ -46,7 +48,12 @@
   let renderedFavorites;
   let favoritesStatus = "loading";
   let favoritesRequest = 0;
-  const pendingFavorites = new Set();
+  let favoriteOwner = null;
+  let localImportRequest = 0;
+  let legacyAvailable = false;
+  let importPending = false;
+  const pendingFavorites = new Map();
+  const pendingStarKey = "martini-daily-pending-star";
 
   const isLocalFile = window.location.protocol === "file:";
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
@@ -109,6 +116,19 @@
   function readRecentArchive() {
     const issues = window.MARTINI_ARCHIVE_RECENT;
     return Array.isArray(issues) ? issues : undefined;
+  }
+
+  async function loadIssue(date) {
+    if (!isIsoDate(date)) throw new TypeError("无效的期次日期");
+    const cached = issueCache.get(date);
+    if (cached) return cached;
+    const edition = await requestDataScript(`./data/issues/${date}.js`, () => {
+      const loaded = window.MARTINI_DAILY_ISSUES?.[date];
+      if (loaded?.issue?.date === date && Array.isArray(loaded.articles)) return loaded;
+      return undefined;
+    });
+    issueCache.set(date, edition);
+    return edition;
   }
 
   function parseUrlState() {
@@ -379,12 +399,14 @@
   function addCardVisuals(container, articles) {
     const byId = new Map(articles.map((article) => [article.id, article]));
     for (const card of container.querySelectorAll(".article-card")) {
-      addSourceVisual(card, byId.get(card.dataset.articleId));
+      const article = byId.get(card.dataset.articleId);
+      if (article) addSourceVisual(card, article);
     }
   }
 
   function syncFavoriteControls() {
     $("#favorites-count").textContent = favoriteIds.size;
+    $("#favorites-count").hidden = !account?.getProfile();
     $("#favorites-open").setAttribute("aria-pressed", String(state.showFavorites));
     const container = $(state.showFavorites ? "#favorite-list" : "#section-stack");
     for (const button of container.querySelectorAll("[data-favorite]")) {
@@ -399,19 +421,27 @@
 
   function renderFavoritesPanel() {
     const message = $("#favorites-empty");
-    message.textContent = favoritesStatus === "unavailable" ? "暂时无法读取收藏。请检查浏览器的网站存储设置后再试。" :
+    message.textContent = favoritesStatus === "signed-out" ? "登录后可以查看和同步你的收藏。" :
+      favoritesStatus === "unavailable" ? "暂时无法读取账号收藏，请稍后重试。" :
       favoriteRecords === null ? "正在加载收藏…" :
       favoriteRecords.length ? "" : "还没有收藏。点击推荐内容旁的星标，即可加入精选。";
     message.hidden = !message.textContent;
+    renderFavoritesActions();
     if (renderedFavorites === favoriteRecords) return;
     renderedFavorites = favoriteRecords;
 
     const list = $("#favorite-list");
     const focusedCard = document.activeElement?.closest(".article-card");
     const focusIndex = Array.from(list.children).indexOf(focusedCard);
-    const articles = (favoriteRecords ?? []).map((record) => record.article);
-    list.innerHTML = articles.map((article) => articleCard(article, true)).join("");
-    addCardVisuals(list, articles);
+    const records = favoriteRecords ?? [];
+    list.innerHTML = records.map((record) => record.article ? articleCard(record.article, true) : `
+      <article class="article-card favorite-unavailable" data-article-id="${escapeHtml(record.id)}">
+        <div class="card-body">
+          <p>${formatShortDate(record.issueDate)}的这条收藏暂时无法读取。</p>
+          ${favoriteButton({ id: record.id, title: "这条暂时无法读取的内容" })}
+        </div>
+      </article>`).join("");
+    addCardVisuals(list, records.flatMap(({ article }) => article ? [article] : []));
     if (focusIndex >= 0) {
       const sameCard = Array.from(list.children).find((card) => card.dataset.articleId === focusedCard.dataset.articleId);
       const card = sameCard ?? list.children[Math.min(focusIndex, list.children.length - 1)];
@@ -419,18 +449,65 @@
     }
   }
 
+  function renderFavoritesActions() {
+    const login = $("#favorites-login");
+    const importButton = $("#favorites-import");
+    const signedIn = Boolean(account?.getProfile());
+    login.hidden = favoritesStatus !== "signed-out";
+    importButton.hidden = !signedIn || !legacyAvailable;
+    importButton.disabled = importPending;
+    $("#favorites-account-actions").hidden = login.hidden && importButton.hidden && !$("#favorites-import-status").textContent;
+  }
+
+  async function loadLegacyAvailability() {
+    const request = ++localImportRequest;
+    if (!state.showFavorites || !account?.getProfile() || !localFavorites) return;
+    try {
+      const local = await localFavorites.metadata();
+      if (request !== localImportRequest || !account.getProfile()) return;
+      legacyAvailable = local.some(({ id }) => !favoriteIds.has(id));
+      renderFavoritesActions();
+    } catch {
+      // An unavailable browser store does not affect account favorites.
+    }
+  }
+
+  function validFavorite(record) {
+    return typeof record?.id === "string" && record.id.length > 0 && record.id.length <= 160 && isIsoDate(record.issueDate);
+  }
+
   async function refreshFavorites() {
     const request = ++favoritesRequest;
     const withArticles = state.showFavorites;
+    await account?.ready();
+    const profile = account?.getProfile();
+    if (request !== favoritesRequest) return;
+    if (!profile || !favorites) {
+      favoriteIds = new Set();
+      favoriteRecords = null;
+      favoritesStatus = "signed-out";
+      if (state.showFavorites) renderFavoritesPanel();
+      syncFavoriteControls();
+      return;
+    }
+
     try {
-      const records = await (withArticles ? favorites.list() : favorites.metadata());
-      if (request !== favoritesRequest) return;
+      const records = (await (withArticles ? favorites.list() : favorites.metadata())).filter(validFavorite);
+      if (request !== favoritesRequest || account.getProfile()?.id !== profile.id) return;
       favoriteIds = new Set(records.map(({ id }) => id));
-      if (withArticles) {
-        const unchanged = favoriteRecords?.length === records.length && records.every(({ id, savedAt }, index) =>
-          favoriteRecords[index].id === id && favoriteRecords[index].savedAt === savedAt
-        );
-        if (!unchanged) favoriteRecords = records;
+      if (withArticles && state.showFavorites) {
+        const dates = [...new Set(records.map(({ issueDate }) => issueDate))];
+        await Promise.allSettled(dates.map(loadIssue));
+        if (request !== favoritesRequest || account.getProfile()?.id !== profile.id) return;
+        const hydrated = records.map((record) => ({
+          ...record,
+          article: issueCache.get(record.issueDate)?.articles.find(({ id }) => id === record.id)
+        }));
+        const unchanged = favoriteRecords?.length === hydrated.length && hydrated.every((record, index) => {
+          const previous = favoriteRecords[index];
+          return previous.id === record.id && previous.issueDate === record.issueDate && previous.savedAt === record.savedAt && previous.article === record.article;
+        });
+        if (!unchanged) favoriteRecords = hydrated;
       } else {
         favoriteRecords = null;
       }
@@ -441,24 +518,34 @@
     }
     if (state.showFavorites) renderFavoritesPanel();
     syncFavoriteControls();
+    if (state.showFavorites) void loadLegacyAvailability();
   }
 
   async function toggleFavorite(button) {
     const { articleId } = button.closest(".article-card").dataset;
     if (pendingFavorites.has(articleId)) return;
-    const article = state.showFavorites ? favoriteRecords?.find(({ id }) => id === articleId)?.article :
+    const record = state.showFavorites ? favoriteRecords?.find(({ id }) => id === articleId) :
       currentEdition.articles.find(({ id }) => id === articleId);
-    if (!article) return;
+    if (!record) return;
 
     const feedback = button.nextElementSibling;
     feedback.textContent = "";
-    pendingFavorites.add(articleId);
+    const marker = Symbol();
+    pendingFavorites.set(articleId, marker);
     syncFavoriteControls();
     try {
+      await account?.ready();
+      const profile = account?.getProfile();
+      if (!profile || !favorites) {
+        window.MartiniProfile?.requestLogin(button, "完成登录后，会继续收藏这条内容。", record);
+        return;
+      }
       if (favoritesStatus !== "ready") await refreshFavorites();
       if (favoritesStatus !== "ready") throw new Error("收藏数据库不可用");
+      if (account.getProfile()?.id !== profile.id) return;
       const save = !favoriteIds.has(articleId);
-      await favorites.set(article, save);
+      await favorites.set(record, save);
+      if (account.getProfile()?.id !== profile.id) return;
       if (save) favoriteIds.add(articleId);
       else favoriteIds.delete(articleId);
       $("#favorites-status").textContent = save ? "已加入精选" : "已取消收藏";
@@ -466,8 +553,81 @@
       feedback.textContent = "收藏操作未完成，请稍后重试。";
       $("#favorites-status").textContent = feedback.textContent;
     } finally {
-      pendingFavorites.delete(articleId);
+      if (pendingFavorites.get(articleId) === marker) pendingFavorites.delete(articleId);
       syncFavoriteControls();
+    }
+  }
+
+  function renderAccountFavorites() {
+    const profileId = account?.getProfile()?.id ?? null;
+    if (profileId !== favoriteOwner) {
+      favoriteOwner = profileId;
+      favoritesRequest += 1;
+      localImportRequest += 1;
+      favoriteIds = new Set();
+      favoriteRecords = null;
+      legacyAvailable = false;
+      pendingFavorites.clear();
+      favoritesStatus = profileId === null ? "signed-out" : "loading";
+      $("#favorites-import-status").textContent = "";
+      renderFavoritesPanel();
+      syncFavoriteControls();
+    }
+    void refreshFavorites();
+  }
+
+  async function importBrowserFavorites() {
+    const profile = account?.getProfile();
+    if (!profile || !favorites || !localFavorites || importPending) return;
+    importPending = true;
+    let attempted = 0;
+    const status = $("#favorites-import-status");
+    status.textContent = "正在导入…";
+    renderFavoritesActions();
+    try {
+      const records = (await localFavorites.metadata()).filter((record) => validFavorite(record) && !favoriteIds.has(record.id));
+      if (account.getProfile()?.id !== profile.id) return;
+      for (let start = 0; start < records.length; start += 100) {
+        if (account.getProfile()?.id !== profile.id) return;
+        await favorites.import(records.slice(start, start + 100));
+        attempted += 1;
+      }
+      if (account.getProfile()?.id !== profile.id) return;
+      status.textContent = records.length ? "已导入此浏览器的收藏。" : "此浏览器的收藏已在账号中。";
+      await refreshFavorites();
+    } catch {
+      if (account.getProfile()?.id === profile.id) {
+        status.textContent = attempted ? "已导入部分收藏。可以稍后重试导入剩余内容。" : "导入未完成，请稍后重试。";
+        await refreshFavorites();
+      }
+    } finally {
+      importPending = false;
+      renderFavoritesActions();
+    }
+  }
+
+  async function restorePendingStar() {
+    await account?.ready();
+    const profile = account?.getProfile();
+    let record;
+    try {
+      const pending = window.sessionStorage.getItem(pendingStarKey);
+      if (!pending) return;
+      window.sessionStorage.removeItem(pendingStarKey);
+      record = JSON.parse(pending);
+    } catch {
+      return;
+    }
+    if (!profile || !account.signedInThisLoad?.() || !validFavorite(record) || record.pathname !== window.location.pathname ||
+        !Number.isFinite(record.expiresAt) || record.expiresAt < Date.now()) return;
+    try {
+      const edition = await loadIssue(record.issueDate);
+      const article = edition.articles.find(({ id }) => id === record.id);
+      if (!article || account.getProfile()?.id !== profile.id) return;
+      await favorites.set(article, true);
+      if (account.getProfile()?.id === profile.id) $("#favorites-status").textContent = "已加入精选";
+    } catch {
+      if (account.getProfile()?.id === profile.id) $("#favorites-status").textContent = "未能完成收藏，请再点一次收藏。";
     }
   }
 
@@ -596,12 +756,7 @@
     if (!edition) {
       if (status) status.textContent = `正在加载 ${formatIssueDate(date)}的日报…`;
       try {
-        edition = await requestDataScript(`./data/issues/${date}.js`, () => {
-          const loaded = window.MARTINI_DAILY_ISSUES?.[date];
-          if (loaded?.issue?.date === date && Array.isArray(loaded.articles)) return loaded;
-          return undefined;
-        });
-        issueCache.set(date, edition);
+        edition = await loadIssue(date);
       } catch {
         if (selection !== issueSelection) return;
         if (!hasRendered) render();
@@ -688,7 +843,7 @@
       render();
     }
   });
-  $("#favorites-open").addEventListener("click", () => {
+  $("#favorites-open").addEventListener("click", async () => {
     state.showFavorites = !state.showFavorites;
     if (state.showFavorites) {
       issueSelection += 1;
@@ -697,11 +852,15 @@
     render();
     setSidebar(false);
     if (state.showFavorites) {
-      refreshFavorites();
+      void refreshFavorites();
       $("#favorites-title").focus();
+      await account?.ready();
+      if (state.showFavorites && !account?.getProfile()) window.MartiniProfile?.requestLogin($("#favorites-login"));
     }
     window.scrollTo({ top: 0 });
   });
+  $("#favorites-login").addEventListener("click", (event) => window.MartiniProfile?.requestLogin(event.currentTarget));
+  $("#favorites-import").addEventListener("click", importBrowserFavorites);
   $("#archive-toggle").addEventListener("click", toggleArchive);
   $("#empty-reset").addEventListener("click", resetFilters);
   $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
@@ -721,7 +880,9 @@
   if (!state.showFavorites && initialDate !== latestDate) selectIssue(initialDate, false);
   else render();
   favorites?.subscribe(refreshFavorites);
-  refreshFavorites();
+  account?.subscribe(renderAccountFavorites);
+  renderAccountFavorites();
+  void restorePendingStar();
 
   if ("ResizeObserver" in window) {
     const issueHero = $(".issue-hero");

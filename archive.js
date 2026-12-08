@@ -3,6 +3,8 @@
   const fromDaily = new URLSearchParams(window.location.search).get("from") === "daily";
   const home = !isLocalFile && fromDaily ? "/daily/" : "./index.html";
   const separator = isLocalFile ? "#" : "?";
+  const account = window.MartiniAccount;
+  const favorites = window.MartiniAccountFavorites;
 
   for (const link of document.querySelectorAll("[data-archive-home]")) link.href = home;
 
@@ -65,6 +67,7 @@
   let scrollFrame;
   let favoriteCounts = new Map();
   let favoriteRequest = 0;
+  let favoriteOwner = null;
 
   function renderMonth(month, compact = false) {
     const dates = issuesByMonth.get(month);
@@ -149,17 +152,31 @@
 
   async function refreshFavoriteCounts() {
     const request = ++favoriteRequest;
+    await account?.ready();
+    const profile = account?.getProfile();
+    if (request !== favoriteRequest || !profile || !favorites) return;
     try {
-      const records = await window.MartiniFavorites.metadata();
-      if (request !== favoriteRequest) return;
+      const records = await favorites.metadata();
+      if (request !== favoriteRequest || account.getProfile()?.id !== profile.id) return;
       const counts = new Map();
       for (const { issueDate } of records) counts.set(issueDate, (counts.get(issueDate) ?? 0) + 1);
       if (!counts.size && !favoriteCounts.size) return;
       favoriteCounts = counts;
       updateDateFavoriteStyles();
     } catch {
-      // Keep the calendar usable when browser storage is unavailable.
+      // The calendar remains usable if account data cannot be fetched.
     }
+  }
+
+  function refreshAccount() {
+    const id = account?.getProfile()?.id ?? null;
+    if (favoriteOwner !== id) {
+      favoriteOwner = id;
+      favoriteRequest += 1;
+      favoriteCounts = new Map();
+      updateDateFavoriteStyles();
+    }
+    void refreshFavoriteCounts();
   }
 
   function showView(targetView, month) {
@@ -208,10 +225,9 @@
   controls.hidden = false;
   showView("month", latestMonth);
   window.MartiniVisits?.showArchive();
-  if (window.MartiniFavorites) {
-    window.MartiniFavorites.subscribe(refreshFavoriteCounts);
-    refreshFavoriteCounts();
-  }
+  favorites?.subscribe(refreshFavoriteCounts);
+  account?.subscribe(refreshAccount);
+  refreshAccount();
   viewport.addEventListener("scroll", () => {
     if (scrollFrame === undefined) scrollFrame = requestAnimationFrame(updateVisiblePeriod);
   }, { passive: true });

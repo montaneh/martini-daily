@@ -1,0 +1,144 @@
+(function () {
+  const account = window.MartiniAccount;
+  const profileIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>`;
+  const avatar = `<span class="profile-avatar" aria-hidden="true"><span class="profile-fallback">${profileIcon}</span><img width="36" height="36" alt="" referrerpolicy="no-referrer" decoding="async" hidden /></span>`;
+  const triggers = [...document.querySelectorAll("[data-profile-trigger]")];
+  for (const trigger of triggers) {
+    trigger.innerHTML = `${avatar}<span class="profile-label">登录</span>`;
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-controls", "profile-dialog");
+  }
+
+  const dialog = document.createElement("dialog");
+  dialog.id = "profile-dialog";
+  dialog.className = "profile-dialog";
+  dialog.setAttribute("aria-labelledby", "profile-title");
+  dialog.setAttribute("aria-describedby", "profile-detail");
+  dialog.innerHTML = `
+    <div class="profile-dialog-body">
+      <button class="profile-close" type="button" aria-label="关闭账号窗口">×</button>
+      ${avatar}
+      <h2 id="profile-title">登录马天尼DAILY</h2>
+      <p id="profile-detail">登录后可以收藏和同步内容。</p>
+      <p id="profile-status" class="profile-status" role="status"></p>
+      <button id="profile-action" class="button" type="button">使用 GitHub 登录</button>
+    </div>`;
+  document.body.append(dialog);
+
+  const close = dialog.querySelector(".profile-close");
+  const action = dialog.querySelector("#profile-action");
+  const status = dialog.querySelector("#profile-status");
+  let initiator = null;
+  let loginReason = "登录后可以在账号中同步收藏。";
+  let busy = false;
+  let pendingStar = null;
+  const pendingStarKey = "martini-daily-pending-star";
+
+  function safeAvatar(value) {
+    if (typeof value !== "string") return "";
+    try {
+      const url = new URL(value);
+      if (url.origin === "https://avatars.githubusercontent.com" && !url.username && !url.password) return url.href;
+    } catch {
+      return "";
+    }
+    return "";
+  }
+
+  function updateAvatar(container, url) {
+    const image = container.querySelector("img");
+    const fallback = container.querySelector(".profile-fallback");
+    if (image.getAttribute("src") === url) return;
+    image.hidden = true;
+    fallback.hidden = false;
+    if (!url) image.removeAttribute("src");
+    else image.src = url;
+  }
+
+  for (const container of [...triggers, dialog]) {
+    const image = container.querySelector("img");
+    const fallback = container.querySelector(".profile-fallback");
+    image.addEventListener("load", () => {
+      if (!image.hasAttribute("src")) return;
+      image.hidden = false;
+      fallback.hidden = true;
+    });
+    image.addEventListener("error", () => {
+      image.hidden = true;
+      fallback.hidden = false;
+    });
+  }
+
+  function render() {
+    const profile = account?.getProfile();
+    const configured = account?.isConfigured();
+    const name = profile?.name || profile?.login || "我的账号";
+    const url = safeAvatar(profile?.avatarUrl);
+    for (const trigger of triggers) {
+      trigger.querySelector(".profile-label").textContent = profile ? name : "登录";
+      const label = profile ? `账号：${name}` : "登录账号";
+      trigger.setAttribute("aria-label", label);
+      trigger.title = label;
+      updateAvatar(trigger, url);
+    }
+    updateAvatar(dialog, url);
+    dialog.querySelector("#profile-title").textContent = profile ? name : "登录马天尼DAILY";
+    dialog.querySelector("#profile-detail").textContent = profile ? `GitHub · @${profile.login}` : loginReason;
+    status.textContent = !configured ? "当前版本尚未接入登录服务。" : account.getError?.() || "";
+    action.textContent = profile ? "退出登录" : "使用 GitHub 登录";
+    action.disabled = busy || !configured;
+  }
+
+  function open(opener, reason = "登录后可以在账号中同步收藏。", favorite) {
+    initiator = opener;
+    loginReason = reason;
+    pendingStar = favorite ? { id: favorite.id, issueDate: favorite.issueDate } : null;
+    render();
+    if (!dialog.open) dialog.showModal();
+    (action.disabled ? close : action).focus();
+  }
+
+  for (const trigger of triggers) trigger.addEventListener("click", () => open(trigger));
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    if (initiator?.isConnected) initiator.focus({ preventScroll: true });
+    initiator = null;
+  });
+  action.addEventListener("click", async () => {
+    if (busy || !account?.isConfigured()) return;
+    busy = true;
+    render();
+    try {
+      if (account.getProfile()) {
+        await account.signOut();
+        dialog.close();
+      } else {
+        try {
+          if (pendingStar) {
+            window.sessionStorage.setItem(pendingStarKey, JSON.stringify({
+              ...pendingStar,
+              pathname: window.location.pathname,
+              expiresAt: Date.now() + 10 * 60 * 1000
+            }));
+          } else {
+            window.sessionStorage.removeItem(pendingStarKey);
+          }
+        } catch {
+          // OAuth can report unavailable storage in its own status message.
+        }
+        await account.signIn({ source: pendingStar ? "favorite" : undefined });
+      }
+      busy = false;
+      render();
+    } catch {
+      busy = false;
+      render();
+      status.textContent = account.getError?.() || "账号操作未完成，请稍后重试。";
+    }
+  });
+
+  window.MartiniProfile = { requestLogin: open };
+  account?.subscribe(render);
+  void account?.ready().then(render);
+  render();
+})();

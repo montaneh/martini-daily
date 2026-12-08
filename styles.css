@@ -456,6 +456,92 @@ a { color: inherit; }
 .favorites-empty { margin: 0; padding: 1.25rem; border: 1px dashed #8a8a8a; border-radius: .7rem; color: var(--muted); }
 .favorite-issue-link { color: var(--muted); font-weight: 700; text-underline-offset: .2em; }
 
+.favorites-account-actions:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.favorites-import-status { margin: 0; color: var(--muted); font-size: .85rem; }
+.favorites-import-status:empty { display: none; }
+.favorite-unavailable .card-body { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.favorite-unavailable p { margin: 0; }
+
+.profile-trigger {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: .5rem;
+  justify-content: flex-start;
+  padding: 0 .65rem 0 .15rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.profile-trigger:hover { border-color: var(--button-border); background: var(--button); }
+.profile-trigger-desktop { max-width: 100%; margin-bottom: .8rem; }
+.profile-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile-trigger-icon {
+  width: var(--mobile-control-height, 2.5rem);
+  height: var(--mobile-control-height, 2.5rem);
+  flex: none;
+  justify-content: center;
+  padding: 0;
+}
+.profile-trigger-icon .profile-label { display: none; }
+.profile-avatar {
+  position: relative;
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.profile-avatar img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.profile-fallback:not([hidden]) { display: grid; place-items: center; }
+.profile-trigger-icon .profile-avatar { width: calc(100% - 4px); height: calc(100% - 4px); }
+.mobile-bar-actions, .calendar-account-actions { display: flex; flex: none; align-items: center; gap: .5rem; }
+.calendar-account-actions { margin-inline-start: auto; }
+.calendar-account-actions .profile-trigger { --mobile-control-height: 2.15rem; }
+.profile-dialog {
+  box-sizing: border-box;
+  width: min(26rem, calc(100% - 2rem));
+  max-width: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1.2rem 3rem rgba(0,0,0,.2);
+}
+.profile-dialog::backdrop { background: rgba(0,0,0,.5); }
+.profile-dialog-body { position: relative; padding: 1.5rem; }
+.profile-dialog h2 { margin: .75rem 2rem 0 0; overflow-wrap: anywhere; }
+.profile-dialog p { margin: .25rem 0 .8rem; color: var(--muted); overflow-wrap: anywhere; }
+.profile-dialog .profile-status:empty { display: none; }
+.profile-dialog .button:disabled { opacity: .55; cursor: default; }
+.profile-close {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.profile-close:hover { background: var(--paper); }
+
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem clamp(1.25rem, 5vw, 5.8rem); border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .site-footer p { margin: 0; }
 .scrim { display: none; }
@@ -483,6 +569,7 @@ a { color: inherit; }
   .main-content { margin-left: 0; }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0 1.25rem; border-bottom: 1px solid var(--line); background: white; }
   .mobile-brand { --logo-height: var(--mobile-control-height); --logo-size: 1.404rem; }
+  .profile-trigger-desktop { display: none; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
   .site-footer { gap: .75rem; }
@@ -490,6 +577,8 @@ a { color: inherit; }
 }
 
 @media (max-width: 620px) {
+  .calendar-account-actions { gap: .3rem; }
+  .calendar-account-actions .profile-trigger { --mobile-control-height: 1.95rem; }
   .issue-hero { gap: .55rem .6rem; }
   .issue-hero h1 { font-size: clamp(1.25rem, 5.4vw, 1.6rem); }
   .issue-meta { flex-direction: column; align-items: flex-start; }

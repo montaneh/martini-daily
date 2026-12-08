@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#151515" />
     <link rel="icon" href="./images/wine-glass-oil.png?v=20261208-green" type="image/png" />
     <title>日期归档 | 马天尼DAILY</title>
-    <link rel="stylesheet" href="./styles.css?v=20261208-no-site-tracking" />
+    <link rel="stylesheet" href="./styles.css?v=20261208-account-no-site-tracking" />
     <link rel="stylesheet" href="./archive.css?v=20261208-favorites" />
   </head>
   <body class="calendar-page">
@@ -19,7 +19,10 @@
             <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
           </a>
           <h1>日期归档</h1>
-          <a class="button calendar-return" href="./index.html" data-archive-home>返回最新一期</a>
+          <div class="calendar-account-actions">
+            <a class="button calendar-return" href="./index.html" data-archive-home>返回最新一期</a>
+            <button class="profile-trigger profile-trigger-icon" type="button" data-profile-trigger>登录</button>
+          </div>
         </div>
       </div>
     </header>
@@ -45,8 +48,9 @@
     </main>
     <script src="./data/archive.js"></script>
     <script src="./archive-gestures.js?v=20261208-calendar-views"></script>
-    <script src="./favorites.js?v=20261208-favorites"></script>
+    <script src="./accounts.js?v=20261208-account-sync-1" data-account-api="https://martini-daily-account-api.pages.dev"></script>
+    <script src="./profile.js?v=20261208-account-sync-1"></script>
     <script src="./visit.js?v=20261208-visit-session"></script>
-    <script src="./archive.js?v=20261208-visit-session"></script>
+    <script src="./archive.js?v=20261208-visit-session-account"></script>
   </body>
 </html>
