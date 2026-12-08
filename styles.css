@@ -342,7 +342,7 @@ a { color: inherit; }
   .content-toolbar p { font-size: .85rem; }
   .content-section { padding-top: 2.6rem; }
   .article-card.has-image, .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr); }
-  .card-visual { min-height: 0; aspect-ratio: 16 / 9; }
+  .card-visual { width: 100%; min-height: 0; aspect-ratio: 16 / 9; }
   .card-visual.media-embed-square { aspect-ratio: 1; }
   .site-footer { flex-direction: column; gap: .5rem; }
 }
