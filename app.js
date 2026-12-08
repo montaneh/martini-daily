@@ -427,4 +427,12 @@
   document.title = data.site.title;
   parseUrlState();
   render();
+
+  if ("ResizeObserver" in window) {
+    const issueHero = $(".issue-hero");
+    const sidebar = $("#sidebar");
+    new ResizeObserver(() => {
+      sidebar.style.setProperty("--issue-hero-height", `${issueHero.getBoundingClientRect().height}px`);
+    }).observe(issueHero, { box: "border-box" });
+  }
 })();
