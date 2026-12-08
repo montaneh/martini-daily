@@ -20,6 +20,12 @@ window.MARTINI_DAILY_DATA = {
   articles: [
     {
       id: "gemini-robotics-er-16",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/kBwxmlI2yHQ",
+        alt: "Google DeepMind 发布页所附的 Boston Dynamics Spot 仪表巡检演示",
+        credit: "Boston Dynamics · 发布页原始演示",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
       issueDate: "2026-12-08",
       category: "emerging-tech",
       title: "Gemini Robotics-ER 1.6：让机器人读懂仪表与多视角现场",
@@ -56,6 +62,12 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "gum-general-midi",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/9XFQQoIjCyY",
+        alt: "The Crow Hill Company 的 GUM 发布演示",
+        credit: "The Crow Hill Company · GUM 官方演示",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
       issueDate: "2026-12-08",
       category: "music-tech",
       title: "GUM 用 128 件虚拟乐器重新想象 General MIDI",
@@ -70,6 +82,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "moma-malvestir",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/2/25/Willy_Chavarria.jpg",
+        alt: "Malvestir 参展设计师 Willy Chavarria 的肖像",
+        credit: "Steven Biccard · 参展设计师 Willy Chavarria 肖像 · CC BY-SA 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:Willy_Chavarria.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "fashion-art",
       title: "Malvestir：用时尚语言挑战身份的商品化",
@@ -84,6 +104,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "yoga-emotional-wellbeing-review",
+      image: {
+        src: "https://www.frontiersin.org/files/Articles/100258/xml-images/fnhum-08-00770-g001.webp",
+        alt: "综述作者 Crystal L. Park 参与的另一篇论文所提出的瑜伽调节理论图",
+        credit: "Gard、Noggle、Park、Vago 与 Wilson · 相关理论图（2014）· CC BY 4.0",
+        page: "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2014.00770/full#F1",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "yoga-science",
       topic: "科学",
@@ -142,6 +170,13 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "arthur-hnatek-undertow",
+      image: {
+        embed: "https://bandcamp.com/EmbeddedPlayer/album=754916145/size=large/bgcol=ffffff/linkcol=0687f5/minimal=true/transparent=true/",
+        alt: "Arthur Hnatek 的 Undertow EP 原版封面与 Bandcamp 播放器",
+        credit: "Arthur Hnatek / Bandcamp · Undertow 原版封面",
+        license: "https://get.bandcamp.help/en/articles/15263071-how-do-i-create-a-bandcamp-embedded-player",
+        display: "square"
+      },
       issueDate: "2026-12-07",
       category: "music-tech",
       title: "从现场鼓击到左场 Techno：把制作变成一次演奏",
@@ -156,6 +191,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "moma-bold-is-better",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/0/0a/April_Greiman_in_Studio.png",
+        alt: "设计师 April Greiman 在工作室",
+        credit: "MadeInSpace.la · 设计师工作室原照 · CC BY-SA 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:April_Greiman_in_Studio.png",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-07",
       category: "fashion-art",
       title: "Bold Is Better 重看 1980—90 年代设计的叙事与材料实验",
@@ -170,6 +213,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "yoga-anxiety-rct",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/9/9f/Shavasana.jpg",
+        alt: "练习者平躺展示研究中的挺尸式",
+        credit: "Joseph Renger · 挺尸式示意 · CC BY-SA 3.0",
+        page: "https://commons.wikimedia.org/wiki/File:Shavasana.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/3.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-07",
       category: "yoga-science",
       topic: "科学",
@@ -228,6 +279,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "ai-electronic-instruments",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Digitakt_II.jpg",
+        alt: "MusicRadar 报道中提到的 Elektron Digitakt II 采样器",
+        credit: "Systemtechniker · 文中提到的 Elektron Digitakt II · CC BY-SA 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:Digitakt_II.jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-06",
       category: "music-tech",
       title: "AI 正在改变电子乐器固件与社区开发的边界",
@@ -242,6 +301,12 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "met-extraordinary-fashion",
+      image: {
+        embed: "https://player.vimeo.com/video/918853687?h=44401685f6&dnt=1",
+        alt: "The Met 展览开篇展出的 Undercover 系列《Watching a Working Woman》秀场原片",
+        credit: "UNDERCOVER · 展览开篇所选系列的官方秀场记录",
+        license: "https://undercoverism.com/collections/seasons/womens/2024AW"
+      },
       issueDate: "2026-12-06",
       category: "fashion-art",
       title: "extraORDINARY：从牛仔裤、纸张与金属重看日常服饰",
@@ -279,6 +344,12 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "openai-gpt54-x",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/YICiHiU2GBU",
+        alt: "OpenAI 研究员演示 GPT-5.4 Thinking 的计算机操作能力",
+        credit: "OpenAI · GPT-5.4 官方演示",
+        license: "https://support.google.com/youtube/answer/171780"
+      },
       issueDate: "2026-12-08",
       category: "emerging-tech",
       title: "OpenAI 公布 GPT-5.4 的上线范围",
@@ -295,6 +366,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "cnn-ai-wearables",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/8/81/Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
+        alt: "CNN 报道中提到的 Ray-Ban Meta 智能眼镜系列及充电盒",
+        credit: "CCadio · Ray-Ban Meta 早期款资料照 · CC BY 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg",
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "emerging-tech",
       title: "CNN 试用三款 AI 穿戴设备，谈便利与录音同意",
@@ -310,6 +389,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "atlas-product-youtube",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/4/49/Boston_Dynamics_Atlas_%284%29.jpg",
+        alt: "波士顿动力 Atlas 人形机器人在现代汽车 Goyang 展出",
+        credit: "Damian B Oh · Atlas 展示实拍 · CC BY-SA 4.0",
+        page: "https://commons.wikimedia.org/wiki/File:Boston_Dynamics_Atlas_(4).jpg",
+        license: "https://creativecommons.org/licenses/by-sa/4.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "emerging-tech",
       title: "波士顿动力发布 Atlas 量产版功能演示",
@@ -325,6 +412,14 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "lululemon-summer-series",
+      image: {
+        src: "https://upload.wikimedia.org/wikipedia/commons/d/d2/Yogahands.jpg",
+        alt: "lululemon 瑜伽课资料照，学员双手在胸前合十",
+        credit: "Pat Young / lululemon athletica · 品牌瑜伽课资料照（2011）· CC BY 2.0",
+        page: "https://commons.wikimedia.org/wiki/File:Yogahands.jpg",
+        license: "https://creativecommons.org/licenses/by/2.0/",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "yoga-science",
       topic: "商业",
@@ -365,6 +460,13 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "book-how-we-learn-dehaene",
+      image: {
+        src: "https://images2.penguinrandomhouse.com/cover/9780525559900",
+        alt: "《How We Learn》Penguin Books 英文平装版原封面",
+        credit: "Penguin Books · 推荐版本的官方书封",
+        license: "https://www.penguinrandomhouse.biz/media/digital",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "brain-cognition",
       topic: "书籍推荐",
@@ -382,6 +484,12 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "book-seven-sins-of-memory",
+      image: {
+        embed: "https://www.youtube-nocookie.com/embed/G9x2Xa8LZP8",
+        alt: "Daniel L. Schacter 在哈佛讲解《The Seven Sins of Memory》二十周年修订版",
+        credit: "Harvard Law School · Petrie-Flom Center · 修订版作者讲座",
+        license: "https://petrieflom.law.harvard.edu/events/details/book-talk-the-seven-sins-of-memory-updated-edition/"
+      },
       issueDate: "2026-12-08",
       category: "brain-cognition",
       topic: "书籍推荐",
@@ -400,6 +508,13 @@ window.MARTINI_DAILY_DATA = {
     },
     {
       id: "book-being-you-anil-seth",
+      image: {
+        src: "https://images1.penguinrandomhouse.com/cover/9781524742874",
+        alt: "《Being You》Dutton 英文精装版原封面",
+        credit: "Dutton · 推荐版本的官方书封",
+        license: "https://www.penguinrandomhouse.biz/media/digital",
+        display: "contain"
+      },
       issueDate: "2026-12-08",
       category: "brain-cognition",
       topic: "书籍推荐",

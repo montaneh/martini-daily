@@ -210,9 +210,33 @@
     `;
   }
 
-  function addSourceImage(card, article) {
+  function addSourceVisual(card, article) {
     const image = article.image;
     if (!image) return;
+
+    const credit = document.createElement("a");
+    credit.className = "image-credit";
+    credit.href = image.license;
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = image.credit;
+    card.querySelector(".card-meta").append(credit);
+    card.classList.add("has-image");
+
+    if (image.embed) {
+      const player = document.createElement("iframe");
+      player.title = image.alt;
+      player.loading = "lazy";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.allowFullscreen = true;
+      player.src = image.embed;
+      const panel = document.createElement("div");
+      panel.className = "card-visual media-embed";
+      if (image.display === "square") panel.classList.add("media-embed-square");
+      panel.append(player);
+      card.append(panel);
+      return;
+    }
 
     const link = document.createElement("a");
     link.className = "card-visual";
@@ -229,13 +253,6 @@
     picture.referrerPolicy = "no-referrer";
     if (image.display === "contain") link.classList.add("preserve-image");
 
-    const credit = document.createElement("a");
-    credit.className = "image-credit";
-    credit.href = image.license;
-    credit.target = "_blank";
-    credit.rel = "noopener noreferrer";
-    credit.textContent = image.credit;
-
     picture.addEventListener("error", () => {
       link.remove();
       credit.remove();
@@ -244,8 +261,6 @@
 
     link.append(picture);
     card.append(link);
-    card.querySelector(".card-meta").append(credit);
-    card.classList.add("has-image");
     picture.src = image.src;
   }
 
@@ -271,7 +286,7 @@
 
     const articlesById = new Map(visible.map((article) => [article.id, article]));
     for (const card of $("#section-stack").querySelectorAll(".article-card")) {
-      addSourceImage(card, articlesById.get(card.dataset.articleId));
+      addSourceVisual(card, articlesById.get(card.dataset.articleId));
     }
 
     $("#empty-state").hidden = visible.length > 0;

@@ -300,6 +300,10 @@ a { color: inherit; }
 .card-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card-visual.preserve-image img { object-fit: contain; }
 .image-credit { color: var(--muted); text-underline-offset: .2em; }
+.card-visual.media-embed { display: grid; min-height: 200px; }
+.media-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+.card-visual.media-embed-square { align-items: center; }
+.media-embed-square iframe { aspect-ratio: 1; height: auto; }
 .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr) minmax(0, min(34%, 13rem)); }
 .is-book .card-visual img { object-fit: contain; }
 .card-visual:focus-visible { z-index: 1; outline: 3px solid var(--button); outline-offset: -5px; }
@@ -339,6 +343,7 @@ a { color: inherit; }
   .content-section { padding-top: 2.6rem; }
   .article-card.has-image, .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr); }
   .card-visual { min-height: 0; aspect-ratio: 16 / 9; }
+  .card-visual.media-embed-square { aspect-ratio: 1; }
   .site-footer { flex-direction: column; gap: .5rem; }
 }
 
