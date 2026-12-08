@@ -155,20 +155,41 @@
     ].join("\n");
   }
 
-  function bookAnalysisActions(article) {
-    const prompt = bookAnalysisPrompt(article);
+  function podcastAnalysisPrompt(article) {
+    const podcast = article.podcast;
+    return [
+      `请用中文解读这集播客《${article.title}》。节目：${article.source}。主持人与嘉宾：${podcast.participants}。首发：${article.publishedAt}。时长：${podcast.duration}。`,
+      `官方单集页：${article.url}`,
+      ...(podcast.listenUrl && podcast.listenUrl !== article.url ? [`收听：${podcast.listenUrl}`] : []),
+      ...(article.supportingSource ? [`${article.supportingSource.label}：${article.supportingSource.url}`] : []),
+      "",
+      "先说明你查阅了哪些材料，再用三句话概括本集。优先用官方音频、逐字稿或节目笔记，并在具体内容后附来源链接。",
+      "1. 为什么值得听，适合谁？说清这集的独特之处，以及它回答了什么具体问题。",
+      "2. 选出最有价值的三个观点，说明是谁提出的、用了什么证据、有哪些分歧或局限。区分节目观点、独立证据和你的分析。",
+      "3. 推荐一两段值得跳听的片段，解释其价值。只有在音频或带时间标记的逐字稿中核实后才标时间点；引用须逐字核对，且只摘录必要的短句。",
+      "4. 介绍与本集有关的主持人或嘉宾经历，以及选题背景。若有可核实的赞助、投资或其他利益关系，解释它可能如何影响节目视角。",
+      "5. 提出我能带走的启发、一个可尝试的做法，以及两个值得继续追问的问题。",
+      "若只能查看节目简介，请标明解读范围；无法核验的引文、时间戳和节目内容请略过。需要逐段解读时，请我提供逐字稿或片段。"
+    ].join("\n");
+  }
+
+  function escapeHtml(value) {
+    return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+  }
+
+  function analysisActions(article, prompt) {
     const chat = new URL("https://chatgpt.com/");
     chat.searchParams.set("q", prompt);
-    const promptText = prompt.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const title = escapeHtml(article.title);
 
     return {
-      link: `<a class="original-link button book-ai-link" href="${chat.href}" target="_blank" rel="noopener noreferrer" aria-label="用 ChatGPT 解读《${article.title}》（新标签页）">用 ChatGPT 解读</a>`,
+      link: `<a class="original-link button analysis-link" href="${chat.href}" target="_blank" rel="noopener noreferrer" aria-label="用 ChatGPT 解读《${title}》（新标签页）">用 ChatGPT 解读</a>`,
       disclosure: `
-        <details class="book-prompt">
+        <details class="analysis-prompt">
           <summary>查看或复制提示词</summary>
           <label>
-            <span class="sr-only">《${article.title}》的解读提示词</span>
-            <textarea rows="7" readonly>${promptText}</textarea>
+            <span class="sr-only">《${title}》的解读提示词</span>
+            <textarea rows="7" readonly>${escapeHtml(prompt)}</textarea>
           </label>
           <button class="button" type="button" data-copy-prompt>复制提示词</button>
           <span class="prompt-status" role="status"></span>
@@ -179,7 +200,8 @@
   function articleCard(article) {
     const book = article.book;
     const podcast = article.podcast;
-    const analysis = book ? bookAnalysisActions(article) : null;
+    const prompt = book ? bookAnalysisPrompt(article) : podcast ? podcastAnalysisPrompt(article) : "";
+    const analysis = prompt ? analysisActions(article, prompt) : null;
     const primaryLabel = podcast ? "收听本集" : (book ? "查看书籍" : "阅读原文");
     const primaryUrl = podcast?.listenUrl || article.url;
     const episodeLink = podcast && primaryUrl !== article.url ? `
@@ -343,7 +365,7 @@
   document.addEventListener("click", async (event) => {
     const copyButton = event.target.closest("[data-copy-prompt]");
     if (copyButton) {
-      const panel = copyButton.closest(".book-prompt");
+      const panel = copyButton.closest(".analysis-prompt");
       const prompt = panel.querySelector("textarea");
       const status = panel.querySelector(".prompt-status");
       try {

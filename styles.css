@@ -273,10 +273,10 @@ a { color: inherit; }
 .tag-list span { padding: .2rem .5rem; border-radius: .3rem; color: var(--muted); background: #f0f0f0; font-size: .75rem; }
 .original-link { display: inline-flex; align-items: center; font-size: .875rem; font-weight: 750; text-decoration: none; }
 .card-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.book-ai-link { font-weight: 800; }
-.book-prompt { width: min(100%, 45rem); font-size: .875rem; }
-.book-prompt summary { width: fit-content; color: var(--muted); cursor: pointer; }
-.book-prompt textarea {
+.analysis-link { font-weight: 800; }
+.analysis-prompt { width: min(100%, 45rem); font-size: .875rem; }
+.analysis-prompt summary { width: fit-content; color: var(--muted); cursor: pointer; }
+.analysis-prompt textarea {
   display: block;
   width: 100%;
   margin: .65rem 0 .5rem;
