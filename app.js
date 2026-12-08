@@ -71,6 +71,8 @@
     day: "numeric",
     timeZone: data.site.timezone
   });
+  const { today } = archiveDateRange(false);
+  const defaultDate = data.issues.find((issue) => issue.date <= today)?.date ?? latestDate;
 
   const toDate = (value) => new Date(`${value}T12:00:00+08:00`);
   const formatIssueDate = (value) => dateFormatter.format(toDate(value));
@@ -127,7 +129,7 @@
     if (state.showFavorites) {
       params.set("view", "favorites");
     } else {
-      if (currentEdition.issue.date !== latestDate) params.set("date", currentEdition.issue.date);
+      if (currentEdition.issue.date !== defaultDate) params.set("date", currentEdition.issue.date);
       if (state.category !== "all") params.set("category", state.category);
       if (state.topic) params.set("topic", state.topic);
       if (state.query) params.set("q", state.query);
@@ -681,7 +683,6 @@
       render();
     }
   });
-  $("#clear-filters").addEventListener("click", resetFilters);
   $("#favorites-open").addEventListener("click", () => {
     state.showFavorites = !state.showFavorites;
     if (state.showFavorites) {
@@ -712,8 +713,8 @@
   if (/^\/daily\/?$/.test(window.location.pathname)) {
     $("#archive-all").href = "./archive.html?from=daily";
   }
-  const requestedDate = parseUrlState();
-  if (!state.showFavorites && requestedDate && requestedDate !== latestDate) selectIssue(requestedDate, false);
+  const initialDate = parseUrlState() ?? defaultDate;
+  if (!state.showFavorites && initialDate !== latestDate) selectIssue(initialDate, false);
   else render();
   favorites?.subscribe(refreshFavorites);
   refreshFavorites();
