@@ -1,0 +1,386 @@
+(function () {
+  const data = window.MARTINI_DAILY_DATA;
+  const $ = (selector) => document.querySelector(selector);
+
+  const state = {
+    issueDate: data.issues[0].date,
+    category: "all",
+    topic: "",
+    query: ""
+  };
+
+  const categoryById = Object.fromEntries(data.categories.map((item) => [item.id, item]));
+  const isLocalFile = window.location.protocol === "file:";
+  const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: data.site.timezone
+  });
+  const shortDateFormatter = new Intl.DateTimeFormat("zh-CN", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    timeZone: data.site.timezone
+  });
+  const weekdayFormatter = new Intl.DateTimeFormat("zh-CN", {
+    weekday: "long",
+    timeZone: data.site.timezone
+  });
+
+  const toDate = (value) => new Date(`${value}T12:00:00+08:00`);
+  const formatIssueDate = (value) => dateFormatter.format(toDate(value));
+  const formatShortDate = (value) => shortDateFormatter.format(toDate(value)).replaceAll("/", ".");
+
+  function parseUrlState() {
+    const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
+    const issue = params.get("date");
+    const category = params.get("category");
+    const query = params.get("q");
+    if (data.issues.some((item) => item.date === issue)) state.issueDate = issue;
+    if (categoryById[category]) state.category = category;
+    const topic = params.get("topic");
+    if (categoryById[state.category]?.topics?.includes(topic)) state.topic = topic;
+    if (query) state.query = query.trim();
+  }
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (state.issueDate !== data.issues[0].date) params.set("date", state.issueDate);
+    if (state.category !== "all") params.set("category", state.category);
+    if (state.topic) params.set("topic", state.topic);
+    if (state.query) params.set("q", state.query);
+    const separator = isLocalFile ? "#" : "?";
+    const next = params.size ? `${window.location.pathname}${separator}${params}` : window.location.pathname;
+    window.history.replaceState({}, "", next);
+  }
+
+  function getIssueArticles() {
+    return data.articles.filter((article) => article.issueDate === state.issueDate);
+  }
+
+  function getVisibleArticles() {
+    const normalizedQuery = state.query.toLocaleLowerCase("zh-CN");
+    return getIssueArticles().filter((article) => {
+      const categoryMatches = state.category === "all" || article.category === state.category;
+      const topicMatches = !state.topic || article.topic === state.topic;
+      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, ...article.tags]
+        .join(" ")
+        .toLocaleLowerCase("zh-CN");
+      const queryMatches = !normalizedQuery || haystack.includes(normalizedQuery);
+      return categoryMatches && topicMatches && queryMatches;
+    });
+  }
+
+  function renderCategoryList() {
+    const counts = data.articles.reduce((acc, article) => {
+      acc[article.category] = (acc[article.category] || 0) + 1;
+      return acc;
+    }, {});
+    const rows = [
+      { id: "all", name: "全部内容", count: data.articles.length },
+      ...data.categories.map((category) => ({ ...category, count: counts[category.id] || 0 }))
+    ];
+    $("#category-list").innerHTML = rows.map((row) => `
+      <button class="filter-item ${state.category === row.id ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${state.category === row.id}">
+        <span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>
+      </button>
+    `).join("");
+  }
+
+  function renderTopicFilter() {
+    const category = categoryById[state.category];
+    const topics = category?.topics;
+    const filter = $("#topic-filter");
+    filter.hidden = !topics;
+    if (topics) filter.setAttribute("aria-label", `${category.name}主题`);
+    filter.innerHTML = topics ? ["", ...topics].map((topic) => `
+      <button class="topic-button" type="button" data-topic="${topic}" aria-pressed="${state.topic === topic}">
+        ${topic || "全部主题"}
+      </button>
+    `).join("") : "";
+  }
+
+  function renderArchiveList() {
+    $("#archive-list").innerHTML = data.issues.map((issue) => {
+      const count = data.articles.filter((article) => article.issueDate === issue.date).length;
+      return `
+        <button class="archive-item ${state.issueDate === issue.date ? "is-active" : ""}" type="button" data-date="${issue.date}">
+          <span>${formatShortDate(issue.date)}</span><span>${count}</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function renderSources() {
+    const counts = getIssueArticles().reduce((acc, article) => {
+      acc[article.source] = (acc[article.source] || 0) + 1;
+      return acc;
+    }, {});
+    $("#source-list").innerHTML = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([source, count]) => `<div><span>${source}</span><span>${count}</span></div>`)
+      .join("");
+  }
+
+  function renderHero() {
+    const issue = data.issues.find((item) => item.date === state.issueDate);
+    const issueArticles = getIssueArticles();
+    const sections = new Set(issueArticles.map((article) => article.category)).size;
+    $("#issue-index").textContent = `ISSUE ${issue.number}`;
+    $("#issue-title").textContent = formatIssueDate(state.issueDate);
+    $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(state.issueDate))} · ${sections} 个栏目 · ${issueArticles.length} 条内容`;
+    document.title = `${formatIssueDate(state.issueDate)} | ${data.site.title}`;
+
+    const index = data.issues.findIndex((item) => item.date === state.issueDate);
+    $("#prev-issue").disabled = index === data.issues.length - 1;
+    $("#next-issue").disabled = index === 0;
+  }
+
+  function bookAnalysisPrompt(article) {
+    return [
+      `请用中文解读《${article.title}》。作者：${article.book.author}。版本：${article.book.edition}，ISBN ${article.book.isbn}。`,
+      `出版方页面：${article.url}`,
+      ...(article.supportingSource ? [`补充书目：${article.supportingSource.url}`] : []),
+      "",
+      "先给三句话结论，再按以下问题展开。请联网核对可查资料，并在相关段落附上来源链接。",
+      "1. 为什么值得读，适合谁？举例说明它写得好的原因，以及与同主题作品相比的独特之处。",
+      "2. 豆瓣评分是多少？核对书名、作者和对应版本。给出豆瓣链接、分数、评分人数和查询日期。如果只能找到另一版本，标明版本差异。无法核验时直说。",
+      "3. 哪些内容有道理、有价值？选出最重要的观点，说明背后的推理或证据、适用范围和有代表性的反例。区分作者主张、外部研究和你的解读。",
+      "4. 选一到两处有价值的片段，解释为何重要。短引文须经原文或正式试读核对，全篇英文至多 25 词，中文至多 40 字。标注原文语言和可确认的章节或页码。找不到原文时，只做标明的转述。",
+      "5. 与书相关的人有什么见解？找作者访谈、研究者、书评人或书中相关人物的公开观点。说明是谁、在哪里说的，比较分歧，分清直接引语和转述。",
+      "6. 作者是谁，为什么写这本书？用一两个可核实的生平故事说明写作动机、成书的历史或学术背景，以及作者与书中人物、事件或观点的关系。有资料就说清，推断请标明。若不适用可略过。",
+      "7. 有哪些能启发我的思考和做法？如果已有我的兴趣或目标，可结合它们。否则给出几种适用场景。最后给三个可继续追问的问题和一个我能尝试的小实践。",
+      "遇到缺失或矛盾的资料，请指出不确定之处。优先用出版社、可核验的试读、作者访谈、学术来源及可靠书评。"
+    ].join("\n");
+  }
+
+  function bookAnalysisActions(article) {
+    const prompt = bookAnalysisPrompt(article);
+    const chat = new URL("https://chatgpt.com/");
+    chat.searchParams.set("q", prompt);
+    const promptText = prompt.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+    return {
+      link: `<a class="original-link button book-ai-link" href="${chat.href}" target="_blank" rel="noopener noreferrer" aria-label="用 ChatGPT 解读《${article.title}》（新标签页）">用 ChatGPT 解读</a>`,
+      disclosure: `
+        <details class="book-prompt">
+          <summary>查看或复制提示词</summary>
+          <label>
+            <span class="sr-only">《${article.title}》的解读提示词</span>
+            <textarea rows="7" readonly>${promptText}</textarea>
+          </label>
+          <button class="button" type="button" data-copy-prompt>复制提示词</button>
+          <span class="prompt-status" role="status"></span>
+        </details>`
+    };
+  }
+
+  function articleCard(article) {
+    const book = article.book;
+    const analysis = book ? bookAnalysisActions(article) : null;
+    const primaryLabel = book ? "查看书籍" : "阅读原文";
+    const tagMarkup = article.tags.map((tag) => `<span>${tag}</span>`).join("");
+    const supportingLink = article.supportingSource ? `
+      <a class="supporting-link" href="${article.supportingSource.url}" target="_blank" rel="noopener noreferrer">${article.supportingSource.label}</a>
+    ` : "";
+    return `
+      <article class="article-card${book ? " is-book" : ""}" data-article-id="${article.id}">
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="source-name">${article.source}</span>
+            <time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>
+            ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
+            <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
+          </div>
+          <h3>${article.title}</h3>
+          ${book ? `<p class="book-details">${book.author} · ${book.edition} · ISBN ${book.isbn}</p>` : ""}
+          <p class="card-summary">${article.summary}</p>
+          <div class="card-footer">
+            <div class="tag-list" aria-label="关键词">${tagMarkup}</div>
+            <div class="card-links">
+              <a class="original-link button" href="${article.url}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
+              ${analysis?.link || ""}
+              ${supportingLink}
+            </div>
+            ${analysis?.disclosure || ""}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function addSourceImage(card, article) {
+    const image = article.image;
+    if (!image) return;
+
+    const link = document.createElement("a");
+    link.className = "card-visual";
+    link.href = image.page || article.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.title = image.credit;
+    link.setAttribute("aria-label", `查看图片来源：${image.alt}（${image.credit}）`);
+
+    const picture = document.createElement("img");
+    picture.alt = image.alt;
+    picture.loading = "lazy";
+    picture.decoding = "async";
+    picture.referrerPolicy = "no-referrer";
+    if (image.display === "contain") link.classList.add("preserve-image");
+
+    const credit = document.createElement("a");
+    credit.className = "image-credit";
+    credit.href = image.license;
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = image.credit;
+
+    picture.addEventListener("error", () => {
+      link.remove();
+      credit.remove();
+      card.classList.remove("has-image");
+    }, { once: true });
+
+    link.append(picture);
+    card.append(link);
+    card.querySelector(".card-meta").append(credit);
+    card.classList.add("has-image");
+    picture.src = image.src;
+  }
+
+  function renderSections() {
+    const visible = getVisibleArticles();
+    const grouped = data.categories.map((category) => ({
+      category,
+      articles: visible.filter((article) => article.category === category.id)
+    })).filter((group) => group.articles.length);
+
+    $("#section-stack").innerHTML = grouped.map(({ category, articles }) => `
+      <section class="content-section" aria-labelledby="section-${category.id}">
+        <div class="section-heading">
+          <div>
+            <span>${category.short}</span>
+            <h2 id="section-${category.id}">${category.name}</h2>
+          </div>
+          <span class="section-count">${String(articles.length).padStart(2, "0")}</span>
+        </div>
+        <div class="article-list">${articles.map(articleCard).join("")}</div>
+      </section>
+    `).join("");
+
+    const articlesById = new Map(visible.map((article) => [article.id, article]));
+    for (const card of $("#section-stack").querySelectorAll(".article-card")) {
+      addSourceImage(card, articlesById.get(card.dataset.articleId));
+    }
+
+    $("#empty-state").hidden = visible.length > 0;
+    const details = [
+      state.category !== "all" ? categoryById[state.category].name : null,
+      state.topic || null,
+      state.query ? `“${state.query}”` : null
+    ].filter(Boolean).join(" · ");
+    $("#result-label").textContent = details
+      ? `${details}，找到 ${visible.length} 条内容`
+      : `显示全部 ${visible.length} 条内容`;
+  }
+
+  function render() {
+    syncUrl();
+    renderCategoryList();
+    renderTopicFilter();
+    renderArchiveList();
+    renderSources();
+    renderHero();
+    renderSections();
+    $("#site-search").value = state.query;
+  }
+
+  function changeIssue(direction) {
+    const index = data.issues.findIndex((item) => item.date === state.issueDate);
+    const next = data.issues[index + direction];
+    if (!next) return;
+    state.issueDate = next.date;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetFilters() {
+    state.category = "all";
+    state.topic = "";
+    state.query = "";
+    render();
+  }
+
+  function setSidebar(open) {
+    document.body.classList.toggle("sidebar-open", open);
+    $("#menu-button").setAttribute("aria-expanded", String(open));
+    if (open) window.setTimeout(() => $("#sidebar-close").focus(), 40);
+  }
+
+  document.addEventListener("click", async (event) => {
+    const copyButton = event.target.closest("[data-copy-prompt]");
+    if (copyButton) {
+      const panel = copyButton.closest(".book-prompt");
+      const prompt = panel.querySelector("textarea");
+      const status = panel.querySelector(".prompt-status");
+      try {
+        await navigator.clipboard.writeText(prompt.value);
+        status.textContent = "已复制";
+      } catch {
+        prompt.focus();
+        prompt.select();
+        status.textContent = "提示词已选中，可手动复制。";
+      }
+      return;
+    }
+
+    const categoryButton = event.target.closest("[data-category]");
+    const dateButton = event.target.closest("[data-date]");
+    const topicButton = event.target.closest("[data-topic]");
+    if (categoryButton) {
+      state.category = categoryButton.dataset.category;
+      state.topic = "";
+      render();
+      setSidebar(false);
+    }
+    if (topicButton) {
+      state.topic = topicButton.dataset.topic;
+      render();
+      Array.from($("#topic-filter").children).find((button) => button.dataset.topic === state.topic)?.focus();
+    }
+    if (dateButton) {
+      state.issueDate = dateButton.dataset.date;
+      render();
+      setSidebar(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  $("#search-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    state.query = $("#site-search").value.trim();
+    render();
+    setSidebar(false);
+  });
+  $("#site-search").addEventListener("input", (event) => {
+    if (!event.target.value) {
+      state.query = "";
+      render();
+    }
+  });
+  $("#clear-filters").addEventListener("click", resetFilters);
+  $("#empty-reset").addEventListener("click", resetFilters);
+  $("#prev-issue").addEventListener("click", () => changeIssue(1));
+  $("#next-issue").addEventListener("click", () => changeIssue(-1));
+  $("#menu-button").addEventListener("click", () => setSidebar(true));
+  $("#mobile-filter").addEventListener("click", () => setSidebar(true));
+  $("#sidebar-close").addEventListener("click", () => setSidebar(false));
+  $("#scrim").addEventListener("click", () => setSidebar(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setSidebar(false);
+  });
+
+  parseUrlState();
+  render();
+})();
