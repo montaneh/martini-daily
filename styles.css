@@ -177,6 +177,7 @@ a { color: inherit; }
   border-radius: .55rem;
   background: white;
 }
+.search-row input::placeholder { font-size: .75rem; }
 
 .side-section { padding: 1.6rem 0 0; }
 .side-heading-row { display: flex; align-items: baseline; justify-content: space-between; }
