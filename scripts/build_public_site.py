@@ -356,8 +356,8 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, si
     template = static_sidebar(template, issue, issues, categories)
     template = template.replace('href="./index.html"', f'href="{HOME}"')
     template = replace_re(template, r'<span id="issue-index">[^<]*</span>', f'<span id="issue-index">ISSUE {html(issue["number"])}</span>')
-    template = replace_re(template, r'<h1 id="issue-title">[^<]*</h1>',
-                          f'<h1 id="issue-title">{chinese_date(day)}</h1>')
+    template = replace_re(template, r'<h1 id="issue-title">.*?</h1>',
+                          f'<h1 id="issue-title">{time_html(day, chinese_date(day))}</h1>')
     template = replace(template, '<p id="issue-summary"></p>',
                        f'<p id="issue-summary">{len(active)} 个栏目 · {issue["count"]} 条内容</p>')
     for key, label in (("prev", "上一期"), ("next", "下一期")):
@@ -368,11 +368,6 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, si
     if home:
         latest_link = link(issue_path(day), f'阅读 {chinese_date(day)} 全部 {issue["count"]} 条内容')
         footer_content = latest_link + footer_content
-    else:
-        lead = (breadcrumbs_view(nav[:-1] + [(chinese_date(day), None)])
-                + f'<p>策展与摘要：{AUTHOR} · 日报发布于 {time_html(day)}。各条目另列原始发布日期与出处。</p>')
-        template = replace(template, '<p id="issue-load-status"',
-                           f'<div data-seo-root class="public-edition-note">{lead}</div>\n        <p id="issue-load-status"')
     sections = []
     for cat in active:
         items = [item for item in issue["articles"] if item["category"] == cat["id"]]

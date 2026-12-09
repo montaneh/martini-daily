@@ -307,7 +307,10 @@
     const { issue, articles } = currentEdition;
     const sections = new Set(articles.map((article) => article.category)).size;
     $("#issue-index").textContent = `ISSUE ${issue.number}`;
-    $("#issue-title").textContent = formatIssueDate(issue.date);
+    const issueTitle = $("#issue-title");
+    const issueDate = issueTitle.querySelector("time");
+    if (issueDate) issueDate.dateTime = issue.date;
+    (issueDate ?? issueTitle).textContent = formatIssueDate(issue.date);
     $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(issue.date))} · ${sections} 个栏目 · ${articles.length} 条内容`;
     for (const [id, date] of [["#prev-issue", issue.previousDate], ["#next-issue", issue.nextDate]]) {
       const control = $(id);
@@ -799,8 +802,6 @@
     syncUrl();
     renderCategoryList();
     renderArchiveList();
-    const editionNote = $(".public-edition-note");
-    if (editionNote) editionNote.hidden = state.showFavorites || !initialPathDate;
     $(".issue-hero").hidden = state.showFavorites;
     $(".sources-section").hidden = state.showFavorites;
     $("#source-filter-bar").hidden = state.showFavorites || !state.source;

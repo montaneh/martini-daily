@@ -199,6 +199,11 @@ def verify_schema(doc, path, lastmod, visible_dates):
         require(published in visible_dates, f"{path}: Article date not present in visible HTML")
         if kind == "issue":
             require(published == path.strip("/").split("/")[-1], f"{path}: Article date differs from issue date")
+            heading = exactly_one((h for h in doc.find("h1") if h.attrs.get("id") == "issue-title"),
+                                  f"{path}: missing issue heading")
+            heading_date = exactly_one(heading.find("time"), f"{path}: missing issue date in heading")
+            require(heading_date.attrs.get("datetime") == published, f"{path}: heading date differs from issue date")
+            require(not list(doc.find(css="public-edition-note")), f"{path}: repeated issue introduction")
         require(bool(data.get("headline")) and bool(data.get("description")), f"{path}: incomplete Article")
         require(bool(data.get("citation")) and bool(data.get("isBasedOn")), f"{path}: missing Article source links")
         require(bool(data.get("about")), f"{path}: missing Article topics")
