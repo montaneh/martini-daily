@@ -324,17 +324,30 @@
     ].join("\n");
   }
 
+  function isResearchPaper(article) {
+    return article.paper === true || article.peerReviewed === true ||
+      /^预印本(?:$|[\s·／/（(：:])/.test(article.evidence ?? "");
+  }
+
+  function paperAnalysisPrompt(article) {
+    const template = window.MARTINI_PAPER_PROMPT;
+    if (typeof template !== "string") return "";
+    return template.replace("【论文材料】", () => "【论文材料】\n本期收录的论文链接：" + article.url);
+  }
+
   function escapeHtml(value) {
     return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
   }
 
-  function analysisActions(article, prompt) {
+  function analysisActions(article, prompt, { copyOnOpen } = {}) {
     const chat = new URL("https://chatgpt.com/");
-    chat.searchParams.set("q", prompt);
+    if (!copyOnOpen) chat.searchParams.set("q", prompt);
     const title = escapeHtml(article.title);
+    const copyAction = copyOnOpen ? ' data-copy-paper-prompt title="复制完整提示词并打开 ChatGPT"' : "";
+    const linkDescription = copyOnOpen ? "复制提示词并在新标签页打开" : "新标签页";
 
     return {
-      link: `<a class="original-link button analysis-link" href="${chat.href}" target="_blank" rel="noopener noreferrer" aria-label="用 ChatGPT 解读《${title}》（新标签页）">用 ChatGPT 解读</a>`,
+      link: `<a class="original-link button analysis-link" href="${chat.href}" target="_blank" rel="noopener noreferrer"${copyAction} aria-label="用 ChatGPT 解读《${title}》（${linkDescription}）">用 ChatGPT 解读</a>`,
       disclosure: `
         <details class="analysis-prompt">
           <summary>查看或复制提示词</summary>
@@ -361,8 +374,11 @@
   function articleCard(article, inFavorites = false) {
     const book = article.book;
     const podcast = article.podcast;
-    const prompt = book ? bookAnalysisPrompt(article) : podcast ? podcastAnalysisPrompt(article) : "";
-    const analysis = prompt ? analysisActions(article, prompt) : null;
+    const paper = !book && !podcast && isResearchPaper(article);
+    const prompt = book ? bookAnalysisPrompt(article)
+      : podcast ? podcastAnalysisPrompt(article)
+      : paper ? paperAnalysisPrompt(article) : "";
+    const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
     const primaryLabel = podcast ? "收听本集" : (book ? "查看书籍" : "阅读原文");
     const primaryUrl = podcast?.listenUrl || article.url;
     const episodeLink = podcast && primaryUrl !== article.url ? `
@@ -822,17 +838,25 @@
       return;
     }
     const copyButton = event.target.closest("[data-copy-prompt]");
-    if (copyButton) {
-      const panel = copyButton.closest(".analysis-prompt");
+    const paperLink = event.target.closest("[data-copy-paper-prompt]");
+    if (copyButton || paperLink) {
+      const panel = paperLink
+        ? paperLink.closest(".article-card").querySelector(".analysis-prompt")
+        : copyButton.closest(".analysis-prompt");
+      if (paperLink) panel.open = true;
       const prompt = panel.querySelector("textarea");
       const status = panel.querySelector(".prompt-status");
       try {
         await navigator.clipboard.writeText(prompt.value);
-        status.textContent = "已复制";
+        status.textContent = paperLink ? "已复制完整提示词，请在 ChatGPT 中粘贴。" : "已复制";
       } catch {
-        prompt.focus();
-        prompt.select();
-        status.textContent = "提示词已选中，可手动复制。";
+        if (paperLink) {
+          status.textContent = "自动复制失败，可返回此处复制提示词。";
+        } else {
+          prompt.focus();
+          prompt.select();
+          status.textContent = "提示词已选中，可手动复制。";
+        }
       }
       return;
     }
