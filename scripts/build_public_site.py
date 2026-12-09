@@ -25,7 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-footer-navigation"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-article-details"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -131,13 +131,37 @@ def load_research(source, items):
             continue
         note = item.get("research") or notes.get(item["id"])
         if note is None:
-            # News and entries without independent editorial analysis keep their issue anchor.
+            # Entries without an independent research note use the regular reading layout.
             continue
         if not isinstance(note, dict) or any(
             not isinstance(note.get(field), str) or not note[field].strip() for field in RESEARCH_FIELDS
         ):
             raise ValueError(f"Incomplete research notes for {item['id']}")
         active[item["id"]] = dict(note, **{field: note[field].strip() for field in RESEARCH_FIELDS})
+    return active
+
+
+def load_editorial(source, items):
+    path = source / "data" / "editorial-notes.json"
+    notes = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if not isinstance(notes, dict):
+        raise ValueError("Editorial notes must map article IDs to original sections.")
+    active = {}
+    for item in items:
+        item_id = item["id"]
+        note = notes.get(item_id)
+        if note is None:
+            continue
+        sections = note.get("sections") if isinstance(note, dict) else None
+        if not (isinstance(sections, list) and sections and isinstance(note.get("lead"), str) and note["lead"].strip()):
+            raise ValueError(f"Incomplete editorial notes for {item_id}")
+        for section in sections:
+            source_link = section.get("source") if isinstance(section, dict) else None
+            if not (isinstance(source_link, dict) and external(source_link.get("url"))
+                    and all(isinstance(section.get(key), str) and section[key].strip() for key in ("title", "text"))
+                    and isinstance(source_link.get("label"), str) and source_link["label"].strip()):
+                raise ValueError(f"Incomplete editorial section for {item_id}")
+        active[item_id] = note
     return active
 
 
@@ -177,10 +201,8 @@ def picture_markup(item):
 
 def render_card(item, research, *, category=None):
     item_id = item["id"]
-    detail = article_path(item_id) if item_id in research else (
-        f'{issue_path(item["issueDate"])}#article-{item_id}' if category else None
-    )
-    title = link(detail, item["title"], "public-card-title") if detail else html(item["title"])
+    detail = article_path(item_id)
+    title = link(detail, item["title"], "public-card-title article-title-link")
     source = link(item["url"], item["source"], "source-name", new_tab=True)
     image = item.get("image") or {}
     picture = picture_markup(item)
@@ -207,7 +229,7 @@ def render_card(item, research, *, category=None):
             links.insert(0, link(podcast["listenUrl"], "收听本集", "button original-link", new_tab=True))
     if book:
         details = f'<p class="book-details">{html(book["author"])} · {html(book["edition"])} · ISBN {html(book["isbn"])}</p>'
-    if detail and item_id in research:
+    if item_id in research:
         links.append(link(detail, "研究笔记", "supporting-link"))
     support = item.get("supportingSource", {})
     if external(support.get("url")):
@@ -435,27 +457,31 @@ def archive_page(template, issues, categories, revision):
     return template, meta
 
 
-def reader_page(meta, title, nav, content, footer, *schemas):
+def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, indexable=True):
     navigation = breadcrumbs_view(list(nav[:-1]) + [(nav[-1][0], None)])
+    compact = " public-detail-page" if return_path else ""
+    heading = link(return_path, "← 返回本期", "public-detail-return") if return_path else f'<h1>{html(title)}</h1>'
+    robots = '' if indexable else '<meta name="robots" content="noindex,follow">'
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
+  {robots}
   <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261208-source-filter">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   {render_head(meta, *schemas, breadcrumbs(nav), person())}
 </head>
-<body class="public-reading">
+<body class="public-reading{compact}">
   <header class="public-reading-header">
     <div class="public-reading-frame">
       <a class="brand-mark calendar-brand" href="{HOME}" aria-label="{BRAND} 首页">
         <span class="brand-glass"><img src="{asset_url("images/wine-glass-oil.png")}" width="28" height="28" alt=""></span>
         <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
       </a>
-      <h1>{html(title)}</h1>
+      {heading}
     </div>
   </header>
   <main class="public-reading-frame">
@@ -468,7 +494,7 @@ def reader_page(meta, title, nav, content, footer, *schemas):
 '''
 
 
-def aggregate_page(template, issues, categories, research, revision, *, site_description, category=None):
+def aggregate_page(template, issues, categories, research, revision, *, site_description, category=None, editorial=None):
     category_id = category["id"] if category else None
     categories_by_id = {cat["id"]: cat for cat in categories}
     populated = []
@@ -486,7 +512,7 @@ def aggregate_page(template, issues, categories, research, revision, *, site_des
                         modified=max(updated(item, item["issueDate"]) for item in items),
                         topics=(title, *category.get("topics", ())))
         paths = [(chinese_date(issue["date"]), issue_path(issue["date"])) for issue, _ in populated]
-        paths.extend((item["title"], article_path(item["id"])) for item in items if item["id"] in research)
+        paths.extend((item["title"], article_path(item["id"])) for item in items if item["id"] in research or item["id"] in (editorial or {}))
         schemas = (collection(meta, paths), breadcrumbs([(BRAND, HOME), (title, route)]))
     else:
         modified = max(updated(row, row["date"]) for row in issues)
@@ -548,6 +574,85 @@ def research_page(item, note, category, footer):
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
+def story_figure(item):
+    image = item.get("image") or {}
+    embed = image.get("embed")
+    media = picture_markup(item)
+    if external(embed):
+        parsed = urlsplit(embed)
+        paths = {"www.youtube-nocookie.com": "/embed/", "player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}
+        prefix = paths.get(parsed.netloc)
+        if parsed.scheme == "https" and prefix and parsed.path.startswith(prefix):
+            modifier = ' public-detail-player-square' if image.get("display") == "square" else ''
+            media = (f'<iframe class="public-detail-player{modifier}" src="{html(embed)}" '
+                     f'title="{html(image.get("alt") or item["title"])}" loading="lazy" '
+                     'referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+    if not media:
+        return ""
+    credit = image.get("credit")
+    caption = ""
+    if credit:
+        page = image.get("page")
+        caption = f'<figcaption>{link(page, credit, new_tab=True) if external(page) else html(credit)}</figcaption>'
+    return f'<figure class="public-detail-figure">{media}{caption}</figure>'
+
+
+def story_page(item, note, category, footer):
+    day = item["issueDate"]
+    item_id = item["id"]
+    title = item["title"]
+    route = article_path(item_id)
+    issue = issue_path(day)
+    return_path = f'{issue}#article-{item_id}'
+    visual = resolve_visual(item)
+    if visual and visual.startswith("/"):
+        visual = ORIGIN + visual
+    nav = [(BRAND, HOME), (category["name"], category_path(category["id"])), (title, route)]
+    sections = note["sections"] if note else []
+    lead = note["lead"] if note else item["summary"]
+    urls = tuple(dict.fromkeys([*original_and_support(item), *(part["source"]["url"] for part in sections)]))
+    changed = max(filter(None, (recorded_update(item), recorded_update(note or {}), day)))
+    meta = PageMeta(f"{title} | {BRAND}", lead, route,
+                    kind="article", published=day, modified=changed if changed != day else None,
+                    image=visual, image_alt=(item.get("image") or {}).get("alt"),
+                    topics=(category["name"], *item["tags"]), sources=urls)
+    evidence = link(item["url"], item["source"], "source-name", new_tab=True)
+    header = (
+        '<header class="public-detail-header">'
+        f'<p class="public-detail-meta">{evidence} <span>{html(item["evidence"])}</span> '
+        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span></p>'
+        f'<h1>{html(title)}</h1><p class="public-detail-summary public-detail-lede">{html(lead)}</p>'
+        f'<p class="public-byline">策展与摘要：{AUTHOR} · 收录于 {link(issue, chinese_date(day) + "日报")}'
+        f' · 日报期次 {time_html(day)}'
+        f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}</p></header>'
+    )
+    body = []
+    for part in sections:
+        reference = part["source"]
+        body.append(f'<section><h2>{html(part["title"])}</h2><p>{html(part["text"])} '
+                    f'{link(reference["url"], reference["label"], "supporting-link", new_tab=True)}</p></section>')
+    book = item.get("book")
+    podcast = item.get("podcast")
+    actions = [link(item["url"], "阅读原文", "button original-link", new_tab=True)]
+    if book:
+        body.append(f'<p class="book-details">{html(book["author"])} · {html(book["edition"])} · ISBN {html(book["isbn"])}</p>')
+    if podcast:
+        body.append(f'<p class="podcast-details">{html(podcast["participants"])} · {html(podcast["duration"])}</p>')
+        if external(podcast.get("listenUrl")):
+            actions.append(link(podcast["listenUrl"], "收听本集", "supporting-link", new_tab=True))
+    support = item.get("supportingSource") or {}
+    if external(support.get("url")):
+        actions.append(link(support["url"], support["label"], "supporting-link", new_tab=True))
+    tags = ''.join(f'<span>{html(tag)}</span>' for tag in item["tags"])
+    content = (
+        f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" data-article-id="{item_id}">'
+        f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
+        f'<div class="tag-list" aria-label="关键词">{tags}</div>'
+        f'<p class="public-source-links">{"".join(actions)}</p></div>{story_figure(item)}</div></article>'
+    )
+    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path, indexable=bool(note)), meta
+
+
 def write_page(output, page, *, alias=None):
     content, meta = page
     target = output / (alias or meta.path).strip("/") / "index.html"
@@ -581,6 +686,7 @@ def render_archive(source, database, output):
     present = set(item["category"] for item in items)
     categories = [cat for cat in categories if cat["id"] in present]
     research = load_research(source, items)
+    editorial = load_editorial(source, items)
     categories_by_id = {cat["id"]: cat for cat in categories}
     template = (source / "index.html").read_text(encoding="utf-8")
     intro = re.search(r'<p class="byline-intro">([^<]+)</p>', template)
@@ -590,9 +696,11 @@ def render_archive(source, database, output):
     reading_footer = footer_disclosure(intro[0] + byline_navigation(categories))
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
-    catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
+    catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
+    research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
     links_script = release / "article-links.js"
-    links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n", encoding="utf-8")
+    links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n"
+                            f"window.MARTINI_RESEARCH_ARTICLE_IDS = {research_catalog};\n", encoding="utf-8")
     fingerprint = sha256()
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())
@@ -606,19 +714,26 @@ def render_archive(source, database, output):
     aliases = []
     for category in categories:
         page = aggregate_page(template, issues, categories, research, revision,
-                              site_description=site_description, category=category)
+                              site_description=site_description, category=category, editorial=editorial)
         pages.append(write_page(output, page))
         alias = f'{HOME}categories/{category["id"]}/'
         write_page(output, page, alias=alias)
         aliases.append(alias)
+    detail_pages = []
     for item in items:
-        if item["id"] in research:
-            pages.append(write_page(output, research_page(item, research[item["id"]], categories_by_id[item["category"]], reading_footer)))
+        item_id = item["id"]
+        category = categories_by_id[item["category"]]
+        if item_id in research:
+            pages.append(write_page(output, research_page(item, research[item_id], category, reading_footer)))
+        else:
+            note = editorial.get(item_id)
+            detail = write_page(output, story_page(item, note, category, reading_footer))
+            (pages if note else detail_pages).append(detail)
     write_sitemap(release, pages)
     write_feeds(release, feed)
 
     files = [
-        *(output / page.path.strip("/") / "index.html" for page in pages),
+        *(output / page.path.strip("/") / "index.html" for page in [*pages, *detail_pages]),
         *(output / alias.strip("/") / "index.html" for alias in aliases),
         *(release / name for name in ("sitemap.xml", "rss.xml", "atom.xml", "article-links.js", "data.js")),
         release / "data" / "archive.js", release / "data" / "three-months.js",
@@ -633,7 +748,7 @@ def render_archive(source, database, output):
         json.dumps({"version": 1, "files": entries}, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
     )
-    return len(pages)
+    return len(pages) + len(detail_pages)
 
 
 def main():

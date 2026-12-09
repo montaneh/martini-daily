@@ -71,6 +71,7 @@
   const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
     Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
+  const researchArticles = new Set(window.MARTINI_RESEARCH_ARTICLE_IDS ?? publicArticles);
   const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const archiveRevision = onDailySite && new URL(
     document.querySelector('script[src^="/daily/data.js"]')?.src ?? window.location.href
@@ -228,8 +229,7 @@
   }
 
   function syncUrl(mode) {
-    const anchor = mode === "replace" && !isLocalFile && /^#article-[a-z0-9-]+$/i.test(window.location.hash)
-      ? window.location.hash : "";
+    const anchor = mode === "replace" ? issueArticleHash() : "";
     const href = pageUrl(state) + anchor;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
     const historyState = { ...window.history.state, martiniAggregate: onDailySite && state.date === null && state.category === "all" };
@@ -241,6 +241,16 @@
 
   function viewArticles() {
     return state.date ? issueCache.get(state.date)?.articles ?? [] : (aggregateEditions ?? []).flatMap(({ articles }) => articles);
+  }
+
+  function issueArticleHash() {
+    const hash = window.location.hash;
+    return !isLocalFile && /^#article-[a-z0-9][a-z0-9_-]*$/i.test(hash) ? hash : "";
+  }
+
+  function scrollToIssueArticle() {
+    const hash = issueArticleHash();
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }
 
   function getVisibleArticles() {
@@ -519,8 +529,12 @@
       <a class="favorite-issue-link" href="${editionHref}">收录于 ${formatShortDate(article.issueDate)}</a>
     ` : "";
     const articleId = escapeHtml(article.id);
-    const publicLink = publicArticles.has(article.id)
-      ? `<a class="supporting-link" href="${dailyHome}articles/${articleId}/">研究解读</a>` : "";
+    const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
+    const articleTitle = escapeHtml(article.title);
+    const titleMarkup = detailHref
+      ? `<a class="public-card-title article-title-link" href="${detailHref}">${articleTitle}</a>` : articleTitle;
+    const researchLink = detailHref && researchArticles.has(article.id)
+      ? `<a class="supporting-link" href="${detailHref}">研究解读</a>` : "";
     const category = categoryById[article.category];
     const categoryBadge = inAggregate && category ? (onDailySite
       ? `<a class="card-category" data-category="${category.id}" href="${escapeHtml(pageUrl({ ...state, category: category.id, topic: "", source: "" }))}">${escapeHtml(category.name)}</a>`
@@ -537,7 +551,7 @@
             ${categoryBadge}
             ${issueLink}
           </div>
-          <h3>${article.title}</h3>
+          <h3>${titleMarkup}</h3>
           ${book ? `<p class="book-details">${book.author} · ${book.edition} · ISBN ${book.isbn}</p>` : ""}
           ${podcast ? `<p class="podcast-details">${podcast.participants} · ${podcast.duration}</p>` : ""}
           <p class="card-summary">${article.summary}</p>
@@ -546,7 +560,7 @@
             <div class="card-links">
               <a class="original-link button" href="${primaryUrl}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
               ${analysis?.link || ""}
-              ${publicLink}
+              ${researchLink}
               ${episodeLink}
               ${supportingLink}
               ${favoriteButton(article)}
@@ -1130,10 +1144,7 @@
   const preserveStatic = !initialRoute.showFavorites && !initialRoute.topic && !initialRoute.query && !initialRoute.source &&
     (initialRoute.date ? initialRoute.category === "all" && staticTitle.querySelector("time")?.dateTime === initialRoute.date :
       Boolean($("#section-stack .issue-date-group")) && staticTitle.textContent.trim() === (categoryById[initialRoute.category]?.name ?? "全部内容"));
-  void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(() => {
-    const { hash } = window.location;
-    if (/^#article-[a-z0-9-]+$/i.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView();
-  });
+  void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(scrollToIssueArticle);
   window.addEventListener("popstate", () => {
     setSidebar(false);
     void navigate(parseUrlState(), { historyMode: "replace" });

@@ -95,10 +95,19 @@ def page_type(path):
     if re.fullmatch(r"/daily/issues/\d{4}-\d{2}-\d{2}/", path):
         return "issue"
     if path.startswith(BASE + "articles/") and path.count("/") == 4:
-        return "research"
+        return "article"
     if re.fullmatch(r"/daily/[a-z0-9][a-z0-9_-]*/", path) and path.split("/")[2] not in {"all", "articles", "categories", "data", "issues"}:
         return "category"
     raise ValueError(f"Unsupported canonical path: {path}")
+
+
+def article_type(doc, path):
+    research = list(doc.find("article", css="public-research"))
+    detail = list(doc.find("article", css="public-reader-detail"))
+    require(len(research) + len(detail) == 1, f"{path}: expected a single article detail layout")
+    if research:
+        return "research"
+    return "editorial" if "public-detail-editorial" in detail[0].attrs.get("class", "").split() else "detail"
 
 
 def parse_timestamp(value):
@@ -126,25 +135,39 @@ def read_sitemap(output):
         pages[path] = updated
     require(BASE in pages and BASE + "archive/" in pages, "Missing home or archive URL")
     require(any(page_type(path) == "issue" for path in pages), "Missing published issues")
-    expected_files = {output / path.lstrip("/") / "index.html" for path in pages}
-    manifest = json.loads((output / "daily/build-manifest.json").read_text(encoding="utf-8"))["files"]
-    for path in pages:
-        if page_type(path) != "category":
-            continue
-        category = path.removeprefix(BASE)
-        relative = f"daily/categories/{category}index.html"
-        alias = output / relative
-        canonical_file = output / path.lstrip("/") / "index.html"
-        body = alias.read_bytes()
-        require(body == canonical_file.read_bytes(), f"{relative}: legacy route differs from {path}")
-        blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
-        require(manifest.get(relative) == sha1(blob).hexdigest(), f"{relative}: missing or stale release manifest entry")
-        expected_files.add(alias)
-    require(expected_files == set((output / "daily").rglob("index.html")), "Sitemap and generated page inventory differ")
     return pages
 
 
-def verify_head(doc, path):
+def read_documents(output, sitemap, manifest):
+    docs = {}
+    types = {}
+    aliases = {}
+    for path in sitemap:
+        if page_type(path) != "category":
+            continue
+        relative = f'daily/categories/{path.removeprefix(BASE)}index.html'
+        body = (output / relative).read_bytes()
+        require(body == (output / path.lstrip("/") / "index.html").read_bytes(),
+                f"{relative}: legacy route differs from {path}")
+        blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
+        require(manifest.get(relative) == sha1(blob).hexdigest(), f"{relative}: missing or stale release manifest entry")
+        aliases[relative] = path
+    for file in sorted((output / BASE.strip("/")).rglob("index.html")):
+        if file.relative_to(output).as_posix() in aliases:
+            continue
+        path = "/" + file.parent.relative_to(output).as_posix() + "/"
+        doc = Document(file.read_text(encoding="utf-8")).root
+        kind = page_type(path)
+        if kind == "article":
+            kind = article_type(doc, path)
+        docs[path] = doc
+        types[path] = kind
+    expected = {path for path, kind in types.items() if kind != "detail"}
+    require(expected == sitemap.keys(), f"Sitemap and indexable page inventory differ: {sorted(expected ^ sitemap.keys())}")
+    return docs, types, aliases
+
+
+def verify_head(doc, path, *, indexable):
     title = exactly_one(doc.find("title"), f"{path}: expected a single document title").text()
     require(bool(title), f"{path}: empty document title")
     values = {}
@@ -156,9 +179,15 @@ def verify_head(doc, path):
         require(key not in values, f"{path}: duplicate metadata for {key}")
         values[key] = meta.attrs.get("content", "")
     require("width=device-width" in values.get("viewport", ""), f"{path}: missing mobile viewport")
-    for key in ("robots", "googlebot"):
-        blocked = set(re.split(r"[,\s]+", values.get(key, "").lower()))
-        require(not blocked.intersection({"noindex", "nofollow", "none"}), f"{path}: robots blocks this page")
+    robots, googlebot = (set(re.split(r"[,\s]+", values.get(key, "").lower()))
+                         for key in ("robots", "googlebot"))
+    blocked = robots | googlebot
+    require(not blocked.intersection({"nofollow", "none"}), f"{path}: robots blocks following links")
+    if indexable:
+        require("noindex" not in blocked, f"{path}: robots blocks this page")
+    else:
+        require({"noindex", "follow"}.issubset(robots) and "index" not in blocked,
+                f"{path}: repeated detail summaries must use noindex,follow")
     links = list(doc.find("link"))
     target = exactly_one(
         (element for element in links if "canonical" in element.attrs.get("rel", "").split()),
@@ -187,7 +216,7 @@ def verify_head(doc, path):
     return title, values["description"]
 
 
-def verify_schema(doc, path, lastmod, visible_dates):
+def verify_schema(doc, path, kind, lastmod, visible_dates):
     script = exactly_one(
         (element for element in doc.find("script") if element.attrs.get("type") == "application/ld+json"),
         f"{path}: expected one JSON-LD graph",
@@ -196,9 +225,8 @@ def verify_schema(doc, path, lastmod, visible_dates):
     require(graph.get("@context") == "https://schema.org", f"{path}: invalid Schema.org context")
     nodes = graph.get("@graph", [])
     types = {entry.get("@type"): entry for entry in nodes}
-    kind = page_type(path)
     primary = {"home": "WebSite", "issue": "Article", "archive": "CollectionPage",
-               "category": "CollectionPage", "research": "Article"}[kind]
+               "category": "CollectionPage", "research": "Article", "detail": "Article", "editorial": "Article"}[kind]
     needed = {primary, "Person"} | ({"BreadcrumbList"} if kind != "home" else set())
     require(needed.issubset(types), f"{path}: missing Schema.org nodes {needed - types.keys()}")
     require(types["Person"].get("name") == "Montane", f"{path}: incorrect Schema.org author")
@@ -223,7 +251,8 @@ def verify_schema(doc, path, lastmod, visible_dates):
         require(bool(data.get("about")), f"{path}: missing Article topics")
     if data.get("dateModified"):
         parse_timestamp(data["dateModified"])
-        require(data["dateModified"] == lastmod, f"{path}: sitemap and structured modification date differ")
+        if kind != "detail":
+            require(data["dateModified"] == lastmod, f"{path}: sitemap and structured modification date differ")
     if kind != "home":
         crumbs = types["BreadcrumbList"].get("itemListElement", [])
         require(len(crumbs) >= 2, f"{path}: incomplete BreadcrumbList")
@@ -247,8 +276,7 @@ def original_source(element, path):
     return href
 
 
-def verify_readable(doc, path):
-    kind = page_type(path)
+def verify_readable(doc, path, kind):
     h1 = exactly_one(doc.find("h1", visible_only=True), f"{path}: expected a single visible primary heading")
     require(bool(h1.text()), f"{path}: empty primary heading")
     main = exactly_one(doc.find("main"), f"{path}: expected a single main element")
@@ -262,7 +290,11 @@ def verify_readable(doc, path):
         require(bool(cards), f"{path}: no stories available without JavaScript")
         summaries = []
         for card in cards:
-            require(any(heading.text() for heading in card.find("h3")), f"{path}: missing story heading")
+            heading = exactly_one(card.find("h3"), f"{path}: missing story heading")
+            article_id = card.attrs.get("data-article-id")
+            title_link = exactly_one(heading.find("a", visible_only=True), f"{path}: heading cannot open its detail")
+            require(article_id and title_link.text() and title_link.attrs.get("href") == f"{BASE}articles/{article_id}/",
+                    f"{path}: story title links to the wrong detail")
             summary = exactly_one(card.find("p", css="card-summary"), f"{path}: missing story summary")
             require(bool(summary.text()), f"{path}: empty story summary")
             summaries.append(summary.text())
@@ -273,6 +305,8 @@ def verify_readable(doc, path):
                 f"{path}: original source and publisher link disagree",
             )
         return tuple(summaries) if kind == "category" else None
+    if kind in ("detail", "editorial"):
+        return verify_detail(main, path, kind)
     research = exactly_one(main.find("article", css="public-research"), f"{path}: missing readable research article")
     summary = exactly_one(research.find("p", css="public-research-summary"), f"{path}: missing research summary")
     require(bool(summary.text()), f"{path}: empty research summary")
@@ -291,6 +325,41 @@ def verify_readable(doc, path):
         required_headings.issubset(headings) and bool(headings.intersection({"主要发现", "论文主要主张"})),
         f"{path}: research sections are incomplete",
     )
+    return tuple(notes)
+
+
+def verify_detail(main, path, kind):
+    article = exactly_one(main.find("article", css="public-reader-detail", visible_only=True),
+                          f"{path}: missing readable article detail")
+    require(article.attrs.get("data-article-id") == path.rstrip("/").split("/")[-1],
+            f"{path}: detail content does not match its URL")
+    summary = exactly_one(article.find("p", css="public-detail-summary", visible_only=True), f"{path}: missing detail summary")
+    require(bool(summary.text()), f"{path}: empty detail summary")
+    require("Montane" in article.text(), f"{path}: missing editorial byline")
+    dates = [element.attrs.get("datetime") for element in article.find("time", visible_only=True) if element.text()]
+    require(len(dates) >= 2, f"{path}: source and issue dates must both be readable")
+    for value in dates:
+        parse_timestamp(value)
+    issue = re.compile(rf"{BASE}issues/(\d{{4}}-\d{{2}}-\d{{2}})/")
+    require(any(
+        match[1] in dates
+        for link in article.find("a", visible_only=True)
+        if (match := issue.fullmatch(urlsplit(link.attrs.get("href", "")).path))
+    ), f"{path}: missing link to the story's edition")
+    original_source(article, path)
+    for player in article.find("iframe", visible_only=True):
+        embed = urlsplit(player.attrs.get("src", ""))
+        require(embed.scheme == "https" and bool(embed.hostname) and bool(player.attrs.get("title", "").strip()),
+                f"{path}: detail player must have a secure source and an accessible title")
+    if kind == "detail":
+        return None
+    notes = []
+    for section in article.find("section", visible_only=True):
+        label = next(section.find("h2", visible_only=True), None)
+        paragraphs = [p.text() for p in section.find("p", visible_only=True)]
+        if label and label.text():
+            notes.extend(text for text in paragraphs if text and text != summary.text())
+    require(bool(notes), f"{path}: indexable editorial must have original notes in addition to the summary")
     return tuple(notes)
 
 
@@ -457,15 +526,16 @@ def verify_feeds(output, pages):
 
 
 def check(output, source):
-    pages = read_sitemap(output)
+    sitemap = read_sitemap(output)
+    manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
+    docs, types, aliases = read_documents(output, sitemap, manifest)
+    expected_files = {path.lstrip("/") + "index.html" for path in docs} | aliases.keys()
+    require(expected_files == {name for name in manifest if name.endswith("/index.html")},
+            "Build manifest and generated HTML page inventory differ")
     template = Document((source / "index.html").read_text(encoding="utf-8")).root
     intro = exactly_one(template.find("p", css="byline-intro"), "Missing footer introduction in index.html").text()
     require(bool(intro), "Empty footer introduction in index.html")
     verify_byline(template, BASE, intro)
-    docs = {
-        path: Document((output / path.lstrip("/") / "index.html").read_text(encoding="utf-8")).root
-        for path in pages
-    }
     verify_aggregates(docs)
     ids = {}
     for path, doc in docs.items():
@@ -478,26 +548,28 @@ def check(output, source):
     graph = {}
     assets = set()
     for path, doc in docs.items():
-        title, description = verify_head(doc, path)
+        kind = types[path]
+        title, description = verify_head(doc, path, indexable=path in sitemap)
         require(title not in titles, f"{path}: duplicate page title")
         require(description not in descriptions, f"{path}: duplicate page description")
         titles.add(title)
         descriptions.add(description)
         verify_byline(doc, path, intro)
-        fingerprint = verify_readable(doc, path)
+        fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             require(fingerprint not in fingerprints, f"{path}: content duplicates {fingerprints.get(fingerprint)}")
             fingerprints[fingerprint] = path
         visible_dates = {
             element.attrs.get("datetime") for element in doc.find("time", visible_only=True) if element.text()
         }
-        schema = verify_schema(doc, path, pages[path], visible_dates)
-        if page_type(path) == "research":
-            article_element = exactly_one(doc.find("article", css="public-research"), f"{path}: missing research article")
+        schema = verify_schema(doc, path, kind, sitemap.get(path), visible_dates)
+        if kind in ("research", "detail", "editorial"):
+            layout = "public-research" if kind == "research" else "public-reader-detail"
+            article_element = exactly_one(doc.find("article", css=layout), f"{path}: missing article details")
             original = original_source(article_element, path)
             require(original in schema["citation"] and original in schema["isBasedOn"],
                     f"{path}: structured and visible source links disagree")
-        graph[path] = verify_links(doc, path, pages, ids, output, source, assets)
+        graph[path] = verify_links(doc, path, docs, ids, output, source, assets)
 
     reached = set()
     pending = [BASE]
@@ -506,11 +578,12 @@ def check(output, source):
         if path not in reached:
             reached.add(path)
             pending.extend(graph[path] - reached)
-    require(reached == pages.keys(), f"Pages unreachable through static anchors: {sorted(pages.keys() - reached)}")
-    count = verify_feeds(output, pages)
-    groups = Counter(page_type(path) for path in pages)
+    require(reached == docs.keys(), f"Pages unreachable through static anchors: {sorted(docs.keys() - reached)}")
+    count = verify_feeds(output, sitemap)
+    groups = Counter(types.values())
     summary = ", ".join(f"{kind}={number}" for kind, number in sorted(groups.items()))
-    print(f"Verified {len(pages)} canonical HTML pages ({summary}), {len(assets)} shared/local resources, and {count} feed entries.")
+    print(f"Verified {len(docs)} canonical HTML pages ({len(sitemap)} in sitemap; {summary}), "
+          f"{len(assets)} shared/local resources, and {count} feed entries.")
 
 
 def main():
