@@ -11,7 +11,34 @@
         "url": "https://invisiblecreature.com/projects/nasa-visions"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "先看海报怎样安排视线",
+        "text": "行星的圆、穿越画面的斜线和小飞船构成一组方向线索。读者先被吸引到画面深处，再落到下方粗黑的标题和很小的登机信息。编辑视角看，这是把「远方」和「出发」分别交给图像和文字，只有靠近看才发现海报把罕见的天文条件也写进了旅行文案。",
+        "source": {
+          "label": "NASA 发布的原版《The Grand Tour》",
+          "url": "https://science.nasa.gov/resource/the-grand-tour-visions-of-the-future-poster/"
+        }
+      },
+      {
+        "title": "旅行广告借用了一条真实路线",
+        "text": "NASA 的档案记载，旅行者 2 号先后飞掠木星、土星、天王星和海王星。引力助推让连续飞掠成为可能。JPL 所说的约 175 年一遇指适合这种四行星路线的排列窗口。把这句话放回海报，在虚构的行程里，真正稀缺的东西是出发时机。",
+        "source": {
+          "label": "JPL 旅行海报与航行背景",
+          "url": "https://www.jpl.nasa.gov/galleries/visions-of-the-future/"
+        }
+      },
+      {
+        "title": "把可核验的事实选成设计重点",
+        "text": "Invisible Creature 的档案保留了这张海报的早期构图，适合与成品并排看。做技术传播时，可以先挑一个足以改变读者理解的事实，再决定它该由构图、数字还是动词来承担。这里的核心事实是行星排列提供了路线，复古视觉让读者愿意花时间理解这件事。",
+        "source": {
+          "label": "Invisible Creature 项目档案和早期草图",
+          "url": "https://invisiblecreature.com/projects/nasa-visions"
+        }
+      }
+    ],
+    "question": "如果给今天的一次太空任务做一张旅行海报，你会选哪个可核验的细节来决定构图？"
   },
   "nano-banana-3-layered-editing": {
     "lead": "把帽子从生成图移走，后面那片山是模型补出来的。做海报时，补得自然就够用。照片如果要用来记录事实，就得分清哪块来自原图。",
@@ -21,7 +48,34 @@
         "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "一张图怎样变成可编辑元素",
+        "text": "Google 的例子把人物、帽子、文字、地景拆成可选中的对象。帽子下原来不可见的区域由模型重新生成，再和现有像素合成。设计者可以用这种方式比较局部改动，同时保留已有构图，减少从头生成带来的返工。",
+        "source": {
+          "label": "Google 发布中的物体选择与分层",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      },
+      {
+        "title": "图层的意义随输出而变",
+        "text": "公告区分了单物体编辑、透明背景和部分场景下的 SVG 输出。通过 API 或 Flow 请求 SVG 时，示例里的文字可继续编辑，场景效果也能随元素变动。团队采购前可先确认自己使用的入口实际支持哪些导出能力。",
+        "source": {
+          "label": "Google 发布对透明背景和 SVG 的说明",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      },
+      {
+        "title": "在交付前复核哪些细节",
+        "text": "拿一张真实项目里的复杂图连续改三轮，逐轮比较边缘、遮挡区、文字和未要求改变的元素。做视觉设计时，从这些差异就能估算返工量。要用图像记录事实时，保留原图与编辑版本，并明确标注模型补画的区域。",
+        "source": {
+          "label": "Google 发布中的多轮编辑与来源标识",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      }
+    ],
+    "question": "如果将分层后的作品交给另一位设计者，对方能否在常用工具里继续修改文字、遮挡与构图？"
   },
   "gemini-robotics-er-16": {
     "lead": "机器人读一次表盘不难演示。遇到反光时，能不能换角度复核、看不清时会不会停下，才决定它能承担哪一段巡检。官方演示还回答不了这个问题。",
@@ -31,7 +85,34 @@
         "url": "https://deepmind.google/blog/gemini-robotics-er-1-6/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "把读表拆成几个动作",
+        "text": "深度推理模型可以放大仪表局部、定位指针与刻线，再结合量程、单位和图像透视估计数值。DeepMind 还用双视角演示判断笔是否已经放入笔筒。对巡检来说，这些能力将读数和完成确认变成可分别测试的步骤。",
+        "source": {
+          "label": "DeepMind 的多视角和仪表演示",
+          "url": "https://deepmind.google/blog/gemini-robotics-er-1-6/"
+        }
+      },
+      {
+        "title": "怎样读官方基准",
+        "text": "DeepMind 报告，在其仪表读取测试中，1.6 版成功率为 86%，开启可用代码放大和测量图像的视觉工具后为 93%。这个差值来自发布方选定的仪表样本与判定规则。上线还要按现场设备和故障模式测试。",
+        "source": {
+          "label": "DeepMind 仪表读取图 2",
+          "url": "https://deepmind.google/blog/gemini-robotics-er-1-6/"
+        }
+      },
+      {
+        "title": "把复核做进巡检流程",
+        "text": "可把现场测试分为正常读表、遇到反光时换角度、出现冲突读数时交给人复核。分别记录读错、漏读和转人工的次数。这样才能判断模型适合代抄仪表读数，还是只适合先圈出异常与可疑图像。",
+        "source": {
+          "label": "DeepMind 的工业巡检示例",
+          "url": "https://deepmind.google/blog/gemini-robotics-er-1-6/"
+        }
+      }
+    ],
+    "question": "两路画面读出的值不一致时，机器人能否保留现场图片，并准确触发人工复核？"
   },
   "ultrasound-wristband": {
     "lead": "超声腕带把手腕里的动作变成机器手的指令。离日常可用还有一个很普通的测试：摘下来、重新戴上，同一个动作还能不能让机器做出同样的回应？",
@@ -41,7 +122,34 @@
         "url": "https://news.mit.edu/2026/wristband-enables-wearers-control-robotic-hand-with-own-movements-0325"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "用手腕图像估计手指姿态",
+        "text": "手指活动会改变手腕内部组织的形态。腕带连续采集超声图像，团队在训练中用多台相机记录同一动作，给图像配上手部姿态标签。算法学习这种对应关系，再从超声序列估计手指和手掌的位置。",
+        "source": {
+          "label": "MIT News 的标注与建模方法",
+          "url": "https://news.mit.edu/2026/wristband-enables-wearers-control-robotic-hand-with-own-movements-0325"
+        }
+      },
+      {
+        "title": "八名志愿者完成了什么",
+        "text": "机构报道介绍了八名手部和腕部尺寸有差异的志愿者，测试动作涵盖抓握及美国手语字母。钢琴和桌面篮球展示了手势实时传给机器手的可能性，现有材料支持把它作为动作采集和遥操作原型继续考察。",
+        "source": {
+          "label": "MIT News 的受试者与应用演示",
+          "url": "https://news.mit.edu/2026/wristband-enables-wearers-control-robotic-hand-with-own-movements-0325"
+        }
+      },
+      {
+        "title": "下一步量化复戴成本",
+        "text": "最直接的可用性测试是让同一位用户在不同时间摘戴腕带，重复同一组手势，记录手指轨迹误差、重新标定时间和控制延迟。再加入新佩戴者单独计分，就能判断模型学到的映射有多少可以复用。",
+        "source": {
+          "label": "MIT News 的原型细节与扩大样本计划",
+          "url": "https://news.mit.edu/2026/wristband-enables-wearers-control-robotic-hand-with-own-movements-0325"
+        }
+      }
+    ],
+    "question": "如果用户戴偏了几毫米，系统会发现信号变差，还是继续输出看似合理的手势？"
   },
   "uk-ai-chip-advanced-market-commitment": {
     "lead": "英国政府解决的是第一批客户从哪来的问题。判断这笔采购有没有带出市场，可以继续看第二个买家是否愿意迁移软件、接受切换成本，并再次下单。",
@@ -51,7 +159,34 @@
         "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "公共采购承担了哪一段风险",
+        "text": "英国政府披露，1.468 亿英镑的合同涉及 Fractile、OLIX 和 Lumai。政府将作为早期买家，拟把相关硬件接入 AI Research Resource。已有的训练与推理用户为芯片厂提供了验证兼容性、可靠性和交付能力的场景。",
+        "source": {
+          "label": "GOV.UK 的合同与算力设施说明",
+          "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future"
+        }
+      },
+      {
+        "title": "把合同进度和产品表现分开看",
+        "text": "后续可以按承诺、交付、验收和实际利用率四个环节对照追踪。公告能确认采购承诺及拟接入的平台。能效、吞吐和稳定性则需要在统一的模型、负载与服务水平下实测，也要把软件迁移的工作量纳入计算。",
+        "source": {
+          "label": "GOV.UK 的采购披露与技术方向",
+          "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future"
+        }
+      },
+      {
+        "title": "第二个客户能检验什么",
+        "text": "若另一家机构能在相近负载上迁移现有软件、承担培训和维护成本并继续扩容，首单才有机会转成一个可重复的销售路径。观察是否出现独立买家，比单看政策投入总额更接近芯片企业能否形成市场。",
+        "source": {
+          "label": "GOV.UK 的早期客户承诺",
+          "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future"
+        }
+      }
+    ],
+    "question": "验收之后，有没有另一个买家在公开可比的工作负载上复测并下单？"
   },
   "soas-yoga-breath-kraler": {
     "lead": "听见自己的吐气声、感到胸口松了一点、解释身体里发生了什么，是三个不同的判断。Kraler 的呼吸史让人回头听一句熟悉的瑜伽口令，看它正在说哪一件事。",
@@ -61,7 +196,34 @@
         "url": "https://www.soas.ac.uk/about/event/yoga-breath-open-access-book-launch"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "同一个「气」字，说的可能是不同的事",
+        "text": "prāṇa 在这些文献里可指气息或生命力，prāṇāyāma 则指调控呼吸的实践。读 Kraler 时可以同时追两条线。一条看作者如何解释身体与世界的关系，另一条看她如何追溯同一练习被赋予的修行目的。保留原词有助于看出中文里的「气」省略了哪些意思。",
+        "source": {
+          "label": "V&R unipress《Yoga Breath》著作介绍",
+          "url": "https://www.degruyterbrill.com/document/isbn/9783737017466/html"
+        }
+      },
+      {
+        "title": "为什么选 1850 至 1945 年",
+        "text": "Kraler 把这段历史放进跨国交流中，追踪印度教改革、欧美神秘主义与生物医学等知识体系如何给旧术语赋予新的解释。书在 2025 年出版，SOAS 举办的活动是开放获取版发布，研究时段、出版年份和讲座日期各有不同。",
+        "source": {
+          "label": "SOAS · 讲座内容与日期",
+          "url": "https://www.soas.ac.uk/about/event/yoga-breath-open-access-book-launch"
+        }
+      },
+      {
+        "title": "拆开一条口令里的三种判断",
+        "text": "拿「吐气时肩膀松下来」做阅读练习。先写自己能观察到的动作变化，再圈出关于身体机制的说法，最后记下老师给它的修习意义。观察可以回到练习当下核对，生理机制需要测量，修习意义可以回到具体传统和文本理解。",
+        "source": {
+          "label": "SOAS · 该书的历史研究范围",
+          "url": "https://www.soas.ac.uk/about/event/yoga-breath-open-access-book-launch"
+        }
+      }
+    ],
+    "question": "你常听的一句呼吸口令里，哪些词指你能立刻察觉的动作或感受，哪些词来自一种解释身体的传统？"
   },
   "yogic-studies-yoga-machine-podcast": {
     "lead": "听到设备提醒后才知道该调整，和下次关掉设备也能察觉，是两种收获。Singleton 谈智能瑜伽工具时，可以顺着这个区别去想，什么反馈值得留在练习里。",
@@ -71,7 +233,34 @@
         "url": "https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "把「技术」理解成可练习的方法",
+        "text": "节目从梵语 yoga 的宽泛词义入手，回望前现代练习对身体能力、形态变化与长生的追求。借用「技术」这个词，能让读者看清一套实践如何组织动作与重复。把古典目标放在具体历史语境中，也能保留修行与解脱这类目标的原有分量。",
+        "source": {
+          "label": "Yogic Studies · 单集主题与词义讨论",
+          "url": "https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence"
+        }
+      },
+      {
+        "title": "拆开设备的读数与练习的目标",
+        "text": "节目把传感器、智能瑜伽与 AI 放在同一讨论中。落到产品评估，可以为每一种反馈先写两句话，例如「设备测到哪处关节移动」和「练习者想培养什么能力」。角度或动作提示可以快速比较，注意力和身体感受还需要练习者自己的描述。",
+        "source": {
+          "label": "Yogic Studies · 智能瑜伽技术讨论",
+          "url": "https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence"
+        }
+      },
+      {
+        "title": "看反馈能否带到下一次练习",
+        "text": "可用一个简易观察判断提醒是否帮助学习。一次打开提示，一次关掉提示，分别记录自己何时察觉姿势或呼吸变化、打算如何调整。这是从节目延伸出的产品问题。单集同时介绍关联课程，工具效果还需要另外的实测材料。",
+        "source": {
+          "label": "Yogic Studies · 节目说明与课程信息",
+          "url": "https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence"
+        }
+      }
+    ],
+    "question": "关闭提示后，你还能察觉哪一个动作细节？如果不能，实时提醒的设计还有什么可改？"
   },
   "yoga-access-participation-qualitative-review": {
     "lead": "报过名没来，和来过一次没再回来，常卡在不同地方。综述从参与者的叙述里找到了时间、路程和课程支持等线索，具体哪个门槛最重要，还得问那批没回来的人。",
@@ -81,7 +270,34 @@
         "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1970494/full"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "先问是在哪一步卡住",
+        "text": "作者纳入 17 项定性研究，15 项进入综合。上课前可能遇到时间冲突或出行限制，到场后的体验还受课程适配、教师支持和群体氛围影响。把「报名」「首次到场」「再次参加」分开看，有助于辨认同一门课程里的不同门槛。",
+        "source": {
+          "label": "Frontiers in Endocrinology · 研究方法与结果",
+          "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1970494/full"
+        }
+      },
+      {
+        "title": "这些证据能回答什么",
+        "text": "综述汇总 274 项定性发现，归纳为九类主题。有人报告社群支持让自己愿意继续练，也有人描述污名带来的压力。不同研究的课程与场景差异明显，主题出现的次数可以提供访谈线索。判断某个门槛有多普遍或健康结果能改善多少，需要别的研究。",
+        "source": {
+          "label": "Frontiers in Endocrinology · 定性综合与讨论",
+          "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1970494/full"
+        }
+      },
+      {
+        "title": "在自己的课程里查一轮",
+        "text": "做课程调研时，可以请未到场、首次来后退出和持续参加的人分别回忆一段具体经历。把每个人提出的障碍跟改动对齐，例如先试两个时段，再观察哪个阶段的到场或留存变化。这样能把综述的主题转化成可核对的本地设计选择。",
+        "source": {
+          "label": "Frontiers in Endocrinology · 课程可及性与灵活性",
+          "url": "https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2026.1970494/full"
+        }
+      }
+    ],
+    "question": "报名之后没有到场的人，如果有机会选另一个时段，最先希望你改动什么？"
   },
   "yoga-health-economic-systematic-review-2026": {
     "lead": "说瑜伽「划算」前，先看拿它和什么比、成本记在谁账上。这组证据主要来自欧洲的背痛研究，放到另一种课程或人群，得重算交通、时间和实际支出。",
@@ -91,7 +307,34 @@
         "url": "https://link.springer.com/article/10.1186/s13643-026-03401-9"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "先看比较方案",
+        "text": "系统综述纳入七项基于随机试验的经济评估，共 1,515 人，研究多集中在下背痛。部分研究从医疗系统或雇主的角度看到，同常规照护相比，瑜伽获得更多质量调整生命年，同时额外花费也更高。换为其他运动疗法作为对照，成本差额方向可以不同。",
+        "source": {
+          "label": "Systematic Reviews · 摘要及各对照结果",
+          "url": "https://link.springer.com/article/10.1186/s13643-026-03401-9"
+        }
+      },
+      {
+        "title": "「值得花」要带着阈值一起读",
+        "text": "质量调整生命年把活得多久和健康状态放进同一个指标。研究还比较了每多获得一个单位健康收益要多花多少，并用 2 万欧元作为判断阈值。实际预算仍要知道谁承担课程、交通和时间成本，以及自己的医疗或支付体系采用什么标准。",
+        "source": {
+          "label": "Systematic Reviews · 成本与健康收益的比较",
+          "url": "https://link.springer.com/article/10.1186/s13643-026-03401-9"
+        }
+      },
+      {
+        "title": "把研究结论变成可核对的本地问题",
+        "text": "纳入研究以欧洲的下背痛场景为主，作者采用叙述综合。将结论用于另一类课程时，可以先列出人群、对照服务、观察周期和本地价格，再分别列出参与者与组织方支付的费用。缺少这些条件时，综述适合帮助设定评估项目，预算还需要本地数据。",
+        "source": {
+          "label": "Systematic Reviews · 方法和适用范围",
+          "url": "https://link.springer.com/article/10.1186/s13643-026-03401-9"
+        }
+      }
+    ],
+    "question": "如果同一门课由学员、雇主和健康服务机构分别付费，对「成本」的定义会差多少？"
   },
   "decision-value-and-difficulty-plos-2026": {
     "lead": "这场赌局实验把偏向接受还是拒绝，与离改选还有多远分开看。估计的主观价值越接近零，参与者通常选得越慢。下次两件器材难取舍，可以先写下一个会让自己改选的条件。",
@@ -101,7 +344,34 @@
         "url": "https://doi.org/10.1371/journal.pbio.3004111.g001"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "偏向哪个选项，离改选还有多远",
+        "text": "任务让参与者在接受等概率盈亏的赌局与放弃后保持原有金额之间作选择。模型的主观价值带正负方向，难度则看这个估计离无差异点有多近。两次选择可能一个想接受、另一个想拒绝，但都很纠结。研究据此把偏好方向与作答负担分开估计。",
+        "source": {
+          "label": "PLOS Biology · 图一与赌局任务",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004111#pbio.3004111.g001"
+        }
+      },
+      {
+        "title": "读图时把持续时间和反应幅度分开",
+        "text": "研究在 25 名药物难治性癫痫患者做任务时记录颅内活动。外侧前额叶对价值的相关信号更持久，前岛叶和颞中回的难度信号幅度更突出。两种变量可出现在同一脑区的不同记录点。临床样本与电极覆盖也限定了这些图能代表的范围。",
+        "source": {
+          "label": "PLOS Biology · 颅内记录结果",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004111"
+        }
+      },
+      {
+        "title": "给一次犹豫多记两项信息",
+        "text": "把这个区别用在器材选择上，可以同时写下当前偏向、会让自己改选的条件，再记录花了多久。例如两台合成器都符合需求，运输重量少一公斤就足以改变顺序，那个条件比「挑了很久」更能说明犹豫来自哪里。这是对实验思路的日常借用。",
+        "source": {
+          "label": "PLOS Biology · 主观价值和选择难度的行为区分",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004111#pbio.3004111.g001"
+        }
+      }
+    ],
+    "question": "你最近一次拖了很久的决定里，哪条新信息足以让你改选？"
   },
   "auditory-scenes-acoustic-regularity-plos-2026": {
     "lead": "七只受训小鼠在不同频带更常一起起伏的背景里，更容易检出目标叫声。可以借这个思路试混音。固定对白和音量，只换背景纹理，再数听对了几个词。人耳的表现要另做对照。",
@@ -111,7 +381,34 @@
         "url": "https://doi.org/10.1371/journal.pbio.3004082.g004"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "把背景声的纹理单独拿出来",
+        "text": "研究把叫声放进可调的合成背景，让各频带的能量包络多一些或少一些同步起伏，并随机改变目标出现前的背景持续时间。这样的操控把「背景怎样起伏」和「听者有多少时间熟悉背景」拆成可以分别检验的因素。",
+        "source": {
+          "label": "PLOS Biology · 刺激设计与实验任务",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082"
+        }
+      },
+      {
+        "title": "两种指标一起看",
+        "text": "不同频带的起伏更同步时，七只受训小鼠辨出目标叫声的行为表现改善，听觉皮层的叫声表征也更清晰。动物识别叫声和人在现场辨认对白有不同的任务、声源和经验，这组证据支持我们把背景纹理当作一个变量，人声场景需要听辨实验。",
+        "source": {
+          "label": "PLOS Biology · 图五和动物水平对照",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082#pbio.3004082.g005"
+        }
+      },
+      {
+        "title": "做一次只换背景的混音对照",
+        "text": "选同一段对白，把对白响度、词句和播放设备固定，给几种背景匹配总体响度，再随机播放不同版本。每次请听者写下实际听到的词，并把错误数和主观清晰度分开记录。这个对照有助于发现哪种背景让信息更容易被听到。",
+        "source": {
+          "label": "PLOS Biology · 跨频段同步起伏的对照方法",
+          "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082#pbio.3004082.g005"
+        }
+      }
+    ],
+    "question": "两种背景听起来同样响时，你能数出哪个版本里更多对白词被听对了吗？"
   },
   "book-how-we-learn-dehaene": {
     "lead": "Dehaene 把主动预测和反馈连起来。看合成器教程时，先猜旋钮会怎样改变声音，再动手听。隔天换一段素材，关掉教程重做，留意哪些步骤还能独立完成。",
@@ -121,7 +418,34 @@
         "url": "https://www.college-de-france.fr/en/agenda/lecture/cognitive-foundations-of-school-learning/active-engagement-curiosity-and-error-correction"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "四条线索各在解决什么",
+        "text": "Dehaene 把学习拆成注意、主动参与、错误反馈和巩固。注意帮助选定眼下要处理的线索，主动参与让学习者产生自己的预测，反馈使误差可被修正，巩固帮助之后取用。给自学卡点划分类别，往往比笼统地评价自己有没有天赋更便于行动。",
+        "source": {
+          "label": "Collège de France · Dehaene 的学习支柱课程",
+          "url": "https://www.college-de-france.fr/en/agenda/lecture/cognitive-foundations-of-school-learning/attention-and-executive-control"
+        }
+      },
+      {
+        "title": "让反馈告诉你哪一步估错了",
+        "text": "学合成时，可以先预测提高共振会怎样影响截止频率附近的声音，再动手听同一句旋律，并把听到的变化同自己的预测对照。尽量一次只改一个控制项。这样记录下来的声音差异更容易指向需要修正的那条判断。",
+        "source": {
+          "label": "Collège de France · 主动参与和错误反馈",
+          "url": "https://www.college-de-france.fr/en/agenda/lecture/cognitive-foundations-of-school-learning/active-engagement-curiosity-and-error-correction"
+        }
+      },
+      {
+        "title": "把隔日复现与当场跟练分开",
+        "text": "次日给同一个目标换一段素材，关掉教程，先独立重做，再用原记录核对哪里卡住。把「能做到」与「能解释原因」分开记，看看哪些理解可以迁移到新素材。这个小练习是把书中的巩固框架用到音乐自学的一种方式。",
+        "source": {
+          "label": "Collège de France · 学习巩固课程",
+          "url": "https://www.college-de-france.fr/en/agenda/lecture/cognitive-foundations-of-school-learning/learning-consolidation-and-the-importance-of-sleep"
+        }
+      }
+    ],
+    "question": "同一段教程隔天重做时，你可以用什么声音结果判断自己真正学会了这个旋钮？"
   },
   "book-seven-sins-of-memory": {
     "lead": "两个人都记得同一句决定，却记得是在不同场合说的。Schacter 把这类记错出处的现象叫作误归因。复盘时可以先各自写下记忆和出处，再一起查原始记录，留住讨论前各自的版本。",
@@ -131,7 +455,34 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285452/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "先辨认是哪一种记忆出错",
+        "text": "Schacter 提出的七类偏差涉及遗忘、失真，以及本想放下却持续出现的记忆。复盘时先分清自己漏记了某句话、记得内容但放错了场合，还是受后来提醒而补上了情节。错误发生在不同环节，回查的原始材料也不一样。",
+        "source": {
+          "label": "Daniel L. Schacter · 学术回顾中的七类偏差",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285452/"
+        }
+      },
+      {
+        "title": "记得有多确定，和出处是否可靠分开问",
+        "text": "作者在回顾中区分两种常被混在一起的报告。有人相信一件事发生过，也有人主观上能回想起当时的情景。把二者当成同一类，可能改变实验测得的暗示效应。讨论个人经验时，也可以分别追问当时亲历了什么、后来从哪儿得知。",
+        "source": {
+          "label": "Daniel L. Schacter · 暗示与记忆判断",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285452/"
+        }
+      },
+      {
+        "title": "让创作复盘保留独立版本",
+        "text": "团队复盘时，先请成员各自写下记得的决定、发生场合和把握程度，再用当时的录音、邮件及版本记录对照。可以单独记下讨论后发生的改动，下一次回看就能分清独立回忆和共同整理得到的版本，也更容易找到有歧义的措辞。",
+        "source": {
+          "label": "Daniel L. Schacter · 出处混淆与后续暗示",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8285452/"
+        }
+      }
+    ],
+    "question": "在最近一次团队复盘里，哪条细节只在大家讨论之后才变得一致？"
   },
   "bitwig-studio-62-event-modulators": {
     "lead": "在 Bitwig 6.2 测试版里，把滤波调制挂到一个音尾，再把音符挪晚一拍。听那点亮色是随音符走更自然，还是更适合留在原拍。用项目副本试，旧版无法打开测试版保存的工程。",
@@ -141,7 +492,33 @@
         "url": "https://downloads.bitwig.com/6.2%20Beta%201/Release-Notes-6.2-Beta-1.html"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "给音符保留它自己的动作",
+        "text": "官方说明把音符和音频事件都列为调制来源，作用范围可延伸到轨道上的设备、混音推子及效果发送。编辑上可以把某个尾音的滤波变化留在音符内部，把四小节渐强继续放在轨道自动化里。两类变化各自跟随需要修改的对象。",
+        "source": {
+          "label": "Bitwig 6.2 Beta 1 发布说明",
+          "url": "https://downloads.bitwig.com/6.2%20Beta%201/Release-Notes-6.2-Beta-1.html"
+        }
+      },
+      {
+        "title": "同一个和弦，试两种目标",
+        "text": "在复音乐器里按下三音和弦，只给最高音画一条短调制曲线。先把曲线接到支持逐声部调制的滤波器，再接到轨道上的共享目标，听变化落在一条声部还是整个和弦。音符数和曲线保持一致，差异会更容易辨认。",
+        "source": {
+          "label": "Bitwig 的逐声部调制说明",
+          "url": "https://downloads.bitwig.com/6.2%20Beta%201/Release-Notes-6.2-Beta-1.html"
+        }
+      },
+      {
+        "title": "先确认插件和工程的边界",
+        "text": "官方列出的逐声部目标包括 Bitwig 自带的多种复音乐器，以及支持逐声部调制的 CLAP 插件。第一次拿外部插件试时，先做两音测试，再决定是否用于正式编曲。测试版工程与旧版有兼容限制，原工程留一份独立副本。",
+        "source": {
+          "label": "Bitwig 的测试版与兼容说明",
+          "url": "https://downloads.bitwig.com/6.2%20Beta%201/Release-Notes-6.2-Beta-1.html"
+        }
+      }
+    ]
   },
   "korg-sq-1-mkii-step-sequencer": {
     "lead": "让鼓机管时钟，SQ-1 mkII 的 A 跑低音、B 跑高音。下一句只把低音升两个半音，听留在原位的高音怎样改变和声。MIDI 转 CV/GATE 仅在序列停止时可用。",
@@ -151,7 +528,33 @@
         "url": "https://www.korg.com/us/products/dj/sq_1_mk2/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "把时钟和乐句交给不同设备",
+        "text": "SQ-1 mkII 的 MIDI 输入能接收外部时钟和启动、停止指令，两条八步音序可以接着跑各自的乐句。现场可以让鼓机或 DAW 管速度与段落，让 SQ-1 mkII 专管两个乐器的局部变化。这个分工能把节拍控制留在一个地方。",
+        "source": {
+          "label": "KORG SQ-1 mkII 产品与连接说明",
+          "url": "https://www.korg.com/us/products/dj/sq_1_mk2/"
+        }
+      },
+      {
+        "title": "从固定一条轨试起",
+        "text": "A、B 两轨在播放中可以各自以半音移调。制作时可先固定 A 的低音，只转 B 的高音，再交换主从。保留两条轨的节奏和步序，录下几种音高组合，回听哪里像换了和声，哪里只是音色叠加得更厚。",
+        "source": {
+          "label": "KORG 的独立移调与 MIDI 录制说明",
+          "url": "https://www.korg.com/us/products/dj/sq_1_mk2/"
+        }
+      },
+      {
+        "title": "排练时先走通切换顺序",
+        "text": "自订音阶可在启动时设置至多四组，播放中切换。键盘经由这台设备转出 MIDI 到 CV/GATE 则需要先停掉音序。想在演出中从自动循环切到手弹时，提前试一遍停序、切换和恢复时钟，确定哪一拍会出现空隙。",
+        "source": {
+          "label": "KORG 的音阶设置与转换限制",
+          "url": "https://www.korg.com/us/products/dj/sq_1_mk2/"
+        }
+      }
+    ]
   },
   "tonecraft-locus-wave-spatial-synth": {
     "lead": "在 LOCUS WAVE 免费版里，用同一个短音做八步循环，只把最后一步放远。先戴耳机听这一下能不能标出句尾，再切到单声道，听这个转折还剩多少。",
@@ -161,7 +564,33 @@
         "url": "https://tonecraft02.gumroad.com/l/locus-wave"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "位置怎样成为音序的一部分",
+        "text": "开发者把左右和远近放在二维控制区，也让琶音器给每一步单独设置位置。可以保持同一个音高排列，在第一拍靠近中央，在应答句打开左右距离。先听位置能不能划出问答，再决定需不需要增加音符或另开一轨。",
+        "source": {
+          "label": "Tonecraft Tokyo 免费版说明",
+          "url": "https://tonecraft02.gumroad.com/l/locus-wave"
+        }
+      },
+      {
+        "title": "在编曲和混音之间留一份对照",
+        "text": "位置变化容易和音色、音量或混响叠在一起。做两份音高、力度都相同的循环，只在其中一份开启逐步定位。先用立体声，再将输出折回单声道，对照句尾是否仍清楚。用这个对照决定关键节奏要不要再有一个音色线索。",
+        "source": {
+          "label": "Synthtopia 的定位和音序介绍",
+          "url": "https://www.synthtopia.com/content/2026/12/08/tonecraft-tokyo-locus-wave-is-a-free-spatial-wavetable-synth-for-mac-windows/"
+        }
+      },
+      {
+        "title": "分开记录音符与空间成品",
+        "text": "开发者确认琶音器可把乐句拖入 DAW，导出形式是 MIDI 片段。若打算跨工程重用，可以分别保留 MIDI、插件预设和一份立体声渲染。这样既能重排音符，也能回听当时的空间处理，不必猜宿主会怎样保留插件内部的定位。",
+        "source": {
+          "label": "Tonecraft Tokyo 的 MIDI 导出说明",
+          "url": "https://tonecraft02.gumroad.com/l/locus-wave"
+        }
+      }
+    ]
   },
   "tape-notes-195-marc-kinchen": {
     "lead": "回听 MK 的《Dior》，把播放头拉到 drop 前两小节，留意底鼓进来前低频有没有变薄。做自己的循环时，只抽掉进鼓前一拍的低频，保持进鼓后的电平，听同一拍会不会更重。",
@@ -175,7 +604,33 @@
         "url": "https://www.youtube.com/watch?v=X58Sji1D7WU"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "用三首歌比较律动建立的时点",
+        "text": "节目列出《Choice》《17》和《Dior》三首拆解曲目。第一遍可顺着访谈听，第二遍只记下各曲第一次让人听出重拍的声音，再比较段落切换时哪层声音进出。用同一套听法对照三首，比记一套鼓组插件更容易带回自己的工程。",
+        "source": {
+          "label": "Tape Notes 官方单集说明",
+          "url": "https://podcasts.apple.com/gb/podcast/tn-195-mk/id1249834293?i=1000805153816"
+        }
+      },
+      {
+        "title": "把 Drop 分成预告和落点来听",
+        "text": "选同一首歌的一次入段，把前两小节和底鼓进入之后分开听。前一段记耳朵先被什么提示，后一段只听第一次重拍的重量。自己做对照时，可各保留一版只改前导留白、一版只改落点的音量，比较两种办法各自能改变什么。",
+        "source": {
+          "label": "Tape Notes 对制作与 Drop 的介绍",
+          "url": "https://podcasts.apple.com/gb/podcast/tn-195-mk/id1249834293?i=1000805153816"
+        }
+      },
+      {
+        "title": "把制作人访谈当作可检验的范例",
+        "text": "单集介绍确认谈到 MK 的写歌流程、标志性鼓组和从九十年代到现在的制作变化。对读者更实用的记法，是把听见的效果与 MK 解释过的做法分开记，再用自己的素材复做。这样留住的是制作判断，也能看出哪些效果依赖原曲素材。",
+        "source": {
+          "label": "Tape Notes 官方单集说明",
+          "url": "https://podcasts.apple.com/gb/podcast/tn-195-mk/id1249834293?i=1000805153816"
+        }
+      }
+    ]
   },
   "inspiration-grid-eva-gamayun-double": {
     "lead": "《Double》用粉色和薄荷绿分出两张脸，又让它们共用一段轮廓和下方交扣的手。Eva Gamayun 把作品与接纳自己不愿面对的一面联系起来，顺着轮廓看过去，分开和重合都发生在同一条线上。",
@@ -185,7 +640,34 @@
         "url": "https://evagamayun.com/double/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "用边界来读两张脸",
+        "text": "把视线从颜色移到轮廓。粉色和薄荷绿让两张脸在第一眼就分得开，顺线追踪时却会发现，某些边缘也构成另一张脸的一部分。画面下部的手让这种依赖进一步变成动作。可先只追一条边缘，再退开看整体，比较你在哪一步开始将两张脸读成一个结构。",
+        "source": {
+          "label": "《Double》原作与细节图",
+          "url": "https://evagamayun.artstation.com/projects/48kxY2"
+        }
+      },
+      {
+        "title": "艺术家的解释和观看者的发现",
+        "text": "创作者把《Double》与承认、约束并接纳自己不愿面对的一面联系起来。这个自述给了观众一条线索。画面里可以独立检验的是颜色如何区分形象，以及它们怎样共用边缘。两条线索合起来，让「接纳」有一个可见的形式。关于心理效果，作品页提供的是创作阐述。",
+        "source": {
+          "label": "Eva Gamayun 官方作品说明",
+          "url": "https://evagamayun.com/double/"
+        }
+      },
+      {
+        "title": "用过程视频检验你的读法",
+        "text": "作者注明原作是 30×40 厘米的木板丙烯画。看她发布的延时影像时，可以只盯住你认为最关键的一条交界线，比较它在前期形状和后期细节出现时的作用。延时剪辑省掉了很多工作间隔，适合追踪可见变化，无法据此估算每一步用时或还原所有技术处理。",
+        "source": {
+          "label": "Eva Gamayun 官方绘制过程",
+          "url": "https://www.youtube.com/watch?v=mr6aI-AfJKQ"
+        }
+      }
+    ],
+    "question": "如果两张脸换成同一个颜色，还有哪条线能让你保持对两个形象的辨认？"
   },
   "met-immaterial-stone-podcast": {
     "lead": "《亚当》摔碎后，修复团队先按地砖记录碎片的位置，后来又试验不同销钉受力时哪里先坏。前一个动作留下了现场的线索，后一个动作在为下一次受力做选择，让可替换的部分尽可能先承担损伤。",
@@ -199,7 +681,33 @@
         "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Treatment_of_Adam_Metropolitan_Museum_Journal_v_49_2014.pdf#page=33"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "先留下碎片之间的关系",
+        "text": "修复师回忆，他们给每块有大理石碎片的地砖编号并拍照，再把碎片收集进工作室。坐标保存了被清理前的相对位置，可以和断面、纹理、雕刻痕迹一起交叉核对。用这种做法理解修复，第一步是把事故现场变成可以回查的记录。",
+        "source": {
+          "label": "The Met 逐字稿与地砖编号照片",
+          "url": "https://www.metmuseum.org/perspectives/immaterial-stone"
+        }
+      },
+      {
+        "title": "看载荷先落在哪里",
+        "text": "修复报告对模拟断面做了对照测试。某些带钛销的试样在销钉严重变形前已损坏石材，玻纤销的试样在这组测试中则先出现销钉失效。团队结合雕像静态载荷的估算选用玻纤。这里至少要同时比较承载和失效时的损伤。",
+        "source": {
+          "label": "The Met 修复报告，模拟断面比较",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Treatment_of_Adam_Metropolitan_Museum_Journal_v_49_2014.pdf#page=32"
+        }
+      },
+      {
+        "title": "展柜里的完整和报告里的完整",
+        "text": "馆藏页面呈现重新展出的《亚当》，播客与报告另有事故、碎片和试样的记录。把展品照片、早期碎片图和图 41–43 连起来看，能同时看到修复后的观看体验与支撑它的证据。具体的选材结论应回到这尊雕像的结构与受力条件理解。",
+        "source": {
+          "label": "The Met 馆藏档案与修复背景",
+          "url": "https://www.metmuseum.org/art/collection/search/197822"
+        }
+      }
+    ]
   },
   "inspiration-grid-line-lucas-etcheverry": {
     "lead": "《LINE》用黑白呈现车手 Niki 的事故记忆，再用彩色把他送回赛道。重看颜色出现的那一刻，同样的加速已经有了两层悬念：这圈能不能更快，车手还敢不敢再踩油门。",
@@ -209,7 +717,33 @@
         "url": "https://www.behance.net/gallery/202320937/LINE_-pixel-art-short-film"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "384×216 画幅里的信息优先级",
+        "text": "Etcheverry 在项目页列出 384×216 的制作分辨率。重看远景中的车辆和近景中的机械细节时，可以留意同一个对象在不同景别里被保留了哪些特征。像素数量有限，会把辨认方向、材质和动作的任务分配给构图、色块与剪辑。",
+        "source": {
+          "label": "Lucas Etcheverry 的《LINE》制作说明",
+          "url": "https://www.behance.net/gallery/202320937/LINE_-pixel-art-short-film"
+        }
+      },
+      {
+        "title": "两种尺度怎样交接速度感",
+        "text": "原片从宽阔的沙漠切到人物表情与设备细节。可以选一次景别切换做对照，记录切换前哪条线引导眼睛，切换后第一眼落在何处。先看车与地平线的位置关系，再读人物反应，这样更容易拆出画面如何接续运动方向。",
+        "source": {
+          "label": "Inspiration Grid 的选介与原片",
+          "url": "https://theinspirationgrid.com/line-a-pixel-art-short-film-by-lucas-etcheverry/"
+        }
+      },
+      {
+        "title": "真实测速纪录如何进入虚构故事",
+        "text": "选介交代，车手 Niki 的目标是用 Bloodhound 挑战现实中的陆地速度纪录。纪录给了观众一条明确的外部标尺，事故后的回归给了角色另一条标尺。看片时可以分别记住第一个让你担心车会出问题的画面，以及第一个让你担心车手会退缩的画面。",
+        "source": {
+          "label": "Inspiration Grid 的剧情与纪录背景",
+          "url": "https://theinspirationgrid.com/line-a-pixel-art-short-film-by-lucas-etcheverry/"
+        }
+      }
+    ]
   },
   "showstudio-jazzelle-disrupt-distort-disguise": {
     "lead": "Jazzelle 把头盔、网球和假虫带进十套伦敦街头造型。重看片子时，可以从熟悉的道具移开视线，去看同框的路人和单独切入的脸。剪辑也在引导你把哪一次注视读成对造型的回应。",
@@ -219,7 +753,34 @@
         "url": "https://www.youtube.com/watch?v=ggRrCrlNSVk"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "日常道具怎样改变一套造型",
+        "text": "SHOWstudio 的发布说明列出了假虫、头盔和网球等材料。重看时可以在三套造型里各挑一件物品，辨认它原来的用途，再看它被移到身体哪个位置。时尚影像的趣味就在这一步，观众熟悉物件，却得重新理解它和身体、服装之间的关系。",
+        "source": {
+          "label": "SHOWstudio 官方短片与发布说明",
+          "url": "https://www.youtube.com/watch?v=ggRrCrlNSVk"
+        }
+      },
+      {
+        "title": "镜头剪出了谁在看谁",
+        "text": "时尚研究期刊的一篇分析把街头场景与更衣室并读，也讨论了变形镜头对身体轮廓的影响。沿着这个读法，可以留意表演者、街道和摄影机各自提供了什么信息。路人镜头经过选择和剪辑，对他人态度的推断应限于片中可见的画面。",
+        "source": {
+          "label": "ZoneModa Journal 对短片的分析",
+          "url": "https://zmj.unibo.it/article/download/11087/11454/38727#page=2"
+        }
+      },
+      {
+        "title": "街头与数字造型的不同约束",
+        "text": "Nick Knight 后来谈到与 Jazzelle 合作塑造数字人物，两人可以进一步改变身体和服装的形状。把这次访谈与伦敦短片并读，一个值得追问的制作问题就浮现出来。哪些个性来自服装和材料的限制，哪些来自作品里的观看情境，搬进数字场景后还看得出来吗？",
+        "source": {
+          "label": "Nick Knight 转载的 Dazed 访谈",
+          "url": "https://www.nickknight.com/press/dazedikon1interview"
+        }
+      }
+    ],
+    "question": "选一套造型，先看它静止时的轮廓，再看它经过路人时的镜头。哪部分是衣服带来的，哪部分是电影带来的？"
   },
   "vernissagetv-art-basel-zero-10-2026": {
     "lead": "Zero 10 里，DRIFT 的 30 台机器人会回应访客的移动。Emily Xie 则让同一套生成系统分别落到手绣和机绣上。沿着方块的路径和布面的一段针脚看，人的动作可以当场改写作品，也可以留在材料里。",
@@ -233,7 +794,33 @@
         "url": "https://www.artblocks.io/collection/tensile-constructs-by-emily-xie"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "观众的动作会触发什么",
+        "text": "主办方介绍，DRIFT 的《Murmuring Minds》以三十台会回应访客移动的自主机器人构成。看导览时，可以同时跟一个访客和一台机器人，留意两者的移动是否先后出现。视频只能留下所拍到的反应，具体的传感与控制细节仍需作品说明。",
+        "source": {
+          "label": "Art Basel 的展前说明",
+          "url": "https://www.artbasel.com/stories/art-basel-announces-further-highlights-of-its-2026-miami-beach-edition-1?lang=en"
+        }
+      },
+      {
+        "title": "从轮廓到针脚留下哪些选择",
+        "text": "Art Blocks 将机绣的《Tensile Constructs》与同一生成系统推出的手绣《Tensile Forms》区分开。前者在轮廓上保留算法生成的点，后者经手工重新处理。比较两件作品时可以顺着一段曲边走，观察哪里保留重复，哪里留下变化。",
+        "source": {
+          "label": "Art Blocks 的两组刺绣工艺说明",
+          "url": "https://www.artblocks.io/collection/tensile-constructs-by-emily-xie"
+        }
+      },
+      {
+        "title": "用现场导览比较两种时间",
+        "text": "VernissageTV 把响应式机器与刺绣拍在同一个展览语境里。一件作品的变化发生在观众移动的当下，另一件把运算结果落实成了可以停下来看的布面。回看时可以比较自己愿意停在哪里，以及这种停留是被运动吸引，还是被材料的细节吸引。",
+        "source": {
+          "label": "VernissageTV 的 Zero 10 现场导览",
+          "url": "https://vernissage.tv/2026/12/06/art-basel-miami-beach-2026-zero-10-sector/"
+        }
+      }
+    ]
   },
   "showstudio-fashion-radio-25th-anniversary": {
     "lead": "《Monster Ball》的巡演插片要把观众的注意力接回 Gaga 的舞台。到了 Charli XCX 的拍摄案例，一台旧烟机提供现场的烟雾，虚拟场景再把视线带进另一个空间。",
@@ -247,7 +834,33 @@
         "url": "https://voguesg.oss-ap-southeast-1.aliyuncs.com/microsite/next-in-vogue/Next-In-Vogue-Innovation-Report.pdf#page=8"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "巡演插片如何承接现场",
+        "text": "《City Monster Ball》的发布说明指出，Lady Gaga 和 Nick Knight、Ruth Hogben 一起制作了用于世界巡演的影像。单独播放时，可以把它想回演出中间，观察哪处停顿给了观众换气时间，画面结束又如何给现场身体与音乐让出注意力。",
+        "source": {
+          "label": "SHOWstudio 发布的《City Monster Ball》",
+          "url": "https://vimeo.com/30196967"
+        }
+      },
+      {
+        "title": "区分镜头前的材料和虚拟空间",
+        "text": "《Vogue Singapore》的活动报告把 Charli XCX 的拍摄作为案例，同时提到旧烟机与面向虚拟场景的高斯扫描。回看成片时，可以追踪烟雾改变的是身体轮廓、光线还是空间感。报告说明制作手段，逐镜判断还要和成片或制作说明对照。",
+        "source": {
+          "label": "Vogue Singapore 活动报告，第 8 页",
+          "url": "https://voguesg.oss-ap-southeast-1.aliyuncs.com/microsite/next-in-vogue/Next-In-Vogue-Innovation-Report.pdf#page=8"
+        }
+      },
+      {
+        "title": "把周年访谈当成分工索引",
+        "text": "周年节目以活动现场的多位受访者口述组织内容。可先记下每个人在项目中的角色，再把谈到的技术与具体作品对上。它的价值在于让研究者找到下一步可核验的影像和合作者，而对工作室的整体回顾仍应结合其他项目档案来读。",
+        "source": {
+          "label": "Fashion Radio 的周年单集说明",
+          "url": "https://podcasts.apple.com/gb/podcast/s03-e20-showstudio-25th-anniversary/id1704874688?i=1000805730862"
+        }
+      }
+    ]
   },
   "yc-paper-club-robotics-dec-2026": {
     "lead": "看机器人移动之前，先问方向是谁给的。Joga 的足球演示由人用摇杆指定球的方向，控制策略负责动作执行。这两层如果混着看，很容易把演示里的能力算多了。",
@@ -257,6 +870,33 @@
         "url": "https://joga.csail.mit.edu/"
       }
     ],
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-09",
+    "sections": [
+      {
+        "title": "从任务探索看到现场部署",
+        "text": "公开视频的章节依次涵盖在线探索、用语言模型控制机器人、在真实场地部署并训练灵巧操作，以及人形机器人踢球。可从 02:19 和 49:21 连着看，比较一个系统如何获得新技能，另一个系统如何把技能从模拟转移到硬件。",
+        "source": {
+          "label": "YC Paper Club 官方视频章节",
+          "url": "https://www.youtube.com/watch?v=JPt21ArQ8Ec"
+        }
+      },
+      {
+        "title": "Joga 怎样把动作带到实机",
+        "text": "Joga 团队用实机数据校正模拟器里的球检测误差与关节响应。摄像头随可转动的颈部调节视线，机器人依靠机载感知执行策略。报告称，Unitree G1 的 135 度转向在五次测试中由三次成功增至五次。",
+        "source": {
+          "label": "MIT CSAIL 的实机结果与方法",
+          "url": "https://joga.csail.mit.edu/"
+        }
+      },
+      {
+        "title": "把人的决定列进测试条件",
+        "text": "项目说明注明，人用摇杆实时给出方向，并选择传球或射门等技能。策略负责协调身体和视线。一套有说服力的部署试验，应分别记录人在何处介入、系统如何恢复失误，以及移到新场地后成功率如何变化。",
+        "source": {
+          "label": "MIT CSAIL 关于遥控、感知与部署的问答",
+          "url": "https://joga.csail.mit.edu/"
+        }
+      }
+    ],
+    "question": "让同一套策略换到不同地面和球权干扰更大的场地，操作员需要介入多少次？"
   }
 }

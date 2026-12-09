@@ -177,6 +177,24 @@
   color: var(--muted);
   font-size: .84em;
 }
+.public-editorial-section {
+  margin-block-start: 1rem;
+  padding-block-start: .8rem;
+  border-block-start: 1px solid var(--line);
+}
+.public-editorial-section h3 {
+  margin: 0 0 .3rem;
+  font-size: 1em;
+  line-height: 1.45;
+}
+.public-editorial-text { margin: 0; }
+.public-editorial-question {
+  margin: 1rem 0 0;
+  padding: .65rem .8rem;
+  border-radius: .45rem;
+  background: #f0f6e9;
+}
+.public-editorial-question strong { display: block; }
 .public-research-notes { margin-block-start: 1.35rem; border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
 .public-research-notes summary { width: fit-content; cursor: pointer; font-weight: 650; }
 .public-detail-figure {

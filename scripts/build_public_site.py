@@ -25,7 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-quick-reading"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-editorial-depth"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -141,11 +141,16 @@ def load_research(source, items):
     return active
 
 
+def editorial_reference(value):
+    return (isinstance(value, dict) and external(value.get("url"))
+            and isinstance(value.get("label"), str) and value["label"].strip())
+
+
 def load_editorial(source, items):
     path = source / "data" / "editorial-notes.json"
     notes = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     if not isinstance(notes, dict):
-        raise ValueError("Editorial notes must map article IDs to short reading notes.")
+        raise ValueError("Editorial notes must map article IDs to reading notes.")
     active = {}
     for item in items:
         item_id = item["id"]
@@ -155,10 +160,20 @@ def load_editorial(source, items):
         sources = note.get("sources") if isinstance(note, dict) else None
         if not (isinstance(sources, list) and sources and isinstance(note.get("lead"), str) and note["lead"].strip()):
             raise ValueError(f"Incomplete editorial notes for {item_id}")
-        for source_link in sources:
-            if not (isinstance(source_link, dict) and external(source_link.get("url"))
-                    and isinstance(source_link.get("label"), str) and source_link["label"].strip()):
-                raise ValueError(f"Incomplete editorial source for {item_id}")
+        if not all(editorial_reference(reference) for reference in sources):
+            raise ValueError(f"Incomplete editorial source for {item_id}")
+        if "sections" in note:
+            sections = note["sections"]
+            if not isinstance(sections, list) or len(sections) < 2 or not all(
+                isinstance(section, dict)
+                and all(isinstance(section.get(key), str) and section[key].strip() for key in ("title", "text"))
+                and editorial_reference(section.get("source"))
+                for section in sections
+            ):
+                raise ValueError(f"Structured editorial for {item_id} needs at least two sourced sections.")
+        if "question" in note and (not note.get("sections") or not isinstance(note["question"], str)
+                                   or not note["question"].strip()):
+            raise ValueError(f"Invalid editorial question for {item_id}")
         active[item_id] = note
     return active
 
@@ -174,7 +189,8 @@ def original_and_support(item):
 def editorial_sources(item, note):
     sources = original_and_support(item)
     if note:
-        sources = tuple(dict.fromkeys((*sources, *(reference["url"] for reference in note["sources"]))))
+        references = [*note["sources"], *(section["source"] for section in note.get("sections", []))]
+        sources = tuple(dict.fromkeys((*sources, *(reference["url"] for reference in references))))
     return sources
 
 
@@ -184,11 +200,24 @@ def render_editorial(note):
     citations = "".join(
         link(reference["url"], reference["label"], "supporting-link", new_tab=True) for reference in note["sources"]
     )
+    sections = note.get("sections", [])
+    label = "马天尼解读" if sections else "马天尼速读"
+    body = []
+    for section in sections:
+        reference = section["source"]
+        citation = link(reference["url"], reference["label"], "supporting-link", new_tab=True)
+        body.append(
+            f'<section class="public-editorial-section"><h3>{html(section["title"])}</h3>'
+            f'<p class="public-editorial-text">{html(section["text"])}</p>'
+            f'<p class="public-editorial-source">{citation}</p></section>'
+        )
+    if question := note.get("question"):
+        body.append(f'<p class="public-editorial-question"><strong>继续追问</strong>{html(question)}</p>')
     return (
         '<section class="public-editorial" aria-labelledby="public-editorial-heading">'
-        '<h2 id="public-editorial-heading">马天尼速读</h2>'
+        f'<h2 id="public-editorial-heading">{label}</h2>'
         f'<p class="public-editorial-lead">{html(note["lead"])}</p>'
-        f'<p class="public-editorial-source">{citations}</p></section>'
+        f'<p class="public-editorial-source">{citations}</p>{"".join(body)}</section>'
     )
 
 

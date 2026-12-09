@@ -339,22 +339,36 @@ def verify_editorial(article, path, *, required=False):
         return ()
     editorial = exactly_one(blocks, f"{path}: missing readable editorial")
     heading = exactly_one(editorial.find("h2", visible_only=True), f"{path}: missing editorial heading")
-    require(heading.text() == "马天尼速读" and editorial.attrs.get("aria-labelledby") == heading.attrs.get("id"),
+    sections = list(editorial.find("section", css="public-editorial-section", visible_only=True))
+    expected_heading = "马天尼解读" if sections else "马天尼速读"
+    require(heading.text() == expected_heading and editorial.attrs.get("aria-labelledby") == heading.attrs.get("id"),
             f"{path}: editorial label doesn't identify its section")
     lead = exactly_one(editorial.find("p", css="public-editorial-lead", visible_only=True),
                        f"{path}: missing editorial lead")
     require(bool(lead.text()), f"{path}: editorial lead is empty")
-    citation = exactly_one(editorial.find("p", css="public-editorial-source", visible_only=True),
-                           f"{path}: missing editorial source")
-    require(list(editorial.find("p", visible_only=True)) == [lead, citation],
-            f"{path}: editorial must use one short paragraph before its sources")
-    links = list(citation.find("a", visible_only=True))
-    require(bool(links), f"{path}: missing editorial source links")
-    for reference in links:
-        url = urlsplit(reference.attrs.get("href", ""))
-        require(bool(reference.text()) and url.scheme in ("https", "http") and url.netloc,
-                f"{path}: invalid editorial source link")
-    return (lead.text(),)
+    citations = list(editorial.find("p", css="public-editorial-source", visible_only=True))
+    require(len(citations) == len(sections) + 1, f"{path}: missing or unmatched editorial citations")
+    for citation in citations:
+        links = list(citation.find("a", visible_only=True))
+        require(bool(links), f"{path}: missing editorial source links")
+        for reference in links:
+            url = urlsplit(reference.attrs.get("href", ""))
+            require(bool(reference.text()) and url.scheme in ("https", "http") and url.netloc,
+                    f"{path}: invalid editorial source link")
+    require(not sections or len(sections) >= 2, f"{path}: expanded editorial needs distinct sections")
+    headings = set()
+    notes = [lead.text()]
+    for section in sections:
+        title = exactly_one(section.find("h3", visible_only=True), f"{path}: editorial needs a section title").text()
+        paragraph = exactly_one(section.find("p", css="public-editorial-text", visible_only=True),
+                                f"{path}: missing editorial section text").text()
+        exactly_one(section.find("p", css="public-editorial-source", visible_only=True),
+                    f"{path}: the editorial section needs a source")
+        require(title and title not in headings and paragraph and paragraph not in notes,
+                f"{path}: empty or duplicate editorial section")
+        headings.add(title)
+        notes.append(paragraph)
+    return tuple(notes)
 
 
 def verify_detail(main, path, kind):
