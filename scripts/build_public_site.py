@@ -25,7 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-editorial-reading"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-quick-reading"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -145,24 +145,20 @@ def load_editorial(source, items):
     path = source / "data" / "editorial-notes.json"
     notes = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     if not isinstance(notes, dict):
-        raise ValueError("Editorial notes must map article IDs to original sections.")
+        raise ValueError("Editorial notes must map article IDs to short reading notes.")
     active = {}
     for item in items:
         item_id = item["id"]
         note = notes.get(item_id)
         if note is None:
             continue
-        sections = note.get("sections") if isinstance(note, dict) else None
-        if not (isinstance(sections, list) and sections and isinstance(note.get("lead"), str) and note["lead"].strip()):
+        sources = note.get("sources") if isinstance(note, dict) else None
+        if not (isinstance(sources, list) and sources and isinstance(note.get("lead"), str) and note["lead"].strip()):
             raise ValueError(f"Incomplete editorial notes for {item_id}")
-        if "question" in note and not (isinstance(note["question"], str) and note["question"].strip()):
-            raise ValueError(f"Empty editorial follow-up question for {item_id}")
-        for section in sections:
-            source_link = section.get("source") if isinstance(section, dict) else None
+        for source_link in sources:
             if not (isinstance(source_link, dict) and external(source_link.get("url"))
-                    and all(isinstance(section.get(key), str) and section[key].strip() for key in ("title", "text"))
                     and isinstance(source_link.get("label"), str) and source_link["label"].strip()):
-                raise ValueError(f"Incomplete editorial section for {item_id}")
+                raise ValueError(f"Incomplete editorial source for {item_id}")
         active[item_id] = note
     return active
 
@@ -178,27 +174,21 @@ def original_and_support(item):
 def editorial_sources(item, note):
     sources = original_and_support(item)
     if note:
-        sources = tuple(dict.fromkeys((*sources, *(part["source"]["url"] for part in note["sections"]))))
+        sources = tuple(dict.fromkeys((*sources, *(reference["url"] for reference in note["sources"]))))
     return sources
 
 
 def render_editorial(note):
     if not note:
         return ""
-    sections = []
-    for part in note["sections"]:
-        reference = part["source"]
-        citation = link(reference["url"], reference["label"], "supporting-link", new_tab=True)
-        sections.append(
-            f'<section class="public-editorial-section"><h3>{html(part["title"])}</h3>'
-            f'<p>{html(part["text"])}</p><p class="public-editorial-source">{citation}</p></section>'
-        )
-    question = note.get("question")
-    follow_up = f'<p class="public-editorial-question"><strong>继续追问</strong>{html(question)}</p>' if question else ""
+    citations = "".join(
+        link(reference["url"], reference["label"], "supporting-link", new_tab=True) for reference in note["sources"]
+    )
     return (
         '<section class="public-editorial" aria-labelledby="public-editorial-heading">'
-        '<h2 id="public-editorial-heading">马天尼解读</h2>'
-        f'<p class="public-editorial-lead">{html(note["lead"])}</p>{"".join(sections)}{follow_up}</section>'
+        '<h2 id="public-editorial-heading">马天尼速读</h2>'
+        f'<p class="public-editorial-lead">{html(note["lead"])}</p>'
+        f'<p class="public-editorial-source">{citations}</p></section>'
     )
 
 
@@ -598,8 +588,9 @@ def research_page(item, note, category, footer, editorial):
     support = item.get("supportingSource", {})
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
-    content = (f'<article class="public-research">{facts}{sections}'
-               f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}</article>')
+    content = (f'<article class="public-research">{facts}'
+               f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}'
+               f'<details class="public-research-notes"><summary>研究笔记</summary>{sections}</details></article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
