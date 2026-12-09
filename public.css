@@ -268,3 +268,34 @@
   .public-detail-grid:has(> .public-detail-figure) .public-detail-header { grid-row: 1; margin-block-end: 0; }
   .public-detail-grid > .public-detail-figure { grid-row: 2; }
 }
+
+.byline-brand-names { margin-block: .65rem 0; }
+.public-language { margin-block: .8rem; font-size: .9rem; }
+.public-topic { max-width: 72ch; padding-block: .5rem 2.5rem; line-height: 1.7; overflow-wrap: anywhere; }
+.public-topic .topic-intro { font-size: clamp(1rem, 2.2vw, 1.16rem); }
+.public-topic section {
+  margin-block-start: 1.6rem;
+  padding: clamp(.9rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  background: var(--paper, #fff);
+}
+.public-topic h2 { margin: 0 0 .65rem; font-size: clamp(1.15rem, 3vw, 1.5rem); }
+.public-topic section ul { margin: 0; padding-inline-start: 1.2em; }
+.public-topic section li { padding-block: .35rem; }
+.public-topic section li p { margin: .2rem 0 0; }
+.public-topic section li small { color: var(--muted); }
+.public-topic-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem .85rem;
+  padding-block: .65rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.public-topic a, .public-topic-links a, .public-language a {
+  color: var(--ink);
+  text-underline-offset: .2em;
+}
+.public-topic a:hover, .public-topic-links a:hover, .public-language a:hover { color: #315323; }

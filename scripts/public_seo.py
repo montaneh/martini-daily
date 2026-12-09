@@ -62,9 +62,19 @@ class PageMeta:
     sources: tuple = ()
     og_title: str | None = None
     og_description: str | None = None
+    language: str = LANGUAGE
+    alternates: tuple = ()
 
     def __post_init__(self):
         canonical(self.path)
+        if self.language not in ("zh-CN", "en"):
+            raise ValueError(f"Unsupported page language: {self.language}")
+        if self.alternates:
+            variants = dict(self.alternates)
+            if set(variants) != {"zh-CN", "en"} or variants.get(self.language) != self.path:
+                raise ValueError(f"Invalid language alternates: {self.path}")
+            for path in variants.values():
+                canonical(path)
         if not self.title.strip() or not self.description.strip():
             raise ValueError(f"Missing title or description: {self.path}")
         if self.kind not in ("website", "article"):
@@ -94,12 +104,13 @@ def person():
     return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR}
 
 
-def website():
+def website(alternate_names=()):
     return {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
         "url": SITE_URL,
         "name": SITE_NAME,
+        "alternateName": list(alternate_names),
         "description": SITE_DESCRIPTION,
         "inLanguage": LANGUAGE,
         "publisher": person(),
@@ -114,7 +125,7 @@ def article(meta):
         "mainEntityOfPage": meta.url,
         "headline": meta.title,
         "description": meta.description,
-        "inLanguage": LANGUAGE,
+        "inLanguage": meta.language,
         "author": person(),
         "isPartOf": {"@id": WEBSITE_ID},
         "datePublished": meta.published,
@@ -140,7 +151,7 @@ def collection(meta, links=()):
         "url": meta.url,
         "name": meta.title,
         "description": meta.description,
-        "inLanguage": LANGUAGE,
+        "inLanguage": meta.language,
         "isPartOf": {"@id": WEBSITE_ID},
     }
     if meta.modified:
@@ -179,6 +190,8 @@ def render_head(meta, *schemas):
         f'<link rel="alternate" type="application/rss+xml" title="RSS" href="{SITE_URL}rss.xml">',
         f'<link rel="alternate" type="application/atom+xml" title="Atom" href="{SITE_URL}atom.xml">',
     ]
+    tags.extend(f'<link rel="alternate" hreflang="{locale}" href="{canonical(path)}">'
+                for locale, path in meta.alternates)
     large_image = meta.social_image != BRAND_IMAGE
     image_alt = meta.image_alt if large_image and meta.image_alt else SITE_NAME
     tags.extend(
@@ -186,7 +199,7 @@ def render_head(meta, *schemas):
         for key, value in (
             ("og:site_name", SITE_NAME),
             ("og:type", meta.kind),
-            ("og:locale", "zh_CN"),
+            ("og:locale", "en_US" if meta.language == "en" else "zh_CN"),
             ("og:title", meta.og_title or meta.title),
             ("og:description", meta.og_description or meta.description),
             ("og:url", meta.url),

@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sqlite3
+from dataclasses import replace as with_meta
 from collections import Counter
 from datetime import date, timedelta
 from hashlib import sha1, sha256
@@ -21,15 +22,18 @@ from urllib.parse import urlsplit
 from archive_store import check_integrity, connect, export_archive, iso_date, read_articles, read_index
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
-    PageMeta, article, breadcrumbs, collection, person, render_head, website, write_feeds, write_sitemap,
+    PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
 )
+
+from seo_topics import article_metadata, load_keywords
 
 PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
+EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-about"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-topic-seo"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -40,7 +44,7 @@ CATEGORY_INTROS = {
     "music-tech": "记录合成、采样、音频工具、乐器及创作流程的实践，链接到可收听的演示、访谈和作品。",
     "fashion-art": "选读时尚、艺术与设计的报道、展览和作品观察，提供馆藏、创作者与机构的一手链接。",
 }
-RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "issues"}
+RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "en", "issues", "topics"}
 
 
 def issue_path(day):
@@ -53,6 +57,18 @@ def category_path(category_id):
 
 def article_path(article_id):
     return f"{HOME}articles/{article_id}/"
+
+
+def topic_path(topic_id, language="zh-CN"):
+    return f'{EN_HOME if language == "en" else HOME}topics/{slug(topic_id)}/'
+
+
+def english_article_path(article_id):
+    return f"{EN_HOME}articles/{slug(article_id)}/"
+
+
+def alternate_paths(chinese, english):
+    return (("zh-CN", chinese), ("en", english))
 
 
 def asset_url(path):
@@ -313,12 +329,13 @@ def feed_links():
     return (("RSS", HOME + "rss.xml"), ("Atom", HOME + "atom.xml"))
 
 
-def public_links(categories, include_archive=True):
+def public_links(categories, include_archive=True, *, topics=None):
     links = [("首页", HOME)]
     if include_archive:
         links.append(("日期归档", ARCHIVE))
     links.extend((category["name"], category_path(category["id"])) for category in categories)
     links.append(("About", ABOUT))
+    links.extend((topic["title"], topic_path(key)) for key, topic in (topics or {}).items())
     links.extend(feed_links())
     return '<nav class="public-links" aria-label="日报导航">' + "".join(link(url, title) for title, url in links) + "</nav>"
 
@@ -328,14 +345,15 @@ def footer_disclosure(content, label=f"By {AUTHOR}"):
             f'<div class="byline-bubble">{content}</div></details>')
 
 
-def byline_navigation(categories):
+def byline_navigation(categories, topics=None):
     return ('<details class="byline-navigation"><summary>站点导航</summary>'
-            f'{public_links(categories)}</details>')
+            f'{public_links(categories, topics=topics)}</details>')
 
 
-def breadcrumbs_view(items):
+def breadcrumbs_view(items, language="zh-CN"):
     crumbs = [link(path, name) if path else f'<span aria-current="page">{html(name)}</span>' for name, path in items]
-    return '<nav class="public-crumbs" aria-label="面包屑"><ol>' + "".join(f"<li>{crumb}</li>" for crumb in crumbs) + "</ol></nav>"
+    label = "Breadcrumb" if language == "en" else "面包屑"
+    return f'<nav class="public-crumbs" aria-label="{label}"><ol>' + "".join(f"<li>{crumb}</li>" for crumb in crumbs) + "</ol></nav>"
 
 
 def get_head(template, meta, *schemas):
@@ -456,7 +474,7 @@ def daily_heading(template, title, index, summary):
     return replace(template, '<p id="issue-summary"></p>', f'<p id="issue-summary">{html(summary)}</p>')
 
 
-def issue_page(template, issue, issues, categories, research, revision):
+def issue_page(template, issue, issues, categories, research, revision, topics):
     day = issue["date"]
     by_category = {category["id"]: [item for item in issue["articles"] if item["category"] == category["id"]]
                    for category in categories}
@@ -480,10 +498,10 @@ def issue_page(template, issue, issues, categories, research, revision):
         cat["short"], link(category_path(cat["id"]), cat["name"], "public-card-title"),
         f'section-{cat["id"]}', [render_card(item, research) for item in by_category[cat["id"]]], len(by_category[cat["id"]])
     ) for cat in active]
-    return render_daily(template, meta, revision, sections, byline_navigation(categories), article(meta), breadcrumbs(nav))
+    return render_daily(template, meta, revision, sections, byline_navigation(categories, topics), article(meta), breadcrumbs(nav))
 
 
-def archive_page(template, issues, categories, revision):
+def archive_page(template, issues, categories, revision, topics):
     nav = [(BRAND, HOME), ("日期归档", ARCHIVE)]
     description = f"按日期浏览{BRAND}的 {len(issues)} 期日报。每一期由 Montane 策展，并保留推荐摘要和原文出处。"
     meta = PageMeta(f"日期归档 | {BRAND}", description, ARCHIVE, kind="website",
@@ -505,18 +523,21 @@ def archive_page(template, issues, categories, revision):
     template = replace(template, '<main class="calendar-main">',
                        '<main class="calendar-main"><div class="calendar-frame">' +
                        breadcrumbs_view(nav[:-1] + [("日期归档", None)]) + '</div>')
-    footer = footer_disclosure(public_links(categories, include_archive=False), "站点导航")
+    footer = footer_disclosure(public_links(categories, include_archive=False, topics=topics), "站点导航")
     template = replace(template, '    </main>', f'      <footer class="calendar-frame public-footer">{footer}</footer>\n    </main>')
     return template, meta
 
 
 def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, indexable=True):
-    navigation = breadcrumbs_view(list(nav[:-1]) + [(nav[-1][0], None)])
+    english = meta.language == "en"
+    navigation = breadcrumbs_view(list(nav[:-1]) + [(nav[-1][0], None)], meta.language)
+    reader_home = EN_HOME if english else HOME
+    home_label = "MontaneDAILY home" if english else f"{BRAND} 首页"
     compact = " public-detail-page" if return_path else ""
     heading = link(return_path, "← 返回本期", "public-detail-return") if return_path else f'<h1>{html(title)}</h1>'
     robots = '' if indexable else '<meta name="robots" content="noindex,follow">'
     return f'''<!doctype html>
-<html lang="zh-CN">
+<html lang="{meta.language}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -531,7 +552,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 <body class="public-reading{compact}">
   <header class="public-reading-header">
     <div class="public-reading-frame">
-      <a class="brand-mark calendar-brand" href="{HOME}" aria-label="{BRAND} 首页">
+      <a class="brand-mark calendar-brand" href="{reader_home}" aria-label="{home_label}">
         <span class="brand-glass"><img src="{asset_url("images/wine-glass-oil.png")}" width="28" height="28" alt=""></span>
         <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
       </a>
@@ -548,40 +569,62 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 '''
 
 
-def about_page(footer):
+ABOUT_CHINESE = "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。"
+ABOUT_ENGLISH = (
+    "MontaneDAILY, also known by its Chinese names 马天尼日报 and 马天尼日刊, is an independent research and technology daily focused on human enhancement.",
+    "Every day, we follow research, innovative products, and ideas from around the world in emerging technology, brain and cognitive science, music technology and instruments, fashion and art, and yoga science. We explore how technology can expand human cognition, creativity, and bodily awareness.",
+)
+
+
+def language_link(path, language):
+    label = "English" if language == "en" else "简体中文"
+    return f'<p class="public-language"><a href="{path}" lang="{language}" hreflang="{language}">{label}</a></p>'
+
+
+def about_page(footer, brand_names, *, english=False):
     title = "关于马天尼DAILY"
-    description = "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。"
-    meta = PageMeta(f"{title} | About MontaneDAILY", description, ABOUT,
+    description = ABOUT_CHINESE
+    alternates = alternate_paths(ABOUT, EN_HOME)
+    meta = PageMeta(f"{title} | About MontaneDAILY", description, ABOUT, alternates=alternates,
                     topics=("人类潜能增强", "Human Enhancement"))
-    nav = [(BRAND, HOME), (title, ABOUT)]
-    content = (
-        '<div class="public-about">'
-        '<section lang="zh-CN" aria-label="中文介绍">'
-        f'<p>{html(description)}</p>'
-        '<p>我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。</p>'
-        '</section>'
-        '<section lang="en" aria-labelledby="about-english">'
-        '<h2 id="about-english">About MontaneDAILY</h2>'
-        '<p>MontaneDAILY, also known by its Chinese names 马天尼日报 and 马天尼日刊, is an independent research and technology daily focused on human enhancement.</p>'
-        '<p>Every day, we follow research, innovative products, and ideas from around the world in emerging technology, brain and cognitive science, music technology and instruments, fashion and art, and yoga science. We explore how technology can expand human cognition, creativity, and bodily awareness.</p>'
-        '</section>'
-        '<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>'
-        '</div>'
-    )
-    site = website()
+    if english:
+        title = "About MontaneDAILY"
+        meta = PageMeta(title, ABOUT_ENGLISH[0], EN_HOME, language="en", alternates=alternates)
+        nav = [(BRAND, HOME), (title, EN_HOME)]
+        content = ('<div class="public-about"><section aria-label="English introduction">'
+                   + "".join(f"<p>{html(paragraph)}</p>" for paragraph in ABOUT_ENGLISH)
+                   + '<p class="public-about-slogan">Expand Our Possibilities.</p></section>'
+                   + language_link(ABOUT, "zh-CN") + '</div>')
+    else:
+        nav = [(BRAND, HOME), (title, ABOUT)]
+        content = (
+            '<div class="public-about">'
+            '<section lang="zh-CN" aria-label="中文介绍">'
+            f'<p>{html(description)}</p>'
+            '<p>我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。</p>'
+            '</section>'
+            '<section lang="en" aria-labelledby="about-english">'
+            '<h2 id="about-english">About MontaneDAILY</h2>'
+            f'<p>{html(ABOUT_ENGLISH[0])}</p>'
+            f'<p>{html(ABOUT_ENGLISH[1])}</p>'
+            '</section>'
+            '<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>'
+            + language_link(EN_HOME, "en") + '</div>'
+        )
+    site = website(brand_names)
     schema = {
         "@type": "AboutPage",
         "url": meta.url,
         "name": title,
         "alternateName": "About MontaneDAILY",
-        "description": description,
-        "inLanguage": ["zh-CN", "en"],
+        "description": meta.description,
+        "inLanguage": "en" if english else ["zh-CN", "en"],
         "isPartOf": {"@id": site["@id"]},
     }
     return reader_page(meta, title, nav, content, footer, schema, site), meta
 
 
-def aggregate_page(template, issues, categories, research, revision, *, category=None, editorial=None):
+def aggregate_page(template, issues, categories, research, revision, topics, brand_names, *, category=None, editorial=None):
     category_id = category["id"] if category else None
     categories_by_id = {cat["id"]: cat for cat in categories}
     populated = []
@@ -591,7 +634,7 @@ def aggregate_page(template, issues, categories, research, revision, *, category
             populated.append((issue, matches))
     items = [item for _, matches in populated for item in matches]
     title = category["name"] if category else "全部内容"
-    footer = byline_navigation(categories)
+    footer = byline_navigation(categories, topics)
     if category:
         description = CATEGORY_INTROS.get(category_id, f"{BRAND}中的{title}推荐与原文出处。")
         route = category_path(category_id)
@@ -607,7 +650,9 @@ def aggregate_page(template, issues, categories, research, revision, *, category
         meta = PageMeta(HOME_TITLE, HOME_DESCRIPTION, HOME, modified=modified,
                         topics=tuple(cat["name"] for cat in categories),
                         og_title=HOME_OG_TITLE, og_description=HOME_OG_DESCRIPTION)
-        schemas = (website(),)
+        schemas = (website(brand_names),)
+        aliases = "、".join(brand_names)
+        footer = f'<p class="byline-brand-names">{BRAND}亦称{html(aliases)}。</p>' + footer
     sections = []
     for issue, matches in populated:
         day = issue["date"]
@@ -615,6 +660,9 @@ def aggregate_page(template, issues, categories, research, revision, *, category
         cards = [render_card(item, research, category=categories_by_id[item["category"]]) for item in matches]
         sections.append(section_markup(f'第 {issue["number"]} 期', title_link, f'issue-{day}',
                                        cards, len(cards), issue_date=day))
+    if category:
+        related = ((topic["title"], topic_path(key)) for key, topic in topics.items() if topic["category"] == category_id)
+        sections.insert(0, topic_navigation(related, "专题"))
     template = static_sidebar(template, issues, categories, items, category_id=category_id)
     template = daily_heading(template, html(title), "ALL DATES", f'{len(populated)} 个期次 · {len(items)} 条内容')
     template = replace(template, '<span>DAILY ISSUE</span>', '<span>DAILY INDEX</span>')
@@ -623,20 +671,21 @@ def aggregate_page(template, issues, categories, research, revision, *, category
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
-def research_page(item, note, category, footer, editorial):
+def research_page(item, note, category, footer, editorial, details, topics, translation=None):
     route = article_path(item["id"])
     day = item["issueDate"]
     title = item["title"]
     changed = max(updated(item, day), updated(note, day), updated(editorial or {}, day))
-    modification = changed if any(recorded_update(part) for part in (item, note, editorial or {})) else None
     visual = resolve_visual(item)
     if visual and visual.startswith("/"):
         visual = ORIGIN + visual
     nav = [(BRAND, HOME), (category["name"], category_path(category["id"])), (title, route)]
-    meta = PageMeta(f"研究笔记：{title} | {BRAND}", note["findings"], route,
-                    kind="article", published=day, modified=modification, image=visual,
+    meta = PageMeta(details["seoTitle"], details["seoDescription"], route,
+                    kind="article", published=details["datePublished"], modified=details["dateModified"], image=visual,
                     image_alt=item.get("image", {}).get("alt") if visual else None,
-                    topics=(category["name"], *item["tags"]), sources=editorial_sources(item, editorial))
+                    topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
+    if translation:
+        meta = with_meta(meta, alternates=alternate_paths(route, english_article_path(item["id"])))
     source = link(item["url"], item["source"], new_tab=True)
     source_type = html(item["sourceType"])
     evidence = html(item["evidence"])
@@ -656,9 +705,11 @@ def research_page(item, note, category, footer, editorial):
     support = item.get("supportingSource", {})
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
-    content = (f'<article class="public-research">{facts}'
+    localized = language_link(english_article_path(item["id"]), "en") if translation else ""
+    content = (f'<article class="public-research">{localized}{facts}'
                f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}'
-               f'<details class="public-research-notes"><summary>研究笔记</summary>{sections}</details></article>')
+               f'<details class="public-research-notes"><summary>研究笔记</summary>{sections}</details>'
+               f'{article_topics(details, topics)}</article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
@@ -685,7 +736,7 @@ def story_figure(item):
     return f'<figure class="public-detail-figure">{media}{caption}</figure>'
 
 
-def story_page(item, note, category, footer):
+def story_page(item, note, category, footer, details, topics):
     day = item["issueDate"]
     item_id = item["id"]
     title = item["title"]
@@ -696,12 +747,11 @@ def story_page(item, note, category, footer):
     if visual and visual.startswith("/"):
         visual = ORIGIN + visual
     nav = [(BRAND, HOME), (category["name"], category_path(category["id"])), (title, route)]
-    lead = note["lead"] if note else item["summary"]
     changed = max(filter(None, (recorded_update(item), recorded_update(note or {}), day)))
-    meta = PageMeta(f"{title} | {BRAND}", lead, route,
-                    kind="article", published=day, modified=changed if changed != day else None,
+    meta = PageMeta(details["seoTitle"], details["seoDescription"], route,
+                    kind="article", published=details["datePublished"], modified=details["dateModified"],
                     image=visual, image_alt=(item.get("image") or {}).get("alt"),
-                    topics=(category["name"], *item["tags"]), sources=editorial_sources(item, note))
+                    topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
     evidence = link(item["url"], item["source"], "source-name", new_tab=True)
     header = (
         '<header class="public-detail-header">'
@@ -730,9 +780,141 @@ def story_page(item, note, category, footer):
         f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" data-article-id="{item_id}">'
         f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
         f'<div class="tag-list" aria-label="关键词">{tags}</div>'
-        f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}</div>{story_figure(item)}</div></article>'
+        f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}{article_topics(details, topics)}</div>{story_figure(item)}</div></article>'
     )
     return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path, indexable=bool(note)), meta
+
+
+def topic_navigation(links, label):
+    links = "".join(link(path, title) for title, path in links)
+    return f'<nav class="public-topic-links" aria-label="{html(label)}"><strong>{html(label)}</strong>{links}</nav>' if links else ""
+
+
+def article_topics(details, topics):
+    return topic_navigation(((topics[key]["title"], topic_path(key)) for key in details["topics"]), "相关专题")
+
+
+def load_topic_content(source, config, items):
+    topics = json.loads((source / "data" / "seo-topics.json").read_text(encoding="utf-8"))
+    groups = {group["topic"]: group for group in config["groups"] if group.get("topic")}
+    item_ids = {item["id"] for item in items}
+    for key, row in topics.items():
+        if key not in groups or set(row["related"]) - topics.keys():
+            raise ValueError(f"Unknown topic or related topic: {key}")
+        for content in (row, *([row["english"]] if "english" in row else [])):
+            if not content["title"].strip() or not content["description"].strip() or len(content["intro"]) < 2:
+                raise ValueError(f"Topic needs an authored introduction: {key}")
+        if set(row["featured"]) - item_ids or not row["featured"]:
+            raise ValueError(f"Topic has missing featured articles: {key}")
+        for reference in [*row.get("references", []), *row.get("research", [])]:
+            if not external(reference["url"]):
+                raise ValueError(f"Invalid public topic source: {key}")
+        for reference in row.get("research", []):
+            iso_date(reference["publishedAt"])
+        row["category"] = groups[key]["category"]
+    return topics
+
+
+def list_section(css, label, entries):
+    if not entries:
+        return ""
+    return (f'<section class="{css}"><h2>{label}</h2><ul>'
+            + "".join(f"<li>{entry}</li>" for entry in entries) + "</ul></section>")
+
+
+def topic_page(key, topics, items, research, details, footer, *, translations=None, english=False):
+    topic = topics[key]
+    language = "en" if english else "zh-CN"
+    content = topic["english"] if english else topic
+    title = content["title"]
+    route = topic_path(key, language)
+    alternates = alternate_paths(topic_path(key), topic_path(key, "en")) if translations else ()
+    matched = [item for item in items if key in details[item["id"]]["topics"]]
+    by_id = {item["id"]: item for item in matched}
+    featured = [by_id[item_id] for item_id in topic["featured"]]
+    if english:
+        featured = [by_id[item_id] for item_id in translations if item_id in by_id]
+    if not featured:
+        raise ValueError(f"No editorial selections for public topic: {key}")
+    modified = max(topic["updatedAt"], *(details[item["id"]]["dateModified"] for item in (featured if english else matched)))
+    meta = PageMeta(f'{title} | {"MontaneDAILY" if english else BRAND}', content["description"], route,
+                    modified=modified, language=language, alternates=alternates)
+    nav = [("MontaneDAILY", EN_HOME), (title, route)] if english else [(BRAND, HOME), (title, route)]
+    labels = (("Selected reading", "Research and evidence", "Earlier editions", "Related topics", "References")
+              if english else ("精选阅读", "最新研究与证据", "历史收录", "相关专题", "背景资料"))
+
+    def article_row(item):
+        item_id = item["id"]
+        if english:
+            translated = translations[item_id]
+            return translated["title"], english_article_path(item_id), translated["summary"]
+        return item["title"], article_path(item_id), item["summary"]
+
+    featured_links = [article_row(item) for item in featured]
+    picks = [f'{link(path, heading)}<p>{html(summary)}</p>' for heading, path, summary in featured_links]
+    dated = []
+    for item in (featured if english else matched):
+        if item["id"] not in research:
+            continue
+        heading, path, _ = article_row(item)
+        note = (translations[item["id"]] if english else research[item["id"]])["findings"]
+        evidence = "Peer-reviewed research" if english else item["evidence"]
+        dated.append((item["publishedAt"], f'{link(path, heading)} <small>{time_html(item["publishedAt"])} · {html(evidence)}</small><p>{html(note)}</p>'))
+    if not english:
+        for row in topic.get("research", []):
+            dated.append((row["publishedAt"], f'{link(row["url"], row["title"], new_tab=True)} '
+                          f'<small>{time_html(row["publishedAt"])} · {html(row["evidence"])}</small><p>{html(row["summary"])}</p>'))
+    if not dated:
+        raise ValueError(f"No research or benchmark references for public topic: {key}")
+    history = []
+    archived = featured if english else matched
+    for day in sorted({item["issueDate"] for item in archived}, reverse=True):
+        issue_name = f'{day} edition (Chinese)' if english else f"{chinese_date(day)}日报"
+        entries = (article_row(item) for item in archived if item["issueDate"] == day)
+        history.append(link(issue_path(day), issue_name)
+                       + "<ul>" + "".join(f"<li>{link(path, heading)}</li>" for heading, path, _ in entries) + "</ul>")
+    related = []
+    for related_key in topic["related"]:
+        label = topics[related_key]["title"]
+        if english:
+            label = f"{label} (Chinese)"
+        related.append(link(topic_path(related_key), label))
+    references = [link(row["url"], row["label"], new_tab=True) for row in content.get("references", [])]
+    swap = language_link(topic_path(key), "zh-CN") if english else language_link(topic_path(key, "en"), "en")
+    body = ('<div class="public-topic">'
+            + (swap if alternates else "")
+            + '<div class="topic-intro">' + "".join(f"<p>{html(paragraph)}</p>" for paragraph in content["intro"]) + '</div>'
+            + list_section("topic-featured", labels[0], picks)
+            + list_section("topic-research", labels[1], [entry for _, entry in sorted(dated, key=lambda row: row[0], reverse=True)])
+            + list_section("topic-history", labels[2], history)
+            + list_section("topic-related", labels[3], related)
+            + list_section("topic-references", labels[4], references) + '</div>')
+    schema = collection(meta, [(heading, path) for heading, path, _ in featured_links])
+    return reader_page(meta, title, nav, body, footer, schema), meta
+
+
+def english_research_page(item, translation, details, footer):
+    title = translation["title"]
+    page = english_article_path(item["id"])
+    chinese = article_path(item["id"])
+    meta = PageMeta(details["seoTitle"], details["seoDescription"], page, kind="article",
+                    published=details["datePublished"], modified=details["dateModified"],
+                    language="en", alternates=alternate_paths(chinese, page), topics=tuple(translation["keywords"]),
+                    sources=tuple(row["url"] for row in details["sourceLinks"]))
+    nav = [("MontaneDAILY", EN_HOME), (title, page)]
+    labels = ("Research question", "Main findings", "Limits of the evidence", "Editorial implications")
+    sections = "".join(f'<section class="public-research-field"><h2>{label}</h2>'
+                       f'<p>{html(translation[field])}</p></section>' for label, field in zip(labels, RESEARCH_FIELDS))
+    original = link(item["url"], item["source"], "button original-link", new_tab=True)
+    references = ""
+    for index, row in enumerate(details["sourceLinks"][1:], start=1):
+        references += link(row["url"], f"Supporting source {index}", "supporting-link", new_tab=True)
+    content = (f'<article class="public-research">{language_link(chinese, "zh-CN")}'
+               f'<p class="public-byline">Curated and interpreted by {AUTHOR} · Published {time_html(meta.published)}</p>'
+               f'<p>Original peer-reviewed study published {time_html(item["publishedAt"])}.</p>'
+               f'<p class="public-research-summary">{html(translation["summary"])}</p>'
+               f'<p class="public-source-links">{original}{references}</p>{sections}</article>')
+    return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
 def write_page(output, page, *, alias=None):
@@ -770,11 +952,64 @@ def render_archive(source, database, output):
     research = load_research(source, items)
     editorial = load_editorial(source, items)
     categories_by_id = {cat["id"]: cat for cat in categories}
+    keywords = load_keywords(source)
+    brand = keywords["brand"]
+    brand_names = (*brand["aliases"], brand["english"],
+                   *(row["name"] for row in brand["searchAliases"]["en"] if row["enabled"]))
+    topics = load_topic_content(source, keywords, items)
+    translations = json.loads((source / "data" / "seo-english.json").read_text(encoding="utf-8"))["articles"]
+    for item_id, translation in translations.items():
+        if item_id not in research or any(not translation[field].strip() for field in ("title", "summary", *RESEARCH_FIELDS)):
+            raise ValueError(f"English translation needs an existing research note and complete prose: {item_id}")
+    details = {}
+    english_details = {}
+    for item in items:
+        item_id = item["id"]
+        day = item["issueDate"]
+        note, edit = research.get(item_id), editorial.get(item_id)
+        translation = translations.get(item_id)
+        curated = [key for key, topic in topics.items() if item_id in topic["featured"]]
+        references = editorial_sources(item, edit)
+        rendered = dict(item, summary=note["findings"] if note else edit["lead"] if edit else item["summary"])
+        details[item_id] = article_metadata(
+            rendered, keywords, canonical_url=canonical(article_path(item_id)), author=AUTHOR,
+            modified=max(updated(note or {}, day), updated(edit or {}, day)),
+            curated_topics=curated + (translation["topics"] if translation else []), source_links=references,
+        )
+        if translation:
+            translated = dict(item, title=translation["title"], summary=translation["summary"],
+                              issueDate=translation["publishedAt"], tags=translation["keywords"],
+                              seo={"primaryKeyword": translation["keywords"][0]}, topic="")
+            english_details[item_id] = article_metadata(
+                translated, keywords, canonical_url=canonical(english_article_path(item_id)), author=AUTHOR,
+                modified=recorded_update(translation), curated_topics=translation["topics"],
+                language="en", source_links=references,
+            )
+    # A topic needs an authored introduction, an editorial pick and actual research or benchmark evidence.
+    topics = {
+        key: topic for key, topic in topics.items()
+        if topic.get("research") or any(item_id in research and key in row["topics"] for item_id, row in details.items())
+    }
+    for row in [*details.values(), *english_details.values()]:
+        row["topics"] = [key for key in row["topics"] if key in topics]
+    for topic in topics.values():
+        topic["related"] = [key for key in topic["related"] if key in topics]
     template = (source / "index.html").read_text(encoding="utf-8")
     intro = re.search(r'<p class="byline-intro">([^<]+)</p>', template)
     if not intro:
         raise ValueError("Missing footer introduction in index.html")
-    reading_footer = footer_disclosure(intro[0] + byline_navigation(categories))
+    reading_footer = footer_disclosure(intro[0] + byline_navigation(categories, topics))
+    english_topic_ids = [key for key, topic in topics.items()
+                         if "english" in topic and any(key in row["topics"] for row in english_details.values())]
+    english_navigation = [("About MontaneDAILY", EN_HOME),
+                          *((topics[key]["english"]["title"], topic_path(key, "en")) for key in english_topic_ids),
+                          ("中文日报", HOME)]
+    english_footer = footer_disclosure(
+        '<p class="byline-intro">Montane curates research, books and listening on technology, cognition, music, art and bodily practice. Each recommendation links to its original source.</p>'
+        '<details class="byline-navigation"><summary>Site navigation</summary>'
+        '<nav class="public-links" aria-label="Site navigation">'
+        + "".join(link(path, title) for title, path in english_navigation) + '</nav></details>'
+    )
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
@@ -786,15 +1021,16 @@ def render_archive(source, database, output):
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())
     revision = fingerprint.hexdigest()[:16]
-    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision))]
+    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision, topics, brand_names))]
     for issue in issues:
-        pages.append(write_page(output, issue_page(template, issue, issues, categories, research, revision)))
+        pages.append(write_page(output, issue_page(template, issue, issues, categories, research, revision, topics)))
     feed = pages[1:]
-    pages.append(write_page(output, archive_page(archive, issues, categories, revision)))
-    pages.append(write_page(output, about_page(reading_footer)))
+    pages.append(write_page(output, archive_page(archive, issues, categories, revision, topics)))
+    pages.append(write_page(output, about_page(reading_footer, brand_names)))
+    pages.append(write_page(output, about_page(english_footer, brand_names, english=True)))
     aliases = []
     for category in categories:
-        page = aggregate_page(template, issues, categories, research, revision, category=category, editorial=editorial)
+        page = aggregate_page(template, issues, categories, research, revision, topics, brand_names, category=category, editorial=editorial)
         pages.append(write_page(output, page))
         alias = f'{HOME}categories/{category["id"]}/'
         write_page(output, page, alias=alias)
@@ -804,11 +1040,27 @@ def render_archive(source, database, output):
         item_id = item["id"]
         category = categories_by_id[item["category"]]
         if item_id in research:
-            pages.append(write_page(output, research_page(item, research[item_id], category, reading_footer, editorial.get(item_id))))
+            pages.append(write_page(output, research_page(
+                item, research[item_id], category, reading_footer, editorial.get(item_id), details[item_id], topics,
+                translations.get(item_id))))
+            if item_id in translations:
+                pages.append(write_page(output, english_research_page(
+                    item, translations[item_id], english_details[item_id], english_footer)))
         else:
             note = editorial.get(item_id)
-            detail = write_page(output, story_page(item, note, category, reading_footer))
+            detail = write_page(output, story_page(item, note, category, reading_footer, details[item_id], topics))
             (pages if note else detail_pages).append(detail)
+    for key in topics:
+        localized = {item_id: translations[item_id] for item_id, row in english_details.items()
+                     if key in row["topics"]} if key in english_topic_ids else None
+        pages.append(write_page(output, topic_page(key, topics, items, research, details, reading_footer,
+                                                  translations=localized)))
+        if localized:
+            pages.append(write_page(output, topic_page(key, topics, items, research, details, english_footer,
+                                                      translations=localized, english=True)))
+    seo_index = release / "data" / "article-seo.json"
+    seo_index.write_text(json.dumps({"articles": details, "translations": english_details, "topics": list(topics)},
+                                    ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     write_sitemap(release, pages)
     write_feeds(release, feed)
 
@@ -816,7 +1068,7 @@ def render_archive(source, database, output):
         *(output / page.path.strip("/") / "index.html" for page in [*pages, *detail_pages]),
         *(output / alias.strip("/") / "index.html" for alias in aliases),
         *(release / name for name in ("sitemap.xml", "rss.xml", "atom.xml", "article-links.js", "data.js")),
-        release / "data" / "archive.js", release / "data" / "three-months.js",
+        release / "data" / "archive.js", release / "data" / "three-months.js", seo_index,
         *(release / "data" / "issues" / f"{issue['date']}.js" for issue in issues),
     ]
     entries = {}

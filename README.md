@@ -56,6 +56,14 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 每日任务先更新源仓库，再按分支最新版本提交发布仓库中由 `daily/build-manifest.json` 管理的变化。HTML 和版本化浏览器数据随一次发布提交更新。源仓库的 Actions 会再运行一次静态构建和链接检查。域名级爬虫规则在发布仓库根目录的 `robots.txt`，Google 所有权验证文件在 `daily/` 下，二者都在生成清单之外。 [正式发布目录](https://github.com/montaneh/montaneh.github.io/tree/main/daily)
 
+## 搜索与专题
+
+[关键词配置](./seo-keywords.json) 记录品牌名称、搜索意图和目标页面。尚待确认的英文拼写 `Montane Daily` 默认停用。每日静态构建从同一份归档生成专题、文章详情、Sitemap、RSS、Atom 和不由浏览器额外加载的 `daily/data/article-seo.json`。文章 ID 保持稳定，专题引用同一篇正文；仅有摘要的详情保留原链接，但不进入 Sitemap。
+
+六个专题的导读、精选和证据来源见 [专题配置](./data/seo-topics.json)。自动归类依据标题、标签和明确的主题提示，编辑也可指定关联。记录实际修订日，避免每次构建刷新旧内容的时间。英文 About、专题和研究笔记只在有真实正文时发布。英文稿存于 [专题配置](./data/seo-topics.json) 和 [英文研究解读](./data/seo-english.json)，各语言页用自己的 Canonical 和双向 `hreflang`。
+
+在 [Google Search Console](https://search.google.com/search-console) 选择 URL 前缀资源 `https://montaneh.github.io/daily/`，在「站点地图」提交 `sitemap.xml`，再用「网址检查」测试首页、专题和英文样页。索引或效果数据以 Search Console 为准。 [Google 站点地图帮助](https://support.google.com/webmasters/answer/7451001) · [Google 网址检查帮助](https://support.google.com/webmasters/answer/9012289)
+
 ## 来源、统计与字标
 
 日报优先收录学术期刊、研究机构、官方项目、博物馆、出版社和有专业采编能力的媒体。X、YouTube 与播客条目注明发布方，原文和配图条款随条目记录。 [编辑与来源说明](./SOURCES.md)

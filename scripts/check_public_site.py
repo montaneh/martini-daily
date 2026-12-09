@@ -11,6 +11,7 @@ from email.utils import parsedate_to_datetime
 from hashlib import sha1
 from html.parser import HTMLParser
 from pathlib import Path
+from unicodedata import normalize
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
@@ -23,6 +24,10 @@ from public_seo import (
 SOURCE = Path(__file__).resolve().parents[1]
 SHARED_PREFIX = "/martini-daily/"
 ABOUT_PATH = BASE + "about/"
+EN_PATH = BASE + "en/"
+ARTICLE_PATH = BASE + "articles/"
+TOPIC_PATH = BASE + "topics/"
+CHINESE_ARTICLES = {"research", "detail", "editorial"}
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -96,13 +101,18 @@ def page_type(path):
         return "home"
     if path == ABOUT_PATH:
         return "about"
+    if path == EN_PATH:
+        return "en-about"
     if path == BASE + "archive/":
         return "archive"
     if re.fullmatch(r"/daily/issues/\d{4}-\d{2}-\d{2}/", path):
         return "issue"
-    if path.startswith(BASE + "articles/") and path.count("/") == 4:
-        return "article"
-    if re.fullmatch(r"/daily/[a-z0-9][a-z0-9_-]*/", path) and path.split("/")[2] not in {"all", "articles", "categories", "data", "issues"}:
+    for prefix, kind in ((ARTICLE_PATH, "article"), (TOPIC_PATH, "topic"),
+                         (EN_PATH + "articles/", "en-article"), (EN_PATH + "topics/", "en-topic")):
+        if path.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*/", path.removeprefix(prefix)):
+            return kind
+    reserved = {"all", "articles", "categories", "data", "en", "issues", "topics"}
+    if re.fullmatch(r"/daily/[a-z0-9][a-z0-9_-]*/", path) and path.split("/")[2] not in reserved:
         return "category"
     raise ValueError(f"Unsupported canonical path: {path}")
 
@@ -144,6 +154,11 @@ def read_sitemap(output):
     return pages
 
 
+def require_manifest_blob(manifest, relative, body):
+    blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
+    require(manifest.get(relative) == sha1(blob).hexdigest(), f"{relative}: missing or stale release manifest entry")
+
+
 def read_documents(output, sitemap, manifest):
     docs = {}
     types = {}
@@ -155,14 +170,16 @@ def read_documents(output, sitemap, manifest):
         body = (output / relative).read_bytes()
         require(body == (output / path.lstrip("/") / "index.html").read_bytes(),
                 f"{relative}: legacy route differs from {path}")
-        blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
-        require(manifest.get(relative) == sha1(blob).hexdigest(), f"{relative}: missing or stale release manifest entry")
+        require_manifest_blob(manifest, relative, body)
         aliases[relative] = path
     for file in sorted((output / BASE.strip("/")).rglob("index.html")):
-        if file.relative_to(output).as_posix() in aliases:
+        relative = file.relative_to(output).as_posix()
+        if relative in aliases:
             continue
         path = "/" + file.parent.relative_to(output).as_posix() + "/"
-        doc = Document(file.read_text(encoding="utf-8")).root
+        body = file.read_bytes()
+        require_manifest_blob(manifest, relative, body)
+        doc = Document(body.decode("utf-8")).root
         kind = page_type(path)
         if kind == "article":
             kind = article_type(doc, path)
@@ -184,6 +201,7 @@ def verify_head(doc, path, *, indexable):
         key = key.lower()
         require(key not in values, f"{path}: duplicate metadata for {key}")
         values[key] = meta.attrs.get("content", "")
+    require("keywords" not in values, f"{path}: unexpected meta keywords")
     require("width=device-width" in values.get("viewport", ""), f"{path}: missing mobile viewport")
     robots, googlebot = (set(re.split(r"[,\s]+", values.get(key, "").lower()))
                          for key in ("robots", "googlebot"))
@@ -217,7 +235,7 @@ def verify_head(doc, path, *, indexable):
     page_copy = (title, values["description"])
     if path == BASE:
         require(page_copy == (HOME_TITLE, HOME_DESCRIPTION), f"{path}: incorrect home search metadata")
-    if path == ABOUT_PATH:
+    if path in (ABOUT_PATH, EN_PATH):
         require(values["og:type"] == "website", f"{path}: About must use website metadata")
     open_graph_copy = (HOME_OG_TITLE, HOME_OG_DESCRIPTION) if path == BASE else page_copy
     require(
@@ -229,6 +247,37 @@ def verify_head(doc, path, *, indexable):
     return title, values["description"]
 
 
+def verify_hreflang(docs, types, sitemap):
+    for path, doc in docs.items():
+        kind = types[path]
+        language = "en" if kind.startswith("en-") else "zh-CN"
+        html = exactly_one(doc.find("html"), f"{path}: missing HTML language declaration")
+        require(html.attrs.get("lang") == language, f"{path}: HTML language should be {language}")
+        head = exactly_one(html.find("head"), f"{path}: expected one document head")
+        links = list(doc.find("link"))
+        localized = [link for link in links if "hreflang" in link.attrs]
+        require(all(link in head.children for link in localized), f"{path}: hreflang must appear in the head")
+        actual = {}
+        for link in localized:
+            code = link.attrs["hreflang"]
+            require("alternate" in link.attrs.get("rel", "").split() and code not in actual,
+                    f"{path}: malformed or repeated hreflang {code}")
+            actual[code] = link.attrs.get("href")
+
+        if language == "en":
+            chinese_path = ABOUT_PATH if path == EN_PATH else BASE + path.removeprefix(EN_PATH)
+            expected_kind = {"en-about": "about", "en-topic": "topic", "en-article": "research"}[kind]
+            require(chinese_path in sitemap and types.get(chinese_path) == expected_kind,
+                    f"{path}: missing indexable Chinese equivalent")
+            expected = {"en": canonical(path), "zh-CN": canonical(chinese_path)}
+        elif kind in {"about", "topic", "research"}:
+            english_path = EN_PATH if path == ABOUT_PATH else EN_PATH + path.removeprefix(BASE)
+            expected = {"en": canonical(english_path), "zh-CN": canonical(path)} if english_path in sitemap else {}
+        else:
+            expected = {}
+        require(actual == expected, f"{path}: hreflang links do not match the translated page pair")
+
+
 def verify_schema(doc, path, kind, lastmod, visible_dates):
     script = exactly_one(
         (element for element in doc.find("script") if element.attrs.get("type") == "application/ld+json"),
@@ -238,15 +287,28 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     require(graph.get("@context") == "https://schema.org", f"{path}: invalid Schema.org context")
     nodes = graph.get("@graph", [])
     types = {entry.get("@type"): entry for entry in nodes}
-    primary = {"home": "WebSite", "about": "AboutPage", "issue": "Article", "archive": "CollectionPage",
-               "category": "CollectionPage", "research": "Article", "detail": "Article", "editorial": "Article"}[kind]
+    require(len(nodes) == len(types), f"{path}: repeated structured data types")
+    primary = {
+        "home": "WebSite", "about": "AboutPage", "en-about": "AboutPage", "issue": "Article",
+        "archive": "CollectionPage", "category": "CollectionPage", "topic": "CollectionPage",
+        "en-topic": "CollectionPage", "research": "Article", "detail": "Article", "editorial": "Article",
+        "en-article": "Article",
+    }[kind]
     needed = {primary, "Person"} | ({"BreadcrumbList"} if kind != "home" else set())
     require(needed.issubset(types), f"{path}: missing Schema.org nodes {needed - types.keys()}")
     require(types["Person"].get("name") == "Montane", f"{path}: incorrect Schema.org author")
     data = types[primary]
     require(data.get("url") == canonical(path), f"{path}: structured data URL differs from sitemap")
-    if kind == "about":
+    if kind == "home":
+        names = data.get("alternateName", [])
+        require(data.get("name") == "马天尼DAILY" and isinstance(names, list)
+                and {"马天尼日报", "马天尼日刊", "MontaneDAILY"}.issubset(names),
+                f"{path}: missing official brand and aliases in WebSite data")
+    if kind in ("about", "en-about"):
         require(bool(data.get("name")) and bool(data.get("description")), f"{path}: incomplete AboutPage")
+    if kind.startswith("en-") or kind == "topic":
+        expected_language = "en" if kind.startswith("en-") else "zh-CN"
+        require(data.get("inLanguage") == expected_language, f"{path}: wrong structured data language")
 
     if primary == "Article":
         require(data.get("author", {}).get("name") == "Montane", f"{path}: missing Article author")
@@ -271,7 +333,8 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     if kind != "home":
         crumbs = types["BreadcrumbList"].get("itemListElement", [])
         require(len(crumbs) >= 2, f"{path}: incomplete BreadcrumbList")
-        require(crumbs[0].get("item") == SITE_URL, f"{path}: BreadcrumbList does not begin at home")
+        allowed_roots = {SITE_URL, canonical(EN_PATH)} if kind in ("en-topic", "en-article") else {SITE_URL}
+        require(crumbs[0].get("item") in allowed_roots, f"{path}: BreadcrumbList does not begin at home")
         require(crumbs[-1].get("item") == canonical(path), f"{path}: BreadcrumbList ends elsewhere")
         require(
             [item.get("position") for item in crumbs] == list(range(1, len(crumbs) + 1)),
@@ -280,9 +343,26 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     return data
 
 
-def original_source(element, path):
+def verify_topic_schema(doc, path, schema, docs, *, english):
+    section = exactly_one(doc.find(css="topic-featured", visible_only=True), f"{path}: missing featured reading")
+    prefix = EN_PATH + "articles/" if english else ARTICLE_PATH
+    featured = {
+        canonical(href) for link in section.find("a", visible_only=True)
+        if (href := link.attrs.get("href", "")).startswith(prefix) and href in docs
+    }
+    listing = schema.get("mainEntity", {})
+    items = listing.get("itemListElement", [])
+    urls = {item.get("url") for item in items}
+    require(listing.get("@type") == "ItemList" and bool(featured) and urls == featured and len(urls) == len(items),
+            f"{path}: structured topic items must match unique featured canonical article URLs")
+    require([item.get("position") for item in items] == list(range(1, len(items) + 1)),
+            f"{path}: structured topic items must have ordered positions")
+
+
+def original_source(element, path, *, english=False):
     anchor = exactly_one(
-        (link for link in element.find("a", css="original-link") if link.text() == "阅读原文"),
+        (link for link in element.find("a", css="original-link", visible_only=True)
+         if (bool(link.text()) if english else link.text() == "阅读原文")),
         f"{path}: missing original source link",
     )
     href = anchor.attrs.get("href", "")
@@ -291,11 +371,73 @@ def original_source(element, path):
     return href
 
 
+def english_words(value):
+    return len(re.findall(r"\b[A-Za-z][A-Za-z'-]*\b", value))
+
+
+def readable_paragraphs(element):
+    return tuple(paragraph.text() for paragraph in element.find("p", visible_only=True) if paragraph.text())
+
+
+def normalized_copy(text):
+    return " ".join(normalize("NFKC", text).casefold().split())
+
+
+def verify_topic(main, path, kind):
+    intro = exactly_one(main.find(css="topic-intro", visible_only=True), f"{path}: missing topic introduction")
+    paragraphs = readable_paragraphs(intro)
+    introduction = " ".join(paragraphs)
+    native_length = english_words(introduction) if kind == "en-topic" else len(re.findall(r"[\u3400-\u9fff]", introduction))
+    require(native_length >= 20, f"{path}: missing substantial topic introduction")
+    sections = (
+        ("topic-featured", True, (ARTICLE_PATH, EN_PATH + "articles/")),
+        ("topic-research", False, (ARTICLE_PATH, EN_PATH + "articles/")),
+        ("topic-history", True, (ARTICLE_PATH, EN_PATH + "articles/", BASE + "issues/")),
+        ("topic-related", False, (TOPIC_PATH, EN_PATH + "topics/")),
+    )
+    for class_name, required, prefixes in sections:
+        blocks = list(main.find(css=class_name, visible_only=True))
+        if not blocks and not required:
+            continue
+        block = exactly_one(blocks, f"{path}: expected one visible {class_name} section")
+        links = [link.attrs.get("href", "") for link in block.find("a", visible_only=True) if link.text()]
+        if class_name == "topic-research":
+            links = [href for href in links if href.startswith(prefixes) or
+                     (urlsplit(href).scheme in ("https", "http") and urlsplit(href).hostname)]
+        else:
+            links = [href for href in links if href.startswith(prefixes)]
+        require(bool(links), f"{path}: {class_name} section needs published content links")
+    return paragraphs
+
+
+def verify_english_article(main, path):
+    article = exactly_one(main.find("article", css="public-research", visible_only=True),
+                          f"{path}: missing readable English research article")
+    original_source(article, path, english=True)
+    dates = [element.attrs.get("datetime") for element in main.find("time", visible_only=True) if element.text()]
+    require(len(dates) >= 2, f"{path}: missing visible publication and source dates")
+    for value in dates:
+        parse_timestamp(value)
+    fields = list(article.find("section", css="public-research-field", visible_only=True))
+    require(len(fields) >= 4, f"{path}: missing English research question, findings, limits or interpretation")
+    headings = set()
+    notes = []
+    for field_block in fields:
+        heading = exactly_one(field_block.find("h2", visible_only=True), f"{path}: missing research section heading").text()
+        text = " ".join(readable_paragraphs(field_block))
+        require(english_words(heading) and heading not in headings and english_words(text) >= 12 and text not in notes,
+                f"{path}: empty or duplicate English research section {heading}")
+        headings.add(heading)
+        notes.append(text)
+    return tuple(notes)
+
+
 def verify_readable(doc, path, kind):
     h1 = exactly_one(doc.find("h1", visible_only=True), f"{path}: expected a single visible primary heading")
     require(bool(h1.text()), f"{path}: empty primary heading")
     main = exactly_one(doc.find("main"), f"{path}: expected a single main element")
-    require("Montane" in main.text(), f"{path}: missing visible Montane byline or attribution")
+    readable_copy = main.text()
+    require("Montane" in readable_copy, f"{path}: missing visible Montane byline or attribution")
     if kind == "about":
         require(h1.text() == "关于马天尼DAILY", f"{path}: incorrect About heading")
         about = exactly_one(main.find(css="public-about", visible_only=True), f"{path}: missing About content")
@@ -318,12 +460,25 @@ def verify_readable(doc, path, kind):
         require(slogan.attrs.get("lang") == "en" and slogan.text() == "Expand Our Possibilities.",
                 f"{path}: incorrect About slogan")
         return zh_paragraphs + en_paragraphs
+    if kind == "en-about":
+        about = exactly_one(main.find(css="public-about", visible_only=True), f"{path}: missing English About content")
+        paragraphs = readable_paragraphs(about)
+        require(len(paragraphs) >= 2 and sum(english_words(copy) >= 15 for copy in paragraphs) >= 2,
+                f"{path}: English About needs a substantive visible introduction")
+        return paragraphs
+    if kind in ("topic", "en-topic"):
+        return verify_topic(main, path, kind)
+    if kind == "en-article":
+        return verify_english_article(main, path)
     if kind == "archive":
         links = [link for link in main.find("a") if link.attrs.get("href", "").startswith(BASE + "issues/")]
         require(bool(links), f"{path}: no archive entries available without JavaScript")
         return None
     if kind in ("home", "issue", "category"):
         footer = exactly_one(main.find("footer", css="site-footer", visible_only=True), f"{path}: missing site footer")
+        if kind == "home":
+            require(all(name in readable_copy for name in ("马天尼DAILY", "马天尼日报", "马天尼日刊", "MontaneDAILY")),
+                    f"{path}: missing brand names in user-readable HTML")
         about_link = exactly_one(footer.find("a", css="footer-about", visible_only=True),
                                  f"{path}: missing footer About link")
         require(about_link.attrs.get("href") == ABOUT_PATH and any(about_link.find("img", visible_only=True)),
@@ -452,11 +607,16 @@ def verify_byline(doc, path, expected_intro):
     summary = next(iter(byline.find("summary")), None)
     require(summary is not None and "open" not in byline.attrs, f"{path}: footer disclosure must start closed")
     intros = list(byline.find("p", css="byline-intro"))
-    if page_type(path) == "archive":
+    kind = page_type(path)
+    if kind == "archive":
         require(summary.text() == "站点导航" and not intros, f"{path}: archive footer must remain navigation-only")
     else:
         require(summary.text() == "By Montane", f"{path}: missing By Montane entry")
-        require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
+        if kind.startswith("en-"):
+            require(len(intros) == 1 and english_words(intros[0].text()) >= 15,
+                    f"{path}: missing English By Montane introduction")
+        else:
+            require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
         bubble = exactly_one(byline.find("div", css="byline-bubble"), f"{path}: missing byline bubble")
         require(not any(isinstance(child, Element) and child.name == "a" for child in bubble.children),
                 f"{path}: unexpected call-to-action in the byline bubble")
@@ -633,9 +793,49 @@ def verify_feeds(output, pages):
 
     require(len(rss_items) == len(rss_urls) and len(atom_items) == len(atom_urls), "Duplicate entries in feeds")
     require(bool(rss_urls) and rss_urls == atom_urls, "RSS and Atom feed entries differ or are missing")
-    require(canonical(ABOUT_PATH) not in rss_urls, "About must not appear in the issue feeds")
     require(rss_urls.issubset({canonical(path) for path in pages}), "A feed references a non-sitemap URL")
+    require(all(page_type(urlsplit(url).path) == "issue" for url in rss_urls), "Feeds may only list published issues")
     return len(rss_urls)
+
+
+def verify_article_seo(output, article_pages, topic_paths, manifest):
+    relative_path = "daily/data/article-seo.json"
+    data = (output / relative_path).read_bytes()
+    require_manifest_blob(manifest, relative_path, data)
+    index = json.loads(data)
+    articles = index["articles"]
+    topics = index["topics"]
+    require(isinstance(articles, dict) and articles.keys() == article_pages.keys(),
+            "Article SEO index and Chinese article inventory differ")
+    require(isinstance(topics, list) and len(topics) == len(topic_paths) and set(topics) == topic_paths,
+            "Article SEO index and published topic inventory differ")
+    for article_id, row in articles.items():
+        path, title, description, schema, original = article_pages[article_id]
+        require(row["slug"] == article_id and row["canonicalUrl"] == canonical(path),
+                f"{path}: wrong slug or canonical in article SEO index")
+        require((row["seoTitle"], row["seoDescription"]) == (title, description),
+                f"{path}: article SEO index content differs from HTML head")
+        require(row["author"] == "Montane" and row["language"] == "zh-CN",
+                f"{path}: incorrect article SEO index author or language")
+        for field_name in ("primaryKeyword", "searchIntent"):
+            require(isinstance(row[field_name], str) and row[field_name].strip(),
+                    f"{path}: missing article SEO index {field_name}")
+        for field_name in ("secondaryKeywords", "topics"):
+            values = row[field_name]
+            require(isinstance(values, list) and all(isinstance(value, str) and value.strip() for value in values)
+                    and len(set(values)) == len(values), f"{path}: invalid article SEO index {field_name}")
+        require(set(row["topics"]).issubset(topic_paths), f"{path}: article SEO index references unpublished topics")
+        published = row["datePublished"]
+        modified = row["dateModified"]
+        require(published == schema["datePublished"] and modified == schema.get("dateModified", published),
+                f"{path}: article SEO index and structured dates differ")
+        links = row["sourceLinks"]
+        require(isinstance(links, list) and all(isinstance(link, dict) and isinstance(link.get("label"), str)
+                    and link["label"].strip() and isinstance(link.get("url"), str) for link in links),
+                f"{path}: incomplete article SEO index source links")
+        urls = [link["url"] for link in links]
+        require(original in urls and len(set(urls)) == len(urls) and set(urls).issubset(schema["citation"]),
+                f"{path}: article SEO index and structured source links disagree")
 
 
 def check(output, source):
@@ -651,6 +851,7 @@ def check(output, source):
     verify_byline(template, BASE, intro)
     verify_aggregates(docs)
     verify_issue_numbers(docs)
+    verify_hreflang(docs, types, sitemap)
     ids = {}
     for path, doc in docs.items():
         all_ids = [element.attrs["id"] for element in doc.find() if "id" in element.attrs]
@@ -661,32 +862,49 @@ def check(output, source):
     descriptions = set()
     graph = {}
     assets = set()
+    article_pages = {}
     for path, doc in docs.items():
         kind = types[path]
         title, description = verify_head(doc, path, indexable=path in sitemap)
-        require(title not in titles, f"{path}: duplicate page title")
-        require(description not in descriptions, f"{path}: duplicate page description")
-        titles.add(title)
-        descriptions.add(description)
+        title_key, description_key = normalized_copy(title), normalized_copy(description)
+        require(title_key not in titles, f"{path}: duplicate page title")
+        require(description_key not in descriptions, f"{path}: duplicate page description")
+        titles.add(title_key)
+        descriptions.add(description_key)
         verify_byline(doc, path, intro)
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
+            fingerprint = tuple(normalized_copy(part) for part in fingerprint)
             require(fingerprint not in fingerprints, f"{path}: content duplicates {fingerprints.get(fingerprint)}")
             fingerprints[fingerprint] = path
         visible_dates = {
             element.attrs.get("datetime") for element in doc.find("time", visible_only=True) if element.text()
         }
         schema = verify_schema(doc, path, kind, sitemap.get(path), visible_dates)
-        if kind in ("research", "detail", "editorial"):
-            layout = "public-research" if kind == "research" else "public-reader-detail"
+        if kind in {"topic", "en-topic"}:
+            verify_topic_schema(doc, path, schema, docs, english=kind == "en-topic")
+        if kind in CHINESE_ARTICLES or kind == "en-article":
+            layout = "public-research" if kind in {"research", "en-article"} else "public-reader-detail"
             article_element = exactly_one(doc.find("article", css=layout), f"{path}: missing article details")
-            original = original_source(article_element, path)
+            original = original_source(article_element, path, english=kind == "en-article")
             require(original in schema["citation"] and original in schema["isBasedOn"],
                     f"{path}: structured and visible source links disagree")
+            if kind == "en-article":
+                sources = exactly_one(article_element.find(css="public-source-links", visible_only=True),
+                                      f"{path}: missing visible English source list")
+                urls = {link.attrs.get("href", "") for link in sources.find("a", visible_only=True) if link.text()}
+                require(set(schema["citation"]) == set(schema["isBasedOn"]) == urls,
+                        f"{path}: English Article citations must match its visible source list")
             for citations in article_element.find("p", css="public-editorial-source", visible_only=True):
                 for reference in citations.find("a", visible_only=True):
                     require(reference.attrs["href"] in schema["citation"], f"{path}: missing editorial source in structured data")
+            if kind in CHINESE_ARTICLES:
+                article_id = path.removeprefix(ARTICLE_PATH).rstrip("/")
+                article_pages[article_id] = (path, title, description, schema, original)
         graph[path] = verify_links(doc, path, docs, ids, output, source, assets)
+
+    topics = {path.removeprefix(TOPIC_PATH).rstrip("/") for path, kind in types.items() if kind == "topic"}
+    verify_article_seo(output, article_pages, topics, manifest)
 
     reached = set()
     pending = [BASE]

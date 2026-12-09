@@ -1,0 +1,234 @@
+{
+  "ai-hardware": {
+    "title": "AI 硬件",
+    "description": "从 AI 芯片、端侧推理到可穿戴设备与机器人，阅读硬件设计、公开基准和真实使用场景。",
+    "intro": [
+      "AI 硬件涵盖运行模型的芯片，也包括采集信号的传感器、给出反馈的交互装置，以及把模型输出变成动作的执行器。端侧推理把部分计算放在设备本身。评估一款设备时，可以同时看准确率、响应时间、单次推理的能耗，以及实际使用中有多少处理仍依赖云端。",
+      "判断性能要对上任务、模型和测试条件。小型设备的关键词唤醒测试和机器人在陌生环境里的操作测试，回答的是不同问题。本专题跟踪芯片采购、端侧基准与产品试用，并区分厂商演示、标准化测试和独立复测。"
+    ],
+    "featured": [
+      "uk-ai-chip-advanced-market-commitment",
+      "cnn-ai-wearables",
+      "gemini-robotics-er-16"
+    ],
+    "related": [
+      "brain-computer-interface",
+      "ai-instruments",
+      "human-enhancement"
+    ],
+    "references": [
+      {
+        "label": "MLCommons · MLPerf Tiny 基准工作组",
+        "url": "https://mlcommons.org/working-groups/benchmarks/tiny/"
+      },
+      {
+        "label": "Google DeepMind · Gemini Robotics-ER 1.6 模型卡",
+        "url": "https://deepmind.google/models/model-cards/gemini-robotics-er-1-6/"
+      }
+    ],
+    "research": [
+      {
+        "title": "MLPerf Tiny v1.4 怎样比较低功耗设备上的 AI 推理",
+        "summary": "基准维护方说明了为何要用相同的任务、模型和测量方法比较提交结果，以及延迟和能耗怎样影响端侧设备选型。读排行榜时，需要核对测试任务和提交配置再比较。",
+        "url": "https://mlcommons.org/2026/07/mlperf-tiny-v1-4-results/",
+        "publishedAt": "2026-07-07",
+        "evidence": "基准维护方发布"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  "brain-computer-interface": {
+    "title": "脑机接口",
+    "description": "跟踪把神经活动转成语言、手势或设备指令的脑机接口研究，关注训练条件、个体差异与日常可用性。",
+    "intro": [
+      "脑机接口（BCI）可用脑电或植入电极等方式记录神经信号，再将特定任务中的信号映射为文字、语音或设备指令。读一项语音解码研究时，可以先看参与者按提示尝试了什么、系统如何训练，以及计分覆盖了哪些词、句子和情境。",
+      "从实验室走到日常辅助沟通，还要看等待时间、持续使用时的稳定性，以及信号漂移后是否需要重新校准。涉及植入设备时，阅读范围也应包括手术及维护负担、参与者知情同意和个人脑数据保护。"
+    ],
+    "featured": [
+      "multimodal-bci-communication"
+    ],
+    "related": [
+      "ai-hardware",
+      "cognitive-enhancement",
+      "human-enhancement"
+    ],
+    "references": [
+      {
+        "label": "Nature Neuroscience · 瘫痪参与者的语音和手势同步解码",
+        "url": "https://www.nature.com/articles/s41593-026-02446-2"
+      },
+      {
+        "label": "OECD · 负责任的神经技术创新建议",
+        "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0457"
+      }
+    ],
+    "research": [
+      {
+        "title": "把尝试发声时的脑信号转成流式语音",
+        "summary": "研究团队用一名严重瘫痪参与者的皮层记录，演示了可持续输出语音的神经假体。值得对照此前等一句话完成后再解码的做法，理解延迟对交流的影响。单个参与者的结果仍需在更多人和情境中检验。",
+        "url": "https://www.nature.com/articles/s41593-025-01905-6",
+        "publishedAt": "2025-03-31",
+        "evidence": "同行评审 · 单参与者研究"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  "cognitive-enhancement": {
+    "title": "认知增强",
+    "description": "从学习、记忆与神经可塑性入手，阅读认知训练的研究和书籍，关注技能保持与迁移。",
+    "intro": [
+      "认知增强在这里指有明确任务和衡量方式的认知改善。学习了什么、隔多久还记得、能不能用到新的问题上，是三个需要分别测量的问题。阅读认知神经科学时，神经活动如何随学习变化，也要和行为表现上的变化分别核对。",
+      "本专题关注练习方法、记忆机制和元认知。比较两种练习时，可以先看练习时间、对照条件和延后测试，再看新任务和原训练究竟差多远。神经可塑性研究提供机制线索，练习迁移研究则追问这个改变能带到哪里。"
+    ],
+    "featured": [
+      "rapid-visual-learning-neurons",
+      "book-how-we-learn-dehaene",
+      "book-seven-sins-of-memory"
+    ],
+    "related": [
+      "brain-computer-interface",
+      "body-awareness",
+      "human-enhancement"
+    ],
+    "references": [
+      {
+        "label": "Nature Neuroscience · 快速视觉学习的单神经元研究",
+        "url": "https://www.nature.com/articles/s41593-026-02496-6"
+      },
+      {
+        "label": "Psychological Bulletin · 提取练习迁移的荟萃分析",
+        "url": "https://rickardlab.ucsd.edu/pdf/PR_2018.pdf"
+      }
+    ],
+    "research": [
+      {
+        "title": "提取练习的效果能迁移到哪些新题型",
+        "summary": "Pan 和 Rickard 综合了提取练习与后续迁移任务的对照研究，比较题型变化、线索变化以及用已学内容解题等情形。结果随迁移类型和练习设计而异，适合用来判断一项实验具体支持哪类学习收益。",
+        "url": "https://rickardlab.ucsd.edu/pdf/PR_2018.pdf",
+        "publishedAt": "2018-05-07",
+        "evidence": "同行评审 · 荟萃分析"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  "ai-instruments": {
+    "title": "AI 乐器",
+    "description": "从实时神经音频、智能演奏界面到音乐家的自训练工具，阅读 AI 如何参与现场演奏与乐器开发。",
+    "intro": [
+      "AI 乐器把机器学习接进演奏过程，例如把声音变成另一种音色、让伴奏回应演奏，或把手势映射成音乐参数。关键是听清这条链路：演奏者做了什么，模型处理了什么，输出什么时候回来，以及演奏者能不能把它控制成自己想要的样子。",
+      "本专题也记录音乐家用自己的素材训练工具、开发者用 AI 辅助编写乐器软件的案例，并注明 AI 介入的是开发还是演奏。现场使用时，可控性、延迟和失误后的恢复方式，都会影响一项技术能否成为乐器的一部分。"
+    ],
+    "featured": [
+      "arthur-hnatek-undertow",
+      "ai-electronic-instruments"
+    ],
+    "related": [
+      "ai-hardware",
+      "brain-computer-interface",
+      "human-enhancement"
+    ],
+    "references": [
+      {
+        "label": "NIME · Melia 神经网络和声乐器",
+        "url": "https://nime.org/proc/nime2025_93/index.html"
+      },
+      {
+        "label": "IRCAM ACIDS · RAVE 项目与音频示例",
+        "url": "https://acids-ircam.github.io/RAVE/"
+      }
+    ],
+    "research": [
+      {
+        "title": "用实体控制器操作实时生成音乐模型",
+        "summary": "研究团队把一套实体控制器接到三个实时生成模型上，让演奏者探索音色或节奏变化。三个案例展示了参数有明确音乐含义和参数难以命名时，操控方式会怎样不同。论文提供设计和演示，结论主要适用于这些原型。",
+        "url": "https://zenodo.org/records/20784186",
+        "publishedAt": "2026-06-23",
+        "evidence": "NIME · 会议论文"
+      },
+      {
+        "title": "RAVE：可实时运行的神经音频合成",
+        "summary": "IRCAM 团队用变分自编码器压缩和重建音频，并演示潜在表示如何用于音色变化。适合结合项目音频示例阅读，比较模型重建声音的效果和演奏者能否实时操控这种变化。",
+        "url": "https://arxiv.org/abs/2111.05011",
+        "publishedAt": "2021-11-09",
+        "evidence": "arXiv · 预印本首发日期"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  "body-awareness": {
+    "title": "身体觉察",
+    "description": "从内感受、本体感觉到瑜伽呼吸，阅读身体觉察的测量方法、实践研究与历史。",
+    "intro": [
+      "身体觉察是一个宽泛概念。内感受（interoception）涉及身体内部信号的感知，例如呼吸或心跳。本体感觉（proprioception）涉及四肢位置和移动。瑜伽与身体实践文献也会用身体觉察指注意力的分配，以及人怎样理解和回应自己的感觉。",
+      "一份自评量表能记录参与者如何描述身体经验，行为任务则能检验他们能否在特定条件下察觉信号。读呼吸练习或瑜伽研究时，先核对研究真正测量的是体验、感知任务还是健康结果。本专题并列呈现研究和实践历史，标明不同来源各能说明什么。"
+    ],
+    "featured": [
+      "soas-yoga-breath-kraler",
+      "yoga-anxiety-rct"
+    ],
+    "related": [
+      "cognitive-enhancement",
+      "human-enhancement"
+    ],
+    "references": [
+      {
+        "label": "UCSF Osher Center · MAIA 身体内感受自评工具",
+        "url": "https://osher.ucsf.edu/research/maia"
+      },
+      {
+        "label": "SOAS Centre of Yoga Studies · 《Yoga Breath》开放获取图书发布",
+        "url": "https://www.soas.ac.uk/about/event/yoga-breath-open-access-book-launch"
+      }
+    ],
+    "research": [
+      {
+        "title": "MAIA-2 如何测量自述的内感受觉察",
+        "summary": "量表团队解释了八个分量表各自要捕捉的体验，并用样本数据检查修订版的测量属性。读瑜伽或身体实践研究时，可以据此辨认自评变化对应的是注意、担忧或身体信任等哪个维度。",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0208034",
+        "publishedAt": "2018-12-04",
+        "evidence": "同行评审 · 量表研究"
+      }
+    ],
+    "updatedAt": "2026-12-09"
+  },
+  "human-enhancement": {
+    "title": "人类潜能增强",
+    "description": "从辅助沟通、学习、音乐创作和身体实践出发，追问技术与训练能拓展哪些人类能力，以及证据支持到哪一步。",
+    "intro": [
+      "马天尼DAILY 用「人类潜能增强」（Human Enhancement）追踪工具、训练和身体实践怎样改变具体能力。辅助沟通的脑机接口、帮助学习的练习、扩展现场演奏的工具，各有不同的目标和参照。评价时先问谁获得了什么能力，在什么条件下可以用，以及使用者能否自己掌握这个过程。",
+      "一项设备可以帮助人重新参与日常活动，一个学习方法也可能只在特定任务中奏效。本专题把实验室结果与实际使用场景放在一起读，留意训练成本、能力能否保持、所需环境和数据保护，也追问设计选择会怎样影响谁能参与。"
+    ],
+    "featured": [
+      "multimodal-bci-communication",
+      "book-how-we-learn-dehaene",
+      "arthur-hnatek-undertow",
+      "yogic-studies-yoga-machine-podcast"
+    ],
+    "related": [
+      "ai-hardware",
+      "brain-computer-interface",
+      "cognitive-enhancement",
+      "ai-instruments",
+      "body-awareness"
+    ],
+    "references": [
+      {
+        "label": "WHO · 国际功能、残疾和健康分类（ICF）",
+        "url": "https://www.who.int/Standards/Classifications/International-Classification-of-Functioning-Disability-and-Health"
+      },
+      {
+        "label": "OECD · 负责任的神经技术创新建议",
+        "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0457"
+      }
+    ],
+    "english": {
+      "title": "Human Enhancement",
+      "description": "Read about assistive communication, learning, musical creativity and bodily practice, with attention to what changes and how the evidence was gathered.",
+      "intro": [
+        "MontaneDAILY uses human enhancement as an editorial lens for asking how tools, training and bodily practices change what people can do. A speech neuroprosthesis, a method of learning and a responsive musical instrument each have a different goal and a different baseline. We ask who gains a capability, under which conditions they can use it and how much control they retain.",
+        "A device can support participation in everyday activities, while a learning effect can be specific to the task used to measure it. We read experimental results alongside the conditions of use, including training effort, durability, practical access and data protection. The World Health Organization’s framework for functioning and participation and the OECD’s guidance on responsible neurotechnology give readers ways to ask who can benefit and what everyday use would require."
+      ]
+    },
+    "updatedAt": "2026-12-09"
+  }
+}

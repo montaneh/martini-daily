@@ -1,0 +1,21 @@
+{
+  "articles": {
+    "auditory-scenes-acoustic-regularity-plos-2026": {
+      "title": "How regular background sounds help mice detect calls",
+      "summary": "In controlled experiments, trained mice detected calls more successfully when they had heard the background for longer or when sound levels changed together across frequency bands. Recordings also showed a clearer representation of calls in the auditory cortex.",
+      "question": "How do the statistical structure of a background sound and the time available to hear that background affect a mouse’s ability to detect calls from other mice?",
+      "findings": "Detection improved with longer exposure to the background and with more synchronous fluctuations across frequency bands. Neural recordings showed a clearer representation of the calls in auditory cortex under conditions with greater acoustic regularity.",
+      "limitations": "The experiments used trained mice, selected calls and synthetic backgrounds. They cannot by themselves explain how people separate speech from competing sounds in everyday settings.",
+      "implications": "When designing a hearing experiment or evaluating noise reduction, test the structure of the background and the amount of time a listener hears it before the target as separate variables.",
+      "publishedAt": "2026-12-09",
+      "topics": [
+        "human-enhancement"
+      ],
+      "keywords": [
+        "auditory perception",
+        "acoustic regularity",
+        "auditory cortex"
+      ]
+    }
+  }
+}

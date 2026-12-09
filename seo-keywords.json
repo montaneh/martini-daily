@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "brand": {
+    "chinese": "马天尼DAILY",
+    "english": "MontaneDAILY",
+    "aliases": [
+      "马天尼日报",
+      "马天尼日刊"
+    ],
+    "searchAliases": {
+      "en": [
+        {
+          "name": "Montane Daily",
+          "enabled": false
+        }
+      ]
+    },
+    "targetPage": "/daily/"
+  },
+  "groups": [
+    {
+      "id": "brand",
+      "primaryKeyword": "马天尼DAILY",
+      "synonyms": [
+        "马天尼日报",
+        "马天尼日刊"
+      ],
+      "keywordsZh": [
+        "马天尼DAILY",
+        "马天尼日报",
+        "马天尼日刊"
+      ],
+      "keywordsEn": [
+        "MontaneDAILY"
+      ],
+      "longTail": [
+        "马天尼DAILY 官方网站",
+        "马天尼日报 最新一期",
+        "马天尼日刊 日期归档"
+      ],
+      "searchIntent": "navigational",
+      "category": "brand",
+      "targetPage": "/daily/",
+      "priority": 100
+    },
+    {
+      "id": "emerging-tech",
+      "primaryKeyword": "新兴科技",
+      "synonyms": [
+        "前沿科技",
+        "智能硬件"
+      ],
+      "keywordsZh": [
+        "AI硬件创新",
+        "脑机接口日报",
+        "智能硬件"
+      ],
+      "keywordsEn": [
+        "AI Hardware",
+        "BCI",
+        "Emerging Technology"
+      ],
+      "longTail": [
+        "AI 硬件创新与应用",
+        "智能硬件研究进展",
+        "脑机接口技术日报"
+      ],
+      "searchIntent": "informational",
+      "category": "emerging-tech",
+      "targetPage": "/daily/emerging-tech/",
+      "priority": 90
+    },
+    {
+      "id": "brain-cognition",
+      "primaryKeyword": "脑认知科学",
+      "synonyms": [
+        "脑科学",
+        "认知科学"
+      ],
+      "keywordsZh": [
+        "认知增强",
+        "脑科学前沿",
+        "认知神经科学",
+        "神经可塑性",
+        "元认知"
+      ],
+      "keywordsEn": [
+        "Cognitive Enhancement",
+        "Cognitive Neuroscience",
+        "Neuroplasticity",
+        "Metacognition"
+      ],
+      "longTail": [
+        "认知神经科学研究解读",
+        "神经可塑性证据和局限",
+        "元认知与学习"
+      ],
+      "searchIntent": "research",
+      "category": "brain-cognition",
+      "targetPage": "/daily/brain-cognition/",
+      "priority": 90
+    },
+    {
+      "id": "music-tech",
+      "primaryKeyword": "音乐科技",
+      "synonyms": [
+        "音乐技术",
+        "音乐科技与乐器"
+      ],
+      "keywordsZh": [
+        "AI乐器",
+        "音乐交互",
+        "脑机音乐",
+        "音乐插件"
+      ],
+      "keywordsEn": [
+        "AI Instruments",
+        "Music HCI",
+        "Music Technology",
+        "Audio Plugins"
+      ],
+      "longTail": [
+        "AI 乐器与表演交互",
+        "脑机音乐与人机交互",
+        "音乐插件与合成器制作"
+      ],
+      "searchIntent": "informational",
+      "category": "music-tech",
+      "targetPage": "/daily/music-tech/",
+      "priority": 90
+    },
+    {
+      "id": "fashion-art",
+      "primaryKeyword": "时尚艺术",
+      "synonyms": [
+        "时尚与艺术品",
+        "时尚与艺术"
+      ],
+      "keywordsZh": [
+        "科技艺术",
+        "数字艺术",
+        "生成艺术"
+      ],
+      "keywordsEn": [
+        "Digital Art",
+        "Creative Technology",
+        "Generative Art"
+      ],
+      "longTail": [
+        "生成艺术作品与展览",
+        "数字艺术的材料与工艺",
+        "创意科技和时尚影像"
+      ],
+      "searchIntent": "informational",
+      "category": "fashion-art",
+      "targetPage": "/daily/fashion-art/",
+      "priority": 90
+    },
+    {
+      "id": "yoga-science",
+      "primaryKeyword": "瑜伽科学",
+      "synonyms": [
+        "瑜伽研究",
+        "瑜伽与身体感知"
+      ],
+      "keywordsZh": [
+        "身体觉察",
+        "瑜伽神经科学",
+        "内感受",
+        "呼吸科学"
+      ],
+      "keywordsEn": [
+        "Somatics",
+        "Yoga Neuroscience",
+        "Interoception",
+        "Breathing Science"
+      ],
+      "longTail": [
+        "瑜伽与身体觉察的研究",
+        "内感受与呼吸调节证据",
+        "瑜伽干预研究如何解读"
+      ],
+      "searchIntent": "research",
+      "category": "yoga-science",
+      "targetPage": "/daily/yoga-science/",
+      "priority": 90
+    },
+    {
+      "id": "ai-hardware",
+      "topic": "ai-hardware",
+      "primaryKeyword": "AI硬件创新",
+      "synonyms": [
+        "AI硬件",
+        "智能硬件"
+      ],
+      "keywordsZh": [
+        "AI硬件创新",
+        "AI芯片",
+        "边缘设备",
+        "智能硬件"
+      ],
+      "keywordsEn": [
+        "AI Hardware",
+        "AI Chips",
+        "Edge AI Hardware"
+      ],
+      "longTail": [
+        "AI 芯片与端侧计算",
+        "智能穿戴设备与输入方式",
+        "具身智能硬件的实测证据"
+      ],
+      "searchIntent": "informational",
+      "category": "emerging-tech",
+      "targetPage": "/daily/topics/ai-hardware/",
+      "priority": 85,
+      "matchTerms": [
+        "AI硬件",
+        "AI 硬件",
+        "智能硬件",
+        "AI 芯片",
+        "AI芯片",
+        "端侧AI",
+        "端侧 AI",
+        "AI 穿戴",
+        "AI穿戴",
+        "智能眼镜",
+        "具身智能",
+        "AI hardware",
+        "AI accelerator",
+        "edge accelerator",
+        "Edge AI hardware"
+      ]
+    },
+    {
+      "id": "brain-computer-interface",
+      "topic": "brain-computer-interface",
+      "primaryKeyword": "脑机接口",
+      "synonyms": [
+        "脑机接口日报",
+        "脑—机接口"
+      ],
+      "keywordsZh": [
+        "脑机接口",
+        "脑信号解码",
+        "神经假体"
+      ],
+      "keywordsEn": [
+        "BCI",
+        "Brain–Computer Interface",
+        "Neural Prosthesis",
+        "Neural Decoding"
+      ],
+      "longTail": [
+        "双模态脑机接口和沟通辅助",
+        "脑机接口语言解码研究",
+        "植入式脑机接口的实验局限"
+      ],
+      "searchIntent": "research",
+      "category": "emerging-tech",
+      "targetPage": "/daily/topics/brain-computer-interface/",
+      "priority": 96,
+      "matchTerms": [
+        "脑机接口",
+        "脑—机接口",
+        "神经假体",
+        "皮层植入",
+        "脑信号解码",
+        "脑电控制",
+        "脑机音乐",
+        "BCI",
+        "brain-computer interface",
+        "brain–computer interface",
+        "brain-machine interface",
+        "neural prosthesis",
+        "cortical implant"
+      ]
+    },
+    {
+      "id": "cognitive-enhancement",
+      "topic": "cognitive-enhancement",
+      "primaryKeyword": "认知增强",
+      "synonyms": [
+        "认知能力增强",
+        "认知训练"
+      ],
+      "keywordsZh": [
+        "认知增强",
+        "神经可塑性",
+        "元认知",
+        "学习训练"
+      ],
+      "keywordsEn": [
+        "Cognitive Enhancement",
+        "Neuroplasticity",
+        "Metacognition",
+        "Cognitive Training"
+      ],
+      "longTail": [
+        "神经可塑性与知觉学习研究",
+        "认知增强与记忆巩固证据",
+        "元认知和学习反馈"
+      ],
+      "searchIntent": "research",
+      "category": "brain-cognition",
+      "targetPage": "/daily/topics/cognitive-enhancement/",
+      "priority": 94,
+      "matchTerms": [
+        "认知增强",
+        "认知训练",
+        "学习训练",
+        "知觉学习",
+        "记忆巩固",
+        "元认知",
+        "认知干预",
+        "cognitive enhancement",
+        "cognitive training",
+        "metacognition",
+        "memory consolidation",
+        "perceptual learning",
+        "cognitive rehabilitation"
+      ]
+    },
+    {
+      "id": "ai-instruments",
+      "topic": "ai-instruments",
+      "primaryKeyword": "AI乐器",
+      "synonyms": [
+        "人工智能乐器",
+        "智能乐器"
+      ],
+      "keywordsZh": [
+        "AI乐器",
+        "AI音乐",
+        "音乐交互",
+        "音乐插件"
+      ],
+      "keywordsEn": [
+        "AI Instruments",
+        "Music HCI",
+        "AI-assisted Instruments"
+      ],
+      "longTail": [
+        "AI 乐器和现场表演交互",
+        "AI 音乐工具进入乐器设计",
+        "AI 在电子乐器固件中的应用"
+      ],
+      "searchIntent": "practical",
+      "category": "music-tech",
+      "targetPage": "/daily/topics/ai-instruments/",
+      "priority": 94,
+      "matchTerms": [
+        "AI乐器",
+        "AI 乐器",
+        "AI音乐",
+        "AI 音乐",
+        "智能乐器",
+        "人工智能乐器",
+        "AI 编程",
+        "AI instrument",
+        "AI instruments",
+        "AI-assisted instruments",
+        "AI synth",
+        "AI synthesizer",
+        "machine-learning instrument",
+        "machine learning instrument"
+      ]
+    },
+    {
+      "id": "body-awareness",
+      "topic": "body-awareness",
+      "primaryKeyword": "身体觉察",
+      "synonyms": [
+        "身体感知",
+        "躯体觉察"
+      ],
+      "keywordsZh": [
+        "身体觉察",
+        "瑜伽神经科学",
+        "内感受",
+        "呼吸科学"
+      ],
+      "keywordsEn": [
+        "Somatics",
+        "Yoga Neuroscience",
+        "Interoception",
+        "Body Awareness"
+      ],
+      "longTail": [
+        "内感受与身体觉察的区别",
+        "呼吸与瑜伽调息研究",
+        "身体觉察研究中的测量方法"
+      ],
+      "searchIntent": "research",
+      "category": "yoga-science",
+      "targetPage": "/daily/topics/body-awareness/",
+      "priority": 94,
+      "matchTerms": [
+        "身体觉察",
+        "身体感知",
+        "躯体觉察",
+        "内感受",
+        "调息",
+        "身体训练",
+        "呼吸科学",
+        "呼吸史",
+        "身体练习",
+        "interoception",
+        "somatics",
+        "body awareness",
+        "breathwork",
+        "proprioception",
+        "breath regulation",
+        "breathing techniques"
+      ]
+    },
+    {
+      "id": "human-enhancement",
+      "topic": "human-enhancement",
+      "primaryKeyword": "人类潜能增强",
+      "synonyms": [
+        "人类能力增强"
+      ],
+      "keywordsZh": [
+        "人类潜能增强",
+        "人类能力增强",
+        "人机增能"
+      ],
+      "keywordsEn": [
+        "Human Enhancement",
+        "Human Augmentation",
+        "Assistive Technology"
+      ],
+      "longTail": [
+        "人类潜能增强研究与案例",
+        "辅助技术如何扩展行动和沟通",
+        "人类能力增强的证据和伦理"
+      ],
+      "searchIntent": "informational",
+      "category": "cross-cutting",
+      "targetPage": "/daily/topics/human-enhancement/",
+      "priority": 88,
+      "matchTerms": [
+        "人类潜能增强",
+        "人类能力增强",
+        "人机增能",
+        "神经假体",
+        "辅助沟通",
+        "human enhancement",
+        "human augmentation",
+        "augmented human",
+        "neuroaugmentation",
+        "assistive neurotechnology"
+      ]
+    }
+  ]
+}
