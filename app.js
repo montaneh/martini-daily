@@ -57,6 +57,16 @@
   const pendingStarKey = "martini-daily-pending-star";
 
   const isLocalFile = window.location.protocol === "file:";
+  const dailyHome = "/daily/";
+  const issuePath = (date) => dailyHome + "issues/" + date + "/";
+  const initialPathDate = /^\/daily\/issues\/(\d{4}-\d{2}-\d{2})\/?$/.exec(window.location.pathname)?.[1];
+  const onDailySite = !isLocalFile && (Boolean(initialPathDate) || ["/daily", dailyHome, "/daily/index.html"].includes(window.location.pathname));
+  const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
+  const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  const archiveRevision = onDailySite && new URL(
+    document.querySelector('script[src^="/daily/data.js"]')?.src ?? window.location.href
+  ).searchParams.get("v");
+  let hasDateAlias = false;
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
     month: "long",
@@ -107,7 +117,13 @@
       };
       script.addEventListener("load", () => finish(read()), { once: true });
       script.addEventListener("error", () => finish(), { once: true });
-      script.src = path;
+      if (onDailySite) {
+        const url = new URL(dailyHome + path.replace(/^\.\//, ""), window.location.origin);
+        if (archiveRevision) url.searchParams.set("v", archiveRevision);
+        script.src = url.href;
+      } else {
+        script.src = path;
+      }
       document.head.append(script);
     }).finally(() => pendingFiles.delete(path));
     pendingFiles.set(path, request);
@@ -143,7 +159,11 @@
     const topic = params.get("topic");
     if (categoryById[state.category]?.topics?.includes(topic)) state.topic = topic;
     if (query) state.query = query.trim();
-    return isIsoDate(issue) ? issue : null;
+    if (isIsoDate(issue)) {
+      hasDateAlias = true;
+      return issue;
+    }
+    return isIsoDate(initialPathDate) ? initialPathDate : null;
   }
 
   function syncUrl() {
@@ -151,14 +171,17 @@
     if (state.showFavorites) {
       params.set("view", "favorites");
     } else {
-      if (currentEdition.issue.date !== defaultDate) params.set("date", currentEdition.issue.date);
+      if (!initialPathDate && (hasDateAlias || currentEdition.issue.date !== defaultDate)) {
+        params.set("date", currentEdition.issue.date);
+      }
       if (state.category !== "all") params.set("category", state.category);
       if (state.topic) params.set("topic", state.topic);
       if (state.query) params.set("q", state.query);
       if (state.source) params.set("source", state.source);
     }
     const separator = isLocalFile ? "#" : "?";
-    const next = params.size ? `${window.location.pathname}${separator}${params}` : window.location.pathname;
+    const pathname = window.location.pathname;
+    const next = params.size ? `${pathname}${separator}${params}` : pathname;
     window.history.replaceState({}, "", next);
   }
 
@@ -183,11 +206,13 @@
     ];
     $("#category-list").innerHTML = rows.map((row) => {
       const active = !state.showFavorites && !state.source && state.category === row.id;
-      return `
-        <button class="filter-item ${active ? "is-active" : ""}" type="button" data-category="${row.id}" aria-pressed="${active}">
-          <span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>
-        </button>
-      `;
+      const attributes = `class="filter-item ${active ? "is-active" : ""}" data-category="${row.id}"`;
+      const contents = `<span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>`;
+      if (onDailySite) {
+        const href = row.id === "all" ? dailyHome : `${dailyHome}categories/${row.id}/`;
+        return `<a ${attributes} href="${href}" aria-current="${active ? "true" : "false"}">${contents}</a>`;
+      }
+      return `<button ${attributes} type="button" aria-pressed="${active}">${contents}</button>`;
     }).join("");
   }
 
@@ -225,11 +250,11 @@
     const issues = (expandedIndex ?? data.issues).filter(({ date }) => first <= date && date <= today);
     const rows = issues.map(({ date, count }) => {
       const active = currentEdition.issue.date === date;
-      return `
-        <button class="archive-item ${active ? "is-active" : ""}" type="button" data-date="${date}" aria-current="${active ? "date" : "false"}">
-          <span>${formatShortDate(date)}</span><span>${count ?? issueCache.get(date)?.articles.length ?? 0}</span>
-        </button>
-      `;
+      const attributes = `class="archive-item ${active ? "is-active" : ""}" data-date="${date}" aria-current="${active ? "date" : "false"}"`;
+      const contents = `<span>${formatShortDate(date)}</span><span>${count ?? issueCache.get(date)?.articles.length ?? 0}</span>`;
+      return onDailySite
+        ? `<a ${attributes} href="${issuePath(date)}">${contents}</a>`
+        : `<button ${attributes} type="button">${contents}</button>`;
     }).join("");
     $("#archive-list").innerHTML = rows || `<p class="archive-empty">近 ${expandedIndex ? "3 个月" : "7 天"}暂无新一期</p>`;
     const toggle = $("#archive-toggle");
@@ -284,8 +309,16 @@
     $("#issue-index").textContent = `ISSUE ${issue.number}`;
     $("#issue-title").textContent = formatIssueDate(issue.date);
     $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(issue.date))} · ${sections} 个栏目 · ${articles.length} 条内容`;
-    $("#prev-issue").disabled = !issue.previousDate;
-    $("#next-issue").disabled = !issue.nextDate;
+    for (const [id, date] of [["#prev-issue", issue.previousDate], ["#next-issue", issue.nextDate]]) {
+      const control = $(id);
+      if (control.tagName === "A") {
+        if (date) control.href = issuePath(date);
+        else control.removeAttribute("href");
+        control.setAttribute("aria-disabled", String(!date));
+      } else {
+        control.disabled = !date;
+      }
+    }
   }
 
   function bookAnalysisPrompt(article) {
@@ -388,11 +421,16 @@
     const supportingLink = article.supportingSource ? `
       <a class="supporting-link" href="${article.supportingSource.url}" target="_blank" rel="noopener noreferrer">${article.supportingSource.label}</a>
     ` : "";
+    const editionHref = onDailySite ? issuePath(article.issueDate)
+      : `${escapeHtml(window.location.pathname)}${isLocalFile ? "#" : "?"}date=${article.issueDate}`;
     const issueLink = inFavorites ? `
-      <a class="favorite-issue-link" href="${escapeHtml(window.location.pathname)}${isLocalFile ? "#" : "?"}date=${article.issueDate}">收录于 ${formatShortDate(article.issueDate)}</a>
+      <a class="favorite-issue-link" href="${editionHref}">收录于 ${formatShortDate(article.issueDate)}</a>
     ` : "";
+    const articleId = escapeHtml(article.id);
+    const publicLink = publicArticles.has(article.id)
+      ? `<a class="supporting-link" href="${dailyHome}articles/${articleId}/">研究解读</a>` : "";
     return `
-      <article class="article-card${book ? " is-book" : ""}" data-article-id="${escapeHtml(article.id)}">
+      <article class="article-card${book ? " is-book" : ""}" data-article-id="${articleId}"${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
@@ -410,6 +448,7 @@
             <div class="card-links">
               <a class="original-link button" href="${primaryUrl}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
               ${analysis?.link || ""}
+              ${publicLink}
               ${episodeLink}
               ${supportingLink}
               ${favoriteButton(article)}
@@ -643,8 +682,12 @@
     } catch {
       return;
     }
-    if (!profile || !account.signedInThisLoad?.() || !validFavorite(record) || record.pathname !== window.location.pathname ||
+    if (!profile || !account.signedInThisLoad?.() || !validFavorite(record) ||
         !Number.isFinite(record.expiresAt) || record.expiresAt < Date.now()) return;
+    const samePage = record.pathname === window.location.pathname;
+    const resumedIssue = onDailySite && record.pathname === issuePath(record.issueDate) &&
+      window.location.pathname === dailyHome && new URLSearchParams(window.location.search).get("date") === record.issueDate;
+    if (!samePage && !resumedIssue) return;
     try {
       const edition = await loadIssue(record.issueDate);
       const article = edition.articles.find(({ id }) => id === record.id);
@@ -808,6 +851,17 @@
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function navigatePublicIssue(event, date) {
+    if (!isNavigationClick(event)) return;
+    event.preventDefault();
+    if (!isIsoDate(date)) return;
+    const target = new URL(issuePath(date), window.location.origin);
+    for (const [name, value] of new URLSearchParams(window.location.search)) {
+      if (["category", "topic", "source", "q"].includes(name)) target.searchParams.set(name, value);
+    }
+    window.location.assign(target.href);
+  }
+
   function resetFilters() {
     state.showFavorites = false;
     state.category = "all";
@@ -881,6 +935,10 @@
     const dateButton = event.target.closest("[data-date]");
     const topicButton = event.target.closest("[data-topic]");
     if (categoryButton) {
+      if (categoryButton.tagName === "A") {
+        if (!isNavigationClick(event)) return;
+        event.preventDefault();
+      }
       state.showFavorites = false;
       state.category = categoryButton.dataset.category;
       state.source = "";
@@ -894,8 +952,12 @@
       Array.from($("#topic-filter").children).find((button) => button.dataset.topic === state.topic)?.focus();
     }
     if (dateButton) {
-      setSidebar(false);
-      selectIssue(dateButton.dataset.date);
+      if (dateButton.tagName === "A") {
+        navigatePublicIssue(event, dateButton.dataset.date);
+      } else {
+        setSidebar(false);
+        selectIssue(dateButton.dataset.date);
+      }
     }
   });
 
@@ -938,8 +1000,15 @@
     focusResults();
   });
   $("#empty-reset").addEventListener("click", resetFilters);
-  $("#prev-issue").addEventListener("click", () => selectIssue(currentEdition.issue.previousDate));
-  $("#next-issue").addEventListener("click", () => selectIssue(currentEdition.issue.nextDate));
+  for (const [id, direction] of [["#prev-issue", "previousDate"], ["#next-issue", "nextDate"]]) {
+    $(id).addEventListener("click", (event) => {
+      if (event.currentTarget.tagName === "A") {
+        navigatePublicIssue(event, currentEdition.issue[direction]);
+      } else {
+        selectIssue(currentEdition.issue[direction]);
+      }
+    });
+  }
   $("#menu-button").addEventListener("click", () => setSidebar(true));
   $("#sidebar-close").addEventListener("click", () => setSidebar(false));
   $("#scrim").addEventListener("click", () => setSidebar(false));
@@ -947,10 +1016,7 @@
     if (event.key === "Escape") setSidebar(false);
   });
 
-  document.title = data.site.title;
-  if (/^\/daily\/?$/.test(window.location.pathname)) {
-    $("#archive-all").href = "./archive.html?from=daily";
-  }
+  if (!onDailySite) document.title = data.site.title;
   const initialDate = parseUrlState() ?? defaultDate;
   if (!state.showFavorites && initialDate !== latestDate) selectIssue(initialDate, false);
   else render();

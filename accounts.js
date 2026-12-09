@@ -252,6 +252,14 @@
         throw accountError("当前浏览器无法保存登录状态，请允许会话存储后重试。");
       }
       const returnTo = new URL(window.location.href);
+      const issue = /^\/daily\/issues\/(\d{4}-\d{2}-\d{2})\/?$/.exec(returnTo.pathname);
+      if (issue) {
+        returnTo.pathname = "/daily/";
+        returnTo.searchParams.set("date", issue[1]);
+      } else if (/^\/daily\/archive\/?$/.test(returnTo.pathname)) {
+        returnTo.pathname = "/martini-daily/archive.html";
+        returnTo.searchParams.set("from", "daily");
+      }
       returnTo.hash = "";
       const authorization = new URL("/auth/start", apiOrigin);
       authorization.searchParams.set("return_to", returnTo.href);

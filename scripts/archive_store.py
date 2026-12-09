@@ -9,9 +9,10 @@ import sqlite3
 import sys
 from calendar import monthrange
 from contextlib import contextmanager
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfo
 
 
 PROJECT = Path(__file__).resolve().parents[1]
@@ -132,22 +133,55 @@ def migrate(source, destination):
         os.link(staged, destination)
 
 
+def editorial_content(record):
+    return {key: value for key, value in record.items() if key != "modifiedAt"}
+
+
+def with_revision(record, previous, day, changed_on):
+    current = editorial_content(record)
+    if previous is not None and current == editorial_content(previous):
+        return previous
+    previous_revision = previous.get("modifiedAt", day) if previous else day
+    revision = max(iso_date(previous_revision).isoformat(), changed_on)
+    if revision > day:
+        current["modifiedAt"] = revision
+    return current
+
+
 def upsert_issue(database, source):
     document = read_document(source)
-    issue = document["issue"]
+    issue = editorial_content(document["issue"])
     day = issue_date(issue)
     if not isinstance(document["articles"], list):
         raise ValueError("articles must be an array.")
-    rows = [article_row(article, position) for position, article in enumerate(document["articles"])]
-    if any(row[1] != day for row in rows):
-        raise ValueError(f"Each article's issueDate must match {day}.")
+    articles = [editorial_content(article) for article in document["articles"]]
 
     with connect(database) as db, db:
         db.execute("BEGIN IMMEDIATE")
+        existing = db.execute("SELECT payload FROM issues WHERE date = ?", (day,)).fetchone()
+        previous_issue = json.loads(existing["payload"]) if existing else None
+        previous_articles = read_articles(db, day)
+        content_changed = [editorial_content(article) for article in previous_articles] != articles
+        if previous_issue and not content_changed and editorial_content(previous_issue) == issue:
+            return
+
+        site = json.loads(db.execute("SELECT payload FROM site WHERE id = 1").fetchone()[0])
+        changed_on = max(day, datetime.now(ZoneInfo(site["timezone"])).date().isoformat())
+        revised_issue = with_revision(issue, previous_issue if not content_changed else None, day, changed_on)
+        if previous_issue and previous_issue.get("modifiedAt", day) > revised_issue.get("modifiedAt", day):
+            revised_issue["modifiedAt"] = previous_issue["modifiedAt"]
+        previous_by_id = {article["id"]: article for article in previous_articles}
+        rows = [
+            article_row(with_revision(article, previous_by_id.get(article.get("id")), day, changed_on), position)
+            for position, article in enumerate(articles)
+        ]
+        if any(row[1] != day for row in rows):
+            raise ValueError(f"Each article's issueDate must match {day}.")
+
         db.execute(
             """INSERT INTO issues(date, payload) VALUES (?, ?)
                ON CONFLICT(date) DO UPDATE SET payload = excluded.payload""",
-            (day, json_text(issue)),
+            (day, json_text(revised_issue)),
         )
         db.execute("DELETE FROM articles WHERE issue_date = ?", (day,))
         offset = db.execute("SELECT COALESCE(MAX(position), -1) + 1 FROM articles").fetchone()[0]
@@ -155,8 +189,7 @@ def upsert_issue(database, source):
             "INSERT INTO articles VALUES (?, ?, ?, ?, ?)",
             [(article_id, day, category, offset + position, payload) for article_id, _, category, position, payload in rows],
         )
-        site = json.loads(db.execute("SELECT payload FROM site WHERE id = 1").fetchone()[0])
-        site["updatedAt"] = max(site.get("updatedAt", day), day)
+        site["updatedAt"] = max(site.get("updatedAt", day), changed_on)
         db.execute("UPDATE site SET payload = ? WHERE id = 1", (json_text(site),))
 
 

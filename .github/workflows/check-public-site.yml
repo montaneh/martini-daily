@@ -1,0 +1,20 @@
+name: Check public Daily pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build public snapshot
+        run: python3 scripts/build_public_site.py --output "$RUNNER_TEMP/martini-pages"
+      - name: Check HTML, links, sitemap and subscriptions
+        run: python3 scripts/check_public_site.py --output "$RUNNER_TEMP/martini-pages"

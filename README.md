@@ -2,7 +2,7 @@
 
 马天尼DAILY 是 Montane 策展的中文日报，关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。新兴科技涵盖 AI、智能硬件和脑机接口，脑认知科学也推荐书籍，瑜伽兼顾科学、商业和哲学。
 
-[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [日期归档](https://montaneh.github.io/martini-daily/archive.html?from=daily) · [GitHub Pages 项目地址](https://montaneh.github.io/martini-daily/)
+[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
 ## 阅读与筛选
 
@@ -39,13 +39,21 @@ python3 scripts/archive_store.py export
 - 书籍用 `book` 记录作者、版本和 ISBN，播客用 `podcast` 记录主持人与嘉宾、时长和单集收听地址。
 - 配图用 `image.src`、`alt`、`credit`、`page` 和 `license` 记录原图及使用条款。同一主题的资料照在署名中注明。发布方允许嵌入时可填写 `image.embed`。图表和书封使用 `display: "contain"` 保留完整画面。图片署名与来源同列。
 
-首页以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`，打开完整日历时读取 `data/archive.js`。索引只含期次信息，往期正文从 `data/issues/` 按需加载。
+开启 JavaScript 时，首页以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`，打开完整日历时读取 `data/archive.js`。索引只含期次信息，往期正文从 `data/issues/` 按需加载。
 
 ## 发布
 
-GitHub Pages 从 `main` 分支根目录发布。新一期由编辑选材、核验并入库，发布时一并提交 SQLite 数据库和导出的静态资源。
+`montaneh/martini-daily` 保存 SQLite、前端模板和共用资源。`montaneh/montaneh.github.io` 的 `main` 分支根目录由 GitHub Pages 的构建及部署工作流发布，其中 `daily/` 是正式读者入口。
 
-短网址 `/daily/` 由独立入口提供，与本站共用样式、脚本、配图及资讯数据。只更新期次数据时，短网址会随静态资源发布同步读到。改动首页 HTML 或资源版本引用后，也需同步短网址的入口文件。 [短网址入口仓库](https://github.com/montaneh/montaneh.github.io/tree/main/daily)
+```sh
+python3 scripts/archive_store.py export
+python3 scripts/build_public_site.py --output /tmp/martini-daily-pages
+python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
+```
+
+生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。没有 JavaScript 时，首页显示本期选读，各日期页保留整期摘要和原始出处。每个栏目有独立索引，研究笔记包含可核验的研究问题、结果、局限和编辑启发。论文记录可直接附 `research` 对象，包含 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。归档的修改日期只在内容实际变动时写入。
+
+每日任务先更新源仓库，再按分支最新版本提交发布仓库中由 `daily/build-manifest.json` 管理的变化。HTML 和版本化浏览器数据随一次发布提交更新。源仓库的 Actions 会再运行一次静态构建和链接检查。域名级爬虫规则在发布仓库根目录的 `robots.txt`，Google 所有权验证文件在 `daily/` 下，二者都在生成清单之外。 [正式发布目录](https://github.com/montaneh/montaneh.github.io/tree/main/daily)
 
 ## 来源、统计与字标
 

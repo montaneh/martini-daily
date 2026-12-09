@@ -2,7 +2,10 @@
   const origin = "https://montaneh.github.io";
   const publicPaths = new Set(["/daily/", "/daily/index.html", "/martini-daily/",
     "/martini-daily/index.html", "/martini-daily/archive.html"]);
-  if (window.location.origin !== origin || !publicPaths.has(window.location.pathname) ||
+  const pathname = window.location.pathname;
+  const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}\/$/.test(pathname);
+  if (window.location.origin !== origin ||
+      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/") ||
       !window.crypto?.randomUUID) return;
 
   const endpoint = "https://martini-daily-analytics.sedanhmt.workers.dev/collect";

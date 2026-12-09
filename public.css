@@ -1,0 +1,32 @@
+/* Crawlable page elements share the current Daily styles and color tokens. */
+.public-card-title { color: inherit; text-decoration: none; }
+.public-card-title:hover { text-decoration: underline; }
+.public-byline { color: var(--muted); font-size: .82rem; }
+.public-edition-note, .public-footer-nav { padding: .5rem clamp(1.25rem, 4vw, 5rem); }
+.public-edition-note { font-size: .86rem; color: var(--muted); }
+.public-edition-note p { margin: .45rem 0; }
+.public-edition-note a { color: var(--ink); }
+.public-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .85rem; padding-block: .8rem; }
+.public-links a, .public-crumbs a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .13em; }
+.public-crumbs ol { display: flex; flex-wrap: wrap; column-gap: .55rem; list-style: none; padding: 0; font-size: .85rem; }
+.public-crumbs li + li::before { content: "› "; }
+.issue-nav a.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.35rem; text-decoration: none; padding: .32rem .75rem; font-size: .875rem; white-space: nowrap; }
+.issue-nav a[aria-disabled="true"] { border-color: #656565; color: #aeaeae; background: #303030; cursor: not-allowed; }
+.filter-item[href], .archive-item[href], .source-item[href] { text-decoration: none; }
+.public-reading-header { padding-block: 1.4rem; background: #151515; color: #fff; }
+.public-reading-header h1 { margin: .7rem 0 0; max-width: 34ch; line-height: 1.25; font-size: clamp(1.65rem, 4vw, 3rem); overflow-wrap: anywhere; }
+.public-reading-frame { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.public-reading-frame .calendar-brand { display: inline-flex; }
+.public-reading-footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
+.public-category-intro, .public-research { max-width: 76ch; }
+.public-section-stack { padding-bottom: 2rem; }
+.public-research { padding: clamp(1rem, 3vw, 2rem); margin: 0 0 2rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper, #fff); line-height: 1.75; overflow-wrap: anywhere; }
+.public-research h2 { font-size: clamp(1.1rem, 2.6vw, 1.5rem); margin-top: 1.55rem; }
+.public-research-summary { font-weight: 650; }
+.public-source-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.public-archive-list ol { padding-left: 1.3rem; }
+.public-archive-list li { padding: .45rem 0; }
+.public-archive-list li span { color: var(--muted); display: inline-block; margin-inline-start: .4rem; }
+@media (max-width: 48rem) {
+  .issue-nav a.button { min-height: 2.75rem; padding-inline: .5rem; }
+}

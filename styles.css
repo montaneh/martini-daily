@@ -215,6 +215,7 @@ a { color: inherit; }
   color: var(--ink);
   background: transparent;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -376,9 +377,9 @@ a { color: inherit; }
 .issue-hero h1 { margin: 0; font-size: var(--issue-date-size); line-height: var(--issue-date-leading); letter-spacing: -.045em; }
 .issue-meta p { margin: 0; color: #d5d5d5; font-size: .84rem; line-height: 1.5; }
 .issue-nav { position: relative; display: flex; gap: .45rem; }
-.issue-nav button { min-height: 2.35rem; padding: .32rem .75rem; font-size: .875rem; white-space: nowrap; }
-.issue-nav button:disabled { border-color: #656565; color: #aeaeae; background: #303030; cursor: not-allowed; }
-.issue-nav button:focus-visible { outline-color: var(--button); }
+.issue-nav :is(button, a) { min-height: 2.35rem; padding: .32rem .75rem; font-size: .875rem; white-space: nowrap; text-decoration: none; }
+.issue-nav :is(button:disabled, [aria-disabled="true"]) { border-color: #656565; color: #aeaeae; background: #303030; cursor: not-allowed; }
+.issue-nav :is(button, a):focus-visible { outline-color: var(--button); }
 
 .topic-filter:not([hidden]) {
   display: flex;
@@ -684,7 +685,7 @@ a { color: inherit; }
   .issue-hero h1 { font-size: clamp(1.25rem, 5.4vw, 1.6rem); }
   .issue-meta { flex-direction: column; align-items: flex-start; }
   .issue-meta p { font-size: .76rem; }
-  .issue-nav button { min-height: 2.75rem; padding-inline: .5rem; font-size: .75rem; }
+  .issue-nav :is(button, a) { min-height: 2.75rem; padding-inline: .5rem; font-size: .75rem; }
   .content-section { padding-top: 2.6rem; }
   .article-card.has-image, .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr); }
   .card-visual { width: 100%; min-height: 0; aspect-ratio: 16 / 9; }

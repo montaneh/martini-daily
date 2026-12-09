@@ -1,7 +1,8 @@
 (function () {
   const isLocalFile = window.location.protocol === "file:";
-  const fromDaily = new URLSearchParams(window.location.search).get("from") === "daily";
-  const home = !isLocalFile && fromDaily ? "/daily/" : "./index.html";
+  const fromDaily = !isLocalFile && (/^\/daily\/archive\/?$/.test(window.location.pathname) ||
+    new URLSearchParams(window.location.search).get("from") === "daily");
+  const home = fromDaily ? "/daily/" : "./index.html";
   const separator = isLocalFile ? "#" : "?";
   const account = window.MartiniAccount;
   const favorites = window.MartiniAccountFavorites;
@@ -86,7 +87,8 @@
         const date = `${month}-${String(day).padStart(2, "0")}`;
         if (!dates?.has(date)) return `<td><span>${day}</span></td>`;
 
-        return `<td><a href="${home}${separator}date=${date}" data-issue-date="${date}" aria-label="${issueLinkLabel(date)}"><time datetime="${date}">${day}</time></a></td>`;
+        const href = fromDaily ? `${home}issues/${date}/` : `${home}${separator}date=${date}`;
+        return `<td><a href="${href}" data-issue-date="${date}" aria-label="${issueLinkLabel(date)}"><time datetime="${date}">${day}</time></a></td>`;
       }).join("");
       return `<tr>${cells}</tr>`;
     }).join("");
