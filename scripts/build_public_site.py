@@ -25,7 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-byline"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-footer-navigation"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 SITE_DESCRIPTION = "Montane 策展的每日阅读与收听清单。关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。每条推荐保留摘要、出处和发布日期。"
@@ -242,6 +242,11 @@ def public_links(categories, include_archive=True):
     return '<nav class="public-links" aria-label="日报导航">' + "".join(link(url, title) for title, url in links) + "</nav>"
 
 
+def footer_disclosure(content, label=f"By {AUTHOR}"):
+    return (f'<details class="byline-disclosure"><summary>{html(label)}</summary>'
+            f'<div class="byline-bubble">{content}</div></details>')
+
+
 def breadcrumbs_view(items):
     crumbs = [link(path, name) if path else f'<span aria-current="page">{html(name)}</span>' for name, path in items]
     return '<nav class="public-crumbs" aria-label="面包屑"><ol>' + "".join(f"<li>{crumb}</li>" for crumb in crumbs) + "</ol></nav>"
@@ -354,15 +359,13 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, ho
         short = "previous" if key == "prev" else "next"
         template = replace_re(template, rf'<button class="button" id="{key}-issue"[^>]*>[^<]*</button>',
                               issue_control(f"{key}-issue", issue[f"{short}Date"], label))
+    footer_navigation = public_links(categories)
+    footer_content = footer_navigation
     if home:
         latest_link = link(issue_path(day), f'阅读 {chinese_date(day)} 全部 {issue["count"]} 条内容')
-        template = replace(template, f"<p>By {AUTHOR}</p>", f'''<details class="byline-disclosure">
-            <summary>By {AUTHOR}</summary>
-            <div class="byline-bubble">
-              <p>{html(SITE_DESCRIPTION)}</p>
-              {latest_link}
-            </div>
-          </details>''')
+        footer_content = (f'<p>{html(SITE_DESCRIPTION)}</p>{latest_link}'
+                          '<details class="byline-navigation"><summary>站点导航</summary>'
+                          f'{footer_navigation}</details>')
     else:
         lead = (breadcrumbs_view(nav[:-1] + [(chinese_date(day), None)])
                 + f'<p>策展与摘要：{AUTHOR} · 日报发布于 {time_html(day)}。各条目另列原始发布日期与出处。</p>')
@@ -379,8 +382,7 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, ho
         ))
     template = replace(template, '<div class="section-stack" id="section-stack"></div>',
                        '<div class="section-stack" id="section-stack">' + "".join(sections) + "</div>")
-    template = replace(template, '<footer class="site-footer">',
-                       '<div class="public-footer-nav" data-seo-root>' + public_links(categories) + '</div>\n        <footer class="site-footer">')
+    template = replace(template, f"<p>By {AUTHOR}</p>", footer_disclosure(footer_content))
     app_expression = f'<script src={script_pattern("app.js")}></script>'
     current_script = re.search(app_expression, template)
     if not current_script:
@@ -414,7 +416,8 @@ def archive_page(template, issues, categories, revision):
     template = replace(template, '<main class="calendar-main">',
                        '<main class="calendar-main"><div class="calendar-frame">' +
                        breadcrumbs_view(nav[:-1] + [("日期归档", None)]) + '</div>')
-    template = replace(template, '    </main>', '      <div class="calendar-frame">' + public_links(categories, False) + "</div>\n    </main>")
+    footer = footer_disclosure(public_links(categories, include_archive=False), "站点导航")
+    template = replace(template, '    </main>', f'      <footer class="calendar-frame public-footer">{footer}</footer>\n    </main>')
     return template, meta
 
 
@@ -444,7 +447,7 @@ def reader_page(meta, title, nav, content, categories, *schemas):
   <main class="public-reading-frame">
     {navigation}
     {content}
-    <footer class="public-reading-footer">{public_links(categories)}<p>By {AUTHOR}</p></footer>
+    <footer class="public-reading-footer public-footer">{footer_disclosure(public_links(categories))}</footer>
   </main>
 </body>
 </html>
