@@ -6,8 +6,9 @@
 
 ## 阅读与筛选
 
-- 首页按北京时间打开当日已发布的一期。当天尚未出刊时打开最近一期，也可用「上一期」「下一期」切换。
-- 可按栏目、主题、搜索词或「本期来源」浏览。搜索匹配本期条目的标题、来源、摘要和关键词等字段。点一个来源，右侧显示本期该来源的全部内容。再点一次或按「清除」可取消筛选。刷新后保留当前筛选，切到缺少该来源的期次时会清除来源选择。
+- 新打开日报首页时，按北京时间进入当日已发布的期次。当天尚未出刊时，进入最近一期。单期页可用「上一期」「下一期」切换。
+- 在侧栏点「全部日期」可按期次从新到旧浏览当前栏目，或查看全部内容。单栏目有固定地址，例如 `/daily/brain-cognition/`。日期已选中时，点栏目只筛选该期。侧栏栏目数字统计全库，按日期分组的卡片会显示栏目标签。
+- 可按栏目、主题、搜索词或来源浏览。搜索匹配当前范围内的标题、来源、摘要和关键词等字段。点一个来源可查看相关内容，再点一次或按「清除」可取消筛选。切到缺少该来源的期次时会清除来源选择。
 - 侧栏日期归档默认显示近 7 天的已发布期次。`show more` 展开近 3 个月，`show less` 收回。展开后点 `ALL` 可按月或按年浏览完整日历，选择绿色日期打开期次。登录后，日期颜色深浅反映该期的个人收藏数量。
 - 卡片显示来源、原始发布日期及发布或证据类型。桌面版右侧展示来源配图或发布方的媒体预览，移动版媒体位于卡片底部。「阅读原文」打开出处，播客的「收听本集」直达播放器。书籍与播客可用「用 ChatGPT 解读」打开预填的中文提示词，也可以手动复制提示词。论文卡片的同名入口会复制含原文链接的完整精读提示词，并在新标签页打开 ChatGPT。
 - 浏览开放。点星标时如尚未登录，日报会提示使用 GitHub 登录，授权返回后自动收藏刚才选中的条目。同一账号登录后可在不同设备查看「精选」。旧的浏览器收藏可登录后从「精选」导入。账号入口在桌面侧栏和手机页眉。
@@ -39,7 +40,7 @@ python3 scripts/archive_store.py export
 - 书籍用 `book` 记录作者、版本和 ISBN，播客用 `podcast` 记录主持人与嘉宾、时长和单集收听地址。
 - 配图用 `image.src`、`alt`、`credit`、`page` 和 `license` 记录原图及使用条款。同一主题的资料照在署名中注明。发布方允许嵌入时可填写 `image.embed`。图表和书封使用 `display: "contain"` 保留完整画面。图片署名与来源同列。
 
-开启 JavaScript 时，首页以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`，打开完整日历时读取 `data/archive.js`。索引只含期次信息，往期正文从 `data/issues/` 按需加载。
+开启 JavaScript 时，日报以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`。浏览全部日期或打开完整日历时使用 `data/archive.js`；往期正文从 `data/issues/` 按需加载。
 
 ## 发布
 
@@ -51,7 +52,7 @@ python3 scripts/build_public_site.py --output /tmp/martini-daily-pages
 python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 ```
 
-生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。没有 JavaScript 时，首页显示本期选读，各日期页保留整期摘要和原始出处。每个栏目有独立索引，研究笔记包含可核验的研究问题、结果、局限和编辑启发。论文记录可直接附 `research` 对象，包含 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。归档的修改日期只在内容实际变动时写入。
+生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。研究笔记包含可核验的研究问题、结果、局限和编辑启发。论文记录可直接附 `research` 对象，包含 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。归档的修改日期只在内容实际变动时写入。
 
 每日任务先更新源仓库，再按分支最新版本提交发布仓库中由 `daily/build-manifest.json` 管理的变化。HTML 和版本化浏览器数据随一次发布提交更新。源仓库的 Actions 会再运行一次静态构建和链接检查。域名级爬虫规则在发布仓库根目录的 `robots.txt`，Google 所有权验证文件在 `daily/` 下，二者都在生成清单之外。 [正式发布目录](https://github.com/montaneh/montaneh.github.io/tree/main/daily)
 

@@ -2,15 +2,6 @@
   const origin = "https://montaneh.github.io";
   const publicPaths = new Set(["/daily/", "/daily/index.html", "/martini-daily/",
     "/martini-daily/index.html", "/martini-daily/archive.html"]);
-  const pathname = window.location.pathname;
-  const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}\/$/.test(pathname);
-  if (window.location.origin !== origin ||
-      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/") ||
-      !window.crypto?.randomUUID) return;
-
-  const endpoint = "https://martini-daily-analytics.sedanhmt.workers.dev/collect";
-  const sessionKey = "martini.daily.visit.session.v1";
-  const preferenceKey = "martini.daily.analytics.preferences.v1";
   const modules = {
     "emerging-tech": "tech",
     "brain-cognition": "brain",
@@ -18,6 +9,16 @@
     "music-tech": "music",
     "fashion-art": "fashion"
   };
+  const pathname = window.location.pathname;
+  const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}(?:\/index\.html|\/)?$/.test(pathname);
+  const categorySlug = /^\/daily\/(?:categories\/)?([a-z][a-z0-9-]*)(?:\/index\.html|\/)?$/.exec(pathname)?.[1];
+  if (window.location.origin !== origin ||
+      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/" && !Object.hasOwn(modules, categorySlug)) ||
+      !window.crypto?.randomUUID) return;
+
+  const endpoint = "https://martini-daily-analytics.sedanhmt.workers.dev/collect";
+  const sessionKey = "martini.daily.visit.session.v1";
+  const preferenceKey = "martini.daily.analytics.preferences.v1";
   const validDate = /^\d{4}-\d{2}-\d{2}$/;
   const validUuid = /^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i;
   const seen = new Set();
@@ -102,7 +103,7 @@
     showEdition({ issueDate, category, favorites }) {
       if (favorites) {
         setView({ module: "favorites" });
-      } else if (validDate.test(issueDate)) {
+      } else if (issueDate === null || issueDate === undefined || validDate.test(issueDate)) {
         setView({ module: "home", issueDate, category: Object.hasOwn(modules, category) ? modules[category] : undefined });
       }
     },

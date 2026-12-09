@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
+from hashlib import sha1
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -93,10 +94,10 @@ def page_type(path):
         return "archive"
     if re.fullmatch(r"/daily/issues/\d{4}-\d{2}-\d{2}/", path):
         return "issue"
-    if path.startswith(BASE + "categories/") and path.count("/") == 4:
-        return "category"
     if path.startswith(BASE + "articles/") and path.count("/") == 4:
         return "research"
+    if re.fullmatch(r"/daily/[a-z0-9][a-z0-9_-]*/", path) and path.split("/")[2] not in {"all", "articles", "categories", "data", "issues"}:
+        return "category"
     raise ValueError(f"Unsupported canonical path: {path}")
 
 
@@ -126,6 +127,19 @@ def read_sitemap(output):
     require(BASE in pages and BASE + "archive/" in pages, "Missing home or archive URL")
     require(any(page_type(path) == "issue" for path in pages), "Missing published issues")
     expected_files = {output / path.lstrip("/") / "index.html" for path in pages}
+    manifest = json.loads((output / "daily/build-manifest.json").read_text(encoding="utf-8"))["files"]
+    for path in pages:
+        if page_type(path) != "category":
+            continue
+        category = path.removeprefix(BASE)
+        relative = f"daily/categories/{category}index.html"
+        alias = output / relative
+        canonical_file = output / path.lstrip("/") / "index.html"
+        body = alias.read_bytes()
+        require(body == canonical_file.read_bytes(), f"{relative}: legacy route differs from {path}")
+        blob = b"blob " + str(len(body)).encode("ascii") + b"\0" + body
+        require(manifest.get(relative) == sha1(blob).hexdigest(), f"{relative}: missing or stale release manifest entry")
+        expected_files.add(alias)
     require(expected_files == set((output / "daily").rglob("index.html")), "Sitemap and generated page inventory differ")
     return pages
 
@@ -292,6 +306,59 @@ def verify_byline(doc, path, expected_intro):
         require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
 
 
+def verify_aggregates(docs):
+    catalog = {}
+    for path, doc in docs.items():
+        if page_type(path) != "issue":
+            continue
+        day = path.strip("/").split("/")[-1]
+        sections = doc.find("section", css="content-section")
+        cards = {}
+        for section in sections:
+            category = section.attrs.get("aria-labelledby", "").removeprefix("section-")
+            cards.update({card.attrs["id"]: BASE + category + "/" for card in section.find("article", css="article-card")})
+        catalog[day] = cards
+
+    category_counts = Counter(path.removeprefix(BASE).strip("/") for cards in catalog.values() for path in cards.values())
+    category_counts["all"] = sum(category_counts.values())
+    for path, doc in docs.items():
+        kind = page_type(path)
+        if kind in ("home", "category", "issue"):
+            counts = {}
+            for anchor in doc.find("a", css="filter-item"):
+                spans = list(anchor.find("span"))
+                category = anchor.attrs.get("data-category")
+                require(len(spans) == 2 and category not in counts, f"{path}: malformed category count")
+                counts[category] = spans[1].text()
+            require(counts == {category: f"{count:02}" for category, count in category_counts.items()},
+                    f"{path}: sidebar category counts differ from the full archive")
+        if kind not in ("home", "category"):
+            continue
+        aggregate = list(doc.find("section", css="issue-date-group"))
+        expected = {day: {key: category for key, category in cards.items() if kind == "home" or category == path}
+                    for day, cards in catalog.items()}
+        dates = [section.attrs.get("data-issue-date") for section in aggregate]
+        require(dates == sorted((day for day in expected if expected[day]), reverse=True),
+                f"{path}: missing or misordered issue groups")
+        for section, day in zip(aggregate, dates):
+            heading = exactly_one(section.find("h2"), f"{path}: {day} needs one issue heading")
+            destination = BASE + "issues/" + day + "/"
+            require(any(anchor.attrs.get("href") == destination for anchor in heading.find("a")),
+                    f"{path}: missing dated permalink for {day}")
+            actual = {}
+            for card in section.find("article", css="article-card"):
+                badge = exactly_one(card.find("a", css="card-category"), f"{path}: missing card category link")
+                actual[card.attrs["id"]] = badge.attrs.get("href")
+            require(actual == expected[day], f"{path}: issue group {day} differs from the issue's articles")
+
+        date_control = exactly_one(
+            (anchor for anchor in doc.find("a", css="archive-item") if anchor.attrs.get("id") == "archive-all-dates"),
+            f"{path}: missing all-dates link",
+        )
+        expected_href = BASE + "?view=all" if kind == "home" else path
+        require(date_control.attrs.get("href") == expected_href, f"{path}: wrong all-dates URL")
+
+
 def public_path(path, output, source):
     if path.startswith(SHARED_PREFIX):
         root, relative = source, path.removeprefix(SHARED_PREFIX)
@@ -324,14 +391,23 @@ def verify_links(doc, path, pages, ids, output, source, asset_cache):
             local = unquote(parsed.path)
             require(parsed.scheme == "https", f"{path}: insecure same-site URL {href}")
             if local in pages and target == "a":
-                require(not parsed.query, f"{path}: indexed navigation uses a query alias {href}")
+                if parsed.query:
+                    classes = set(link.attrs.get("class", "").split())
+                    filtered_category = parsed.query.removeprefix("category=")
+                    valid_filter = ((local == BASE and parsed.query == "view=all") or
+                                    (page_type(local) == "issue" and parsed.query.startswith("category=")
+                                     and BASE + filtered_category + "/" in pages
+                                     and page_type(BASE + filtered_category + "/") == "category"))
+                    require(classes.intersection({"archive-item", "filter-item"}) and valid_filter,
+                            f"{path}: unsupported query state in navigation {href}")
                 neighbors.add(local)
                 if parsed.fragment:
                     require(unquote(parsed.fragment) in ids[local], f"{path}: missing anchor {href}")
             elif local not in asset_cache:
                 if target == "a":
                     require(
-                        local.removesuffix("index.html") not in pages and local + "/" not in pages,
+                        local.removesuffix("index.html") not in pages and local + "/" not in pages
+                        and not local.startswith(BASE + "categories/"),
                         f"{path}: indexed navigation uses a file or redirect alias {href}",
                     )
                 require(public_path(local, output, source).is_file(), f"{path}: broken internal link {href}")
@@ -390,6 +466,7 @@ def check(output, source):
         path: Document((output / path.lstrip("/") / "index.html").read_text(encoding="utf-8")).root
         for path in pages
     }
+    verify_aggregates(docs)
     ids = {}
     for path, doc in docs.items():
         all_ids = [element.attrs["id"] for element in doc.find() if "id" in element.attrs]

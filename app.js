@@ -12,6 +12,7 @@
   }, {});
 
   const state = {
+    date: null,
     category: "all",
     topic: "",
     query: "",
@@ -38,9 +39,10 @@
     });
   }
 
-  let currentEdition = issueCache.get(latestDate);
   let issueSelection = 0;
-  let hasRendered = false;
+  let aggregateEditions = null;
+  let aggregateFailures = 0;
+  let aggregateWork;
   let archivePending = false;
   let archiveFailed = false;
   const pendingFiles = new Map();
@@ -59,14 +61,20 @@
   const isLocalFile = window.location.protocol === "file:";
   const dailyHome = "/daily/";
   const issuePath = (date) => dailyHome + "issues/" + date + "/";
-  const initialPathDate = /^\/daily\/issues\/(\d{4}-\d{2}-\d{2})\/?$/.exec(window.location.pathname)?.[1];
-  const onDailySite = !isLocalFile && (Boolean(initialPathDate) || ["/daily", dailyHome, "/daily/index.html"].includes(window.location.pathname));
+  const categoryPath = (category) => dailyHome + category + "/";
+  const normalizedPath = (pathname) => pathname.replace(/\/index\.html$/, "/").replace(/\/?$/, "/");
+  const dateInPath = (pathname) => /^\/daily\/issues\/(\d{4}-\d{2}-\d{2})\/$/.exec(normalizedPath(pathname))?.[1];
+  function categoryInPath(pathname) {
+    const category = /^\/daily\/(?:categories\/)?([a-z][a-z0-9-]*)\/$/.exec(normalizedPath(pathname))?.[1];
+    return Object.hasOwn(categoryById, category) ? category : null;
+  }
+  const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
+    Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
   const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const archiveRevision = onDailySite && new URL(
     document.querySelector('script[src^="/daily/data.js"]')?.src ?? window.location.href
   ).searchParams.get("v");
-  let hasDateAlias = false;
   const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
     month: "long",
@@ -135,6 +143,11 @@
     return Array.isArray(issues) ? issues : undefined;
   }
 
+  function readFullArchive() {
+    const issues = window.MARTINI_ARCHIVE_ALL;
+    return Array.isArray(issues) && issues.every((issue) => isIsoDate(issue?.date)) ? issues : undefined;
+  }
+
   async function loadIssue(date) {
     if (!isIsoDate(date)) throw new TypeError("无效的期次日期");
     const cached = issueCache.get(date);
@@ -148,46 +161,91 @@
     return edition;
   }
 
-  function parseUrlState() {
-    const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
-    const issue = params.get("date");
-    state.showFavorites = params.get("view") === "favorites";
-    state.source = params.get("source") ?? "";
-    const category = params.get("category");
-    const query = params.get("q");
-    if (categoryById[category]) state.category = category;
-    const topic = params.get("topic");
-    if (categoryById[state.category]?.topics?.includes(topic)) state.topic = topic;
-    if (query) state.query = query.trim();
-    if (isIsoDate(issue)) {
-      hasDateAlias = true;
-      return issue;
-    }
-    return isIsoDate(initialPathDate) ? initialPathDate : null;
+  async function loadAggregate() {
+    if (aggregateEditions && !aggregateFailures) return;
+    if (aggregateWork) return aggregateWork;
+    aggregateWork = (async () => {
+      const archived = legacyArchive ? data.issues : await requestDataScript("./data/archive.js", readFullArchive);
+      const dates = [...new Set(archived.map((issue) => issue.date))].sort().reverse();
+      const editions = new Array(dates.length);
+      let next = 0;
+      const workers = Array.from({ length: Math.min(4, dates.length) }, async () => {
+        while (next < dates.length) {
+          const index = next++;
+          try {
+            editions[index] = await loadIssue(dates[index]);
+          } catch {
+            // One unavailable edition should not hide the rest of the archive.
+          }
+        }
+      });
+      await Promise.all(workers);
+      aggregateEditions = editions.filter(Boolean);
+      aggregateFailures = dates.length - aggregateEditions.length;
+    })().finally(() => { aggregateWork = undefined; });
+    return aggregateWork;
   }
 
-  function syncUrl() {
+  function parseUrlState(pathname = window.location.pathname, search = window.location.search,
+      historyState = window.history.state) {
+    const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : search);
+    const pathDate = dateInPath(pathname);
+    const date = [pathDate, params.get("date")].find(isIsoDate);
+    const pathCategory = categoryInPath(pathname);
+    const categoryParam = params.get("category");
+    const category = pathCategory ?? (Object.hasOwn(categoryById, categoryParam) ? categoryParam : "all");
+    const all = params.get("view") === "all" || params.get("scope") === "all" || Boolean(pathCategory) ||
+      (normalizedPath(pathname) === dailyHome && historyState?.martiniAggregate === true);
+    const topic = params.get("topic");
+    return {
+      date: date ?? (all ? null : defaultDate),
+      category,
+      topic: categoryById[category]?.topics?.includes(topic) ? topic : "",
+      source: params.get("source") ?? "",
+      query: params.get("q")?.trim() ?? "",
+      showFavorites: params.get("view") === "favorites"
+    };
+  }
+
+  function pageUrl(route, { explicitAll = false } = {}) {
+    const { date, category, topic, query, source, showFavorites } = route;
     const params = new URLSearchParams();
-    if (state.showFavorites) {
+    const pathname = !onDailySite ? window.location.pathname : date ? issuePath(date) :
+      category === "all" ? dailyHome : categoryPath(category);
+    if (!onDailySite && date && date !== defaultDate) params.set("date", date);
+    if (category !== "all" && (!onDailySite || date)) params.set("category", category);
+    if (topic) params.set("topic", topic);
+    if (query) params.set("q", query);
+    if (source) params.set("source", source);
+    if (showFavorites) {
       params.set("view", "favorites");
-    } else {
-      if (!initialPathDate && (hasDateAlias || currentEdition.issue.date !== defaultDate)) {
-        params.set("date", currentEdition.issue.date);
-      }
-      if (state.category !== "all") params.set("category", state.category);
-      if (state.topic) params.set("topic", state.topic);
-      if (state.query) params.set("q", state.query);
-      if (state.source) params.set("source", state.source);
+      if (!date && (!onDailySite || category === "all")) params.set("scope", "all");
+    } else if (!date && (!onDailySite || (category === "all" && (explicitAll || params.size)))) {
+      params.set("view", "all");
     }
     const separator = isLocalFile ? "#" : "?";
-    const pathname = window.location.pathname;
-    const next = params.size ? `${pathname}${separator}${params}` : pathname;
-    window.history.replaceState({}, "", next);
+    return params.size ? `${pathname}${separator}${params}` : pathname;
+  }
+
+  function syncUrl(mode) {
+    const anchor = mode === "replace" && !isLocalFile && /^#article-[a-z0-9-]+$/i.test(window.location.hash)
+      ? window.location.hash : "";
+    const href = pageUrl(state) + anchor;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const historyState = { ...window.history.state, martiniAggregate: onDailySite && state.date === null && state.category === "all" };
+    if (mode === "push" && href !== current) window.history.pushState(historyState, "", href);
+    else if (href !== current || window.history.state?.martiniAggregate !== historyState.martiniAggregate) {
+      window.history.replaceState(historyState, "", href);
+    }
+  }
+
+  function viewArticles() {
+    return state.date ? issueCache.get(state.date)?.articles ?? [] : (aggregateEditions ?? []).flatMap(({ articles }) => articles);
   }
 
   function getVisibleArticles() {
     const normalizedQuery = state.query.toLocaleLowerCase("zh-CN");
-    return currentEdition.articles.filter((article) => {
+    return viewArticles().filter((article) => {
       if (state.source && article.source !== state.source) return false;
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
@@ -209,7 +267,7 @@
       const attributes = `class="filter-item ${active ? "is-active" : ""}" data-category="${row.id}"`;
       const contents = `<span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>`;
       if (onDailySite) {
-        const href = row.id === "all" ? dailyHome : `${dailyHome}categories/${row.id}/`;
+        const href = escapeHtml(pageUrl({ ...state, category: row.id, source: "", topic: "", showFavorites: false }, { explicitAll: true }));
         return `<a ${attributes} href="${href}" aria-current="${active ? "true" : "false"}">${contents}</a>`;
       }
       return `<button ${attributes} type="button" aria-pressed="${active}">${contents}</button>`;
@@ -249,18 +307,29 @@
     const { first, today } = archiveDateRange(Boolean(expandedIndex));
     const issues = (expandedIndex ?? data.issues).filter(({ date }) => first <= date && date <= today);
     const rows = issues.map(({ date, count }) => {
-      const active = currentEdition.issue.date === date;
+      const active = !state.showFavorites && state.date === date;
       const attributes = `class="archive-item ${active ? "is-active" : ""}" data-date="${date}" aria-current="${active ? "date" : "false"}"`;
       const contents = `<span>${formatShortDate(date)}</span><span>${count ?? issueCache.get(date)?.articles.length ?? 0}</span>`;
       return onDailySite
-        ? `<a ${attributes} href="${issuePath(date)}">${contents}</a>`
+        ? `<a ${attributes} href="${escapeHtml(pageUrl({ ...state, date, showFavorites: false }))}">${contents}</a>`
         : `<button ${attributes} type="button">${contents}</button>`;
     }).join("");
-    $("#archive-list").innerHTML = rows || `<p class="archive-empty">近 ${expandedIndex ? "3 个月" : "7 天"}暂无新一期</p>`;
+    const allActive = !state.showFavorites && !state.date;
+    const allAttributes = `id="archive-all-dates" class="archive-item${allActive ? " is-active" : ""}" data-date="all" data-clear-date aria-current="${allActive ? "true" : "false"}"`;
+    const all = onDailySite
+      ? `<a ${allAttributes} href="${escapeHtml(pageUrl({ ...state, date: null, showFavorites: false }, { explicitAll: true }))}"><span>全部日期</span></a>`
+      : `<button ${allAttributes} type="button"><span>全部日期</span></button>`;
+    $("#archive-list").innerHTML = all + (rows || `<p class="archive-empty">近 ${expandedIndex ? "3 个月" : "7 天"}暂无新一期</p>`);
     const toggle = $("#archive-toggle");
     toggle.textContent = expanded ? "show less" : "show more";
     toggle.setAttribute("aria-expanded", String(expanded));
-    $("#archive-all").hidden = !expanded;
+    const fullArchive = $("#archive-all");
+    fullArchive.hidden = !expanded;
+    if (onDailySite) {
+      const params = new URLSearchParams();
+      if (state.category !== "all") params.set("category", state.category);
+      fullArchive.href = `${dailyHome}archive/${params.size ? `?${params}` : ""}`;
+    }
     const status = $("#archive-load-status");
     if (status) {
       status.textContent = expanded && archivePending ? "正在加载近 3 个月的归档…" :
@@ -289,7 +358,8 @@
 
   function renderSources() {
     const counts = new Map();
-    for (const { source } of currentEdition.articles) {
+    for (const { source, category } of viewArticles()) {
+      if (!state.date && state.category !== "all" && category !== state.category) continue;
       counts.set(source, (counts.get(source) ?? 0) + 1);
     }
     $("#source-list").innerHTML = [...counts]
@@ -303,19 +373,38 @@
     $("#selected-source").textContent = state.source;
   }
 
-  function renderHero() {
-    const { issue, articles } = currentEdition;
+  const aggregateTitle = () => categoryById[state.category]?.name ?? "全部内容";
+
+  function renderHero(available) {
+    const title = $("#issue-title");
+    const navigation = $(".issue-nav");
+    const topline = $(".hero-topline > span:first-child");
+    navigation.hidden = !state.date;
+    $("#source-title").textContent = state.date ? "本期来源" : "来源";
+    topline.textContent = state.date ? "DAILY ISSUE" : "DAILY INDEX";
+    if (!state.date) {
+      $("#issue-index").textContent = "ALL DATES";
+      title.textContent = aggregateTitle();
+      const cards = viewArticles().filter(({ category }) => state.category === "all" || category === state.category);
+      const dates = new Set(cards.map(({ issueDate }) => issueDate));
+      $("#issue-summary").textContent = available ? `${dates.size} 期 · ${cards.length} 条内容` : "";
+      return;
+    }
+
+    const edition = issueCache.get(state.date);
+    const issue = edition?.issue;
+    const articles = edition?.articles ?? [];
     const sections = new Set(articles.map((article) => article.category)).size;
-    $("#issue-index").textContent = `ISSUE ${issue.number}`;
-    const issueTitle = $("#issue-title");
-    const issueDate = issueTitle.querySelector("time");
-    if (issueDate) issueDate.dateTime = issue.date;
-    (issueDate ?? issueTitle).textContent = formatIssueDate(issue.date);
-    $("#issue-summary").textContent = `${weekdayFormatter.format(toDate(issue.date))} · ${sections} 个栏目 · ${articles.length} 条内容`;
-    for (const [id, date] of [["#prev-issue", issue.previousDate], ["#next-issue", issue.nextDate]]) {
+    $("#issue-index").textContent = issue ? `ISSUE ${issue.number}` : "";
+    const time = document.createElement("time");
+    time.dateTime = state.date;
+    time.textContent = formatIssueDate(state.date);
+    title.replaceChildren(time);
+    $("#issue-summary").textContent = available ? `${weekdayFormatter.format(toDate(state.date))} · ${sections} 个栏目 · ${articles.length} 条内容` : "";
+    for (const [id, date] of [["#prev-issue", issue?.previousDate], ["#next-issue", issue?.nextDate]]) {
       const control = $(id);
       if (control.tagName === "A") {
-        if (date) control.href = issuePath(date);
+        if (date) control.href = pageUrl({ ...state, date, showFavorites: false });
         else control.removeAttribute("href");
         control.setAttribute("aria-disabled", String(!date));
       } else {
@@ -407,7 +496,7 @@
     `;
   }
 
-  function articleCard(article, inFavorites = false) {
+  function articleCard(article, inFavorites = false, inAggregate = false) {
     const book = article.book;
     const podcast = article.podcast;
     const paper = !book && !podcast && isResearchPaper(article);
@@ -432,6 +521,11 @@
     const articleId = escapeHtml(article.id);
     const publicLink = publicArticles.has(article.id)
       ? `<a class="supporting-link" href="${dailyHome}articles/${articleId}/">研究解读</a>` : "";
+    const category = categoryById[article.category];
+    const categoryBadge = inAggregate && category ? (onDailySite
+      ? `<a class="card-category" data-category="${category.id}" href="${escapeHtml(pageUrl({ ...state, category: category.id, topic: "", source: "" }))}">${escapeHtml(category.name)}</a>`
+      : `<button class="card-category" data-category="${category.id}" type="button">${escapeHtml(category.name)}</button>`)
+      : "";
     return `
       <article class="article-card${book ? " is-book" : ""}" data-article-id="${articleId}"${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
@@ -440,6 +534,7 @@
             <time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>
             ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
             <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
+            ${categoryBadge}
             ${issueLink}
           </div>
           <h3>${article.title}</h3>
@@ -589,11 +684,18 @@
   }
 
   async function toggleFavorite(button) {
-    const { articleId } = button.closest(".article-card").dataset;
+    const card = button.closest(".article-card");
+    const { articleId } = card.dataset;
     if (pendingFavorites.has(articleId)) return;
-    const record = state.showFavorites ? favoriteRecords?.find(({ id }) => id === articleId) :
-      currentEdition.articles.find(({ id }) => id === articleId);
-    if (!record) return;
+    let record = state.showFavorites ? favoriteRecords?.find(({ id }) => id === articleId) :
+      viewArticles().find(({ id }) => id === articleId);
+    if (!record && !state.showFavorites) {
+      const date = card.closest(".issue-date-group")?.dataset.issueDate ?? state.date;
+      if (!isIsoDate(date)) return;
+      const edition = await loadIssue(date).catch(() => null);
+      record = edition?.articles.find(({ id }) => id === articleId);
+    }
+    if (!record || pendingFavorites.has(articleId)) return;
 
     const feedback = button.nextElementSibling;
     feedback.textContent = "";
@@ -685,12 +787,17 @@
     } catch {
       return;
     }
-    if (!profile || !account.signedInThisLoad?.() || !validFavorite(record) ||
+    if (!profile || !account.signedInThisLoad?.() || !validFavorite(record) || typeof record.pathname !== "string" ||
         !Number.isFinite(record.expiresAt) || record.expiresAt < Date.now()) return;
-    const samePage = record.pathname === window.location.pathname;
-    const resumedIssue = onDailySite && record.pathname === issuePath(record.issueDate) &&
-      window.location.pathname === dailyHome && new URLSearchParams(window.location.search).get("date") === record.issueDate;
-    if (!samePage && !resumedIssue) return;
+    const pendingDate = dateInPath(record.pathname);
+    const pendingCategory = categoryInPath(record.pathname);
+    const previousRoot = normalizedPath(record.pathname) === dailyHome;
+    const matches = onDailySite
+      ? (pendingDate && pendingDate === state.date && pendingDate === record.issueDate) ||
+        (pendingCategory && !state.date && pendingCategory === state.category) ||
+        (previousRoot && (!state.date && state.category === "all" || state.date === record.issueDate))
+      : record.pathname === window.location.pathname;
+    if (!matches) return;
     try {
       const edition = await loadIssue(record.issueDate);
       const article = edition.articles.find(({ id }) => id === record.id);
@@ -758,27 +865,50 @@
 
   function renderSections() {
     const visible = getVisibleArticles();
-    const grouped = data.categories.map((category) => ({
-      category,
-      articles: visible.filter((article) => article.category === category.id)
-    })).filter((group) => group.articles.length);
-
-    $("#section-stack").innerHTML = grouped.map(({ category, articles }) => `
-      <section class="content-section" aria-labelledby="section-${category.id}">
-        <div class="section-heading">
-          <div>
-            <span>${category.short}</span>
-            <h2 id="section-${category.id}">${category.name}</h2>
+    const stack = $("#section-stack");
+    if (state.date) {
+      stack.innerHTML = data.categories.map((category) => ({
+        category,
+        articles: visible.filter((article) => article.category === category.id)
+      })).filter((group) => group.articles.length).map(({ category, articles }) => `
+        <section class="content-section" aria-labelledby="section-${category.id}">
+          <div class="section-heading">
+            <div>
+              <span>${category.short}</span>
+              <h2 id="section-${category.id}">${category.name}</h2>
+            </div>
+            <span class="section-count">${String(articles.length).padStart(2, "0")}</span>
           </div>
-          <span class="section-count">${String(articles.length).padStart(2, "0")}</span>
-        </div>
-        <div class="article-list">${articles.map((article) => articleCard(article)).join("")}</div>
-      </section>
-    `).join("");
-
-    addCardVisuals($("#section-stack"), visible);
+          <div class="article-list">${articles.map((article) => articleCard(article)).join("")}</div>
+        </section>
+      `).join("");
+    } else {
+      const dates = new Map();
+      for (const article of visible) {
+        if (!dates.has(article.issueDate)) dates.set(article.issueDate, []);
+        dates.get(article.issueDate).push(article);
+      }
+      stack.innerHTML = [...dates].map(([date, articles]) => {
+        const issue = issueCache.get(date)?.issue;
+        const href = escapeHtml(pageUrl({ ...state, date, showFavorites: false }));
+        return `
+          <section class="content-section issue-date-group" data-issue-date="${date}" aria-labelledby="issue-${date}">
+            <div class="section-heading">
+              <div>
+                ${issue?.number ? `<span>第 ${escapeHtml(String(issue.number))} 期</span>` : ""}
+                <h2 id="issue-${date}"><a class="public-card-title" href="${href}" data-date="${date}"><time datetime="${date}">${formatIssueDate(date)}</time></a></h2>
+              </div>
+              <span class="section-count">${String(articles.length).padStart(2, "0")}</span>
+            </div>
+            <div class="article-list">${articles.map((article) => articleCard(article, false, true)).join("")}</div>
+          </section>
+        `;
+      }).join("");
+    }
+    addCardVisuals(stack, visible);
 
     $("#empty-state").hidden = visible.length > 0;
+    $("#empty-state p").textContent = state.date ? "换一个关键词，或查看本期的全部内容。" : "换一个关键词，或查看全部内容。";
     const details = [
       state.category !== "all" ? categoryById[state.category].name : null,
       state.topic || null,
@@ -790,16 +920,8 @@
       : `显示全部 ${visible.length} 条内容`;
   }
 
-  function render() {
-    if (state.source && !currentEdition.articles.some(({ source }) => source === state.source)) {
-      state.source = "";
-    }
-    if (state.source) {
-      state.category = "all";
-      state.topic = "";
-      state.query = "";
-    }
-    syncUrl();
+  function render({ preserveStatic = false } = {}) {
+    const available = state.date ? issueCache.has(state.date) : aggregateEditions !== null;
     renderCategoryList();
     renderArchiveList();
     $(".issue-hero").hidden = state.showFavorites;
@@ -814,64 +936,56 @@
       renderFavoritesPanel();
     } else {
       renderTopicFilter();
-      renderSources();
-      renderHero();
-      renderSections();
+      if (available || !preserveStatic) {
+        renderHero(available);
+        renderSources();
+        if (available) renderSections();
+        else {
+          $("#section-stack").replaceChildren();
+          $("#empty-state").hidden = true;
+          $("#result-label").textContent = "";
+        }
+      }
     }
     syncFavoriteControls();
     $("#site-search").value = state.query;
-    hasRendered = true;
-    window.MartiniVisits?.showEdition({
-      issueDate: currentEdition.issue.date,
-      category: state.category,
-      favorites: state.showFavorites
-    });
+    if (available || state.showFavorites) {
+      window.MartiniVisits?.showEdition({
+        issueDate: state.date,
+        category: state.category,
+        favorites: state.showFavorites
+      });
+    }
   }
 
-  async function selectIssue(date, scroll = true) {
-    if (!isIsoDate(date)) return;
+  async function navigate(route, { historyMode = "push", preserveStatic = false, scroll = false } = {}) {
     const selection = ++issueSelection;
+    Object.assign(state, route);
+    syncUrl(historyMode);
     const status = $("#issue-load-status");
-    let edition = issueCache.get(date);
-
-    if (!edition) {
-      if (status) status.textContent = `正在加载 ${formatIssueDate(date)}的日报…`;
+    const { date } = state;
+    const needsData = !state.showFavorites && (date ? !issueCache.has(date) : !aggregateEditions || aggregateFailures > 0);
+    status.textContent = needsData ? (date ? `正在加载 ${formatIssueDate(date)}的日报…` : "正在加载历史期次…") : "";
+    render({ preserveStatic });
+    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (needsData) {
       try {
-        edition = await loadIssue(date);
+        if (date) await loadIssue(date);
+        else await loadAggregate();
       } catch {
         if (selection !== issueSelection) return;
-        if (!hasRendered) render();
-        if (status) status.textContent = `${formatIssueDate(date)}的日报暂时无法加载，请稍后重试。`;
+        status.textContent = date ? `${formatIssueDate(date)}的日报暂时无法加载，请稍后重试。` : "历史期次暂时无法加载，请稍后重试。";
         return;
       }
       if (selection !== issueSelection) return;
+      status.textContent = !date && aggregateFailures ? `有 ${aggregateFailures} 期暂时无法加载，刷新页面可重试。` : "";
+      render();
     }
-
-    currentEdition = edition;
-    state.showFavorites = false;
-    if (status) status.textContent = "";
-    render();
-    if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function navigatePublicIssue(event, date) {
-    if (!isNavigationClick(event)) return;
-    event.preventDefault();
-    if (!isIsoDate(date)) return;
-    const target = new URL(issuePath(date), window.location.origin);
-    for (const [name, value] of new URLSearchParams(window.location.search)) {
-      if (["category", "topic", "source", "q"].includes(name)) target.searchParams.set(name, value);
-    }
-    window.location.assign(target.href);
+    if (state.showFavorites) void refreshFavorites();
   }
 
   function resetFilters() {
-    state.showFavorites = false;
-    state.category = "all";
-    state.topic = "";
-    state.query = "";
-    state.source = "";
-    render();
+    void navigate({ ...state, showFavorites: false, category: "all", topic: "", query: "", source: "" });
   }
 
   function focusResults() {
@@ -922,8 +1036,7 @@
     if (sourceButton) {
       const { source } = sourceButton.dataset;
       const inMenu = document.body.classList.contains("sidebar-open");
-      state.source = state.source === source ? "" : source;
-      render();
+      void navigate({ ...state, source: state.source === source ? "" : source, showFavorites: false });
       setSidebar(false);
       if (inMenu) {
         focusResults();
@@ -942,52 +1055,43 @@
         if (!isNavigationClick(event)) return;
         event.preventDefault();
       }
-      state.showFavorites = false;
-      state.category = categoryButton.dataset.category;
-      state.source = "";
-      state.topic = "";
-      render();
+      const category = categoryButton.dataset.category;
+      if (category !== "all" && !Object.hasOwn(categoryById, category)) return;
+      void navigate({ ...state, category, source: "", topic: "", showFavorites: false });
       setSidebar(false);
+      return;
     }
     if (topicButton) {
-      state.topic = topicButton.dataset.topic;
-      render();
+      void navigate({ ...state, topic: topicButton.dataset.topic });
       Array.from($("#topic-filter").children).find((button) => button.dataset.topic === state.topic)?.focus();
+      return;
     }
     if (dateButton) {
       if (dateButton.tagName === "A") {
-        navigatePublicIssue(event, dateButton.dataset.date);
-      } else {
-        setSidebar(false);
-        selectIssue(dateButton.dataset.date);
+        if (!isNavigationClick(event)) return;
+        event.preventDefault();
       }
+      const date = dateButton.dataset.date === "all" ? null : dateButton.dataset.date;
+      if (date !== null && !isIsoDate(date)) return;
+      setSidebar(false);
+      void navigate({ ...state, date, showFavorites: false }, { scroll: true });
     }
   });
 
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    state.showFavorites = false;
-    state.query = $("#site-search").value.trim();
-    state.source = "";
-    render();
+    void navigate({ ...state, showFavorites: false, query: $("#site-search").value.trim(), source: "" });
     setSidebar(false);
   });
   $("#site-search").addEventListener("input", (event) => {
-    if (!event.target.value) {
-      state.query = "";
-      render();
+    if (!event.target.value && state.query) {
+      void navigate({ ...state, query: "" });
     }
   });
   $("#favorites-open").addEventListener("click", async () => {
-    state.showFavorites = !state.showFavorites;
-    if (state.showFavorites) {
-      issueSelection += 1;
-      $("#issue-load-status").textContent = "";
-    }
-    render();
+    void navigate({ ...state, showFavorites: !state.showFavorites });
     setSidebar(false);
     if (state.showFavorites) {
-      void refreshFavorites();
       $("#favorites-title").focus();
       await account?.ready();
       if (state.showFavorites && !account?.getProfile()) window.MartiniProfile?.requestLogin($("#favorites-login"));
@@ -998,18 +1102,18 @@
   $("#favorites-import").addEventListener("click", importBrowserFavorites);
   $("#archive-toggle").addEventListener("click", toggleArchive);
   $("#source-filter-clear").addEventListener("click", () => {
-    state.source = "";
-    render();
+    void navigate({ ...state, source: "" });
     focusResults();
   });
   $("#empty-reset").addEventListener("click", resetFilters);
   for (const [id, direction] of [["#prev-issue", "previousDate"], ["#next-issue", "nextDate"]]) {
     $(id).addEventListener("click", (event) => {
       if (event.currentTarget.tagName === "A") {
-        navigatePublicIssue(event, currentEdition.issue[direction]);
-      } else {
-        selectIssue(currentEdition.issue[direction]);
+        if (!isNavigationClick(event)) return;
+        event.preventDefault();
       }
+      const date = issueCache.get(state.date)?.issue[direction];
+      if (isIsoDate(date)) void navigate({ ...state, date, showFavorites: false }, { scroll: true });
     });
   }
   $("#menu-button").addEventListener("click", () => setSidebar(true));
@@ -1020,9 +1124,20 @@
   });
 
   if (!onDailySite) document.title = data.site.title;
-  const initialDate = parseUrlState() ?? defaultDate;
-  if (!state.showFavorites && initialDate !== latestDate) selectIssue(initialDate, false);
-  else render();
+  else for (const link of document.querySelectorAll(".brand-lockup .brand, .mobile-brand")) link.href = issuePath(defaultDate);
+  const initialRoute = parseUrlState();
+  const staticTitle = $("#issue-title");
+  const preserveStatic = !initialRoute.showFavorites && !initialRoute.topic && !initialRoute.query && !initialRoute.source &&
+    (initialRoute.date ? initialRoute.category === "all" && staticTitle.querySelector("time")?.dateTime === initialRoute.date :
+      Boolean($("#section-stack .issue-date-group")) && staticTitle.textContent.trim() === (categoryById[initialRoute.category]?.name ?? "全部内容"));
+  void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(() => {
+    const { hash } = window.location;
+    if (/^#article-[a-z0-9-]+$/i.test(hash)) document.getElementById(hash.slice(1))?.scrollIntoView();
+  });
+  window.addEventListener("popstate", () => {
+    setSidebar(false);
+    void navigate(parseUrlState(), { historyMode: "replace" });
+  });
   favorites?.subscribe(refreshFavorites);
   account?.subscribe(renderAccountFavorites);
   renderAccountFavorites();
