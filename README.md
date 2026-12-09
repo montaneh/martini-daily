@@ -1,6 +1,6 @@
 # 马天尼DAILY
 
-马天尼DAILY 是 Montane 策展的中文日报，关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。新兴科技涵盖 AI、智能硬件和脑机接口，脑认知科学也推荐书籍，瑜伽兼顾科学、商业和哲学。
+马天尼DAILY 是 Montane 策展的中文日报，关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。新兴科技涵盖 AI、智能硬件和脑机接口，瑜伽兼顾科学、商业和哲学。新兴科技、脑认知科学和瑜伽三个栏目都推荐优质中英文书籍。
 
 [阅读马天尼DAILY](https://montaneh.github.io/daily/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
