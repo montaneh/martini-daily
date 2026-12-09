@@ -14,7 +14,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-from public_seo import ATOM_NS, BASE, ORIGIN, SITE_URL, SITEMAP_NS, canonical
+from public_seo import (
+    ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
+    ORIGIN, SITE_URL, SITEMAP_NS, canonical,
+)
 
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -208,11 +211,16 @@ def verify_head(doc, path, *, indexable):
     )
     require(all(values.get(key) for key in keys), f"{path}: incomplete SEO or social metadata")
     require(values["og:url"] == canonical(path), f"{path}: Open Graph URL is not canonical")
-    require(values["og:title"] == title == values["twitter:title"], f"{path}: social titles disagree")
+    page_copy = (title, values["description"])
+    if path == BASE:
+        require(page_copy == (HOME_TITLE, HOME_DESCRIPTION), f"{path}: incorrect home search metadata")
+    open_graph_copy = (HOME_OG_TITLE, HOME_OG_DESCRIPTION) if path == BASE else page_copy
     require(
-        values["og:description"] == values["description"] == values["twitter:description"],
-        f"{path}: social descriptions disagree",
+        (values["og:title"], values["og:description"]) == open_graph_copy,
+        f"{path}: incorrect Open Graph text",
     )
+    require((values["twitter:title"], values["twitter:description"]) == page_copy,
+            f"{path}: Twitter and document text disagree")
     return title, values["description"]
 
 

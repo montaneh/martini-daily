@@ -16,6 +16,10 @@ BASE = "/daily/"
 SITE_URL = f"{ORIGIN}{BASE}"
 SITE_NAME = "马天尼DAILY"
 SITE_DESCRIPTION = "Montane 策展的中文日报，涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。"
+HOME_TITLE = "马天尼DAILY（MontaneDAILY）｜前沿科技与人类潜能探索"
+HOME_DESCRIPTION = "马天尼DAILY，又称马天尼日报、马天尼日刊、MontaneDAILY。每日精选全球AI硬件、脑机接口、脑认知科学、音乐科技、时尚艺术与瑜伽科学研究，探索人类潜能与创造力的边界。"
+HOME_OG_TITLE = "马天尼DAILY｜MontaneDAILY"
+HOME_OG_DESCRIPTION = "科技、脑意识、声音与身体感知的每日切片。"
 AUTHOR = "Montane"
 LANGUAGE = "zh-CN"
 BRAND_IMAGE = f"{ORIGIN}/martini-daily/images/wine-glass-oil.png"
@@ -56,6 +60,8 @@ class PageMeta:
     image_alt: str | None = None
     topics: tuple = ()
     sources: tuple = ()
+    og_title: str | None = None
+    og_description: str | None = None
 
     def __post_init__(self):
         canonical(self.path)
@@ -181,8 +187,8 @@ def render_head(meta, *schemas):
             ("og:site_name", SITE_NAME),
             ("og:type", meta.kind),
             ("og:locale", "zh_CN"),
-            ("og:title", meta.title),
-            ("og:description", meta.description),
+            ("og:title", meta.og_title or meta.title),
+            ("og:description", meta.og_description or meta.description),
             ("og:url", meta.url),
             ("og:image", meta.social_image),
             ("og:image:alt", image_alt),

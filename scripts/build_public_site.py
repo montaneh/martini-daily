@@ -13,13 +13,16 @@ import sqlite3
 from collections import Counter
 from datetime import date, timedelta
 from hashlib import sha1, sha256
-from html import escape, unescape
+from html import escape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 from archive_store import check_integrity, connect, export_archive, iso_date, read_articles, read_index
-from public_seo import ORIGIN, PageMeta, article, breadcrumbs, collection, person, render_head, website, write_feeds, write_sitemap
+from public_seo import (
+    HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
+    PageMeta, article, breadcrumbs, collection, person, render_head, website, write_feeds, write_sitemap,
+)
 
 PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
@@ -543,7 +546,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 '''
 
 
-def aggregate_page(template, issues, categories, research, revision, *, site_description, category=None, editorial=None):
+def aggregate_page(template, issues, categories, research, revision, *, category=None, editorial=None):
     category_id = category["id"] if category else None
     categories_by_id = {cat["id"]: cat for cat in categories}
     populated = []
@@ -566,8 +569,9 @@ def aggregate_page(template, issues, categories, research, revision, *, site_des
     else:
         modified = max(updated(row, row["date"]) for row in issues)
         modified = max(modified, max(updated(item, item["issueDate"]) for item in items))
-        meta = PageMeta(BRAND, site_description, HOME, kind="website", modified=modified,
-                        topics=tuple(cat["name"] for cat in categories))
+        meta = PageMeta(HOME_TITLE, HOME_DESCRIPTION, HOME, modified=modified,
+                        topics=tuple(cat["name"] for cat in categories),
+                        og_title=HOME_OG_TITLE, og_description=HOME_OG_DESCRIPTION)
         schemas = (website(),)
     sections = []
     for issue, matches in populated:
@@ -735,7 +739,6 @@ def render_archive(source, database, output):
     intro = re.search(r'<p class="byline-intro">([^<]+)</p>', template)
     if not intro:
         raise ValueError("Missing footer introduction in index.html")
-    site_description = unescape(intro[1])
     reading_footer = footer_disclosure(intro[0] + byline_navigation(categories))
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
@@ -748,16 +751,14 @@ def render_archive(source, database, output):
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())
     revision = fingerprint.hexdigest()[:16]
-    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision,
-                                              site_description=site_description))]
+    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision))]
     for issue in issues:
         pages.append(write_page(output, issue_page(template, issue, issues, categories, research, revision)))
     feed = pages[1:]
     pages.append(write_page(output, archive_page(archive, issues, categories, revision)))
     aliases = []
     for category in categories:
-        page = aggregate_page(template, issues, categories, research, revision,
-                              site_description=site_description, category=category, editorial=editorial)
+        page = aggregate_page(template, issues, categories, research, revision, category=category, editorial=editorial)
         pages.append(write_page(output, page))
         alias = f'{HOME}categories/{category["id"]}/'
         write_page(output, page, alias=alias)
