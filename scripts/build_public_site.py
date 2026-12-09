@@ -532,7 +532,9 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
     english = meta.language == "en"
     navigation = breadcrumbs_view(list(nav[:-1]) + [(nav[-1][0], None)], meta.language)
     reader_home = EN_HOME if english else HOME
-    home_label = "MontaneDAILY home" if english else f"{BRAND} 首页"
+    wordmark = '<span class="brand-wordmark-en" lang="en">Montane<span class="brand-daily">DAILY</span></span>'
+    if not english:
+        wordmark = '<span class="brand-wordmark-cn"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>' + wordmark
     compact = " public-detail-page" if return_path else ""
     heading = link(return_path, "← 返回本期", "public-detail-return") if return_path else f'<h1>{html(title)}</h1>'
     robots = '' if indexable else '<meta name="robots" content="noindex,follow">'
@@ -543,7 +545,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
   {robots}
-  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261208-source-filter">
+  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261209-en-brand">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   <script defer src="{asset_url("byline.js")}"></script>
@@ -552,9 +554,9 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 <body class="public-reading{compact}">
   <header class="public-reading-header">
     <div class="public-reading-frame">
-      <a class="brand-mark calendar-brand" href="{reader_home}" aria-label="{home_label}">
+      <a class="brand-mark calendar-brand" href="{reader_home}">
         <span class="brand-glass"><img src="{asset_url("images/wine-glass-oil.png")}" width="28" height="28" alt=""></span>
-        <span class="brand-wordmark"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>
+        <span class="brand-wordmark notranslate" translate="no">{wordmark}</span>
       </a>
       {heading}
     </div>

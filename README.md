@@ -62,6 +62,8 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 六个专题的导读、精选和证据来源见 [专题配置](./data/seo-topics.json)。自动归类依据标题、标签和明确的主题提示，编辑也可指定关联。记录实际修订日，避免每次构建刷新旧内容的时间。英文 About、专题和研究笔记只在有真实正文时发布。英文稿存于 [专题配置](./data/seo-topics.json) 和 [英文研究解读](./data/seo-english.json)，各语言页用自己的 Canonical 和双向 `hreflang`。
 
+公开页面可用浏览器或扩展翻译为英文。官方英文页面及把页面语言更新为英文的翻译工具显示 **MontaneDAILY** 字标。仅字标保留正式拼写。英文标志沿用油画酒杯和草绿色。`Montane` 与原有 `DAILY` 使用同一套 Barlow Condensed ExtraBold Italic 字形，新增拉丁字体子集沿用 [SIL Open Font License](./fonts/OFL-Barlow.txt)。
+
 在 [Google Search Console](https://search.google.com/search-console) 选择 URL 前缀资源 `https://montaneh.github.io/daily/`，在「站点地图」提交 `sitemap.xml`，再用「网址检查」测试首页、专题和英文样页。索引或效果数据以 Search Console 为准。 [Google 站点地图帮助](https://support.google.com/webmasters/answer/7451001) · [Google 网址检查帮助](https://support.google.com/webmasters/answer/9012289)
 
 ## 来源、统计与字标

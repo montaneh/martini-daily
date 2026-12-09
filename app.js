@@ -1143,7 +1143,8 @@
   const staticTitle = $("#issue-title");
   const preserveStatic = !initialRoute.showFavorites && !initialRoute.topic && !initialRoute.query && !initialRoute.source &&
     (initialRoute.date ? initialRoute.category === "all" && staticTitle.querySelector("time")?.dateTime === initialRoute.date :
-      Boolean($("#section-stack .issue-date-group")) && staticTitle.textContent.trim() === (categoryById[initialRoute.category]?.name ?? "全部内容"));
+      Boolean($("#section-stack .issue-date-group")) &&
+      $('#category-list a[aria-current="page"]')?.dataset.category === initialRoute.category);
   void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(scrollToIssueArticle);
   window.addEventListener("popstate", () => {
     setSidebar(false);

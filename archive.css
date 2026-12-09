@@ -308,6 +308,8 @@
 
 @media (max-width: 480px) {
   .calendar-header { padding-block: .55rem; }
+  html:lang(en) .calendar-navigation { flex-wrap: wrap; }
+  html:lang(en) .calendar-header h1 { white-space: normal; }
   .calendar-brand { --logo-height: 1.9rem; --logo-size: 1rem; }
   .calendar-return { min-height: 1.95rem; padding-inline: .55rem; font-size: .72rem; }
   .calendar-controls:not([hidden]) { padding-block: .5rem .4rem; }

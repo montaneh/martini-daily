@@ -432,6 +432,27 @@ def verify_english_article(main, path):
     return tuple(notes)
 
 
+def verify_wordmarks(doc, path, kind):
+    for tag in ("html", "body", "main"):
+        for element in doc.find(tag):
+            require(element.attrs.get("translate") != "no"
+                    and "notranslate" not in element.attrs.get("class", "").split(),
+                    f"{path}: {tag} blocks page translation")
+    require(not any(meta.attrs.get("name") == "google" and meta.attrs.get("content") == "notranslate"
+                    for meta in doc.find("meta")), f"{path}: translation-disabled meta tag")
+    marks = list(doc.find(css="brand-wordmark"))
+    require(marks, f"{path}: missing brand wordmark")
+    for mark in marks:
+        require(mark.attrs.get("translate") == "no", f"{path}: brand spelling can be changed by translation")
+        english = exactly_one(mark.find(css="brand-wordmark-en"), f"{path}: missing English wordmark")
+        require("".join(english.text().split()) == "MontaneDAILY" and english.attrs.get("lang") == "en",
+                f"{path}: incorrect English wordmark")
+        chinese = list(mark.find(css="brand-wordmark-cn"))
+        expected_chinese = [] if kind.startswith("en-") else ["马天尼DAILY"]
+        require(["".join(wordmark.text().split()) for wordmark in chinese] == expected_chinese,
+                f"{path}: incorrect Chinese wordmark")
+
+
 def verify_readable(doc, path, kind):
     h1 = exactly_one(doc.find("h1", visible_only=True), f"{path}: expected a single visible primary heading")
     require(bool(h1.text()), f"{path}: empty primary heading")
@@ -872,6 +893,7 @@ def check(output, source):
         titles.add(title_key)
         descriptions.add(description_key)
         verify_byline(doc, path, intro)
+        verify_wordmarks(doc, path, kind)
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             fingerprint = tuple(normalized_copy(part) for part in fingerprint)

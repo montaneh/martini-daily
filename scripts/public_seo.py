@@ -197,7 +197,7 @@ def render_head(meta, *schemas):
     tags.extend(
         _meta("property", key, value)
         for key, value in (
-            ("og:site_name", SITE_NAME),
+            ("og:site_name", "MontaneDAILY" if meta.language == "en" else SITE_NAME),
             ("og:type", meta.kind),
             ("og:locale", "en_US" if meta.language == "en" else "zh_CN"),
             ("og:title", meta.og_title or meta.title),

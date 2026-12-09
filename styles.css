@@ -16,6 +16,15 @@
   unicode-range: U+0041, U+0044, U+0049, U+004C, U+0059;
 }
 
+@font-face {
+  font-family: "Martini Wordmark";
+  src: url("./fonts/barlow-condensed-800-italic-montane.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  unicode-range: U+004D, U+0061, U+0065, U+006E-006F, U+0074;
+}
+
 :root {
   --ink: #151515;
   --paper: #f5f5f5;
@@ -137,6 +146,14 @@ a { color: inherit; }
   line-height: 1;
 }
 .brand-daily { margin-inline-start: .09em; }
+.brand-wordmark-en {
+  display: none;
+  font-size: .89em;
+  letter-spacing: -.018em;
+}
+.brand-wordmark-en .brand-daily { margin-inline-start: .055em; }
+html:lang(en) .brand-wordmark-cn { display: none; }
+html:lang(en) .brand-wordmark-en { display: inline; }
 .brand { --logo-height: var(--sidebar-logo-height); --logo-size: 2.04rem; }
 .brand-note {
   container-type: inline-size;
@@ -147,6 +164,7 @@ a { color: inherit; }
   line-height: 1.35;
 }
 .brand-note span { white-space: nowrap; }
+html:lang(en) .brand-note-cn { white-space: normal; overflow-wrap: anywhere; }
 .brand-note-en { color: var(--ink); font-size: .9rem; font-weight: 730; letter-spacing: .01em; }
 .brand-note-cn { font-size: .6875rem; font-size: min(.75rem, 4.8cqi); }
 
