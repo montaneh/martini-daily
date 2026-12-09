@@ -25,6 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-byline"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 SITE_DESCRIPTION = "Montane 策展的每日阅读与收听清单。关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。每条推荐保留摘要、出处和发布日期。"
@@ -254,7 +255,7 @@ def get_head(template, meta, *schemas):
     clean = replace(clean, "<head>", f'<head>\n    <base href="{ASSETS}">')
     return replace(
         clean, "</head>",
-        f'    <link rel="stylesheet" href="{asset_url("public.css")}?v=20261209-static">\n'
+        f'    <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">\n'
         f'{render_head(meta, *schemas)}\n  </head>'
     )
 
@@ -353,14 +354,20 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, ho
         short = "previous" if key == "prev" else "next"
         template = replace_re(template, rf'<button class="button" id="{key}-issue"[^>]*>[^<]*</button>',
                               issue_control(f"{key}-issue", issue[f"{short}Date"], label))
-    latest_link = link(issue_path(day), f'阅读 {chinese_date(day)} 全部 {issue["count"]} 条内容')
-    lead = (
-        f'<p>{html(SITE_DESCRIPTION)} {latest_link}</p>'
-        if home else breadcrumbs_view(nav[:-1] + [(chinese_date(day), None)]) +
-        f'<p>策展与摘要：{AUTHOR} · 日报发布于 {time_html(day)}。各条目另列原始发布日期与出处。</p>'
-    )
-    template = replace(template, '<p id="issue-load-status"',
-                       f'<div data-seo-root class="public-edition-note">{lead}</div>\n        <p id="issue-load-status"')
+    if home:
+        latest_link = link(issue_path(day), f'阅读 {chinese_date(day)} 全部 {issue["count"]} 条内容')
+        template = replace(template, f"<p>By {AUTHOR}</p>", f'''<details class="byline-disclosure">
+            <summary>By {AUTHOR}</summary>
+            <div class="byline-bubble">
+              <p>{html(SITE_DESCRIPTION)}</p>
+              {latest_link}
+            </div>
+          </details>''')
+    else:
+        lead = (breadcrumbs_view(nav[:-1] + [(chinese_date(day), None)])
+                + f'<p>策展与摘要：{AUTHOR} · 日报发布于 {time_html(day)}。各条目另列原始发布日期与出处。</p>')
+        template = replace(template, '<p id="issue-load-status"',
+                           f'<div data-seo-root class="public-edition-note">{lead}</div>\n        <p id="issue-load-status"')
     sections = []
     for cat in active:
         items = [item for item in issue["articles"] if item["category"] == cat["id"]]
@@ -420,7 +427,7 @@ def reader_page(meta, title, nav, content, categories, *schemas):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
   <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261208-source-filter">
-  <link rel="stylesheet" href="{asset_url("public.css")}?v=20261209-static">
+  <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   {render_head(meta, *schemas, breadcrumbs(nav), person())}
 </head>
