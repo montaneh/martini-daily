@@ -395,6 +395,11 @@ def verify_byline(doc, path, expected_intro):
     else:
         require(summary.text() == "By Montane", f"{path}: missing By Montane entry")
         require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
+        bubble = exactly_one(byline.find("div", css="byline-bubble"), f"{path}: missing byline bubble")
+        require(not any(isinstance(child, Element) and child.name == "a" for child in bubble.children),
+                f"{path}: unexpected call-to-action in the byline bubble")
+        require(any(script.attrs.get("src") in ("./byline.js", SHARED_PREFIX + "byline.js") and "defer" in script.attrs
+                    for script in doc.find("script")), f"{path}: missing click-away behavior")
 
 
 def verify_issue_numbers(docs):

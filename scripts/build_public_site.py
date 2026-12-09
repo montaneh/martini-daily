@@ -501,6 +501,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261208-source-filter">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
+  <script defer src="{asset_url("byline.js")}"></script>
   {render_head(meta, *schemas, breadcrumbs(nav), person())}
 </head>
 <body class="public-reading{compact}">
@@ -549,9 +550,6 @@ def aggregate_page(template, issues, categories, research, revision, *, site_des
         meta = PageMeta(BRAND, site_description, HOME, kind="website", modified=modified,
                         topics=tuple(cat["name"] for cat in categories))
         schemas = (website(),)
-        latest = issues[0]
-        footer = link(issue_path(latest["date"]), f'阅读 {chinese_date(latest["date"])} 全部 {latest["count"]} 条内容') + footer
-
     sections = []
     for issue, matches in populated:
         day = issue["date"]
