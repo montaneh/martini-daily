@@ -799,6 +799,8 @@
     syncUrl();
     renderCategoryList();
     renderArchiveList();
+    const editionNote = $(".public-edition-note");
+    if (editionNote) editionNote.hidden = state.showFavorites || !initialPathDate;
     $(".issue-hero").hidden = state.showFavorites;
     $(".sources-section").hidden = state.showFavorites;
     $("#source-filter-bar").hidden = state.showFavorites || !state.source;
