@@ -275,6 +275,18 @@ def verify_readable(doc, path):
     return tuple(notes)
 
 
+def verify_byline(doc, path, expected_intro):
+    byline = exactly_one(doc.find("details", css="byline-disclosure"), f"{path}: missing footer disclosure")
+    summary = next(iter(byline.find("summary")), None)
+    require(summary is not None and "open" not in byline.attrs, f"{path}: footer disclosure must start closed")
+    intros = list(byline.find("p", css="byline-intro"))
+    if page_type(path) == "archive":
+        require(summary.text() == "站点导航" and not intros, f"{path}: archive footer must remain navigation-only")
+    else:
+        require(summary.text() == "By Montane", f"{path}: missing By Montane entry")
+        require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
+
+
 def public_path(path, output, source):
     if path.startswith(SHARED_PREFIX):
         root, relative = source, path.removeprefix(SHARED_PREFIX)
@@ -365,6 +377,10 @@ def verify_feeds(output, pages):
 
 def check(output, source):
     pages = read_sitemap(output)
+    template = Document((source / "index.html").read_text(encoding="utf-8")).root
+    intro = exactly_one(template.find("p", css="byline-intro"), "Missing footer introduction in index.html").text()
+    require(bool(intro), "Empty footer introduction in index.html")
+    verify_byline(template, BASE, intro)
     docs = {
         path: Document((output / path.lstrip("/") / "index.html").read_text(encoding="utf-8")).root
         for path in pages
@@ -385,6 +401,7 @@ def check(output, source):
         require(description not in descriptions, f"{path}: duplicate page description")
         titles.add(title)
         descriptions.add(description)
+        verify_byline(doc, path, intro)
         fingerprint = verify_readable(doc, path)
         if fingerprint is not None:
             require(fingerprint not in fingerprints, f"{path}: content duplicates {fingerprints.get(fingerprint)}")

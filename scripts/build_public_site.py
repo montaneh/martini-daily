@@ -13,7 +13,7 @@ import sqlite3
 from collections import Counter
 from datetime import date, timedelta
 from hashlib import sha1, sha256
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -28,7 +28,6 @@ ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-footer-navigation"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
-SITE_DESCRIPTION = "Montane 策展的每日阅读与收听清单。关注新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。每条推荐保留摘要、出处和发布日期。"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
 CATEGORY_INTROS = {
     "emerging-tech": "追踪 AI、智能硬件和脑机接口的研究、产品与产业变化，标明学术发现、机构披露和媒体报道。",
@@ -247,6 +246,11 @@ def footer_disclosure(content, label=f"By {AUTHOR}"):
             f'<div class="byline-bubble">{content}</div></details>')
 
 
+def byline_navigation(categories):
+    return ('<details class="byline-navigation"><summary>站点导航</summary>'
+            f'{public_links(categories)}</details>')
+
+
 def breadcrumbs_view(items):
     crumbs = [link(path, name) if path else f'<span aria-current="page">{html(name)}</span>' for name, path in items]
     return '<nav class="public-crumbs" aria-label="面包屑"><ol>' + "".join(f"<li>{crumb}</li>" for crumb in crumbs) + "</ol></nav>"
@@ -255,6 +259,7 @@ def breadcrumbs_view(items):
 def get_head(template, meta, *schemas):
     clean = re.sub(r'^[ \t]*<meta name="description"[^>]*>\n?', "", template, flags=re.MULTILINE)
     clean = re.sub(r'^[ \t]*<link rel="canonical"[^>]*>\n?', "", clean, flags=re.MULTILINE)
+    clean = re.sub(r'^[ \t]*<link rel="stylesheet" href="\./public\.css(?:\?[^\"]*)?"[^>]*>\n?', "", clean, flags=re.MULTILINE)
     clean = re.sub(r"^[ \t]*<title>[^<>]*</title>\n?", "", clean, flags=re.MULTILINE)
     clean = re.sub(r"^[ \t]*<base\b[^>]*>\n?", "", clean, flags=re.MULTILINE)
     clean = replace(clean, "<head>", f'<head>\n    <base href="{ASSETS}">')
@@ -331,12 +336,12 @@ def script_pattern(file):
     return rf"""(?<=src=)(?:"\./{path}(?:\?[^"]*)?"|'\./{path}(?:\?[^']*)?')"""
 
 
-def issue_or_home(template, issue, issues, categories, research, revision, *, home=False):
+def issue_or_home(template, issue, issues, categories, research, revision, *, site_description, home=False):
     day = issue["date"]
     active = [category for category in categories if any(item["category"] == category["id"] for item in issue["articles"])]
     nav = [(BRAND, HOME), ("日期归档", ARCHIVE), (chinese_date(day), issue_path(day))]
     top_titles = [item["title"] for item in issue["articles"][:3]]
-    description = SITE_DESCRIPTION if home else f'{chinese_date(day)}的{BRAND}，由 Montane 策展整理 {issue["count"]} 条推荐。包括' + "、".join(top_titles) + "。"
+    description = site_description if home else f'{chinese_date(day)}的{BRAND}，由 Montane 策展整理 {issue["count"]} 条推荐。包括' + "、".join(top_titles) + "。"
     meta = PageMeta(
         BRAND if home else f"{chinese_date(day)}日报 | {BRAND}",
         description, HOME if home else issue_path(day),
@@ -359,13 +364,10 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, ho
         short = "previous" if key == "prev" else "next"
         template = replace_re(template, rf'<button class="button" id="{key}-issue"[^>]*>[^<]*</button>',
                               issue_control(f"{key}-issue", issue[f"{short}Date"], label))
-    footer_navigation = public_links(categories)
-    footer_content = footer_navigation
+    footer_content = byline_navigation(categories)
     if home:
         latest_link = link(issue_path(day), f'阅读 {chinese_date(day)} 全部 {issue["count"]} 条内容')
-        footer_content = (f'<p>{html(SITE_DESCRIPTION)}</p>{latest_link}'
-                          '<details class="byline-navigation"><summary>站点导航</summary>'
-                          f'{footer_navigation}</details>')
+        footer_content = latest_link + footer_content
     else:
         lead = (breadcrumbs_view(nav[:-1] + [(chinese_date(day), None)])
                 + f'<p>策展与摘要：{AUTHOR} · 日报发布于 {time_html(day)}。各条目另列原始发布日期与出处。</p>')
@@ -382,7 +384,7 @@ def issue_or_home(template, issue, issues, categories, research, revision, *, ho
         ))
     template = replace(template, '<div class="section-stack" id="section-stack"></div>',
                        '<div class="section-stack" id="section-stack">' + "".join(sections) + "</div>")
-    template = replace(template, f"<p>By {AUTHOR}</p>", footer_disclosure(footer_content))
+    template = replace(template, "<!-- byline-links -->", footer_content)
     app_expression = f'<script src={script_pattern("app.js")}></script>'
     current_script = re.search(app_expression, template)
     if not current_script:
@@ -421,7 +423,7 @@ def archive_page(template, issues, categories, revision):
     return template, meta
 
 
-def reader_page(meta, title, nav, content, categories, *schemas):
+def reader_page(meta, title, nav, content, footer, *schemas):
     navigation = breadcrumbs_view(list(nav[:-1]) + [(nav[-1][0], None)])
     return f'''<!doctype html>
 <html lang="zh-CN">
@@ -447,14 +449,14 @@ def reader_page(meta, title, nav, content, categories, *schemas):
   <main class="public-reading-frame">
     {navigation}
     {content}
-    <footer class="public-reading-footer public-footer">{footer_disclosure(public_links(categories))}</footer>
+    <footer class="public-reading-footer public-footer">{footer}</footer>
   </main>
 </body>
 </html>
 '''
 
 
-def category_page(category, issues, categories, research):
+def category_page(category, issues, footer, research):
     cat_id = category["id"]
     grouped = [(issue, [item for item in issue["articles"] if item["category"] == cat_id]) for issue in issues]
     populated = [(issue, items) for issue, items in grouped if items]
@@ -478,10 +480,10 @@ def category_page(category, issues, categories, research):
                  for _, items in populated for item in items if item["id"] in research)
     content = (f'<p class="public-category-intro">{html(description)}</p>'
                '<div class="public-section-stack">' + "".join(sections) + "</div>")
-    return reader_page(meta, title, nav, content, categories, collection(meta, paths)), meta
+    return reader_page(meta, title, nav, content, footer, collection(meta, paths)), meta
 
 
-def research_page(item, note, category, categories):
+def research_page(item, note, category, footer):
     route = article_path(item["id"])
     day = item["issueDate"]
     title = item["title"]
@@ -514,7 +516,7 @@ def research_page(item, note, category, categories):
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
     content = f'<article class="public-research">{facts}{sections}<p class="public-source-links">{links}</p></article>'
-    return reader_page(meta, title, nav, content, categories, article(meta)), meta
+    return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
 def write_page(output, page):
@@ -552,6 +554,11 @@ def render_archive(source, database, output):
     research = load_research(source, items)
     categories_by_id = {cat["id"]: cat for cat in categories}
     template = (source / "index.html").read_text(encoding="utf-8")
+    intro = re.search(r'<p class="byline-intro">([^<]+)</p>', template)
+    if not intro:
+        raise ValueError("Missing footer introduction in index.html")
+    site_description = unescape(intro[1])
+    reading_footer = footer_disclosure(intro[0] + byline_navigation(categories))
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
     catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
@@ -561,18 +568,20 @@ def render_archive(source, database, output):
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())
     revision = fingerprint.hexdigest()[:16]
-    pages = [write_page(output, issue_or_home(template, issues[0], issues, categories, research, revision, home=True))]
+    pages = [write_page(output, issue_or_home(template, issues[0], issues, categories, research, revision,
+                                              site_description=site_description, home=True))]
     for issue in issues:
-        pages.append(write_page(output, issue_or_home(template, issue, issues, categories, research, revision)))
+        pages.append(write_page(output, issue_or_home(template, issue, issues, categories, research, revision,
+                                                       site_description=site_description)))
     feed = pages[1:]
     pages.append(write_page(output, archive_page(archive, issues, categories, revision)))
     for category in categories:
-        page = category_page(category, issues, categories, research)
+        page = category_page(category, issues, reading_footer, research)
         if page:
             pages.append(write_page(output, page))
     for item in items:
         if item["id"] in research:
-            pages.append(write_page(output, research_page(item, research[item["id"]], categories_by_id[item["category"]], categories)))
+            pages.append(write_page(output, research_page(item, research[item["id"]], categories_by_id[item["category"]], reading_footer)))
     write_sitemap(release, pages)
     write_feeds(release, feed)
 
