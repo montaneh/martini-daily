@@ -314,7 +314,7 @@ def verify_readable(doc, path, kind):
     require("原始发布日期" in research.text(), f"{path}: missing visible original publication date")
     headings = set()
     notes = []
-    for section in research.find("section"):
+    for section in research.find("section", css="public-research-field", visible_only=True):
         name = exactly_one(section.find("h2"), f"{path}: missing research section heading").text()
         paragraphs = " ".join(element.text() for element in section.find("p")).strip()
         require(bool(paragraphs), f"{path}: empty research section {name}")
@@ -325,7 +325,33 @@ def verify_readable(doc, path, kind):
         required_headings.issubset(headings) and bool(headings.intersection({"主要发现", "论文主要主张"})),
         f"{path}: research sections are incomplete",
     )
-    return tuple(notes)
+    return tuple(notes) + verify_editorial(research, path)
+
+
+def verify_editorial(article, path, *, required=False):
+    blocks = list(article.find("section", css="public-editorial", visible_only=True))
+    if not blocks and not required:
+        return ()
+    editorial = exactly_one(blocks, f"{path}: missing readable editorial")
+    heading = exactly_one(editorial.find("h2", visible_only=True), f"{path}: missing editorial heading")
+    require(heading.text() == "马天尼解读" and editorial.attrs.get("aria-labelledby") == heading.attrs.get("id"),
+            f"{path}: editorial label doesn't identify its section")
+    lead = exactly_one(editorial.find("p", css="public-editorial-lead", visible_only=True),
+                       f"{path}: missing editorial lead")
+    require(bool(lead.text()), f"{path}: editorial lead is empty")
+    notes = []
+    for section in editorial.find("section", css="public-editorial-section", visible_only=True):
+        title = exactly_one(section.find("h3", visible_only=True), f"{path}: missing editorial section heading")
+        citation = exactly_one(section.find("p", css="public-editorial-source", visible_only=True),
+                               f"{path}: missing editorial source")
+        href = exactly_one(citation.find("a", visible_only=True), f"{path}: missing editorial source link")
+        url = urlsplit(href.attrs.get("href", ""))
+        content = next((p.text() for p in section.find("p", visible_only=True) if p is not citation), "")
+        require(bool(title.text()) and bool(content) and bool(href.text()) and url.scheme in ("https", "http") and url.netloc,
+                f"{path}: incomplete or unsourced editorial section")
+        notes.append(content)
+    require(bool(notes), f"{path}: missing editorial analysis")
+    return (lead.text(), *notes)
 
 
 def verify_detail(main, path, kind):
@@ -352,15 +378,11 @@ def verify_detail(main, path, kind):
         require(embed.scheme == "https" and bool(embed.hostname) and bool(player.attrs.get("title", "").strip()),
                 f"{path}: detail player must have a secure source and an accessible title")
     if kind == "detail":
+        require(not verify_editorial(article, path), f"{path}: curated detail has inconsistent indexability")
         return None
-    notes = []
-    for section in article.find("section", visible_only=True):
-        label = next(section.find("h2", visible_only=True), None)
-        paragraphs = [p.text() for p in section.find("p", visible_only=True)]
-        if label and label.text():
-            notes.extend(text for text in paragraphs if text and text != summary.text())
-    require(bool(notes), f"{path}: indexable editorial must have original notes in addition to the summary")
-    return tuple(notes)
+    notes = verify_editorial(article, path, required=True)
+    require(summary.text() not in notes, f"{path}: editorial repeats the story summary")
+    return notes
 
 
 def verify_byline(doc, path, expected_intro):
@@ -593,6 +615,9 @@ def check(output, source):
             original = original_source(article_element, path)
             require(original in schema["citation"] and original in schema["isBasedOn"],
                     f"{path}: structured and visible source links disagree")
+            for reference in article_element.find("p", css="public-editorial-source", visible_only=True):
+                href = exactly_one(reference.find("a", visible_only=True), f"{path}: missing editorial citation").attrs["href"]
+                require(href in schema["citation"], f"{path}: missing editorial source in structured data")
         graph[path] = verify_links(doc, path, docs, ids, output, source, assets)
 
     reached = set()

@@ -25,7 +25,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-article-details"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-editorial-reading"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -155,6 +155,8 @@ def load_editorial(source, items):
         sections = note.get("sections") if isinstance(note, dict) else None
         if not (isinstance(sections, list) and sections and isinstance(note.get("lead"), str) and note["lead"].strip()):
             raise ValueError(f"Incomplete editorial notes for {item_id}")
+        if "question" in note and not (isinstance(note["question"], str) and note["question"].strip()):
+            raise ValueError(f"Empty editorial follow-up question for {item_id}")
         for section in sections:
             source_link = section.get("source") if isinstance(section, dict) else None
             if not (isinstance(source_link, dict) and external(source_link.get("url"))
@@ -171,6 +173,33 @@ def original_and_support(item):
     if external(supporting) and supporting not in urls:
         urls.append(supporting)
     return tuple(urls)
+
+
+def editorial_sources(item, note):
+    sources = original_and_support(item)
+    if note:
+        sources = tuple(dict.fromkeys((*sources, *(part["source"]["url"] for part in note["sections"]))))
+    return sources
+
+
+def render_editorial(note):
+    if not note:
+        return ""
+    sections = []
+    for part in note["sections"]:
+        reference = part["source"]
+        citation = link(reference["url"], reference["label"], "supporting-link", new_tab=True)
+        sections.append(
+            f'<section class="public-editorial-section"><h3>{html(part["title"])}</h3>'
+            f'<p>{html(part["text"])}</p><p class="public-editorial-source">{citation}</p></section>'
+        )
+    question = note.get("question")
+    follow_up = f'<p class="public-editorial-question"><strong>继续追问</strong>{html(question)}</p>' if question else ""
+    return (
+        '<section class="public-editorial" aria-labelledby="public-editorial-heading">'
+        '<h2 id="public-editorial-heading">马天尼解读</h2>'
+        f'<p class="public-editorial-lead">{html(note["lead"])}</p>{"".join(sections)}{follow_up}</section>'
+    )
 
 
 def resolve_visual(item):
@@ -538,12 +567,12 @@ def aggregate_page(template, issues, categories, research, revision, *, site_des
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
-def research_page(item, note, category, footer):
+def research_page(item, note, category, footer, editorial):
     route = article_path(item["id"])
     day = item["issueDate"]
     title = item["title"]
-    changed = max(updated(item, day), updated(note, day))
-    modification = changed if recorded_update(item) or recorded_update(note) else None
+    changed = max(updated(item, day), updated(note, day), updated(editorial or {}, day))
+    modification = changed if any(recorded_update(part) for part in (item, note, editorial or {})) else None
     visual = resolve_visual(item)
     if visual and visual.startswith("/"):
         visual = ORIGIN + visual
@@ -551,7 +580,7 @@ def research_page(item, note, category, footer):
     meta = PageMeta(f"研究笔记：{title} | {BRAND}", note["findings"], route,
                     kind="article", published=day, modified=modification, image=visual,
                     image_alt=item.get("image", {}).get("alt") if visual else None,
-                    topics=(category["name"], *item["tags"]), sources=original_and_support(item))
+                    topics=(category["name"], *item["tags"]), sources=editorial_sources(item, editorial))
     source = link(item["url"], item["source"], new_tab=True)
     source_type = html(item["sourceType"])
     evidence = html(item["evidence"])
@@ -565,12 +594,14 @@ def research_page(item, note, category, footer):
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
-    sections = "".join(f'<section><h2>{label}</h2><p>{html(note[field])}</p></section>' for label, field in fields)
+    sections = "".join(f'<section class="public-research-field"><h2>{label}</h2><p>{html(note[field])}</p></section>'
+                       for label, field in fields)
     links = link(item["url"], "阅读原文", "button original-link", new_tab=True)
     support = item.get("supportingSource", {})
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
-    content = f'<article class="public-research">{facts}{sections}<p class="public-source-links">{links}</p></article>'
+    content = (f'<article class="public-research">{facts}{sections}'
+               f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}</article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
@@ -608,29 +639,23 @@ def story_page(item, note, category, footer):
     if visual and visual.startswith("/"):
         visual = ORIGIN + visual
     nav = [(BRAND, HOME), (category["name"], category_path(category["id"])), (title, route)]
-    sections = note["sections"] if note else []
     lead = note["lead"] if note else item["summary"]
-    urls = tuple(dict.fromkeys([*original_and_support(item), *(part["source"]["url"] for part in sections)]))
     changed = max(filter(None, (recorded_update(item), recorded_update(note or {}), day)))
     meta = PageMeta(f"{title} | {BRAND}", lead, route,
                     kind="article", published=day, modified=changed if changed != day else None,
                     image=visual, image_alt=(item.get("image") or {}).get("alt"),
-                    topics=(category["name"], *item["tags"]), sources=urls)
+                    topics=(category["name"], *item["tags"]), sources=editorial_sources(item, note))
     evidence = link(item["url"], item["source"], "source-name", new_tab=True)
     header = (
         '<header class="public-detail-header">'
         f'<p class="public-detail-meta">{evidence} <span>{html(item["evidence"])}</span> '
         f'<span>原始发布日期 {time_html(item["publishedAt"])}</span></p>'
-        f'<h1>{html(title)}</h1><p class="public-detail-summary public-detail-lede">{html(lead)}</p>'
+        f'<h1>{html(title)}</h1><p class="public-detail-summary public-detail-lede">{html(item["summary"])}</p>'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 收录于 {link(issue, chinese_date(day) + "日报")}'
         f' · 日报期次 {time_html(day)}'
         f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}</p></header>'
     )
     body = []
-    for part in sections:
-        reference = part["source"]
-        body.append(f'<section><h2>{html(part["title"])}</h2><p>{html(part["text"])} '
-                    f'{link(reference["url"], reference["label"], "supporting-link", new_tab=True)}</p></section>')
     book = item.get("book")
     podcast = item.get("podcast")
     actions = [link(item["url"], "阅读原文", "button original-link", new_tab=True)]
@@ -648,7 +673,7 @@ def story_page(item, note, category, footer):
         f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" data-article-id="{item_id}">'
         f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
         f'<div class="tag-list" aria-label="关键词">{tags}</div>'
-        f'<p class="public-source-links">{"".join(actions)}</p></div>{story_figure(item)}</div></article>'
+        f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}</div>{story_figure(item)}</div></article>'
     )
     return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path, indexable=bool(note)), meta
 
@@ -724,7 +749,7 @@ def render_archive(source, database, output):
         item_id = item["id"]
         category = categories_by_id[item["category"]]
         if item_id in research:
-            pages.append(write_page(output, research_page(item, research[item_id], category, reading_footer)))
+            pages.append(write_page(output, research_page(item, research[item_id], category, reading_footer, editorial.get(item_id))))
         else:
             note = editorial.get(item_id)
             detail = write_page(output, story_page(item, note, category, reading_footer))

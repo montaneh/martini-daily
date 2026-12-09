@@ -161,9 +161,25 @@
 }
 .public-detail-copy { min-width: 0; max-width: 71ch; line-height: 1.8; }
 .public-detail-copy > :first-child { margin-block-start: 0; }
-.public-detail-copy h2 { margin: 1.75rem 0 .35rem; font-size: clamp(1.25rem, 2.6vw, 1.65rem); line-height: 1.35; }
-.public-detail-copy section > :first-child { margin-block-start: 0; }
-.public-detail-copy section + section { margin-block-start: 1.6rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+.public-editorial {
+  margin-block: clamp(1.6rem, 4vw, 2.6rem) 0;
+  border-block-start: .23rem solid var(--button);
+  padding-block-start: 1.15rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.public-editorial > h2 { margin: 0 0 .55rem; font-size: clamp(1.35rem, 2.8vw, 1.7rem); line-height: 1.35; }
+.public-editorial-lead { margin: 0 0 1.5rem; font-size: 1.07em; font-weight: 650; }
+.public-editorial-section + .public-editorial-section {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px solid var(--line);
+}
+.public-editorial-section h3 { margin: 0 0 .45rem; font-size: 1.11em; line-height: 1.45; }
+.public-editorial-section p { margin: 0; }
+.public-editorial-section .public-editorial-source { margin-block-start: .35rem; color: var(--muted); font-size: .85em; }
+.public-editorial-question { margin: 1.45rem 0 0; padding: .8rem 1rem; border-radius: .5rem; background: #f0f6e9; }
+.public-editorial-question strong { display: block; }
 .public-detail-figure {
   min-width: 0;
   margin: 0;

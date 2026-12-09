@@ -52,7 +52,7 @@ python3 scripts/build_public_site.py --output /tmp/martini-daily-pages
 python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 ```
 
-生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯标题可打开站内详情，查看摘要、配图、日期和来源；「阅读原文」直达来源。研究笔记可由论文记录中的 `research` 对象生成，字段为 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。`data/editorial-notes.json` 为原创导读提供 `lead`、带来源的 `sections` 和 `updatedAt`。研究笔记与原创导读会进入 sitemap，简版详情保持可分享的站内网址并用 `noindex,follow` 避免重复收录。归档的修改日期只在内容实际变动时写入。
+生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯标题可打开站内详情，查看摘要、配图、日期和来源；「阅读原文」直达来源。研究笔记可由论文记录中的 `research` 对象生成，字段为 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。`data/editorial-notes.json` 按资讯 ID 保存「马天尼解读」。`lead` 写本篇的切入点，`sections` 提供有出处的独立分析，`question` 可留一个从分析引出的具体问题，`updatedAt` 记录修订日期。原创解读也可附在研究笔记后。先核对原始材料，再区分作者或研究者的主张与编辑自己的判断。研究笔记与原创导读会进入 sitemap，简版详情保持可分享的站内网址并用 `noindex,follow` 避免重复收录。归档的修改日期只在内容实际变动时写入。
 
 每日任务先更新源仓库，再按分支最新版本提交发布仓库中由 `daily/build-manifest.json` 管理的变化。HTML 和版本化浏览器数据随一次发布提交更新。源仓库的 Actions 会再运行一次静态构建和链接检查。域名级爬虫规则在发布仓库根目录的 `robots.txt`，Google 所有权验证文件在 `daily/` 下，二者都在生成清单之外。 [正式发布目录](https://github.com/montaneh/montaneh.github.io/tree/main/daily)
 
