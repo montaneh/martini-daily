@@ -230,8 +230,12 @@
 
   function syncUrl(mode) {
     const anchor = mode === "replace" ? issueArticleHash() : "";
-    const href = pageUrl(state) + anchor;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const defaultHome = mode === "replace" && onDailySite && current === dailyHome &&
+      state.date === defaultDate && state.category === "all" &&
+      !state.topic && !state.query && !state.source && !state.showFavorites;
+    // Keep the canonical homepage in the address bar while showing the latest edition.
+    const href = defaultHome ? dailyHome : pageUrl(state) + anchor;
     const historyState = { ...window.history.state, martiniAggregate: onDailySite && state.date === null && state.category === "all" };
     if (mode === "push" && href !== current) window.history.pushState(historyState, "", href);
     else if (href !== current || window.history.state?.martiniAggregate !== historyState.martiniAggregate) {

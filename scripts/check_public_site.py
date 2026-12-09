@@ -28,6 +28,7 @@ EN_PATH = BASE + "en/"
 ARTICLE_PATH = BASE + "articles/"
 TOPIC_PATH = BASE + "topics/"
 CHINESE_ARTICLES = {"research", "detail", "editorial"}
+BRAND_SEARCH_NAMES = {"马天尼DAILY", "马天尼 DAILY", "MontaneDaily", "Montane Daily", "马天尼日报", "马天尼日刊"}
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -235,6 +236,8 @@ def verify_head(doc, path, *, indexable):
     page_copy = (title, values["description"])
     if path == BASE:
         require(page_copy == (HOME_TITLE, HOME_DESCRIPTION), f"{path}: incorrect home search metadata")
+        require(all(normalized_copy(name) in normalized_copy(page_copy[1]) for name in BRAND_SEARCH_NAMES),
+                f"{path}: missing brand variants in search metadata")
     if path in (ABOUT_PATH, EN_PATH):
         require(values["og:type"] == "website", f"{path}: About must use website metadata")
     open_graph_copy = (HOME_OG_TITLE, HOME_OG_DESCRIPTION) if path == BASE else page_copy
@@ -302,7 +305,9 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     if kind == "home":
         names = data.get("alternateName", [])
         require(data.get("name") == "马天尼DAILY" and isinstance(names, list)
-                and {"马天尼日报", "马天尼日刊", "MontaneDAILY"}.issubset(names),
+                and {normalized_copy(name) for name in BRAND_SEARCH_NAMES}.issubset(
+                    normalized_copy(name) for name in [data["name"], *names]
+                ),
                 f"{path}: missing official brand and aliases in WebSite data")
     if kind in ("about", "en-about"):
         require(bool(data.get("name")) and bool(data.get("description")), f"{path}: incomplete AboutPage")
@@ -502,7 +507,9 @@ def verify_readable(doc, path, kind):
     if kind in ("home", "issue", "category"):
         footer = exactly_one(main.find("footer", css="site-footer", visible_only=True), f"{path}: missing site footer")
         if kind == "home":
-            require(all(name in readable_copy for name in ("马天尼DAILY", "马天尼日报", "马天尼日刊", "MontaneDAILY")),
+            names = exactly_one(footer.find("p", css="byline-brand-names", visible_only=True),
+                                f"{path}: missing readable brand introduction")
+            require(all(normalized_copy(name) in normalized_copy(names.text()) for name in BRAND_SEARCH_NAMES),
                     f"{path}: missing brand names in user-readable HTML")
         about_link = exactly_one(footer.find("a", css="footer-about", visible_only=True),
                                  f"{path}: missing footer About link")

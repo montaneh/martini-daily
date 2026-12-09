@@ -11,7 +11,13 @@
       "en": [
         {
           "name": "Montane Daily",
-          "enabled": false
+          "enabled": true
+        }
+      ],
+      "zh-CN": [
+        {
+          "name": "马天尼 DAILY",
+          "enabled": true
         }
       ]
     },
@@ -23,15 +29,19 @@
       "primaryKeyword": "马天尼DAILY",
       "synonyms": [
         "马天尼日报",
-        "马天尼日刊"
+        "马天尼日刊",
+        "马天尼 DAILY",
+        "Montane Daily"
       ],
       "keywordsZh": [
         "马天尼DAILY",
         "马天尼日报",
-        "马天尼日刊"
+        "马天尼日刊",
+        "马天尼 DAILY"
       ],
       "keywordsEn": [
-        "MontaneDAILY"
+        "MontaneDAILY",
+        "Montane Daily"
       ],
       "longTail": [
         "马天尼DAILY 官方网站",

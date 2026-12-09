@@ -660,8 +660,9 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
                         topics=tuple(cat["name"] for cat in categories),
                         og_title=HOME_OG_TITLE, og_description=HOME_OG_DESCRIPTION)
         schemas = (website(brand_names),)
-        aliases = "、".join(brand_names)
-        footer = f'<p class="byline-brand-names">{BRAND}亦称{html(aliases)}。</p>' + footer
+        english_brand = brand_names[0]
+        aliases = "、".join(brand_names[1:])
+        footer = f'<p class="byline-brand-names">{BRAND}（{html(english_brand)}）也写作{html(aliases)}。</p>' + footer
     sections = []
     for issue, matches in populated:
         day = issue["date"]
@@ -963,8 +964,8 @@ def render_archive(source, database, output):
     categories_by_id = {cat["id"]: cat for cat in categories}
     keywords = load_keywords(source)
     brand = keywords["brand"]
-    brand_names = (*brand["aliases"], brand["english"],
-                   *(row["name"] for row in brand["searchAliases"]["en"] if row["enabled"]))
+    brand_names = (brand["english"], *brand["aliases"],
+                   *(row["name"] for aliases in brand["searchAliases"].values() for row in aliases if row["enabled"]))
     topics = load_topic_content(source, keywords, items)
     translations = json.loads((source / "data" / "seo-english.json").read_text(encoding="utf-8"))["articles"]
     for item_id, translation in translations.items():
