@@ -22,6 +22,7 @@ from public_seo import (
 
 SOURCE = Path(__file__).resolve().parents[1]
 SHARED_PREFIX = "/martini-daily/"
+ABOUT_PATH = BASE + "about/"
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -93,6 +94,8 @@ def exactly_one(elements, message):
 def page_type(path):
     if path == BASE:
         return "home"
+    if path == ABOUT_PATH:
+        return "about"
     if path == BASE + "archive/":
         return "archive"
     if re.fullmatch(r"/daily/issues/\d{4}-\d{2}-\d{2}/", path):
@@ -136,7 +139,7 @@ def read_sitemap(output):
         if updated is not None:
             parse_timestamp(updated)
         pages[path] = updated
-    require(BASE in pages and BASE + "archive/" in pages, "Missing home or archive URL")
+    require({BASE, ABOUT_PATH, BASE + "archive/"}.issubset(pages), "Missing home, About or archive URL")
     require(any(page_type(path) == "issue" for path in pages), "Missing published issues")
     return pages
 
@@ -214,6 +217,8 @@ def verify_head(doc, path, *, indexable):
     page_copy = (title, values["description"])
     if path == BASE:
         require(page_copy == (HOME_TITLE, HOME_DESCRIPTION), f"{path}: incorrect home search metadata")
+    if path == ABOUT_PATH:
+        require(values["og:type"] == "website", f"{path}: About must use website metadata")
     open_graph_copy = (HOME_OG_TITLE, HOME_OG_DESCRIPTION) if path == BASE else page_copy
     require(
         (values["og:title"], values["og:description"]) == open_graph_copy,
@@ -233,13 +238,15 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     require(graph.get("@context") == "https://schema.org", f"{path}: invalid Schema.org context")
     nodes = graph.get("@graph", [])
     types = {entry.get("@type"): entry for entry in nodes}
-    primary = {"home": "WebSite", "issue": "Article", "archive": "CollectionPage",
+    primary = {"home": "WebSite", "about": "AboutPage", "issue": "Article", "archive": "CollectionPage",
                "category": "CollectionPage", "research": "Article", "detail": "Article", "editorial": "Article"}[kind]
     needed = {primary, "Person"} | ({"BreadcrumbList"} if kind != "home" else set())
     require(needed.issubset(types), f"{path}: missing Schema.org nodes {needed - types.keys()}")
     require(types["Person"].get("name") == "Montane", f"{path}: incorrect Schema.org author")
     data = types[primary]
     require(data.get("url") == canonical(path), f"{path}: structured data URL differs from sitemap")
+    if kind == "about":
+        require(bool(data.get("name")) and bool(data.get("description")), f"{path}: incomplete AboutPage")
 
     if primary == "Article":
         require(data.get("author", {}).get("name") == "Montane", f"{path}: missing Article author")
@@ -289,11 +296,41 @@ def verify_readable(doc, path, kind):
     require(bool(h1.text()), f"{path}: empty primary heading")
     main = exactly_one(doc.find("main"), f"{path}: expected a single main element")
     require("Montane" in main.text(), f"{path}: missing visible Montane byline or attribution")
+    if kind == "about":
+        require(h1.text() == "关于马天尼DAILY", f"{path}: incorrect About heading")
+        about = exactly_one(main.find(css="public-about", visible_only=True), f"{path}: missing About content")
+        sections = list(about.find("section", visible_only=True))
+        require([section.attrs.get("lang") for section in sections] == ["zh-CN", "en"],
+                f"{path}: About must have visible Chinese and English sections")
+        chinese, english = sections
+        zh_paragraphs = tuple(p.text() for p in chinese.find("p", visible_only=True))
+        require(zh_paragraphs == (
+            "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。",
+            "我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、"
+            "创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。",
+        ), f"{path}: incorrect Chinese brand introduction")
+        en_heading = exactly_one(english.find("h2", visible_only=True), f"{path}: missing English About heading")
+        require(en_heading.text() == "About MontaneDAILY", f"{path}: incorrect English heading")
+        en_paragraphs = tuple(p.text() for p in english.find("p", visible_only=True))
+        require(len(en_paragraphs) == 2 and all(en_paragraphs), f"{path}: missing English introduction")
+        slogan = exactly_one(about.find("p", css="public-about-slogan", visible_only=True),
+                             f"{path}: missing About slogan")
+        require(slogan.attrs.get("lang") == "en" and slogan.text() == "Expand Our Possibilities.",
+                f"{path}: incorrect About slogan")
+        return zh_paragraphs + en_paragraphs
     if kind == "archive":
         links = [link for link in main.find("a") if link.attrs.get("href", "").startswith(BASE + "issues/")]
         require(bool(links), f"{path}: no archive entries available without JavaScript")
         return None
     if kind in ("home", "issue", "category"):
+        footer = exactly_one(main.find("footer", css="site-footer", visible_only=True), f"{path}: missing site footer")
+        about_link = exactly_one(footer.find("a", css="footer-about", visible_only=True),
+                                 f"{path}: missing footer About link")
+        require(about_link.attrs.get("href") == ABOUT_PATH and any(about_link.find("img", visible_only=True)),
+                f"{path}: footer About link must contain the brand logo and point to About")
+        about_label = exactly_one(about_link.find("span", css="footer-about-label", visible_only=True),
+                                  f"{path}: missing visible footer About label")
+        require(about_label.text() == "About", f"{path}: incorrect footer About label")
         cards = list(main.find("article", css="article-card"))
         require(bool(cards), f"{path}: no stories available without JavaScript")
         summaries = []
@@ -596,6 +633,7 @@ def verify_feeds(output, pages):
 
     require(len(rss_items) == len(rss_urls) and len(atom_items) == len(atom_urls), "Duplicate entries in feeds")
     require(bool(rss_urls) and rss_urls == atom_urls, "RSS and Atom feed entries differ or are missing")
+    require(canonical(ABOUT_PATH) not in rss_urls, "About must not appear in the issue feeds")
     require(rss_urls.issubset({canonical(path) for path in pages}), "A feed references a non-sitemap URL")
     return len(rss_urls)
 

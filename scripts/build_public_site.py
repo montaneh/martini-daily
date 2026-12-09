@@ -27,8 +27,9 @@ from public_seo import (
 PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
 ARCHIVE = "/daily/archive/"
+ABOUT = "/daily/about/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-editorial-depth"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-about"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -39,7 +40,7 @@ CATEGORY_INTROS = {
     "music-tech": "记录合成、采样、音频工具、乐器及创作流程的实践，链接到可收听的演示、访谈和作品。",
     "fashion-art": "选读时尚、艺术与设计的报道、展览和作品观察，提供馆藏、创作者与机构的一手链接。",
 }
-RESERVED_CATEGORY_IDS = {"all", "archive", "articles", "categories", "data", "issues"}
+RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "issues"}
 
 
 def issue_path(day):
@@ -317,6 +318,7 @@ def public_links(categories, include_archive=True):
     if include_archive:
         links.append(("日期归档", ARCHIVE))
     links.extend((category["name"], category_path(category["id"])) for category in categories)
+    links.append(("About", ABOUT))
     links.extend(feed_links())
     return '<nav class="public-links" aria-label="日报导航">' + "".join(link(url, title) for title, url in links) + "</nav>"
 
@@ -546,6 +548,39 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 '''
 
 
+def about_page(footer):
+    title = "关于马天尼DAILY"
+    description = "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。"
+    meta = PageMeta(f"{title} | About MontaneDAILY", description, ABOUT,
+                    topics=("人类潜能增强", "Human Enhancement"))
+    nav = [(BRAND, HOME), (title, ABOUT)]
+    content = (
+        '<div class="public-about">'
+        '<section lang="zh-CN" aria-label="中文介绍">'
+        f'<p>{html(description)}</p>'
+        '<p>我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。</p>'
+        '</section>'
+        '<section lang="en" aria-labelledby="about-english">'
+        '<h2 id="about-english">About MontaneDAILY</h2>'
+        '<p>MontaneDAILY, also known by its Chinese names 马天尼日报 and 马天尼日刊, is an independent research and technology daily focused on human enhancement.</p>'
+        '<p>Every day, we follow research, innovative products, and ideas from around the world in emerging technology, brain and cognitive science, music technology and instruments, fashion and art, and yoga science. We explore how technology can expand human cognition, creativity, and bodily awareness.</p>'
+        '</section>'
+        '<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>'
+        '</div>'
+    )
+    site = website()
+    schema = {
+        "@type": "AboutPage",
+        "url": meta.url,
+        "name": title,
+        "alternateName": "About MontaneDAILY",
+        "description": description,
+        "inLanguage": ["zh-CN", "en"],
+        "isPartOf": {"@id": site["@id"]},
+    }
+    return reader_page(meta, title, nav, content, footer, schema, site), meta
+
+
 def aggregate_page(template, issues, categories, research, revision, *, category=None, editorial=None):
     category_id = category["id"] if category else None
     categories_by_id = {cat["id"]: cat for cat in categories}
@@ -756,6 +791,7 @@ def render_archive(source, database, output):
         pages.append(write_page(output, issue_page(template, issue, issues, categories, research, revision)))
     feed = pages[1:]
     pages.append(write_page(output, archive_page(archive, issues, categories, revision)))
+    pages.append(write_page(output, about_page(reading_footer)))
     aliases = []
     for category in categories:
         page = aggregate_page(template, issues, categories, research, revision, category=category, editorial=editorial)

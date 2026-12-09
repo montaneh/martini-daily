@@ -27,6 +27,26 @@
 }
 .public-byline { color: var(--muted); font-size: .82rem; }
 .public-footer { display: flex; justify-content: flex-end; color: var(--muted); font-size: .75rem; }
+.footer-about {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  border-radius: .45rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.footer-about-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .22rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.footer-about-label::after { content: "→"; }
+.footer-about:hover .footer-about-label { color: #315323; }
+.footer-about:focus-visible { outline: 2px solid var(--button-border); outline-offset: .25rem; }
 .byline-disclosure { position: relative; flex: none; }
 .byline-disclosure[open] { z-index: 2; }
 .byline-disclosure > summary {
@@ -111,6 +131,26 @@
 .public-reading-frame { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
 .public-reading-frame .calendar-brand { display: inline-flex; }
 .public-reading-footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); }
+.public-about {
+  max-width: 45rem;
+  padding-block: clamp(1rem, 4vw, 2.6rem) clamp(2rem, 6vw, 4rem);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.8;
+}
+.public-about p { margin: 0; }
+.public-about p + p { margin-block-start: .9rem; }
+.public-about section + section {
+  margin-block-start: 1.6rem;
+  padding-block-start: 1.3rem;
+  border-block-start: 1px solid var(--line);
+}
+.public-about h2 { margin: 0 0 .55rem; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.public-about .public-about-slogan {
+  margin-block-start: 1.6rem;
+  padding-inline-start: .65rem;
+  border-inline-start: .2rem solid var(--button);
+  font-weight: 750;
+}
 .public-category-intro, .public-research { max-width: 76ch; }
 .public-section-stack { padding-bottom: 2rem; }
 .public-research { padding: clamp(1rem, 3vw, 2rem); margin: 0 0 2rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper, #fff); line-height: 1.75; overflow-wrap: anywhere; }
