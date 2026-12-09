@@ -37,6 +37,21 @@
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
 
+## 持续关注的来源
+
+每日选题时查看新来源的官方入口、带日期的代表作和同一发布者的其他作品。具有持续参考价值的来源按发布者和栏目去重收录。表中分别记录代表作的原始发布日期和公开链接的核验日期。
+
+| 栏目 | 来源与官方入口 | 类型与关注理由 | 代表作与原始日期 | 核验日期 |
+| --- | --- | --- | --- | --- |
+| 新兴科技、脑认知科学、瑜伽、音乐科技与乐器 | [arXiv](https://arxiv.org/search/) | 学术预印本存档，可追踪 AI、计算神经科学、瑜伽动作与呼吸测量、音频研究。引用时核对版本；有已核验的正式同行评审版本时优先引用正式版。 | [MusicGen 论文](https://arxiv.org/abs/2306.05284)，2023-06-08 首次提交 | 2026-12-09 |
+| 新兴科技 | [Arduino Blog](https://blog.arduino.cc/) | 厂商官方博客，跟踪开放硬件、嵌入式开发与机器人平台的技术更新。 | [VENTUNO Q 的 Debian 测试版](https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/)，2026-12-02 | 2026-12-09 |
+| 脑认知科学 | [The Transmitter](https://www.thetransmitter.org/) | 神经科学专业媒体，跟踪原创报道、署名专家评论与书评。 | [Karyn Frick 谈神经生物学性别差异](https://www.thetransmitter.org/sex-differences-in-the-brain/same-outcome-different-neurobiology-why-the-brains-hidden-sex-differences-matter/)，2026-11-30，专家评论 | 2026-12-09 |
+| 瑜伽 | [International Journal of Yoga Therapy](https://www.iayt.org/page/Publications_of_IAYT) | 同行评审期刊，关注瑜伽干预试验和综述，抽查样本、对照与局限。 | [调息与挺尸式随机对照试验](https://pubmed.ncbi.nlm.nih.gov/42526897/)，2026-07-28 | 2026-12-09 |
+| 音乐科技与乐器 | [CDM Create Digital Music](https://cdm.link/) | 音乐科技专业媒体，关注合成、插件试用与创作工作流。 | [Sól 混响算法的上手解析](https://cdm.link/free-supermassive-6/)，2026-12-01 | 2026-12-09 |
+| 时尚与艺术品 | [Cooper Hewitt, Smithsonian Design Museum](https://www.cooperhewitt.org/press/) | 博物馆新闻室，跟踪设计收藏、展览与策展资料。 | [Frederic Church in Jamaica 展览公告](https://www.cooperhewitt.org/2026/10/05/frederic-church-in-jamaica-to-open-this-fall-at-cooper-hewitt-as-part-of-global-celebrations-of-churchs-200th-birth-anniversary/)，2026-10-05 | 2026-12-09 |
+| 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
+| 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
+
 ## 播客选题
 
 | 分类 | 单集 | 原始来源与收听 | 首发日期 |
