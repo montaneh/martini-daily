@@ -375,6 +375,29 @@ def verify_byline(doc, path, expected_intro):
         require([p.text() for p in intros] == [expected_intro], f"{path}: footer introduction differs from index.html")
 
 
+def verify_issue_numbers(docs):
+    dated = sorted((path, doc) for path, doc in docs.items() if page_type(path) == "issue")
+    numbers = {}
+    for number, (path, doc) in enumerate(dated, 1):
+        day = path.strip("/").split("/")[-1]
+        numbers[day] = f"{number:03d}"
+        label = exactly_one((span for span in doc.find("span") if span.attrs.get("id") == "issue-index"),
+                            f"{path}: missing issue number")
+        require(label.text() == f"ISSUE {numbers[day]}", f"{path}: issue number must follow publication order")
+    for path, doc in docs.items():
+        for section in doc.find("section", css="issue-date-group"):
+            day = section.attrs["data-issue-date"]
+            label = next(section.find("span")).text()
+            require(label == f"第 {numbers[day]} 期", f"{path}: wrong issue number for {day}")
+
+    archive = exactly_one(docs[BASE + "archive/"].find("section", css="public-archive-list"),
+                          "Missing issue list in archive")
+    for row in archive.find("li"):
+        day = exactly_one(row.find("time"), "Archive entry needs a date").attrs["datetime"]
+        label = exactly_one(row.find("span"), f"Archive entry for {day} needs an issue number").text()
+        require(label.startswith(f"第 {numbers[day]} 期 · "), f"Wrong archive issue number for {day}")
+
+
 def verify_aggregates(docs):
     catalog = {}
     for path, doc in docs.items():
@@ -537,6 +560,7 @@ def check(output, source):
     require(bool(intro), "Empty footer introduction in index.html")
     verify_byline(template, BASE, intro)
     verify_aggregates(docs)
+    verify_issue_numbers(docs)
     ids = {}
     for path, doc in docs.items():
         all_ids = [element.attrs["id"] for element in doc.find() if "id" in element.attrs]

@@ -68,8 +68,11 @@ def iso_date(value):
     return parsed
 
 
+def issue_metadata(record):
+    return {key: value for key, value in record.items() if key != "number"}
+
+
 def issue_date(issue):
-    string_field(issue, "number")
     if not isinstance(issue["note"], str):
         raise ValueError("An issue note must be a string.")
     return iso_date(string_field(issue, "date")).isoformat()
@@ -112,7 +115,7 @@ def migrate(source, destination):
         (string_field(category, "id"), position, json_text(category))
         for position, category in enumerate(document["categories"])
     ]
-    issues = [(issue_date(issue), json_text(issue)) for issue in document["issues"]]
+    issues = [(issue_date(issue), json_text(issue_metadata(issue))) for issue in document["issues"]]
     articles = [article_row(article, position) for position, article in enumerate(document["articles"])]
     if not issues:
         raise ValueError("The legacy archive must contain at least one issue.")
@@ -150,7 +153,7 @@ def with_revision(record, previous, day, changed_on):
 
 def upsert_issue(database, source):
     document = read_document(source)
-    issue = editorial_content(document["issue"])
+    issue = editorial_content(issue_metadata(document["issue"]))
     day = issue_date(issue)
     if not isinstance(document["articles"], list):
         raise ValueError("articles must be an array.")
@@ -159,7 +162,7 @@ def upsert_issue(database, source):
     with connect(database) as db, db:
         db.execute("BEGIN IMMEDIATE")
         existing = db.execute("SELECT payload FROM issues WHERE date = ?", (day,)).fetchone()
-        previous_issue = json.loads(existing["payload"]) if existing else None
+        previous_issue = issue_metadata(json.loads(existing["payload"])) if existing else None
         previous_articles = read_articles(db, day)
         content_changed = [editorial_content(article) for article in previous_articles] != articles
         if previous_issue and not content_changed and editorial_content(previous_issue) == issue:
@@ -207,18 +210,24 @@ def read_issue(database, day):
         row = db.execute("SELECT payload FROM issues WHERE date = ?", (day,)).fetchone()
         if row is None:
             raise ValueError(f"No published issue exists on {day}.")
-        return {"issue": json.loads(row["payload"]), "articles": read_articles(db, day)}
+        issue = issue_metadata(json.loads(row["payload"]))
+        articles = read_articles(db, day)
+        if articles:
+            rank = db.execute("SELECT COUNT(DISTINCT issue_date) FROM articles WHERE issue_date <= ?", (day,)).fetchone()[0]
+            issue["number"] = f"{rank:03d}"
+        return {"issue": issue, "articles": articles}
 
 
 def read_index(db):
     rows = list(db.execute("""
         SELECT issues.payload, COUNT(articles.id) AS article_count
-        FROM issues LEFT JOIN articles ON articles.issue_date = issues.date
+        FROM issues JOIN articles ON articles.issue_date = issues.date
         GROUP BY issues.date
         ORDER BY issues.date DESC
     """))
     issues = [dict(json.loads(row["payload"]), count=row["article_count"]) for row in rows]
     for index, issue in enumerate(issues):
+        issue["number"] = f"{len(issues) - index:03d}"
         issue["previousDate"] = issues[index + 1]["date"] if index + 1 < len(issues) else None
         issue["nextDate"] = issues[index - 1]["date"] if index else None
     return issues

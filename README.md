@@ -25,7 +25,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ## 数据维护
 
-完整归档保存在 [SQLite 数据库](./storage/archive.sqlite3)。期次 JSON 包含 `issue` 和 `articles`，其中 `issue` 填写 `date`、`number` 和 `note`。从已有期次开始编辑时，先导出整期 JSON。
+完整归档保存在 [SQLite 数据库](./storage/archive.sqlite3)。期次 JSON 包含 `issue` 和 `articles`，其中 `issue` 填写 `date` 和 `note`。有内容的期次按发布日期从早到晚自动编号，最早一期为 001。编辑已有期次时，先导出整期 JSON。
 
 ```sh
 python3 scripts/archive_store.py read-issue YYYY-MM-DD > issue.json
