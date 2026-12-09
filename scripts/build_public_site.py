@@ -38,11 +38,12 @@ BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
 CATEGORY_INTROS = {
-    "emerging-tech": "追踪 AI、智能硬件和脑机接口的研究、产品与产业变化，标明学术发现、机构披露和媒体报道。",
-    "brain-cognition": "从注意、学习、知觉和决策等主题阅读实验、综述、研究者访谈与书籍。",
-    "yoga-science": "关注瑜伽的科学证据、练习史、哲学与商业，区分受试人群、观察结果与个人经验。",
-    "music-tech": "记录合成、采样、音频工具、乐器及创作流程的实践，链接到可收听的演示、访谈和作品。",
-    "fashion-art": "选读时尚、艺术与设计的报道、展览和作品观察，提供馆藏、创作者与机构的一手链接。",
+    "emerging-tech": "追踪人工智能、AI 硬件、智能设备与脑机接口，关注技术怎样拓展人的能力，标明学术发现、机构披露和媒体报道。",
+    "brain-cognition": "从认知增强、神经可塑性和元认知等问题出发，选读认知神经科学实验、综述、研究者访谈与书籍。",
+    "yoga-science": "关注身体觉察、瑜伽神经科学、内感受与呼吸研究，以及瑜伽哲学、商业与科技，区分研究结果、个人经验和市场披露。",
+    "music-tech": "记录 AI 乐器、音乐交互、脑机音乐、音频插件与创作实践，链接到演示、访谈和作品。",
+    "fashion-art": "选读时尚文化、科技艺术、数字艺术与生成艺术，关注创作方法与媒介，链接作品、访谈和机构资料。",
+    "ai-thinker-watch": "选读 AI 研究者和实践者的新论证，追踪 AI 技术、商业与社会变化及其对人类能力和自主权的影响。",
 }
 RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "en", "issues", "topics"}
 
@@ -572,9 +573,15 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 
 
 ABOUT_CHINESE = "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。"
+EDITORIAL_MISSION = (
+    "我们的编辑主线是人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）。我们关注技术与实践怎样拓展学习、沟通、创作和身体觉察，"
+    "并追问证据、适用条件和人保留的自主权。AI Thinker Watch 选读 AI 研究者和实践者的新论证，看看这些思想怎样影响人与技术的协作。"
+)
 ABOUT_ENGLISH = (
     "MontaneDAILY, also known by its Chinese names 马天尼日报 and 马天尼日刊, is an independent research and technology daily focused on human enhancement.",
     "Every day, we follow research, innovative products, and ideas from around the world in emerging technology, brain and cognitive science, music technology and instruments, fashion and art, and yoga science. We explore how technology can expand human cognition, creativity, and bodily awareness.",
+    "Our editorial focus is human enhancement and human augmentation. We ask how tools and practices can expand learning, communication, creativity and bodily awareness, "
+    "what the evidence shows, and how much control people retain. AI Thinker Watch selects original arguments from AI researchers and practitioners and examines what these ideas mean for how people work with technology.",
 )
 
 
@@ -588,7 +595,7 @@ def about_page(footer, brand_names, *, english=False):
     description = ABOUT_CHINESE
     alternates = alternate_paths(ABOUT, EN_HOME)
     meta = PageMeta(f"{title} | About MontaneDAILY", description, ABOUT, alternates=alternates,
-                    topics=("人类潜能增强", "Human Enhancement"))
+                    topics=("人类潜能增强", "人类能力增强", "Human Enhancement", "Human Augmentation"))
     if english:
         title = "About MontaneDAILY"
         meta = PageMeta(title, ABOUT_ENGLISH[0], EN_HOME, language="en", alternates=alternates)
@@ -604,12 +611,12 @@ def about_page(footer, brand_names, *, english=False):
             '<section lang="zh-CN" aria-label="中文介绍">'
             f'<p>{html(description)}</p>'
             '<p>我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。</p>'
+            f'<p>{html(EDITORIAL_MISSION)}</p>'
             '</section>'
             '<section lang="en" aria-labelledby="about-english">'
             '<h2 id="about-english">About MontaneDAILY</h2>'
-            f'<p>{html(ABOUT_ENGLISH[0])}</p>'
-            f'<p>{html(ABOUT_ENGLISH[1])}</p>'
-            '</section>'
+            + "".join(f"<p>{html(paragraph)}</p>" for paragraph in ABOUT_ENGLISH)
+            + '</section>'
             '<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>'
             + language_link(EN_HOME, "en") + '</div>'
         )

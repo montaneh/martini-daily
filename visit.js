@@ -12,8 +12,9 @@
   const pathname = window.location.pathname;
   const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}(?:\/index\.html|\/)?$/.test(pathname);
   const categorySlug = /^\/daily\/(?:categories\/)?([a-z][a-z0-9-]*)(?:\/index\.html|\/)?$/.exec(pathname)?.[1];
+  const isCategory = Object.hasOwn(modules, categorySlug) || categorySlug === "ai-thinker-watch";
   if (window.location.origin !== origin ||
-      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/" && !Object.hasOwn(modules, categorySlug)) ||
+      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/" && !isCategory) ||
       !window.crypto?.randomUUID) return;
 
   const endpoint = "https://martini-daily-analytics.sedanhmt.workers.dev/collect";

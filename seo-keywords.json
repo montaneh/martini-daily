@@ -53,12 +53,16 @@
       "keywordsZh": [
         "AI硬件创新",
         "脑机接口日报",
-        "智能硬件"
+        "智能硬件",
+        "人工智能",
+        "脑机接口"
       ],
       "keywordsEn": [
         "AI Hardware",
         "BCI",
-        "Emerging Technology"
+        "Emerging Technology",
+        "Artificial Intelligence",
+        "AI"
       ],
       "longTail": [
         "AI 硬件创新与应用",
@@ -139,12 +143,14 @@
       "keywordsZh": [
         "科技艺术",
         "数字艺术",
-        "生成艺术"
+        "生成艺术",
+        "时尚文化"
       ],
       "keywordsEn": [
         "Digital Art",
         "Creative Technology",
-        "Generative Art"
+        "Generative Art",
+        "Fashion Culture"
       ],
       "longTail": [
         "生成艺术作品与展览",
@@ -167,13 +173,19 @@
         "身体觉察",
         "瑜伽神经科学",
         "内感受",
-        "呼吸科学"
+        "呼吸科学",
+        "瑜伽哲学",
+        "瑜伽商业",
+        "瑜伽科技"
       ],
       "keywordsEn": [
         "Somatics",
         "Yoga Neuroscience",
         "Interoception",
-        "Breathing Science"
+        "Breathing Science",
+        "Yoga Philosophy",
+        "Yoga Business",
+        "Yoga Technology"
       ],
       "longTail": [
         "瑜伽与身体觉察的研究",
@@ -184,6 +196,35 @@
       "category": "yoga-science",
       "targetPage": "/daily/yoga-science/",
       "priority": 90
+    },
+    {
+      "id": "ai-thinker-watch",
+      "primaryKeyword": "AI Thinker Watch",
+      "synonyms": [
+        "AI 思想家追踪",
+        "人工智能观点追踪"
+      ],
+      "keywordsZh": [
+        "AI 思想家",
+        "人机协作",
+        "AI 研究观点",
+        "AI 与人类自主权"
+      ],
+      "keywordsEn": [
+        "AI Thinker Watch",
+        "AI Thought Leaders",
+        "Human Agency",
+        "Human-AI Collaboration"
+      ],
+      "longTail": [
+        "AI 研究者的原创观点与论证",
+        "AI 助手和人类决策权",
+        "original arguments on AI and human agency"
+      ],
+      "searchIntent": "informational",
+      "category": "ai-thinker-watch",
+      "targetPage": "/daily/ai-thinker-watch/",
+      "priority": 82
     },
     {
       "id": "ai-hardware",

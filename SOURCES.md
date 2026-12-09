@@ -37,6 +37,21 @@
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
 
+## 编辑主线与栏目选题
+
+人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）是日报的编辑主线。追问具体拓展了谁的什么能力、依据是什么、有哪些适用边界，以及人保留了多少选择和控制权。每日选题按原始资料质量和阅读价值决定。
+
+| 栏目 | 检索范围举例 |
+| --- | --- |
+| 新兴科技 | AI、AI 硬件创新、智能硬件、脑机接口，以及 AI Hardware、BCI、Emerging Technology |
+| 脑认知科学 | 认知增强、脑科学前沿、认知神经科学、神经可塑性、元认知，以及 Cognitive Enhancement、Cognitive Neuroscience |
+| 音乐科技与乐器 | AI 乐器、音乐交互、脑机音乐、音乐插件，以及 AI Instruments、Music HCI、Music Technology |
+| 时尚与艺术品 | 时尚文化、科技艺术、数字艺术、生成艺术，以及 Digital Art、Creative Technology |
+| 瑜伽 | 身体觉察、瑜伽神经科学、内感受、呼吸科学、Somatics、Yoga Neuroscience、Interoception，以及瑜伽哲学、商业与科技 |
+| AI Thinker Watch | AI 研究者与实践者关于技术、商业或社会的新论证。选读原始论文、文章、访谈或公开演讲，注明作者、出处、日期、论据与局限，优先关注人的能力、自主权及具体协作场景。 |
+
+AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者、正式出版方或原始发布渠道复核，按 DOI、原始链接和同一论点去重。公开卡片使用可展示的原图或明确标注的资料照，并保留发布方、证据标签和原文入口。
+
 ## 持续关注的来源
 
 每日选题时查看新来源的官方入口、带日期的代表作和同一发布者的其他作品。具有持续参考价值的来源按发布者和栏目去重收录。表中分别记录代表作的原始发布日期和公开链接的核验日期。
@@ -51,6 +66,7 @@
 | 时尚与艺术品 | [Cooper Hewitt, Smithsonian Design Museum](https://www.cooperhewitt.org/press/) | 博物馆新闻室，跟踪设计收藏、展览与策展资料。 | [Frederic Church in Jamaica 展览公告](https://www.cooperhewitt.org/2026/10/05/frederic-church-in-jamaica-to-open-this-fall-at-cooper-hewitt-as-part-of-global-celebrations-of-churchs-200th-birth-anniversary/)，2026-10-05 | 2026-12-09 |
 | 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
 | 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
+| AI Thinker Watch | [Yoshua Bengio · Research](https://yoshuabengio.org/en/research) | 作者研究清单，追踪 AI 安全与评估的原始论文。按论文版本标记证据。 | [Reward Optimization Favors Undetected Violations and Motivated Reasoning](https://arxiv.org/abs/2612.04113)，2026-12-02 预印本 | 2026-12-09 |
 
 ## 书籍选题
 
@@ -72,7 +88,7 @@
 | 时尚与艺术品 | 石材与雕塑修复 | [Immaterial · The Met](https://www.metmuseum.org/perspectives/immaterial-stone)、[收听](https://omny.fm/shows/immaterial/stone)、[馆藏原图](https://www.metmuseum.org/art/collection/search/197822) | 2024-06-04 |
 | 瑜伽 · 哲学 | 瑜伽与技术 | [The Yogic Studies Podcast #56](https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence)、[收听](https://podcast.yogicstudies.com/1046752/episodes/19459842-56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence) | 2026-07-13 |
 
-五个栏目都可选播客单集。标注节目、嘉宾、首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
+所有栏目都可选播客单集。标注节目、嘉宾、首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
 
 - **新兴科技**。[The a16z Show](https://a16z.com/podcasts/a16z-show/)。
 - **脑认知科学**。[Speaking of Psychology（APA）](https://www.apa.org/news/podcasts/speaking-of-psychology)、[The BRAIN Podcast](https://academic.oup.com/brain/pages/podcast)。

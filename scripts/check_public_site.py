@@ -467,15 +467,19 @@ def verify_readable(doc, path, kind):
                 f"{path}: About must have visible Chinese and English sections")
         chinese, english = sections
         zh_paragraphs = tuple(p.text() for p in chinese.find("p", visible_only=True))
-        require(zh_paragraphs == (
+        require(zh_paragraphs[:2] == (
             "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。",
             "我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、"
             "创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。",
         ), f"{path}: incorrect Chinese brand introduction")
+        require(len(zh_paragraphs) >= 3 and all(
+            term in zh_paragraphs[2] for term in ("人类潜能增强", "人类能力增强", "Human Enhancement",
+                                                  "Human Augmentation", "AI Thinker Watch")
+        ), f"{path}: missing editorial mission")
         en_heading = exactly_one(english.find("h2", visible_only=True), f"{path}: missing English About heading")
         require(en_heading.text() == "About MontaneDAILY", f"{path}: incorrect English heading")
         en_paragraphs = tuple(p.text() for p in english.find("p", visible_only=True))
-        require(len(en_paragraphs) == 2 and all(en_paragraphs), f"{path}: missing English introduction")
+        require(len(en_paragraphs) >= 3 and all(en_paragraphs), f"{path}: missing English introduction")
         slogan = exactly_one(about.find("p", css="public-about-slogan", visible_only=True),
                              f"{path}: missing About slogan")
         require(slogan.attrs.get("lang") == "en" and slogan.text() == "Expand Our Possibilities.",
