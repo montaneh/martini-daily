@@ -52,6 +52,14 @@
 | 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
 | 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
 
+## 书籍选题
+
+新兴科技、脑认知科学和瑜伽均把高质量书籍作为独立内容来源。收录中英文原著和可靠译本，方向涵盖哲学、科技、商业、学术等。新书与经典均按阅读价值择优，优先选有扎实论证、可靠资料、独到观点或具体案例的作品。
+
+- 以出版社、作者官方资料或权威图书馆书目核对书名、作者、出版社、版本、出版日期及可用的 ISBN。译本注明译者，分别标明原版和所荐译本的出版日期。
+- 简述书的独特之处、适读人群及一个具体启发。区分作者观点、实证研究与实务经验。豆瓣评分仅在可核验到所荐版本时附上，并注明查询日期。
+- 公开版沿用书籍卡片的 ChatGPT 解读入口。书封使用已核对展示许可且对应所荐版本的图片。
+
 ## 播客选题
 
 | 分类 | 单集 | 原始来源与收听 | 首发日期 |
