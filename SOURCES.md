@@ -54,7 +54,11 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 
 ## 持续关注的来源
 
-每日选题时查看新来源的官方入口、带日期的代表作和同一发布者的其他作品。具有持续参考价值的来源按发布者和栏目去重收录。表中分别记录代表作的原始发布日期和公开链接的核验日期。
+每天在六个栏目主动寻找清单之外的专业期刊、研究机构、项目、媒体、出版社、博物馆和创作者。优先发现能持续提供可靠知识、原创观点或权威技术动态，且能补充现有覆盖的来源。
+
+- 确认发布主体、官方入口、相关专业能力，以及可识别的作者、编辑或研究团队。优先选原创研究及数据、项目文档、署名策展和有核实过程的专业报道。
+- 打开至少两条不同选题、不同日期的代表作，核对原始链接、发布日期和关键说法的出处。标明预印本、同行评审、机构声明和独立报道，必要时核对研究局限、赞助或利益关系。
+- 达到标准的来源自动加入下表与共享来源清单。按发布者与栏目去重，记录关注理由、代表作和核验日期。当天无合格来源时沿用清单。单篇仍需单独审核，实际收录后才会出现在网站的「本期来源」。
 
 | 栏目 | 来源与官方入口 | 类型与关注理由 | 代表作与原始日期 | 核验日期 |
 | --- | --- | --- | --- | --- |
@@ -67,6 +71,11 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
 | 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
 | AI Thinker Watch | [Yoshua Bengio · Research](https://yoshuabengio.org/en/research) | 作者研究清单，追踪 AI 安全与评估的原始论文。按论文版本标记证据。 | [Reward Optimization Favors Undetected Violations and Motivated Reasoning](https://arxiv.org/abs/2612.04113)，2026-12-02 预印本 | 2026-12-09 |
+| 新兴科技 | [NASA Science](https://science.nasa.gov/) | 航天机构的一手技术与观测发布，留意科学仪器、工程实测与可公开获取的图像及数据。区分调试观测与正式研究。 | [罗曼望远镜首批银河系中心图像](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/)，2026-12-07；[韦布望远镜观测超新星尘埃](https://science.nasa.gov/missions/webb/nasas-webb-shows-how-supernova-dust-chronicles-star-evolution/)，2026-11-23 | 2026-12-09 |
+| 脑认知科学 | [PLOS Computational Biology](https://journals.plos.org/ploscompbiol/) | 同行评审开放期刊，侧重可检验的计算模型。核对模型、数据及代码，注明哪些现象来自模拟。 | [视觉工作记忆的反馈机制](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014982)，2026-12-01；[突触可塑性与网络信息容量](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1014730)，2026-09-02 | 2026-12-09 |
+| 音乐科技与乐器 | [SpaceKid Labs](https://spacekidlabs.com/) | 独立开发者的原始发布，关注有明确合成原理、试听和版本记录的开源创作工具。 | [GENDY 随机合成器 v1.1.4](https://github.com/SpacekidLabs/gendy/releases/tag/v1.1.4)，2026-12-06；[Granular Drums 作品演示](https://www.youtube.com/watch?v=LrACvah7EgM)，2026-12-01 | 2026-12-09 |
+| 时尚与艺术品 | [Uffizi Galleries](https://www.uffizi.it/en/news) | 博物馆官方来源，追踪藏品研究、出借档案及跨媒介策展。图像可用性按实际馆藏权利声明核对。 | [从 1492 年清单重建美第奇收藏](https://www.uffizi.it/en/news/magnifico-1492)，2026-12-03；[永井豪漫画与十六世纪绘画的但丁主题对展](https://www.uffizi.it/en/news/lucca-comics-and-games-go-nagais-manga-and-sixteenth-century-drawings-from-the-uf)，2026-10-26 | 2026-12-09 |
+| 时尚与艺术品 | [Grand Palais · Magazine](https://www.grandpalais.fr/en/magazine) | 博物馆官方策展文章及原始影像，关注时装、摄影与跨媒介艺术的文化背景。 | [《Girls》策展预告](https://www.grandpalais.fr/en/node/2664)，2026-11-20；[从塞尚的静物到波普艺术](https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings)，2026-11-26 | 2026-12-09 |
 
 ## 书籍选题
 
