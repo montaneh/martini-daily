@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Merge reviewed edition submissions into the shared archive."""
+
+import argparse
+import json
+import re
+from datetime import datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.parse import parse_qsl, urlsplit
+from zoneinfo import ZoneInfo
+
+from archive_store import DATABASE, article_row, connect, iso_date, issue_date, read_articles, read_document, upsert_issue
+
+
+def url_key(value):
+    url = urlsplit(value)
+    if url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None:
+        raise ValueError(f"Expected a public HTTPS URL, got {value!r}.")
+    query = sorted((key, val) for key, val in parse_qsl(url.query) if not key.startswith("utm_"))
+    return url.hostname.removeprefix("www."), url.path.rstrip("/"), tuple(query)
+
+
+def validate_article(article, index, day):
+    article_row(article, index)
+    identifier = article["id"]
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier):
+        raise ValueError(f"Invalid article ID: {identifier!r}.")
+    if article["issueDate"] != day or iso_date(article["publishedAt"]) > iso_date(day):
+        raise ValueError(f"{identifier} has a date outside its edition.")
+    origin = url_key(article["url"])
+    visual = article["image"]
+    if not isinstance(visual.get("alt"), str) or not visual["alt"].strip():
+        raise ValueError(f"{identifier} has no image description.")
+    if not isinstance(visual.get("credit"), str) or not visual["credit"].strip():
+        raise ValueError(f"{identifier} has no image credit.")
+    if bool(visual.get("src")) == bool(visual.get("embed")):
+        raise ValueError(f"{identifier} needs one original image or one official embed.")
+    for key in ("license", "page", "src" if visual.get("src") else "embed"):
+        url_key(visual[key])
+    return origin
+
+
+def import_edition(database, submission, today):
+    document = read_document(submission)
+    issue = document["issue"]
+    day = issue_date(issue)
+    if submission.stem != day or iso_date(day) > today:
+        raise ValueError(f"Edition date does not match its filename or lies in the future: {submission.name}.")
+    articles = document["articles"]
+    if not isinstance(articles, list) or not articles:
+        raise ValueError(f"{submission.name} needs at least one reviewed article.")
+
+    with connect(database, "ro") as db:
+        before = db.execute("SELECT payload FROM issues WHERE date = ?", (day,)).fetchone()
+        old_articles = read_articles(db, day)
+        archive = [json.loads(row[0]) for row in db.execute("SELECT payload FROM articles")]
+
+    existing = {article["id"]: article for article in archive}
+    used_urls = {url_key(article["url"]): article["id"] for article in archive}
+    submitted_ids = set()
+    added = []
+    for index, article in enumerate(articles):
+        origin = validate_article(article, index, day)
+        identifier = article["id"]
+        if identifier in submitted_ids:
+            raise ValueError(f"Repeated article ID in {submission.name}: {identifier}.")
+        submitted_ids.add(identifier)
+        if identifier in existing and existing[identifier]["issueDate"] == day:
+            continue
+        if identifier in existing or origin in used_urls:
+            raise ValueError(f"{identifier} duplicates an article already in the archive.")
+        used_urls[origin] = identifier
+        added.append(article)
+
+    if not added:
+        return 0
+    merged = {
+        "issue": json.loads(before[0]) if before else issue,
+        "articles": [*old_articles, *added],
+    }
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / submission.name
+        path.write_text(json.dumps(merged, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+        upsert_issue(database, path)
+    return len(added)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--database", type=Path, default=DATABASE)
+    parser.add_argument("submissions", type=Path)
+    args = parser.parse_args()
+    today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
+    try:
+        for submission in sorted(args.submissions.glob("*.json")):
+            count = import_edition(args.database, submission, today)
+            print(f"{submission.stem}: {count} new articles")
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        parser.exit(1, f"Edition import failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

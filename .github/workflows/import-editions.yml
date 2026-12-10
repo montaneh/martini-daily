@@ -1,0 +1,45 @@
+name: Import reviewed editions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'editions/*.json'
+      - '.github/workflows/import-editions.yml'
+      - 'scripts/import_editions.py'
+  schedule:
+    - cron: '7,37 0-4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: martini-daily-archive
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Merge approved submissions
+        run: |
+          python3 -B scripts/import_editions.py editions
+          python3 -B scripts/archive_store.py export
+      - name: Validate the built archive
+        run: |
+          python3 -B scripts/build_public_site.py --output "${RUNNER_TEMP}/martini-pages"
+          python3 -B scripts/check_public_site.py --output "${RUNNER_TEMP}/martini-pages"
+      - name: Save verified archive updates
+        run: |
+          git add -- storage/archive.sqlite3 data.js data/archive.js data/three-months.js data/issues
+          if git diff --cached --quiet; then
+            echo "The archive is up to date."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import reviewed Martini Daily editions'
+          git push origin HEAD:main
