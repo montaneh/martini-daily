@@ -531,6 +531,10 @@ def verify_readable(doc, path, kind):
             require(bool(summary.text()), f"{path}: empty story summary")
             summaries.append(summary.text())
             require(any(element.attrs.get("datetime") for element in card.find("time")), f"{path}: missing story date")
+            require(not list(card.find(css="image-credit")), f"{path}: image credit belongs in the story detail")
+            actions = exactly_one(card.find("div", css="card-links"), f"{path}: missing card actions")
+            require(all("original-link" in link.attrs.get("class", "").split() for link in actions.find("a")),
+                    f"{path}: supplemental links belong in the story detail")
             original = original_source(card, path)
             require(
                 any(link.attrs.get("href") == original and link.text() for link in card.find("a", css="source-name")),

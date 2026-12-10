@@ -71,7 +71,6 @@
   const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
     Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
-  const researchArticles = new Set(window.MARTINI_RESEARCH_ARTICLE_IDS ?? publicArticles);
   const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const archiveRevision = onDailySite && new URL(
     document.querySelector('script[src^="/daily/data.js"]')?.src ?? window.location.href
@@ -520,11 +519,12 @@
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
     const primaryLabel = podcast ? "收听本集" : (book ? "查看书籍" : "阅读原文");
     const primaryUrl = podcast?.listenUrl || article.url;
-    const episodeLink = podcast && primaryUrl !== article.url ? `
+    const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
+    const episodeLink = !detailHref && podcast && primaryUrl !== article.url ? `
       <a class="supporting-link" href="${article.url}" target="_blank" rel="noopener noreferrer">单集详情</a>
     ` : "";
     const tagMarkup = article.tags.map((tag) => `<span>${tag}</span>`).join("");
-    const supportingLink = article.supportingSource ? `
+    const supportingLink = !detailHref && article.supportingSource ? `
       <a class="supporting-link" href="${article.supportingSource.url}" target="_blank" rel="noopener noreferrer">${article.supportingSource.label}</a>
     ` : "";
     const editionHref = onDailySite ? issuePath(article.issueDate)
@@ -533,12 +533,9 @@
       <a class="favorite-issue-link" href="${editionHref}">收录于 ${formatShortDate(article.issueDate)}</a>
     ` : "";
     const articleId = escapeHtml(article.id);
-    const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
     const articleTitle = escapeHtml(article.title);
     const titleMarkup = detailHref
       ? `<a class="public-card-title article-title-link" href="${detailHref}">${articleTitle}</a>` : articleTitle;
-    const researchLink = detailHref && researchArticles.has(article.id)
-      ? `<a class="supporting-link" href="${detailHref}">研究解读</a>` : "";
     const category = categoryById[article.category];
     const categoryBadge = inAggregate && category ? (onDailySite
       ? `<a class="card-category" data-category="${category.id}" href="${escapeHtml(pageUrl({ ...state, category: category.id, topic: "", source: "" }))}">${escapeHtml(category.name)}</a>`
@@ -564,7 +561,6 @@
             <div class="card-links">
               <a class="original-link button" href="${primaryUrl}" target="_blank" rel="noopener noreferrer" aria-label="${primaryLabel}：${article.title}">${primaryLabel}</a>
               ${analysis?.link || ""}
-              ${researchLink}
               ${episodeLink}
               ${supportingLink}
               ${favoriteButton(article)}
@@ -831,13 +827,16 @@
     const image = article.image;
     if (!image) return;
 
-    const credit = document.createElement("a");
-    credit.className = "image-credit";
-    credit.href = image.license;
-    credit.target = "_blank";
-    credit.rel = "noopener noreferrer";
-    credit.textContent = image.credit;
-    card.querySelector(".card-meta").append(credit);
+    let credit;
+    if (!card.querySelector(".article-title-link") && image.credit) {
+      credit = document.createElement("a");
+      credit.className = "image-credit";
+      credit.href = image.license || image.page || article.url;
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      credit.textContent = image.credit;
+      card.querySelector(".card-meta").append(credit);
+    }
     card.classList.add("has-image");
 
     if (image.embed) {
@@ -872,7 +871,7 @@
 
     picture.addEventListener("error", () => {
       link.remove();
-      credit.remove();
+      credit?.remove();
       card.classList.remove("has-image");
     }, { once: true });
 

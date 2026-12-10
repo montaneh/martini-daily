@@ -255,7 +255,8 @@
   object-fit: contain;
 }
 .public-detail-figure iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
-.public-detail-figure .media-embed-square iframe { aspect-ratio: 1; }
+.public-detail-figure .public-detail-player-square { aspect-ratio: 1; }
+.public-research > .public-detail-figure { margin-block-start: 1.35rem; }
 .public-detail-figure figcaption { padding-block-start: .6rem; color: var(--muted); font-size: .78rem; line-height: 1.5; }
 .public-detail-figure figcaption a { color: inherit; text-underline-offset: .15em; }
 .public-archive-list ol { padding-left: 1.3rem; }

@@ -33,7 +33,7 @@ ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261209-topic-seo"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-card-details"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -268,17 +268,12 @@ def picture_markup(item):
     )
 
 
-def render_card(item, research, *, category=None):
+def render_card(item, *, category=None):
     item_id = item["id"]
     detail = article_path(item_id)
     title = link(detail, item["title"], "public-card-title article-title-link")
     source = link(item["url"], item["source"], "source-name", new_tab=True)
-    image = item.get("image") or {}
     picture = picture_markup(item)
-    credit = ""
-    if picture and image.get("credit"):
-        license_url = image.get("license")
-        credit = link(license_url, image["credit"], "image-credit", new_tab=True) if external(license_url) else html(image["credit"])
     issue = item["issueDate"]
     context = time_html(issue)
     category_label = ""
@@ -298,16 +293,11 @@ def render_card(item, research, *, category=None):
             links.insert(0, link(podcast["listenUrl"], "收听本集", "button original-link", new_tab=True))
     if book:
         details = f'<p class="book-details">{html(book["author"])} · {html(book["edition"])} · ISBN {html(book["isbn"])}</p>'
-    if item_id in research:
-        links.append(link(detail, "研究笔记", "supporting-link"))
-    support = item.get("supportingSource", {})
-    if external(support.get("url")):
-        links.append(link(support["url"], support["label"], "supporting-link", new_tab=True))
     return (
         f'<article class="article-card{" has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"><div class="card-body">'
         f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
-        f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}{credit}</div>'
+        f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
         f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
@@ -475,7 +465,7 @@ def daily_heading(template, title, index, summary):
     return replace(template, '<p id="issue-summary"></p>', f'<p id="issue-summary">{html(summary)}</p>')
 
 
-def issue_page(template, issue, issues, categories, research, revision, topics):
+def issue_page(template, issue, issues, categories, revision, topics):
     day = issue["date"]
     by_category = {category["id"]: [item for item in issue["articles"] if item["category"] == category["id"]]
                    for category in categories}
@@ -497,7 +487,7 @@ def issue_page(template, issue, issues, categories, research, revision, topics):
                               issue_control(f"{key}-issue", issue[f"{short}Date"], label))
     sections = [section_markup(
         cat["short"], link(category_path(cat["id"]), cat["name"], "public-card-title"),
-        f'section-{cat["id"]}', [render_card(item, research) for item in by_category[cat["id"]]], len(by_category[cat["id"]])
+        f'section-{cat["id"]}', [render_card(item) for item in by_category[cat["id"]]], len(by_category[cat["id"]])
     ) for cat in active]
     return render_daily(template, meta, revision, sections, byline_navigation(categories, topics), article(meta), breadcrumbs(nav))
 
@@ -667,7 +657,7 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     for issue, matches in populated:
         day = issue["date"]
         title_link = f'<a href="{issue_path(day)}" class="public-card-title">{time_html(day, chinese_date(day))}</a>'
-        cards = [render_card(item, research, category=categories_by_id[item["category"]]) for item in matches]
+        cards = [render_card(item, category=categories_by_id[item["category"]]) for item in matches]
         sections.append(section_markup(f'第 {issue["number"]} 期', title_link, f'issue-{day}',
                                        cards, len(cards), issue_date=day))
     if category:
@@ -702,7 +692,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     revised = f' · 笔记更新于 {time_html(changed)}' if changed != day else ""
     facts = (
         f'<p class="public-byline">策展与解读：{AUTHOR} · 收录于 '
-        f'<a href="{issue_path(day)}">{time_html(day, chinese_date(day))}日报</a>{revised}</p>'
+        f'<a href="{issue_path(day)}#article-{item["id"]}">{time_html(day, chinese_date(day))}日报</a>{revised}</p>'
         f'<p>原始来源：{source} · {source_type} · {evidence} · 原始发布日期 {time_html(item["publishedAt"])}</p>'
         f'<p class="public-research-summary">{html(item["summary"])}</p>'
     )
@@ -719,7 +709,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     content = (f'<article class="public-research">{localized}{facts}'
                f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}'
                f'<details class="public-research-notes"><summary>研究笔记</summary>{sections}</details>'
-               f'{article_topics(details, topics)}</article>')
+               f'{article_topics(details, topics)}{story_figure(item)}</article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
@@ -741,8 +731,12 @@ def story_figure(item):
     credit = image.get("credit")
     caption = ""
     if credit:
-        page = image.get("page")
-        caption = f'<figcaption>{link(page, credit, new_tab=True) if external(page) else html(credit)}</figcaption>'
+        page = image.get("page") or embed or item["url"]
+        license_url = image.get("license")
+        attribution = link(page, credit, "image-credit", new_tab=True) if external(page) else html(credit)
+        if external(license_url) and license_url != page:
+            attribution += " · " + link(license_url, "许可", "image-license", new_tab=True)
+        caption = f'<figcaption>{attribution}</figcaption>'
     return f'<figure class="public-detail-figure">{media}{caption}</figure>'
 
 
@@ -1033,7 +1027,7 @@ def render_archive(source, database, output):
     revision = fingerprint.hexdigest()[:16]
     pages = [write_page(output, aggregate_page(template, issues, categories, research, revision, topics, brand_names))]
     for issue in issues:
-        pages.append(write_page(output, issue_page(template, issue, issues, categories, research, revision, topics)))
+        pages.append(write_page(output, issue_page(template, issue, issues, categories, revision, topics)))
     feed = pages[1:]
     pages.append(write_page(output, archive_page(archive, issues, categories, revision, topics)))
     pages.append(write_page(output, about_page(reading_footer, brand_names)))
