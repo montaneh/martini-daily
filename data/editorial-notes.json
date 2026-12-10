@@ -898,5 +898,143 @@
       }
     ],
     "question": "让同一套策略换到不同地面和球权干扰更大的场地，操作员需要介入多少次？"
+  },
+  "meta-fair-universal-brain-model": {
+    "lead": "Universal Brain Model 最值得看的，是研究者终于能问一个可比较的问题：当脑信号来自完全不同的设备，同一套模型学到的东西能复用多少？论文给出了有分量的离线证据。至于新受试者、家用设备和临床环境，还要看单独的验证。",
+    "sources": [
+      {
+        "label": "Meta FAIR 项目说明",
+        "url": "https://aidemos.atmeta.com/universal-brain/blog/"
+      },
+      {
+        "label": "59 页原始技术报告",
+        "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf"
+      },
+      {
+        "label": "官方交互 Demo",
+        "url": "https://aidemos.atmeta.com/universal-brain/"
+      },
+      {
+        "label": "发布者 X 原帖",
+        "url": "https://x.com/JeanRemiKing/status/2130621090518974743"
+      }
+    ],
+    "sections": [
+      {
+        "title": "五种设备怎样共用一个模型",
+        "text": "头皮脑电（EEG）、脑磁图（MEG）和颅内脑电（iEEG）记录电生理活动。功能磁共振（fMRI）与功能近红外光谱（fNIRS）跟踪与脑活动有关的血流或血氧变化。作者让各设备先经自己的输入层，再把信号都切成带时间和空间信息的小片，交给共享的 Transformer。训练时遮住约 75% 的输入标记，让模型补回信号。有同步的文字、声音或图像刺激时，再预测那些刺激的特征。这样的训练在寻找可迁移的结构，同时保留设备各自的测量差异。",
+        "source": {
+          "label": "原始报告 PDF 第 3–4 页 · 图 2 与方法",
+          "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=3"
+        }
+      },
+      {
+        "title": "五项第一是一组综合排名",
+        "text": "NeuralBench 有 74 个不同任务，分布在 132 个任务与设备组合中，共比较 60 个已有模型。每项先以简单基线为 0、完美预测为 100 换算，再在任务类别内和类别间平均。论文完整微调后的模型在五种设备的综合分都排首位，73% 的组合排进前三。细看临床类别，只有 fNIRS 居首，其余设备排第三到第九。读榜单要回到自己关心的设备、任务和数据划分。",
+        "source": {
+          "label": "原始报告 PDF 第 4–5 页 · 图 3 与结果",
+          "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=5"
+        }
+      },
+      {
+        "title": "图像和癫痫的两个数字怎样读",
+        "text": "图像实验事先限定 100 个候选。fMRI 第一候选命中率为 15.9%，最佳对照为 13.8%，随机是 1%。这里的 15.9% 衡量从给定选项中找出受试者看到的图片。癫痫实验中，在平均每小时一次误报的阈值下，34 名测试患者的发作平均检出率为 75%，同数据训练的专用模型为 60%。其中 9 名完全未出现在预训练中的患者，文中报告 82% 对 46%，这一小组比较使用在测试患者上设定的阈值，差异未达统计显著。两个数字各有清楚的分母和比较条件。",
+        "source": {
+          "label": "原始报告 PDF 第 8–9 页 · 图 5 与结果",
+          "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=9"
+        }
+      },
+      {
+        "title": "接下来该怎样检验复用价值",
+        "text": "团队在 95 个任务与设备组合中把整个数据集排除在预训练之外，另 37 个组合仅留出验证和测试记录。这个协议有助于评估迁移，但换医院、换传感器和换目标人群的表现仍须另外测量。对辅助沟通或运动设备，接下来的实用检验是同一组新参与者用同一种设备，比较从零训练与迁移训练所需的校准时间，并记录长期的失败、误触发和需要人工接管的频率。",
+        "source": {
+          "label": "原始报告 PDF 第 12 页 · 局限与应用",
+          "url": "https://github.com/facebookresearch/universal-brain/blob/8bb91c7dfe6336eb3839436aee4568d4b9bad0ed/paper/universal_brain_model.pdf#page=12"
+        }
+      },
+      {
+        "title": "现在能复现到哪一步",
+        "text": "研究代码和交互演示已经开放。官方仓库当前列出 xtiny、tiny、small 和 base 四档公开权重，权重许可为 CC BY-NC 4.0。v0.1 使用部分预训练研究，论文主榜所用的 Large 仍标为即将推出。可以用公开版本试验流程、检查预处理和迁移方式，完整复跑主榜还需要对应的权重与实验配置。",
+        "source": {
+          "label": "Meta FAIR 官方仓库 · 模型版本与权重",
+          "url": "https://github.com/facebookresearch/universal-brain#model"
+        }
+      }
+    ],
+    "question": "如果在真实辅助场景中只给十分钟校准，用预训练编码器的人能比用任务专用模型的人更早完成稳定、可自主撤回的操作吗？",
+    "updatedAt": "2026-12-10"
+  },
+  "kaon-brain-computer-interface-launch": {
+    "lead": "Kaon 值得追踪的是从研究设备走向日常沟通这一步。融资披露说明团队正在投入硬件开发。可参考的临床证据来自 Chang 在 UCSF 的既有项目，设备和条件都与拟推出的无线方案不同。",
+    "sources": [
+      {
+        "label": "a16z 投资公告",
+        "url": "https://a16z.com/announcement/investing-in-kaon/"
+      },
+      {
+        "label": "Kaon 官方网站",
+        "url": "https://kaon.bio/"
+      },
+      {
+        "label": "UCSF 语音神经假体论文",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37612505/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "2.65 亿美元指什么",
+        "text": "创始人和公司披露的 2.65 亿美元是公司公开亮相时的累计融资，a16z 与 UC Investments 共同领投。Kaon 说首个项目将尝试把语音解码做成一套全植入无线接口，让失去说话能力的人在日常情境中沟通。部分对发布的解读延伸到更广泛的神经疾病，近期可核对的目标仍是这套沟通设备。",
+        "source": {
+          "label": "Eddie Chang 的融资原帖",
+          "url": "https://x.com/EddieChangMD/status/2130684668882362767"
+        }
+      },
+      {
+        "title": "UCSF 的论文给了什么证据",
+        "text": "2023 年《Nature》研究在一名重度瘫痪参与者身上记录其尝试说话时的脑皮层信号，解码文本的中位速度为每分钟 78 词，词错误率中位数约 25%。当时电极通过连接线接入设备。它回答了在这名参与者和该实验条件下能否解码；全植入无线设备的实时稳定性、安全性和不同使用者的沟通效果还待验证。",
+        "source": {
+          "label": "Metzger 等 · Nature 论文",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37612505/"
+        }
+      }
+    ],
+    "question": "同一名使用者在一天里用无线系统完成多少次自发沟通，遇到错词又能多快纠正？",
+    "updatedAt": "2026-12-10"
+  },
+  "neuralink-billy-robotic-arm-thanksgiving": {
+    "lead": "进餐把机械臂控制带出了光标移动演示。手臂要连续调整位置和方向，在接近嘴边时保持低速，还要完成拿起和放下。Billy 的自述让这些工程细节对应到一件他本人在意的日常活动。",
+    "sources": [
+      {
+        "label": "Billy 的经历 · Neuralink X 原帖",
+        "url": "https://x.com/neuralink/status/2130438418547068966"
+      },
+      {
+        "label": "Neuralink 工程长文",
+        "url": "https://neuralink.com/updates/robotic-arm-embodiment/"
+      },
+      {
+        "label": "BrainGate 2012 年原始论文",
+        "url": "https://www.nature.com/articles/nature11076"
+      }
+    ],
+    "sections": [
+      {
+        "title": "九年来的第一个感恩节",
+        "text": "Neuralink 引述 Billy 说，他九年来第一次在感恩节自己进餐。这个时间范围描述的是 Billy 的个人经历。作为领域背景，2012 年发表在《Nature》的 BrainGate 研究已经记录过一位参与者用脑控机械臂喝咖啡。值得留意的进展是试验团队怎样把这类操作从受控场景带到日常活动。",
+        "source": {
+          "label": "Neuralink 发布的 Billy 自述",
+          "url": "https://x.com/neuralink/status/2130438418547068966"
+        }
+      },
+      {
+        "title": "在家能操作，还要回答哪些问题",
+        "text": "公司说，部分参与者获准在试验范围内独立使用机械臂。要了解更广泛的可用性，需要多位参与者、多个场景和长期记录，具体包括任务完成率、重新校准的频率、手动停止与照护者介入。试验范围内的获准使用属于研发许可，机械臂和脑机接口仍是研究设备。",
+        "source": {
+          "label": "Neuralink 工程披露与试验说明",
+          "url": "https://neuralink.com/updates/robotic-arm-embodiment/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-10"
   }
 }
