@@ -7,17 +7,20 @@ import os
 import re
 import sqlite3
 import sys
+import unicodedata
 from calendar import monthrange
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 
 PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "storage" / "archive.sqlite3"
 MAX_ISSUE_ARTICLES = 100
+DAILY_BOOKS = {"id": "daily-books", "name": "每日书籍推荐", "short": "BOOKS"}
 SCHEMA = """
 CREATE TABLE site (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -86,7 +89,81 @@ def article_row(article, position):
     iso_date(string_field(article, "publishedAt"))
     if not isinstance(article["tags"], list) or not all(isinstance(tag, str) for tag in article["tags"]):
         raise ValueError("Article tags must be an array of strings.")
-    return (string_field(article, "id"), issue, string_field(article, "category"), position, json_text(article))
+    identifier = string_field(article, "id")
+    category = string_field(article, "category")
+    if category == DAILY_BOOKS["id"]:
+        validate_daily_book(article.get("book"), identifier)
+    return (identifier, issue, category, position, json_text(article))
+
+
+def validate_daily_book(book, identifier):
+    if not isinstance(book, dict):
+        raise ValueError(f"{identifier} needs daily book metadata.")
+    for field in ("workId", "title", "author", "edition", "publisher", "genre", "whyRead", "startHere"):
+        string_field(book, field)
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", book["workId"]):
+        raise ValueError(f"{identifier} needs a stable, lowercase book workId.")
+    for field in ("originalTitle", "isbn"):
+        if field in book:
+            string_field(book, field)
+    if "preview" in book:
+        preview = urlsplit(string_field(book, "preview"))
+        if preview.scheme != "https" or not preview.hostname or preview.username is not None:
+            raise ValueError(f"{identifier} needs a public HTTPS sample-reading URL.")
+
+
+def book_work_keys(article):
+    book = article["book"]
+    if not isinstance(book, dict):
+        return set()
+    title = article["title"]
+    quoted = re.match(r"^《([^》]+)》", title)
+    if quoted:
+        title = quoted[1]
+    names = re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", book.get("author", "")).casefold())
+    author = "".join(name for name in names if len(name) > 1 or not name.isascii())
+    keys = set()
+    for text in (book.get("title") or title, book.get("originalTitle")):
+        if text and author:
+            base = unicodedata.normalize("NFKC", text).split(":", 1)[0].casefold()
+            name = "".join(char for char in base if char.isalnum())
+            if name:
+                keys.add(("title", name, author))
+    if book.get("workId"):
+        keys.add(("work", book["workId"]))
+    if book.get("isbn"):
+        keys.add(("isbn", re.sub(r"[^0-9X]", "", book["isbn"].upper())))
+    return keys
+
+
+def check_daily_books(db):
+    books = [json.loads(row[0]) for row in db.execute(
+        "SELECT payload FROM articles WHERE category = ? OR json_type(payload, '$.book') = 'object'",
+        (DAILY_BOOKS["id"],),
+    )]
+    occupied_days = set()
+    works = {}
+    for article in sorted(books, key=lambda item: item["category"] != DAILY_BOOKS["id"]):
+        daily = article["category"] == DAILY_BOOKS["id"]
+        if daily:
+            validate_daily_book(article.get("book"), article["id"])
+            if article["issueDate"] in occupied_days:
+                raise ValueError(f'{article["issueDate"]} can contain only one daily book pick.')
+            occupied_days.add(article["issueDate"])
+        for key in book_work_keys(article):
+            if key in works and works[key] != article["id"]:
+                raise ValueError(f'{article["id"]} repeats the book already covered by {works[key]}.')
+            if daily:
+                works[key] = article["id"]
+
+
+def ensure_daily_books_category(db):
+    db.execute(
+        """INSERT INTO categories (id, position, payload)
+           SELECT ?, COALESCE(MAX(position), -1) + 1, ? FROM categories WHERE TRUE
+           ON CONFLICT(id) DO NOTHING""",
+        (DAILY_BOOKS["id"], json_text(DAILY_BOOKS)),
+    )
 
 
 @contextmanager
@@ -112,6 +189,7 @@ def check_integrity(db):
     if over_limit:
         day, count = over_limit
         raise ValueError(f"{day} contains {count} articles. The limit is {MAX_ISSUE_ARTICLES} per issue.")
+    check_daily_books(db)
 
 
 def migrate(source, destination):
@@ -137,6 +215,8 @@ def migrate(source, destination):
             db.executescript("PRAGMA page_size = 2048;\n" + SCHEMA)
             db.execute("INSERT INTO site VALUES (1, ?)", (json_text(site),))
             db.executemany("INSERT INTO categories VALUES (?, ?, ?)", categories)
+            if any(row[2] == DAILY_BOOKS["id"] for row in articles):
+                ensure_daily_books_category(db)
             db.executemany("INSERT INTO issues VALUES (?, ?)", issues)
             db.executemany("INSERT INTO articles VALUES (?, ?, ?, ?, ?)", articles)
             check_integrity(db)
@@ -192,6 +272,8 @@ def upsert_issue(database, source):
         ]
         if any(row[1] != day for row in rows):
             raise ValueError(f"Each article's issueDate must match {day}.")
+        if any(row[2] == DAILY_BOOKS["id"] for row in rows):
+            ensure_daily_books_category(db)
 
         db.execute(
             """INSERT INTO issues(date, payload) VALUES (?, ?)
@@ -204,6 +286,7 @@ def upsert_issue(database, source):
             "INSERT INTO articles VALUES (?, ?, ?, ?, ?)",
             [(article_id, day, category, offset + position, payload) for article_id, _, category, position, payload in rows],
         )
+        check_daily_books(db)
         site["updatedAt"] = max(site.get("updatedAt", day), changed_on)
         db.execute("UPDATE site SET payload = ? WHERE id = 1", (json_text(site),))
 

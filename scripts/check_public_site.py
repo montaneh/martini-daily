@@ -365,9 +365,10 @@ def verify_topic_schema(doc, path, schema, docs, *, english):
 
 
 def original_source(element, path, *, english=False):
+    label = "查看书籍" if list(element.find("dl", css="book-reading-guide")) else "阅读原文"
     anchor = exactly_one(
         (link for link in element.find("a", css="original-link", visible_only=True)
-         if (bool(link.text()) if english else link.text() == "阅读原文")),
+         if (bool(link.text()) if english else link.text() == label)),
         f"{path}: missing original source link",
     )
     href = anchor.attrs.get("href", "")
@@ -691,7 +692,18 @@ def verify_aggregates(docs):
         cards = {}
         for section in sections:
             category = section.attrs.get("aria-labelledby", "").removeprefix("section-")
-            cards.update({card.attrs["id"]: BASE + category + "/" for card in section.find("article", css="article-card")})
+            entries = list(section.find("article", css="article-card"))
+            if category == "daily-books":
+                book = exactly_one(entries, f"{path}: expected one daily book")
+                detail = docs[BASE + "articles/" + book.attrs["data-article-id"] + "/"]
+                for view in (book, detail):
+                    guide = exactly_one(view.find("dl", css="book-reading-guide", visible_only=True),
+                                        f"{path}: missing daily book reading guide")
+                    require([entry.text() for entry in guide.find("dt")] == ["为什么值得读", "建议从哪里开始"],
+                            f"{path}: invalid daily book guide headings")
+                    require(len([entry for entry in guide.find("dd") if entry.text()]) == 2,
+                            f"{path}: incomplete daily book guide")
+            cards.update({card.attrs["id"]: BASE + category + "/" for card in entries})
         catalog[day] = cards
 
     category_counts = Counter(path.removeprefix(BASE).strip("/") for cards in catalog.values() for path in cards.values())

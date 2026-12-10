@@ -2,7 +2,7 @@
 
 马天尼DAILY 是 Montane 策展的中文日报，以人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）为编辑主线。栏目涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品，以及 AI Thinker Watch。新兴科技、脑认知科学和瑜伽也推荐优质中英文书籍。
 
-[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
+[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
 ## 阅读与筛选
 
@@ -38,6 +38,7 @@ python3 scripts/archive_store.py export
 - 文章记录 `issueDate`、`category`、`topic`、`publishedAt`、`source`、`sourceType`、`url`、`summary` 和关键词。活动或播出日期可用 `dateLabel` 区分。
 - 用 `evidence` 和 `peerReviewed` 记录证据类型。预印本明确标为「预印本」，并将 `peerReviewed` 设为 `false`。用 `supportingSource` 添加可核验的补充出处。同行评审论文及明确标注的预印本会显示论文解读入口，其他原始论文可用 `paper: true` 标记。
 - 书籍用 `book` 记录作者、版本和 ISBN，播客用 `podcast` 记录主持人与嘉宾、时长和单集收听地址。
+- 每期一个「每日书籍推荐」名额，占用当期 100 条上限中的一条。使用分类 `daily-books`，在 `book` 内填写 `workId`、`title`、`author`、`edition`、`publisher`、`genre`、`whyRead` 和 `startHere`。可填写 `isbn`、原作书名 `originalTitle` 与出版社试读 `preview`。同一作品跨译本和新版沿用 `workId`，并在选稿时查现有归档。旧期可继续按原栏目阅读既有书籍。
 - 配图用 `image.src`、`alt`、`credit`、`page` 和 `license` 记录原图及使用条款。同一主题的资料照在署名中注明。发布方允许嵌入时可填写 `image.embed`。图表和书封使用 `display: "contain"` 保留完整画面。配图出处、署名和许可在资讯详情中展示。
 
 开启 JavaScript 时，日报以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`。浏览全部日期或打开完整日历时使用 `data/archive.js`；往期正文从 `data/issues/` 按需加载。
@@ -54,7 +55,7 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯大标题可打开站内详情，查看马天尼解读、配图署名、许可与补充来源。「阅读原文」直达来源。研究笔记可由论文记录中的 `research` 对象生成，字段为 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。`data/editorial-notes.json` 按资讯 ID 保存「马天尼解读」。`lead` 给出简短导语，`sources` 列出导语出处。展开解读在 `sections` 中用若干小节讲清关键问题、直接证据、证据边界和实际启发，按条目类型选择结构。每节使用 `title`、`text` 和 `source`（含 `label`、`url`），可用 `question` 留下一个具体追问。`updatedAt` 记录实际修订日期。所有公开条目必须有来源可查的马天尼解读。同行评审论文、预印本及标为论文的研究报告还需提供研究笔记，核心问题、主要发现或主张、证据局限和编辑启发随页面直接显示。归档的修改日期只在内容实际变动时写入。
 
-每日荐读将适合公开发布的当期 JSON 一次提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。每条须有已核验的原始发布日期、HTTPS 原文、来源类型、获准展示的来源媒体及署名，并在同一提交的 `data/editorial-notes.json` 中提供马天尼解读。新论文条目应在记录中填写 `research`。缺少解读或论文笔记的公开稿无法通过构建验收。源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。同一期六个栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
+每日荐读将适合公开发布的当期 JSON 一次提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。每条须有已核验的原始发布日期、HTTPS 原文、来源类型、获准展示的来源媒体及署名，并在同一提交的 `data/editorial-notes.json` 中提供马天尼解读。新论文条目应在记录中填写 `research`。缺少解读或论文笔记的公开稿无法通过构建验收。源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。所有栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
 
 发布仓库的 **Publish Martini Daily to GitHub Pages** 在北京时间上午每半小时检查一次源仓库，下午及晚上继续补查。正式站与生成清单一致时跳过部署。有变化时将 HTML、期次索引、sitemap、RSS 和 Atom 同步上线，并验收线上期次链接。也可在 Actions 手动运行。发布失败时旧版继续可访问。生成清单之外的内容由发布仓库管理，包括原有域名首页、`robots.txt` 与 Search Console 验证文件。 [查看发布记录](https://github.com/montaneh/montaneh.github.io/actions/workflows/publish-daily.yml)
 

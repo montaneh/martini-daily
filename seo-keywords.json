@@ -237,6 +237,18 @@
       "priority": 82
     },
     {
+      "id": "daily-books",
+      "primaryKeyword": "每日书籍推荐",
+      "synonyms": ["每日选书", "马天尼DAILY 书单"],
+      "keywordsZh": ["书籍推荐", "经典与新书", "文学与非虚构"],
+      "keywordsEn": ["Daily Book Pick", "reading recommendations"],
+      "longTail": ["每日一本书和具体起读章节", "理解判断与创造力相关书籍"],
+      "searchIntent": "informational",
+      "category": "daily-books",
+      "targetPage": "/daily/daily-books/",
+      "priority": 82
+    },
+    {
       "id": "ai-hardware",
       "topic": "ai-hardware",
       "primaryKeyword": "AI硬件创新",

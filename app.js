@@ -262,7 +262,9 @@
       if (state.source && article.source !== state.source) return false;
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
-      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic, article.book?.author, article.book?.isbn, article.podcast?.participants, ...article.tags]
+      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic,
+        article.book?.title, article.book?.author, article.book?.publisher, article.book?.genre, article.book?.isbn,
+        article.podcast?.participants, ...article.tags]
         .join(" ")
         .toLocaleLowerCase("zh-CN");
       const queryMatches = !normalizedQuery || haystack.includes(normalizedQuery);
@@ -427,9 +429,12 @@
   }
 
   function bookAnalysisPrompt(article) {
+    const book = article.book;
     return [
-      `请用中文解读《${article.title}》。作者：${article.book.author}。版本：${article.book.edition}，ISBN ${article.book.isbn}。`,
+      `请用中文解读《${book.title || article.title}》。作者：${book.author}。版本：${book.edition}${book.isbn ? `，ISBN ${book.isbn}` : ""}。`,
       `出版方页面：${article.url}`,
+      ...(book.preview ? [`出版社试读：${book.preview}`] : []),
+      ...(book.startHere ? [`本期阅读入口：${book.startHere}`] : []),
       ...(article.supportingSource ? [`补充书目：${article.supportingSource.url}`] : []),
       "",
       "先给三句话结论，再按以下问题展开。请联网核对可查资料，并在相关段落附上来源链接。",
@@ -511,6 +516,12 @@
 
   function articleCard(article, inFavorites = false, inAggregate = false) {
     const book = article.book;
+    const bookDetails = book ? [book.author, book.edition, book.publisher, book.genre, book.isbn && `ISBN ${book.isbn}`]
+      .filter(Boolean).map(escapeHtml).join(" · ") : "";
+    const bookGuide = book?.whyRead ? `<dl class="book-reading-guide">
+      <div><dt>为什么值得读</dt><dd>${escapeHtml(book.whyRead)}</dd></div>
+      <div><dt>建议从哪里开始</dt><dd>${escapeHtml(book.startHere)}</dd></div>
+    </dl>` : "";
     const podcast = article.podcast;
     const paper = !book && !podcast && isResearchPaper(article);
     const prompt = book ? bookAnalysisPrompt(article)
@@ -553,9 +564,9 @@
             ${issueLink}
           </div>
           <h3>${titleMarkup}</h3>
-          ${book ? `<p class="book-details">${book.author} · ${book.edition} · ISBN ${book.isbn}</p>` : ""}
+          ${bookDetails ? `<p class="book-details">${bookDetails}</p>` : ""}
           ${podcast ? `<p class="podcast-details">${podcast.participants} · ${podcast.duration}</p>` : ""}
-          <p class="card-summary">${article.summary}</p>
+          <p class="card-summary">${article.summary}</p>${bookGuide}
           <div class="card-footer">
             <div class="tag-list" aria-label="关键词">${tagMarkup}</div>
             <div class="card-links">

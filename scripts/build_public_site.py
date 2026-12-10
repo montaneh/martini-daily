@@ -44,6 +44,7 @@ CATEGORY_INTROS = {
     "music-tech": "记录 AI 乐器、音乐交互、脑机音乐、音频插件与创作实践，链接到演示、访谈和作品。",
     "fashion-art": "选读时尚文化、科技艺术、数字艺术与生成艺术，关注创作方法与媒介，链接作品、访谈和机构资料。",
     "ai-thinker-watch": "选读 AI 研究者和实践者的新论证，追踪 AI 技术、商业与社会变化及其对人类能力和自主权的影响。",
+    "daily-books": "每期选一本书，探索新的理解、判断、表达与行动方式。轮换文学、历史、哲学、认知科学、艺术与身体实践，给出推荐版本和具体读法。",
 }
 RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "en", "issues", "topics"}
 
@@ -198,6 +199,9 @@ def original_and_support(item):
     supporting = item.get("supportingSource", {}).get("url")
     if external(supporting) and supporting not in urls:
         urls.append(supporting)
+    preview = (item.get("book") or {}).get("preview")
+    if external(preview) and preview not in urls:
+        urls.append(preview)
     return tuple(urls)
 
 
@@ -280,21 +284,42 @@ def render_card(item, *, category=None):
     podcast = item.get("podcast")
     book = item.get("book")
     details = ""
+    reading_guide = ""
     if podcast:
         details = f'<p class="podcast-details">{html(podcast["participants"])} · {html(podcast["duration"])}</p>'
         if external(podcast.get("listenUrl")) and podcast["listenUrl"] != item["url"]:
             links.insert(0, link(podcast["listenUrl"], "收听本集", "button original-link", new_tab=True))
     if book:
-        details = f'<p class="book-details">{html(book["author"])} · {html(book["edition"])} · ISBN {html(book["isbn"])}</p>'
+        details = book_metadata(book)
+        reading_guide = book_reading_guide(book)
+        if reading_guide:
+            links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
         f'<article class="article-card{" has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"><div class="card-body">'
         f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
-        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>'
+        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<div class="card-links">{"".join(links)}</div></div></div>{picture}</article>'
+    )
+
+
+def book_metadata(book):
+    fields = [book["author"], book["edition"], book.get("publisher"), book.get("genre")]
+    if book.get("isbn"):
+        fields.append(f'ISBN {book["isbn"]}')
+    return '<p class="book-details">' + " · ".join(html(field) for field in fields if field) + '</p>'
+
+
+def book_reading_guide(book):
+    if not book.get("whyRead"):
+        return ""
+    return (
+        '<dl class="book-reading-guide"><div><dt>为什么值得读</dt>'
+        f'<dd>{html(book["whyRead"])}</dd></div><div><dt>建议从哪里开始</dt>'
+        f'<dd>{html(book["startHere"])}</dd></div></dl>'
     )
 
 
@@ -529,7 +554,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
   {robots}
-  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261209-en-brand">
+  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261210-daily-books">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   <script defer src="{asset_url("byline.js")}"></script>
@@ -765,7 +790,12 @@ def story_page(item, note, category, footer, details, topics):
     podcast = item.get("podcast")
     actions = [link(item["url"], "阅读原文", "button original-link", new_tab=True)]
     if book:
-        body.append(f'<p class="book-details">{html(book["author"])} · {html(book["edition"])} · ISBN {html(book["isbn"])}</p>')
+        reading_guide = book_reading_guide(book)
+        body.extend((book_metadata(book), reading_guide))
+        if reading_guide:
+            actions[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
+        if external(book.get("preview")):
+            actions.append(link(book["preview"], "打开出版社试读", "supporting-link", new_tab=True))
     if podcast:
         body.append(f'<p class="podcast-details">{html(podcast["participants"])} · {html(podcast["duration"])}</p>')
         if external(podcast.get("listenUrl")):

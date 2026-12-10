@@ -3125,5 +3125,46 @@
     ],
     "question": "哪一种你习以为常的数字工具，仍有可能被重新用来表达一种难以形容的感受？",
     "updatedAt": "2026-12-10"
+  },
+  "book-real-world-of-technology-ursula-franklin": {
+    "lead": "用一个工具之前，可以先问一个常被略过的问题：人在工作进行中，还能改动哪些规则？Franklin 从陶壁厚度这样小的判断说起，让这个问题可以从一只杯子一路问到 AI 乐器。",
+    "sources": [
+      {
+        "label": "House of Anansi Press · 1999 年扩充版",
+        "url": "https://houseofanansi.com/products/the-real-world-of-technology"
+      },
+      {
+        "label": "SFU 课程资料 · 第一讲",
+        "url": "https://www.sfu.ca/~decaste/techcourse/franklin.pdf#page=1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "第一讲里，先跟着陶匠做出一个判断",
+        "text": "Franklin 写到陶匠会用手判断陶壁还能不能再薄一点。这个决定来自当时的泥料和做器物的经验。在她所说的整体式技术里，制作者能控制完整的工作过程。接着读商代青铜铸造的分工，可以看到工序如何由组织者提前定好，工人承担其中一环。",
+        "source": {
+          "label": "第一讲 · 陶匠与商代青铜铸造",
+          "url": "https://www.sfu.ca/~decaste/techcourse/franklin.pdf#page=1"
+        }
+      },
+      {
+        "title": "分工能让人协作，也会改变谁说了算",
+        "text": "她用历史和工艺的例子剖析技术背后的安排，提出一个观察工作的框架。用在合奏上，统一拍点能让乐手一起进来。还值得看的是，演奏者遇到现场需要时能否拖半拍、改变音色或者临时交换声部。约定和创造性的选择可以在同一个流程里共存。",
+        "source": {
+          "label": "第一讲 · 两种工作组织方式",
+          "url": "https://www.sfu.ca/~decaste/techcourse/franklin.pdf#page=1"
+        }
+      },
+      {
+        "title": "用一件 AI 乐器试试这套读法",
+        "text": "挑一个节奏循环，试着把重音从预设位置移开，或者改写力度与音色之间的映射。编辑的追问是：哪些决定工具已经替你做了，哪些还能在演奏中改？能找到这条边界，才好比较工具省下的步骤和它给演奏留下的空间。",
+        "source": {
+          "label": "第一讲 · 从技术怎样组织实践出发",
+          "url": "https://www.sfu.ca/~decaste/techcourse/franklin.pdf#page=1"
+        }
+      }
+    ],
+    "question": "下一次使用 AI 工具时，你最想在过程中保留哪一项临场判断？",
+    "updatedAt": "2026-12-10"
   }
 }

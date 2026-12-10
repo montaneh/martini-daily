@@ -1024,6 +1024,50 @@
         "implications": "评估 AI 助手时，可用同一业务规则分别考核正常处理、解释判定依据、发现反例和修正错误，再单列任务组合的通过率。这样更容易识别一次成功会掩盖的能力缺口。",
         "updatedAt": "2026-12-10"
       }
+    },
+    {
+      "id": "book-real-world-of-technology-ursula-franklin",
+      "issueDate": "2026-12-10",
+      "category": "daily-books",
+      "title": "The Real World of Technology",
+      "summary": "Ursula M. Franklin 从陶匠和铸造工坊讲技术怎样组织人的工作。1999 年扩充版保留 1989 年 CBC Massey 系列讲座，并补入四章。",
+      "source": "House of Anansi Press",
+      "sourceType": "出版社书目与作者讲稿",
+      "evidence": "书籍 · 科技与社会",
+      "url": "https://houseofanansi.com/products/the-real-world-of-technology",
+      "publishedAt": "1999-06-01",
+      "dateLabel": "书籍",
+      "tags": [
+        "科技哲学",
+        "人类自主权",
+        "工具与劳动",
+        "人机协作",
+        "AI 乐器"
+      ],
+      "book": {
+        "workId": "ursula-franklin-real-world-of-technology",
+        "title": "The Real World of Technology",
+        "author": "Ursula M. Franklin",
+        "edition": "1999 年扩充平装版",
+        "publisher": "House of Anansi Press",
+        "genre": "哲学 · 科技与社会",
+        "isbn": "9780887846366",
+        "whyRead": "陶匠会按手里的陶土调整杯壁厚度。Franklin 用这个例子追问，工作每被拆成一道标准步骤，原本由做事的人作出的判断会转到谁手里。",
+        "startHere": "从第一讲印刷页 10–12 的陶匠读起，再看 13–17 页的商代青铜铸造。比较两种工作里，谁能在现场改变做法。",
+        "preview": "https://biblioshare.org/BNCservices/BNCServices.asmx/Samples?FileNumber=0&Perspective=excerpt&SAN=&ean=9781770897410&token=fcf85c1c1b298e99"
+      },
+      "supportingSource": {
+        "label": "第一讲 · SFU 课程资料（定位陶匠段落）",
+        "url": "https://www.sfu.ca/~decaste/techcourse/franklin.pdf#page=1"
+      },
+      "image": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/8/86/Ursula_Franklin_at_book_launch.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Ursula_Franklin_at_book_launch.jpg",
+        "alt": "Ursula Franklin 在多伦多 Massey College 的资料照",
+        "credit": "Martin Franklin · Ursula Franklin 于 2006 年在多伦多 Massey College · CC BY-SA 3.0",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "display": "contain"
+      }
     }
   ]
 }
