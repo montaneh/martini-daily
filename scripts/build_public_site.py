@@ -25,7 +25,7 @@ from public_seo import (
     PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
 )
 
-from seo_topics import article_metadata, load_keywords
+from seo_topics import BOOKS_TOPIC, article_metadata, load_keywords
 
 PROJECT = Path(__file__).resolve().parents[1]
 HOME = "/daily/"
@@ -703,7 +703,13 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
         cards = [render_card(item, category=categories_by_id[item["category"]]) for item in matches]
         sections.append(section_markup(f'第 {issue["number"]} 期', title_link, f'issue-{day}',
                                        cards, len(cards), issue_date=day))
-    if category:
+    if category_id == "daily-books" and BOOKS_TOPIC in topics:
+        template = replace(
+            template, '<nav class="topic-filter" id="topic-filter" aria-label="栏目主题" hidden></nav>',
+            '<nav class="topic-filter" id="topic-filter" aria-label="书籍导航">'
+            + link(topic_path(BOOKS_TOPIC), "书籍专题", "button") + '</nav>',
+        )
+    elif category:
         related = ((topic["title"], topic_path(key)) for key, topic in topics.items() if topic["category"] == category_id)
         sections.insert(0, topic_navigation(related, "专题"))
     template = static_sidebar(template, issues, categories, items, category_id=category_id)
@@ -857,7 +863,9 @@ def load_topic_content(source, config, items):
         for content in (row, *([row["english"]] if "english" in row else [])):
             if not content["title"].strip() or not content["description"].strip() or len(content["intro"]) < 2:
                 raise ValueError(f"Topic needs an authored introduction: {key}")
-        if set(row["featured"]) - item_ids or not row["featured"]:
+        if key == BOOKS_TOPIC:
+            row["featured"] = [item["id"] for item in items if item.get("book")]
+        elif set(row["featured"]) - item_ids or not row["featured"]:
             raise ValueError(f"Topic has missing featured articles: {key}")
         for reference in [*row.get("references", []), *row.get("research", [])]:
             if not external(reference["url"]):
@@ -877,6 +885,7 @@ def list_section(css, label, entries):
 
 def topic_page(key, topics, items, research, details, footer, *, translations=None, english=False):
     topic = topics[key]
+    books = key == BOOKS_TOPIC
     language = "en" if english else "zh-CN"
     content = topic["english"] if english else topic
     title = content["title"]
@@ -894,7 +903,7 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
                     modified=modified, language=language, alternates=alternates)
     nav = [("MontaneDAILY", EN_HOME), (title, route)] if english else [(BRAND, HOME), (title, route)]
     labels = (("Selected reading", "Research and evidence", "Earlier editions", "Related topics", "References")
-              if english else ("精选阅读", "最新研究与证据", "历史收录", "相关专题", "背景资料"))
+              if english else ("全部书目" if books else "精选阅读", "最新研究与证据", "历史收录", "相关专题", "背景资料"))
 
     def article_row(item):
         item_id = item["id"]
@@ -904,7 +913,14 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
         return item["title"], article_path(item_id), item["summary"]
 
     featured_links = [article_row(item) for item in featured]
-    picks = [f'{link(path, heading)}<p>{html(summary)}</p>' for heading, path, summary in featured_links]
+    picks = []
+    for item, (heading, path, summary) in zip(featured, featured_links):
+        metadata = ""
+        if books:
+            day = item["issueDate"]
+            edition = link(issue_path(day), f'{chinese_date(day)}收录', "supporting-link")
+            metadata = book_metadata(item["book"]) + f'<p>{edition}</p>'
+        picks.append(f'{link(path, heading)}{metadata}<p>{html(summary)}</p>')
     dated = []
     for item in (featured if english else matched):
         if item["id"] not in research:
@@ -917,10 +933,10 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
         for row in topic.get("research", []):
             dated.append((row["publishedAt"], f'{link(row["url"], row["title"], new_tab=True)} '
                           f'<small>{time_html(row["publishedAt"])} · {html(row["evidence"])}</small><p>{html(row["summary"])}</p>'))
-    if not dated:
+    if not dated and not books:
         raise ValueError(f"No research or benchmark references for public topic: {key}")
     history = []
-    archived = featured if english else matched
+    archived = [] if books else featured if english else matched
     for day in sorted({item["issueDate"] for item in archived}, reverse=True):
         issue_name = f'{day} edition (Chinese)' if english else f"{chinese_date(day)}日报"
         entries = (article_row(item) for item in archived if item["issueDate"] == day)
@@ -1041,10 +1057,11 @@ def render_archive(source, database, output):
                 modified=recorded_update(translation), curated_topics=translation["topics"],
                 language="en", source_links=editorial_sources(item, translation["editorial"]),
             )
-    # A topic needs an authored introduction, an editorial pick and actual research or benchmark evidence.
+    # Research topics need evidence. The book collection needs a real entry from the archive.
     topics = {
         key: topic for key, topic in topics.items()
-        if topic.get("research") or any(item_id in research and key in row["topics"] for item_id, row in details.items())
+        if (bool(topic["featured"]) if key == BOOKS_TOPIC else topic.get("research") or
+            any(item_id in research and key in row["topics"] for item_id, row in details.items()))
     }
     for row in [*details.values(), *english_details.values()]:
         row["topics"] = [key for key in row["topics"] if key in topics]

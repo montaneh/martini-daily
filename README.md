@@ -2,7 +2,7 @@
 
 马天尼DAILY 是 Montane 策展的中文日报，以人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）为编辑主线。栏目涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品，以及 AI Thinker Watch。新兴科技、脑认知科学和瑜伽也推荐优质中英文书籍。
 
-[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
+[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [书籍专题](https://montaneh.github.io/daily/topics/books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
 ## 阅读与筛选
 
@@ -68,7 +68,7 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 [关键词配置](./seo-keywords.json) 记录品牌名称、搜索意图和目标页面。正式标志使用「马天尼DAILY」与 `MontaneDAILY`。带空格的「马天尼 DAILY」「Montane Daily」以及「马天尼日报」「马天尼日刊」均作为首页的品牌别称，Google 搜索不区分大小写。每日静态构建从同一份归档生成专题、文章详情、Sitemap、RSS、Atom 和不由浏览器额外加载的 `daily/data/article-seo.json`。文章 ID 保持稳定，专题引用同一篇正文。公开详情保留原网址，并随所含的独立解读或研究笔记进入 Sitemap。
 
-六个专题的导读、精选和证据来源见 [专题配置](./data/seo-topics.json)。自动归类依据标题、标签和明确的主题提示，编辑也可指定关联。记录实际修订日，避免每次构建刷新旧内容的时间。英文 About、专题和研究笔记只在有真实正文时发布。英文稿存于 [专题配置](./data/seo-topics.json) 和 [英文研究解读](./data/seo-english.json)，各语言页用自己的 Canonical 和双向 `hreflang`。
+专题的导读、精选和证据来源见 [专题配置](./data/seo-topics.json)。自动归类依据标题、标签和明确的主题提示，编辑也可指定关联。书籍专题自动汇集各栏目所有带 `book` 记录的条目，按收录日期展示，复用原有详情链接及收藏。书籍详情的「相关专题」链接回专题。记录实际修订日，避免每次构建刷新旧内容的时间。英文 About、专题和研究笔记只在有真实正文时发布。英文稿存于 [专题配置](./data/seo-topics.json) 和 [英文研究解读](./data/seo-english.json)，各语言页用自己的 Canonical 和双向 `hreflang`。
 
 公开页面可用浏览器或扩展翻译为英文。官方英文页面及把页面语言更新为英文的翻译工具显示 **MontaneDAILY** 字标。仅字标保留正式拼写。英文标志沿用油画酒杯和草绿色。`Montane` 与原有 `DAILY` 使用同一套 Barlow Condensed ExtraBold Italic 字形，新增拉丁字体子集沿用 [SIL Open Font License](./fonts/OFL-Barlow.txt)。
 

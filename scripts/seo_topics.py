@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 
 BASE = "/daily/"
+BOOKS_TOPIC = "books"
 SEARCH_INTENTS = {"informational", "research", "practical", "commercial", "navigational"}
 LANGUAGES = {"zh-CN", "en"}
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
@@ -77,7 +78,7 @@ def load_keywords(source):
             raise ValueError(f"Incomplete or duplicate SEO keyword group: {group_id}")
         topic = group.get("topic")
         if topic is not None:
-            if not _slug(topic) or not _strings(group.get("matchTerms")):
+            if not _slug(topic) or (topic != BOOKS_TOPIC and not _strings(group.get("matchTerms"))):
                 raise ValueError(f"Invalid matching terms or topic in {group_id}")
             expected_page = f"{BASE}topics/{topic}/"
         else:
@@ -191,13 +192,16 @@ def article_metadata(item, config, *, canonical_url, author, modified=None, cura
     fields = ((4, _normalized(title)), (3, _normalized("\n".join(tags))),
               (2, _normalized(_text(item.get("topic")))))
     topic_groups = {row["topic"]: row for row in config["groups"] if row.get("topic")}
-    ranked = [(group, _topic_score(group, fields)) for group in topic_groups.values()]
+    ranked = [(group, _topic_score(group, fields)) for key, group in topic_groups.items() if key != BOOKS_TOPIC]
     ranked.sort(key=lambda row: (-row[1], -row[0]["priority"], row[0]["id"]))
     matches = [group for group, score in ranked if score]
     manual = [*curated_topics, *seo.get("topics", [])]
     if any(topic not in topic_groups for topic in manual):
         raise ValueError(f"{slug}: unknown editorial topic")
-    topics = list(dict.fromkeys([*(group["topic"] for group in matches), *sorted(manual)]))
+    topics = list(dict.fromkeys([*(group["topic"] for group in matches),
+                                 *sorted(topic for topic in manual if topic != BOOKS_TOPIC)]))
+    if language == "zh-CN" and item.get("book") and BOOKS_TOPIC in topic_groups:
+        topics.append(BOOKS_TOPIC)
     category = next((row for row in config["groups"] if not row.get("topic")
                      and row["category"] == item["category"]), None)
     useful_tags = [tag for tag in tags if _normalized(tag) not in GENERIC_TAGS]

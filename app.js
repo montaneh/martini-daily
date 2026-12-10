@@ -293,6 +293,12 @@
     const category = categoryById[state.category];
     const topics = category?.topics;
     const filter = $("#topic-filter");
+    if (onDailySite && category?.id === "daily-books") {
+      filter.hidden = false;
+      filter.setAttribute("aria-label", "书籍导航");
+      filter.innerHTML = `<a class="button" href="${dailyHome}topics/books/">书籍专题</a>`;
+      return;
+    }
     filter.hidden = !topics;
     if (topics) filter.setAttribute("aria-label", `${category.name}主题`);
     filter.innerHTML = topics ? ["", ...topics].map((topic) => `

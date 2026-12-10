@@ -249,6 +249,19 @@
       "priority": 82
     },
     {
+      "id": "books",
+      "topic": "books",
+      "primaryKeyword": "马天尼DAILY 书籍专题",
+      "synonyms": ["全部书籍", "日报书目"],
+      "keywordsZh": ["书籍推荐", "跨学科书单"],
+      "keywordsEn": ["Book recommendations", "Reading list"],
+      "longTail": ["马天尼DAILY 历期书籍推荐"],
+      "searchIntent": "informational",
+      "category": "daily-books",
+      "targetPage": "/daily/topics/books/",
+      "priority": 82
+    },
+    {
       "id": "ai-hardware",
       "topic": "ai-hardware",
       "primaryKeyword": "AI硬件创新",

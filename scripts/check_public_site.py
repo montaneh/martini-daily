@@ -20,6 +20,7 @@ from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
     ORIGIN, SITE_URL, SITEMAP_NS, canonical,
 )
+from seo_topics import BOOKS_TOPIC
 
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -28,6 +29,7 @@ ABOUT_PATH = BASE + "about/"
 EN_PATH = BASE + "en/"
 ARTICLE_PATH = BASE + "articles/"
 TOPIC_PATH = BASE + "topics/"
+BOOKS_PATH = TOPIC_PATH + BOOKS_TOPIC + "/"
 CHINESE_ARTICLES = {"research", "detail", "editorial"}
 BRAND_SEARCH_NAMES = {"马天尼DAILY", "马天尼 DAILY", "MontaneDaily", "Montane Daily", "马天尼日报", "马天尼日刊"}
 VOID = frozenset("area base br col embed hr img input link meta param source track wbr".split())
@@ -401,7 +403,7 @@ def verify_topic(main, path, kind):
     sections = (
         ("topic-featured", True, (ARTICLE_PATH, EN_PATH + "articles/")),
         ("topic-research", False, (ARTICLE_PATH, EN_PATH + "articles/")),
-        ("topic-history", True, (ARTICLE_PATH, EN_PATH + "articles/", BASE + "issues/")),
+        ("topic-history", path != BOOKS_PATH, (ARTICLE_PATH, EN_PATH + "articles/", BASE + "issues/")),
         ("topic-related", False, (TOPIC_PATH, EN_PATH + "topics/")),
     )
     for class_name, required, prefixes in sections:
@@ -417,6 +419,36 @@ def verify_topic(main, path, kind):
             links = [href for href in links if href.startswith(prefixes)]
         require(bool(links), f"{path}: {class_name} section needs published content links")
     return paragraphs
+
+
+def verify_books_topic(docs):
+    books = {}
+    for path, doc in docs.items():
+        if page_type(path) == "issue":
+            day = path.rstrip("/").split("/")[-1]
+            for card in doc.find("article", css="is-book", visible_only=True):
+                books[ARTICLE_PATH + card.attrs["data-article-id"] + "/"] = day
+    if not books:
+        require(BOOKS_PATH not in docs, "The book topic needs at least one published book")
+        return
+    require(BOOKS_PATH in docs, "Missing public book topic")
+    topic = exactly_one(docs[BOOKS_PATH].find("section", css="topic-featured", visible_only=True),
+                        "The book topic needs a visible list of books")
+    links = [anchor.attrs["href"] for anchor in topic.find("a", visible_only=True)
+             if anchor.attrs.get("href", "").startswith(ARTICLE_PATH)]
+    require(len(links) == len(books) and set(links) == books.keys(),
+            "The book topic must link to every archived book once")
+    dates = [books[link] for link in links]
+    require(dates == sorted(dates, reverse=True), "The book topic must list newest editions first")
+    for path in books:
+        backlinks = [anchor for nav in docs[path].find("nav", css="public-topic-links", visible_only=True)
+                     for anchor in nav.find("a", visible_only=True) if anchor.attrs.get("href") == BOOKS_PATH]
+        exactly_one(backlinks, f"{path}: missing or repeated related book topic")
+    daily = docs.get(BASE + "daily-books/")
+    if daily:
+        exactly_one((anchor for nav in daily.find("nav", css="topic-filter", visible_only=True)
+                     for anchor in nav.find("a", visible_only=True) if anchor.attrs.get("href") == BOOKS_PATH),
+                    "Missing visible book topic entry from daily book recommendations")
 
 
 def verify_english_article(main, path):
@@ -991,6 +1023,7 @@ def check(output, source):
 
     topics = {path.removeprefix(TOPIC_PATH).rstrip("/") for path, kind in types.items() if kind == "topic"}
     verify_article_seo(output, article_pages, topics, manifest)
+    verify_books_topic(docs)
 
     reached = set()
     pending = [BASE]
