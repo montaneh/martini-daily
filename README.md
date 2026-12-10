@@ -54,7 +54,7 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯大标题可打开站内详情，查看配图署名、许可、补充来源及已有的研究或编辑解读。「阅读原文」直达来源。研究笔记可由论文记录中的 `research` 对象生成，字段为 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`。早期期次的手工核验记录在 `data/research-notes.json`。`data/editorial-notes.json` 按资讯 ID 保存「马天尼解读」。`lead` 给出简短导语，`sources` 列出导语出处。展开解读在 `sections` 中用若干小节讲清关键问题、直接证据、证据边界和实际启发，按条目类型选择结构。每节使用 `title`、`text` 和 `source`（含 `label`、`url`），可用 `question` 留下一个具体追问。只有导语的旧记录以「马天尼速读」呈现。`updatedAt` 记录实际修订日期。详情保留摘要和原文入口，论文的研究问题、发现与局限可按需展开。研究笔记与原创导读会进入 sitemap，简版详情保持可分享的站内网址并用 `noindex,follow` 避免重复收录。归档的修改日期只在内容实际变动时写入。
 
-每日荐读将适合公开发布的当期 JSON 一次提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。每条须有已核验的原始发布日期、HTTPS 原文、来源类型，以及获准展示的原图或官方嵌入和署名。源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
+每日荐读将适合公开发布的当期 JSON 一次提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。每条须有已核验的原始发布日期、HTTPS 原文、来源类型，以及获准展示的原图或官方嵌入和署名。源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。同一期六个栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
 
 发布仓库的 **Publish Martini Daily to GitHub Pages** 在北京时间上午每半小时检查一次源仓库，下午及晚上继续补查。正式站与生成清单一致时跳过部署。有变化时将 HTML、期次索引、sitemap、RSS 和 Atom 同步上线，并验收线上期次链接。也可在 Actions 手动运行。发布失败时旧版继续可访问。生成清单之外的内容由发布仓库管理，包括原有域名首页、`robots.txt` 与 Search Console 验证文件。 [查看发布记录](https://github.com/montaneh/montaneh.github.io/actions/workflows/publish-daily.yml)
 

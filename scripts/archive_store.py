@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "storage" / "archive.sqlite3"
+MAX_ISSUE_ARTICLES = 100
 SCHEMA = """
 CREATE TABLE site (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -104,6 +105,13 @@ def check_integrity(db):
         raise ValueError("The archive failed the SQLite integrity check.")
     if db.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("An article references an unknown issue or category.")
+    over_limit = db.execute(
+        "SELECT issue_date, COUNT(*) FROM articles GROUP BY issue_date HAVING COUNT(*) > ? LIMIT 1",
+        (MAX_ISSUE_ARTICLES,),
+    ).fetchone()
+    if over_limit:
+        day, count = over_limit
+        raise ValueError(f"{day} contains {count} articles. The limit is {MAX_ISSUE_ARTICLES} per issue.")
 
 
 def migrate(source, destination):
@@ -155,9 +163,13 @@ def upsert_issue(database, source):
     document = read_document(source)
     issue = editorial_content(issue_metadata(document["issue"]))
     day = issue_date(issue)
-    if not isinstance(document["articles"], list):
+    submitted_articles = document["articles"]
+    if not isinstance(submitted_articles, list):
         raise ValueError("articles must be an array.")
-    articles = [editorial_content(article) for article in document["articles"]]
+    count = len(submitted_articles)
+    if count > MAX_ISSUE_ARTICLES:
+        raise ValueError(f"{day} contains {count} articles. The limit is {MAX_ISSUE_ARTICLES} per issue.")
+    articles = [editorial_content(article) for article in submitted_articles]
 
     with connect(database) as db, db:
         db.execute("BEGIN IMMEDIATE")
