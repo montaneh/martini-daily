@@ -46,6 +46,7 @@
   const actionLabel = action.querySelector(".profile-action-label");
   let initiator = null;
   const defaultLoginReason = "登录后可跨设备同步收藏。";
+  let checkingSession = Boolean(account?.isConfigured());
   let loginReason = defaultLoginReason;
   let busy = false;
   let pendingStar = null;
@@ -92,8 +93,8 @@
     const name = profile?.name || profile?.login || "我的账号";
     const url = safeAvatar(profile?.avatarUrl);
     for (const trigger of triggers) {
-      trigger.querySelector(".profile-label").textContent = profile ? name : "登录";
-      const label = profile ? `账号：${name}` : "登录账号";
+      trigger.querySelector(".profile-label").textContent = profile ? name : checkingSession ? "正在确认" : "登录";
+      const label = profile ? `账号：${name}` : checkingSession ? "正在确认登录状态" : "登录账号";
       trigger.setAttribute("aria-label", label);
       trigger.title = label;
       updateAvatar(trigger, url);
@@ -101,11 +102,11 @@
     updateAvatar(dialog, url);
     dialogAvatar.hidden = !profile;
     dialog.toggleAttribute("data-authenticated", Boolean(profile));
-    dialog.querySelector("#profile-title").textContent = profile ? name : "登录账号";
+    dialog.querySelector("#profile-title").textContent = profile ? name : checkingSession ? "正在确认登录状态" : "登录账号";
     dialog.querySelector("#profile-detail").textContent = profile ? `GitHub · @${profile.login}` : loginReason;
     status.textContent = !configured ? "当前版本尚未接入登录服务。" : account.getError?.() || "";
     actionLabel.textContent = profile ? "退出登录" : "使用 GitHub 登录";
-    action.disabled = busy || !configured;
+    action.disabled = busy || checkingSession || !configured;
   }
 
   function open(opener, reason = defaultLoginReason, favorite) {
@@ -124,11 +125,15 @@
     initiator = null;
   });
   action.addEventListener("click", async () => {
-    if (busy || !account?.isConfigured()) return;
+    if (busy || checkingSession || !account?.isConfigured()) return;
+    const leaving = Boolean(account.getProfile());
+    let failure = "";
     busy = true;
     render();
     try {
-      if (account.getProfile()) {
+      await account.ready();
+      if (leaving !== Boolean(account.getProfile())) return;
+      if (leaving) {
         await account.signOut();
         dialog.close();
       } else {
@@ -147,17 +152,20 @@
         }
         await account.signIn({ source: pendingStar ? "favorite" : undefined });
       }
-      busy = false;
-      render();
     } catch {
+      failure = account.getError?.() || "账号操作未完成，请稍后重试。";
+    } finally {
       busy = false;
       render();
-      status.textContent = account.getError?.() || "账号操作未完成，请稍后重试。";
+      if (failure) status.textContent = failure;
     }
   });
 
   window.MartiniProfile = { requestLogin: open };
   account?.subscribe(render);
-  void account?.ready().then(render);
+  void account?.ready().then(() => {
+    checkingSession = false;
+    render();
+  });
   render();
 })();

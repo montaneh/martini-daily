@@ -21,6 +21,8 @@
   const apiOrigin = readApiOrigin();
   const sessionKey = `martini.account.session.v1:${apiOrigin}`;
   const handoffKey = `martini.account.handoff.v1:${apiOrigin}`;
+  const browserStorage = "localStorage";
+  const tabStorage = "sessionStorage";
   const opaqueValue = /^[A-Za-z0-9_-]{43}$/;
   const favoriteId = /^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$/;
   const accountListeners = new Set();
@@ -46,28 +48,44 @@
     return () => listeners.delete(listener);
   }
 
-  function readStorage(key) {
+  function readStorage(key, area = tabStorage) {
     try {
-      return JSON.parse(window.sessionStorage.getItem(key));
+      return JSON.parse(window[area].getItem(key));
     } catch {
       return null;
     }
   }
 
-  function writeStorage(key, value) {
+  function writeStorage(key, value, area = tabStorage) {
     try {
-      window.sessionStorage.setItem(key, JSON.stringify(value));
+      window[area].setItem(key, JSON.stringify(value));
       return true;
     } catch {
       return false;
     }
   }
 
-  function clearStorage(key) {
+  function clearStorage(key, area = tabStorage) {
     try {
-      window.sessionStorage.removeItem(key);
+      window[area].removeItem(key);
     } catch {
       // The current page can still discard its in-memory session.
+    }
+  }
+
+  function saveSession(credential) {
+    if (writeStorage(sessionKey, credential, browserStorage)) {
+      clearStorage(sessionKey);
+      return true;
+    }
+    return writeStorage(sessionKey, credential);
+  }
+
+  function clearSavedSession(credential) {
+    if (!credential) return;
+    for (const area of [browserStorage, tabStorage]) {
+      // A late expiry or logout from another tab must not erase a newer login.
+      if (readStorage(sessionKey, area)?.token === credential.token) clearStorage(sessionKey, area);
     }
   }
 
@@ -82,7 +100,7 @@
   function expireSession() {
     revision += 1;
     signedInThisLoad = false;
-    clearStorage(sessionKey);
+    clearSavedSession(activeSession);
     setSession(null, "登录已过期，请重新登录。");
   }
 
@@ -162,20 +180,35 @@
     return callback;
   }
 
-  async function restoreSession(started, message) {
-    const saved = readStorage(sessionKey);
+  async function restoreSession(started, message, sharedOnly = false) {
+    const shared = readStorage(sessionKey, browserStorage);
+    const fromTab = shared === null && !sharedOnly;
+    const saved = fromTab ? readStorage(sessionKey) : shared;
     if (!isSessionCredential(saved)) {
-      if (saved) clearStorage(sessionKey);
+      clearSavedSession(saved);
       if (started === revision && message) setSession(null, message);
       return;
     }
     try {
       const response = await request("/api/session", { token: saved.token });
-      if (started === revision) setSession({ ...saved, profile: normalizeProfile(response?.profile) }, message);
+      if (started !== revision) return;
+      const profile = normalizeProfile(response?.profile);
+      const currentShared = readStorage(sessionKey, browserStorage);
+      if (fromTab) {
+        // Migrate an older per-tab login after the API confirms it is still valid.
+        if (currentShared) return restoreSession(started, message, true);
+        if (readStorage(sessionKey)?.token !== saved.token) return;
+        saveSession({ token: saved.token, expiresAt: saved.expiresAt });
+      } else if (currentShared?.token !== saved.token) {
+        return;
+      } else {
+        clearStorage(sessionKey);
+      }
+      setSession({ token: saved.token, expiresAt: saved.expiresAt, profile }, message);
     } catch (error) {
       if (started !== revision) return;
       if (error.status === 401) {
-        clearStorage(sessionKey);
+        clearSavedSession(saved);
         setSession(null, message || "登录已过期，请重新登录。");
       } else {
         setSession(null, message || "暂时无法确认登录状态，请刷新后重试。");
@@ -216,7 +249,7 @@
           }
           const { token, expiresAt } = response;
           const profile = normalizeProfile(response.profile);
-          if (!writeStorage(sessionKey, { token, expiresAt })) {
+          if (!saveSession({ token, expiresAt })) {
             await request("/api/logout", { method: "POST", token }).catch(() => {});
             message = "当前浏览器无法保存登录状态，请允许会话存储后重试。";
           } else {
@@ -285,9 +318,10 @@
 
   async function signOut() {
     const started = ++revision;
-    const current = activeSession ?? readStorage(sessionKey);
+    const current = activeSession ?? readStorage(sessionKey, browserStorage) ?? readStorage(sessionKey);
     signedInThisLoad = false;
     clearStorage(handoffKey);
+    clearSavedSession(current);
     clearStorage(sessionKey);
     setSession(null);
     if (!apiOrigin || !isSessionCredential(current)) return;
@@ -369,9 +403,19 @@
     return { imported };
   }
 
-  const readiness = initialize().catch(() => {
+  let readiness = initialize().catch(() => {
     setSession(null, "暂时无法确认登录状态，请刷新后重试。");
     return null;
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (!apiOrigin || (event.key !== sessionKey && event.key !== null) ||
+        event.storageArea !== window[browserStorage]) return;
+    const started = ++revision;
+    signedInThisLoad = false;
+    clearStorage(sessionKey);
+    readiness = restoreSession(started, "", true).then(getProfile);
+    setSession(null);
   });
 
   window.MartiniAccount = Object.freeze({
