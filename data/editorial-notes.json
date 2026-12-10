@@ -1036,5 +1036,87 @@
       }
     ],
     "updatedAt": "2026-12-10"
+  },
+  "niantic-spatial-vega-visual-localization": {
+    "lead": "Vega 展示的是在机器看见街道或建筑时，怎样用图像把它在地图里找回来。这个能力有明确的工程用处，也适合追问：系统在缺少合适的参考图像时，怎么知道自己可能看错了？",
+    "sources": [
+      {
+        "label": "Niantic Spatial 发布与演示",
+        "url": "https://nianticspatial.com/blog/vega"
+      },
+      {
+        "label": "厂商视觉定位技术说明",
+        "url": "https://nianticspatial.com/blog/vega-localization"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "先区分定位与场景理解",
+        "text": "视觉定位将拍下的画面与已知地理环境联系起来。以楼宇入口为例，识别画面里有一扇门，只回答了看见了什么。把这个视角对应到地图里的具体入口，还要求系统有可匹配的参考，并从观察中约束位置。这是发布中值得单独关注的能力。",
+        "source": {
+          "label": "官方发布中的定位演示",
+          "url": "https://nianticspatial.com/blog/vega"
+        }
+      },
+      {
+        "title": "看演示时留意地图覆盖",
+        "text": "街景资料能帮助设备匹配轮廓和地标。做判断时，还要考虑参考资料是否覆盖这条街、摄像头视角是否与采集时接近、施工或季节变化会不会影响匹配。厂商技术说明适合用来检查这些条件和测试设置。单看完成定位的演示，还无法估计失配率。",
+        "source": {
+          "label": "视觉定位方法与测试",
+          "url": "https://nianticspatial.com/blog/vega-localization"
+        }
+      },
+      {
+        "title": "用失败场景检验产品价值",
+        "text": "编辑建议是先用同一路线的白天、夜间和临时封路画面做一轮对照，分别记录何时能匹配、何时应请求另一种定位信息、以及结果的置信度能否帮人及时发现问题。对无障碍导航和辅助设备来说，知道什么时候应该停下来确认，和定位成功时的精度同样重要。",
+        "source": {
+          "label": "模型用途与公开演示",
+          "url": "https://nianticspatial.com/blog/vega"
+        }
+      }
+    ],
+    "question": "当两个地点的外观看起来很像，用户应该从界面的哪一处知道系统需要再次确认？"
+  },
+  "gresham-mallinson-purpose-yoga-transformation": {
+    "lead": "Jim Mallinson 把瑜伽的目标放回文本和练习的历史。读这次讲座，适合把「练了什么」「身体发生什么」「练习者为什么重视这种变化」当成三个问题来听。",
+    "sources": [
+      {
+        "label": "Gresham College 讲座回放及文稿",
+        "url": "https://www.gresham.ac.uk/watch-now/yoga-purpose"
+      },
+      {
+        "label": "官方播客单集",
+        "url": "https://podcast.gresham.ac.uk/1904814/episodes/20046351-what-is-the-purpose-of-yoga-transcendence-or-transformation-jim-mallinson"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "先理解「转化」在历史语境中的意思",
+        "text": "如果用今天的身体训练方式来读历史资料，人容易把动作、调息和身体感受直接翻译成健康收益。Mallinson 让听者从文本设定的目的出发，看看作者用什么词解释身体的变化，又把它放在怎样的修习过程中。这个读法能保留传统之间的差异。",
+        "source": {
+          "label": "讲稿与演讲回放",
+          "url": "https://www.gresham.ac.uk/watch-now/yoga-purpose"
+        }
+      },
+      {
+        "title": "同一动作可以承担不同目的",
+        "text": "讲座把身体作为修习手段与身体本身的转化都纳入讨论。读这些内容时，可以选一个动作或呼吸方法，分别问它在不同文本里的作用和最终目标。类似的外在形式可以服务于不同的追求，这正是文献材料对当代练习者的启发。",
+        "source": {
+          "label": "Jim Mallinson 讲座全文",
+          "url": "https://www.gresham.ac.uk/watch-now/yoga-purpose"
+        }
+      },
+      {
+        "title": "历史解释与现代效果各自查证",
+        "text": "这场讲座为概念、历史语境与修习目标提供依据。若你关心一类调息能否改善某个健康指标，需要另找具体人群、干预和对照研究。编辑建议是在练习笔记中把身体体验、自己给出的解释、以及愿意继续查证的问题分开记录。",
+        "source": {
+          "label": "讲者研究背景与节目说明",
+          "url": "https://podcast.gresham.ac.uk/1904814/episodes/20046351-what-is-the-purpose-of-yoga-transcendence-or-transformation-jim-mallinson"
+        }
+      }
+    ],
+    "question": "你目前的练习里，哪些身体感受只是反馈，哪些变化已经成了练习目标？"
   }
 }

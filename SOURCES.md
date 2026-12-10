@@ -39,7 +39,7 @@
 
 ## 编辑主线与栏目选题
 
-人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）是日报的编辑主线。追问具体拓展了谁的什么能力、依据是什么、有哪些适用边界，以及人保留了多少选择和控制权。每日选题按原始资料质量和阅读价值决定。
+人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）是日报的编辑主线。追问具体拓展了谁的什么能力、依据是什么、有哪些适用边界，以及人保留了多少选择和控制权。每日先逐一检索六个栏目，再按原始资料质量和阅读价值取舍。首轮候选偏少时，换来源或资料类型再查一轮，优先补齐尚未充分检索的栏目。合格条目没有固定上限。
 
 | 栏目 | 检索范围举例 |
 | --- | --- |
@@ -78,6 +78,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 音乐科技与乐器 | [SpaceKid Labs](https://spacekidlabs.com/) | 独立开发者的原始发布，关注有明确合成原理、试听和版本记录的开源创作工具。 | [GENDY 随机合成器 v1.1.4](https://github.com/SpacekidLabs/gendy/releases/tag/v1.1.4)，2026-12-06；[Granular Drums 作品演示](https://www.youtube.com/watch?v=LrACvah7EgM)，2026-12-01 | 2026-12-09 |
 | 时尚与艺术品 | [Uffizi Galleries](https://www.uffizi.it/en/news) | 博物馆官方来源，追踪藏品研究、出借档案及跨媒介策展。图像可用性按实际馆藏权利声明核对。 | [从 1492 年清单重建美第奇收藏](https://www.uffizi.it/en/news/magnifico-1492)，2026-12-03；[永井豪漫画与十六世纪绘画的但丁主题对展](https://www.uffizi.it/en/news/lucca-comics-and-games-go-nagais-manga-and-sixteenth-century-drawings-from-the-uf)，2026-10-26 | 2026-12-09 |
 | 时尚与艺术品 | [Grand Palais · Magazine](https://www.grandpalais.fr/en/magazine) | 博物馆官方策展文章及原始影像，关注时装、摄影与跨媒介艺术的文化背景。 | [《Girls》策展预告](https://www.grandpalais.fr/en/node/2664)，2026-11-20；[从塞尚的静物到波普艺术](https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings)，2026-11-26 | 2026-12-09 |
+| 瑜伽、AI Thinker Watch | [Gresham College · Lectures](https://www.gresham.ac.uk/watch-now/browse-all) | 学者公开讲座，提供完整录像和讲稿，可追溯论证及参考材料。持续关注瑜伽思想史和 AI 如何影响创作。 | [瑜伽的目标：超越还是转化](https://podcast.gresham.ac.uk/1904814/episodes/20046351-what-is-the-purpose-of-yoga-transcendence-or-transformation-jim-mallinson)，2026-11-03（播客版）；[创造力的未来](https://www.gresham.ac.uk/watch-now/future-creativity)，2026-09-22（公开讲座） | 2026-12-10 |
 
 ## 书籍选题
 
