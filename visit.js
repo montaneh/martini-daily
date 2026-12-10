@@ -1,29 +1,43 @@
 (() => {
   const origin = "https://montaneh.github.io";
-  const publicPaths = new Set(["/daily/", "/daily/index.html", "/martini-daily/",
-    "/martini-daily/index.html", "/martini-daily/archive.html"]);
+  const publicPaths = new Set(["/daily/", "/daily/index.html", "/daily/archive/", "/daily/archive/index.html"]);
   const modules = {
     "emerging-tech": "tech",
     "brain-cognition": "brain",
     "yoga-science": "yoga",
     "music-tech": "music",
-    "fashion-art": "fashion"
+    "fashion-art": "fashion",
+    "ai-thinker-watch": "ai-thinker-watch"
   };
   const pathname = window.location.pathname;
   const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}(?:\/index\.html|\/)?$/.test(pathname);
   const categorySlug = /^\/daily\/(?:categories\/)?([a-z][a-z0-9-]*)(?:\/index\.html|\/)?$/.exec(pathname)?.[1];
-  const isCategory = Object.hasOwn(modules, categorySlug) || categorySlug === "ai-thinker-watch";
+  const isCategory = Object.hasOwn(modules, categorySlug);
   if (window.location.origin !== origin ||
-      (!publicPaths.has(pathname) && !canonicalEdition && pathname !== "/daily/archive/" && !isCategory) ||
+      (!publicPaths.has(pathname) && !canonicalEdition && !isCategory) ||
+      navigator.webdriver === true || /\b(?:headless\w*|crawler|spider|[a-z]*bot)\b/i.test(navigator.userAgent ?? "") ||
       !window.crypto?.randomUUID) return;
 
+  const disabledKey = "martini.daily.analytics.disabled.v1";
+  const diagnosticOptOut = new URLSearchParams(window.location.search).get("analytics") === "off";
+  try {
+    if (diagnosticOptOut) window.sessionStorage.setItem(disabledKey, "1");
+    if (window.sessionStorage.getItem(disabledKey) === "1") return;
+  } catch {
+    // A blocked session store still permits an opt-out for this load.
+  }
+  if (diagnosticOptOut) return;
+
   const endpoint = "https://martini-daily-analytics.sedanhmt.workers.dev/collect";
-  const sessionKey = "martini.daily.visit.session.v1";
+  const browserKey = "martini.daily.analytics.browser.v1";
   const preferenceKey = "martini.daily.analytics.preferences.v1";
+  const browserIdAge = 30 * 24 * 60 * 60 * 1000;
+  const readingTime = 8000;
   const validDate = /^\d{4}-\d{2}-\d{2}$/;
   const validUuid = /^[a-f\d]{8}-[a-f\d]{4}-4[a-f\d]{3}-[89ab][a-f\d]{3}-[a-f\d]{12}$/i;
   const seen = new Set();
-  let visitorId;
+  let engaged = false;
+  let readingTimer;
   let currentView;
   let observer;
 
@@ -39,23 +53,38 @@
     }
   }
 
-  function sessionId() {
-    if (visitorId) return visitorId;
+  function storedBrowserId(now) {
+    const raw = window.localStorage.getItem(browserKey);
+    let saved;
     try {
-      const saved = window.sessionStorage.getItem(sessionKey);
-      visitorId = validUuid.test(saved) ? saved : window.crypto.randomUUID();
-      if (visitorId !== saved) window.sessionStorage.setItem(sessionKey, visitorId);
+      saved = JSON.parse(raw);
     } catch {
-      // A tab without session storage can still group activity on the current page.
-      visitorId ||= window.crypto.randomUUID();
+      return;
     }
-    return visitorId;
+    if (validUuid.test(saved?.id) && Number.isSafeInteger(saved.createdAt) &&
+        saved.createdAt <= now && now - saved.createdAt < browserIdAge) {
+      return saved.id;
+    }
+  }
+
+  function browserId() {
+    try {
+      const now = Date.now();
+      const saved = storedBrowserId(now);
+      if (saved) return saved;
+      window.localStorage.setItem(browserKey, JSON.stringify({ id: window.crypto.randomUUID(), createdAt: now }));
+      return storedBrowserId(now);
+    } catch {
+      // An unpersisted ID would count each visit as a different browser.
+    }
   }
 
   function send(module, issueDate) {
     if (seen.has(module)) return;
+    const visitorId = browserId();
+    if (!visitorId) return;
     seen.add(module);
-    const payload = { event_id: window.crypto.randomUUID(), visitor_id: sessionId(), module, measurement: "session" };
+    const payload = { event_id: window.crypto.randomUUID(), visitor_id: visitorId, module, measurement: "browser" };
     if (issueDate) payload.issue_date = issueDate;
     window.fetch(endpoint, {
       method: "POST",
@@ -69,8 +98,7 @@
   }
 
   function reportView() {
-    observer?.disconnect();
-    if (!currentView || !canReport()) return;
+    if (!currentView) return;
 
     const view = currentView;
     send(view.module, view.issueDate);
@@ -79,7 +107,7 @@
     if (!("IntersectionObserver" in window)) return;
 
     observer = new window.IntersectionObserver((entries) => {
-      if (currentView !== view || !canReport()) return;
+      if (currentView !== view || !document.hasFocus() || !canReport()) return;
       for (const entry of entries) {
         const id = entry.target.id.slice("section-".length);
         if (Object.hasOwn(modules, id) && entry.isIntersecting && entry.intersectionRatio >= .5) {
@@ -94,10 +122,41 @@
     }
   }
 
+  function stopReadingTimer() {
+    if (readingTimer === undefined) return;
+    window.clearTimeout(readingTimer);
+    readingTimer = undefined;
+  }
+
+  function refreshView() {
+    observer?.disconnect();
+    if (!currentView || !document.hasFocus() || !canReport()) {
+      stopReadingTimer();
+      return;
+    }
+    if (engaged) {
+      reportView();
+    } else if (readingTimer === undefined) {
+      readingTimer = window.setTimeout(() => {
+        readingTimer = undefined;
+        if (!document.hasFocus() || !canReport()) return;
+        engaged = true;
+        reportView();
+      }, readingTime);
+    }
+  }
+
+  function onReaderInput(event) {
+    if (engaged || !event.isTrusted || !canReport()) return;
+    engaged = true;
+    stopReadingTimer();
+    refreshView();
+  }
+
   function setView(view) {
     if (currentView?.module !== view.module || currentView?.issueDate !== view.issueDate) seen.clear();
     currentView = view;
-    reportView();
+    refreshView();
   }
 
   window.MartiniVisits = {
@@ -114,8 +173,13 @@
   };
 
   window.addEventListener("storage", ({ key }) => {
-    if (key === preferenceKey || key === null) reportView();
+    if (key === preferenceKey || key === null) refreshView();
   });
-  document.addEventListener("visibilitychange", reportView);
-  document.addEventListener("prerenderingchange", reportView);
+  window.addEventListener("focus", refreshView);
+  window.addEventListener("blur", refreshView);
+  document.addEventListener("visibilitychange", refreshView);
+  document.addEventListener("prerenderingchange", refreshView);
+  for (const name of ["pointerdown", "touchstart", "keydown", "wheel"]) {
+    document.addEventListener(name, onReaderInput, { capture: true, passive: true });
+  }
 })();
