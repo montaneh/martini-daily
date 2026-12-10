@@ -887,6 +887,9 @@ def verify_article_seo(output, article_pages, topic_paths, manifest):
 def check(output, source):
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
+    for name in ("theme.js", "themes.css"):
+        relative = BASE.strip("/") + "/" + name
+        require_manifest_blob(manifest, relative, (output / relative).read_bytes())
     docs, types, aliases = read_documents(output, sitemap, manifest)
     expected_files = {path.lstrip("/") + "index.html" for path in docs} | aliases.keys()
     require(expected_files == {name for name in manifest if name.endswith("/index.html")},
@@ -919,6 +922,18 @@ def check(output, source):
         descriptions.add(description_key)
         verify_byline(doc, path, intro)
         verify_wordmarks(doc, path, kind)
+        footer = exactly_one(doc.find("footer"), f"{path}: missing footer")
+        exactly_one((node for node in footer.find() if "data-theme-picker" in node.attrs),
+                    f"{path}: missing footer theme control")
+        head = exactly_one(doc.find("head"), f"{path}: missing head")
+        theme_script = exactly_one(
+            (node for node in head.find("script") if urlsplit(node.attrs.get("src", "")).path == BASE + "theme.js"),
+            f"{path}: missing theme bootstrap",
+        )
+        require("async" not in theme_script.attrs and "defer" not in theme_script.attrs,
+                f"{path}: theme preference must apply before rendering")
+        exactly_one((node for node in head.find("link") if urlsplit(node.attrs.get("href", "")).path == BASE + "themes.css"),
+                    f"{path}: missing theme stylesheet")
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             fingerprint = tuple(normalized_copy(part) for part in fingerprint)

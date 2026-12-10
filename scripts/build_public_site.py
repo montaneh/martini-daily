@@ -34,6 +34,8 @@ ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-full-editorials"
+THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
+THEME_STYLE = HOME + "themes.css?v=20261210-themes"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -368,13 +370,16 @@ def breadcrumbs_view(items, language="zh-CN"):
 def get_head(template, meta, *schemas):
     clean = re.sub(r'^[ \t]*<meta name="description"[^>]*>\n?', "", template, flags=re.MULTILINE)
     clean = re.sub(r'^[ \t]*<link rel="canonical"[^>]*>\n?', "", clean, flags=re.MULTILINE)
-    clean = re.sub(r'^[ \t]*<link rel="stylesheet" href="\./public\.css(?:\?[^\"]*)?"[^>]*>\n?', "", clean, flags=re.MULTILINE)
+    clean = re.sub(r'^[ \t]*<link rel="stylesheet" href="\./(?:public|themes)\.css(?:\?[^\"]*)?"[^>]*>\n?',
+                   "", clean, flags=re.MULTILINE)
     clean = re.sub(r"^[ \t]*<title>[^<>]*</title>\n?", "", clean, flags=re.MULTILINE)
     clean = re.sub(r"^[ \t]*<base\b[^>]*>\n?", "", clean, flags=re.MULTILINE)
     clean = replace(clean, "<head>", f'<head>\n    <base href="{ASSETS}">')
+    clean = replace(clean, '<script src="./theme.js"></script>', f'<script src="{THEME_SCRIPT}"></script>')
     return replace(
         clean, "</head>",
         f'    <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">\n'
+        f'    <link rel="stylesheet" href="{THEME_STYLE}">\n'
         f'{render_head(meta, *schemas)}\n  </head>'
     )
 
@@ -533,7 +538,8 @@ def archive_page(template, issues, categories, revision, topics):
                        '<main class="calendar-main"><div class="calendar-frame">' +
                        breadcrumbs_view(nav[:-1] + [("日期归档", None)]) + '</div>')
     footer = footer_disclosure(public_links(categories, include_archive=False, topics=topics), "站点导航")
-    template = replace(template, '    </main>', f'      <footer class="calendar-frame public-footer">{footer}</footer>\n    </main>')
+    template = replace(template, '<footer class="calendar-frame public-footer"><div data-theme-picker></div></footer>',
+                       f'<footer class="calendar-frame public-footer">{footer}<div data-theme-picker></div></footer>')
     return template, meta
 
 
@@ -554,8 +560,10 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
   {robots}
+  <script src="{THEME_SCRIPT}"></script>
   <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261210-daily-books">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
+  <link rel="stylesheet" href="{THEME_STYLE}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   <script defer src="{asset_url("byline.js")}"></script>
   {render_head(meta, *schemas, breadcrumbs(nav), person())}
@@ -573,7 +581,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <main class="public-reading-frame">
     {navigation}
     {content}
-    <footer class="public-reading-footer public-footer">{footer}</footer>
+    <footer class="public-reading-footer public-footer">{footer}<div data-theme-picker></div></footer>
   </main>
 </body>
 </html>
@@ -1043,6 +1051,9 @@ def render_archive(source, database, output):
     )
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
+    theme_assets = [release / name for name in ("theme.js", "themes.css")]
+    for path in theme_assets:
+        path.write_bytes((source / path.name).read_bytes())
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
     research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
     links_script = release / "article-links.js"
@@ -1093,6 +1104,7 @@ def render_archive(source, database, output):
     write_feeds(release, feed)
 
     files = [
+        *theme_assets,
         *(output / page.path.strip("/") / "index.html" for page in pages),
         *(output / alias.strip("/") / "index.html" for alias in aliases),
         *(release / name for name in ("sitemap.xml", "rss.xml", "atom.xml", "article-links.js", "data.js")),
