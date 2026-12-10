@@ -33,7 +33,7 @@ ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-card-details"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-full-editorials"
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -151,9 +151,6 @@ def load_research(source, items):
         if not (item.get("peerReviewed") or item.get("paper") or kind.startswith("预印本")):
             continue
         note = item.get("research") or notes.get(item["id"])
-        if note is None:
-            # Entries without an independent research note use the regular reading layout.
-            continue
         if not isinstance(note, dict) or any(
             not isinstance(note.get(field), str) or not note[field].strip() for field in RESEARCH_FIELDS
         ):
@@ -167,36 +164,33 @@ def editorial_reference(value):
             and isinstance(value.get("label"), str) and value["label"].strip())
 
 
+def validate_editorial(note, item_id):
+    sources = note.get("sources") if isinstance(note, dict) else None
+    if not (isinstance(sources, list) and sources and isinstance(note.get("lead"), str) and note["lead"].strip()):
+        raise ValueError(f"Missing or incomplete Montane interpretation for {item_id}")
+    if not all(editorial_reference(reference) for reference in sources):
+        raise ValueError(f"Incomplete editorial source for {item_id}")
+    if "sections" in note:
+        sections = note["sections"]
+        if not isinstance(sections, list) or len(sections) < 2 or not all(
+            isinstance(section, dict)
+            and all(isinstance(section.get(key), str) and section[key].strip() for key in ("title", "text"))
+            and editorial_reference(section.get("source"))
+            for section in sections
+        ):
+            raise ValueError(f"Structured editorial for {item_id} needs at least two sourced sections.")
+    if "question" in note and (not note.get("sections") or not isinstance(note["question"], str)
+                               or not note["question"].strip()):
+        raise ValueError(f"Invalid editorial question for {item_id}")
+    return note
+
+
 def load_editorial(source, items):
     path = source / "data" / "editorial-notes.json"
-    notes = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    notes = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(notes, dict):
         raise ValueError("Editorial notes must map article IDs to reading notes.")
-    active = {}
-    for item in items:
-        item_id = item["id"]
-        note = notes.get(item_id)
-        if note is None:
-            continue
-        sources = note.get("sources") if isinstance(note, dict) else None
-        if not (isinstance(sources, list) and sources and isinstance(note.get("lead"), str) and note["lead"].strip()):
-            raise ValueError(f"Incomplete editorial notes for {item_id}")
-        if not all(editorial_reference(reference) for reference in sources):
-            raise ValueError(f"Incomplete editorial source for {item_id}")
-        if "sections" in note:
-            sections = note["sections"]
-            if not isinstance(sections, list) or len(sections) < 2 or not all(
-                isinstance(section, dict)
-                and all(isinstance(section.get(key), str) and section[key].strip() for key in ("title", "text"))
-                and editorial_reference(section.get("source"))
-                for section in sections
-            ):
-                raise ValueError(f"Structured editorial for {item_id} needs at least two sourced sections.")
-        if "question" in note and (not note.get("sections") or not isinstance(note["question"], str)
-                                   or not note["question"].strip()):
-            raise ValueError(f"Invalid editorial question for {item_id}")
-        active[item_id] = note
-    return active
+    return {item["id"]: validate_editorial(notes.get(item["id"]), item["id"]) for item in items}
 
 
 def original_and_support(item):
@@ -215,14 +209,12 @@ def editorial_sources(item, note):
     return sources
 
 
-def render_editorial(note):
-    if not note:
-        return ""
+def render_editorial(note, *, english=False):
     citations = "".join(
         link(reference["url"], reference["label"], "supporting-link", new_tab=True) for reference in note["sources"]
     )
     sections = note.get("sections", [])
-    label = "马天尼解读" if sections else "马天尼速读"
+    label = "Montane’s Analysis" if english else "马天尼解读"
     body = []
     for section in sections:
         reference = section["source"]
@@ -233,7 +225,8 @@ def render_editorial(note):
             f'<p class="public-editorial-source">{citation}</p></section>'
         )
     if question := note.get("question"):
-        body.append(f'<p class="public-editorial-question"><strong>继续追问</strong>{html(question)}</p>')
+        question_label = "A question to take further" if english else "继续追问"
+        body.append(f'<p class="public-editorial-question"><strong>{question_label}</strong>{html(question)}</p>')
     return (
         '<section class="public-editorial" aria-labelledby="public-editorial-heading">'
         f'<h2 id="public-editorial-heading">{label}</h2>'
@@ -699,7 +692,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
-    sections = "".join(f'<section class="public-research-field"><h2>{label}</h2><p>{html(note[field])}</p></section>'
+    sections = "".join(f'<section class="public-research-field"><h3>{label}</h3><p>{html(note[field])}</p></section>'
                        for label, field in fields)
     links = link(item["url"], "阅读原文", "button original-link", new_tab=True)
     support = item.get("supportingSource", {})
@@ -708,7 +701,8 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     localized = language_link(english_article_path(item["id"]), "en") if translation else ""
     content = (f'<article class="public-research">{localized}{facts}'
                f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}'
-               f'<details class="public-research-notes"><summary>研究笔记</summary>{sections}</details>'
+               '<section class="public-research-notes" aria-labelledby="research-notes-heading">'
+               f'<h2 id="research-notes-heading">研究笔记</h2>{sections}</section>'
                f'{article_topics(details, topics)}{story_figure(item)}</article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
@@ -781,12 +775,12 @@ def story_page(item, note, category, footer, details, topics):
         actions.append(link(support["url"], support["label"], "supporting-link", new_tab=True))
     tags = ''.join(f'<span>{html(tag)}</span>' for tag in item["tags"])
     content = (
-        f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" data-article-id="{item_id}">'
+        f'<article class="public-reader-detail public-detail-editorial" data-article-id="{item_id}">'
         f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
         f'<div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}{article_topics(details, topics)}</div>{story_figure(item)}</div></article>'
     )
-    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path, indexable=bool(note)), meta
+    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
 
 def topic_navigation(links, label):
@@ -907,7 +901,7 @@ def english_research_page(item, translation, details, footer):
                     sources=tuple(row["url"] for row in details["sourceLinks"]))
     nav = [("MontaneDAILY", EN_HOME), (title, page)]
     labels = ("Research question", "Main findings", "Limits of the evidence", "Editorial implications")
-    sections = "".join(f'<section class="public-research-field"><h2>{label}</h2>'
+    sections = "".join(f'<section class="public-research-field"><h3>{label}</h3>'
                        f'<p>{html(translation[field])}</p></section>' for label, field in zip(labels, RESEARCH_FIELDS))
     original = link(item["url"], item["source"], "button original-link", new_tab=True)
     references = ""
@@ -917,7 +911,9 @@ def english_research_page(item, translation, details, footer):
                f'<p class="public-byline">Curated and interpreted by {AUTHOR} · Published {time_html(meta.published)}</p>'
                f'<p>Original peer-reviewed study published {time_html(item["publishedAt"])}.</p>'
                f'<p class="public-research-summary">{html(translation["summary"])}</p>'
-               f'<p class="public-source-links">{original}{references}</p>{sections}</article>')
+               f'<p class="public-source-links">{original}{references}</p>{render_editorial(translation["editorial"], english=True)}'
+               '<section class="public-research-notes" aria-labelledby="research-notes-heading">'
+               f'<h2 id="research-notes-heading">Research notes</h2>{sections}</section></article>')
     return reader_page(meta, title, nav, content, footer, article(meta)), meta
 
 
@@ -965,16 +961,17 @@ def render_archive(source, database, output):
     for item_id, translation in translations.items():
         if item_id not in research or any(not translation[field].strip() for field in ("title", "summary", *RESEARCH_FIELDS)):
             raise ValueError(f"English translation needs an existing research note and complete prose: {item_id}")
+        validate_editorial(translation.get("editorial"), f"{item_id} (English)")
     details = {}
     english_details = {}
     for item in items:
         item_id = item["id"]
         day = item["issueDate"]
-        note, edit = research.get(item_id), editorial.get(item_id)
+        note, edit = research.get(item_id), editorial[item_id]
         translation = translations.get(item_id)
         curated = [key for key, topic in topics.items() if item_id in topic["featured"]]
         references = editorial_sources(item, edit)
-        rendered = dict(item, summary=note["findings"] if note else edit["lead"] if edit else item["summary"])
+        rendered = dict(item, summary=note["findings"] if note else edit["lead"])
         details[item_id] = article_metadata(
             rendered, keywords, canonical_url=canonical(article_path(item_id)), author=AUTHOR,
             modified=max(updated(note or {}, day), updated(edit or {}, day)),
@@ -987,7 +984,7 @@ def render_archive(source, database, output):
             english_details[item_id] = article_metadata(
                 translated, keywords, canonical_url=canonical(english_article_path(item_id)), author=AUTHOR,
                 modified=recorded_update(translation), curated_topics=translation["topics"],
-                language="en", source_links=references,
+                language="en", source_links=editorial_sources(item, translation["editorial"]),
             )
     # A topic needs an authored introduction, an editorial pick and actual research or benchmark evidence.
     topics = {
@@ -1039,21 +1036,18 @@ def render_archive(source, database, output):
         alias = f'{HOME}categories/{category["id"]}/'
         write_page(output, page, alias=alias)
         aliases.append(alias)
-    detail_pages = []
     for item in items:
         item_id = item["id"]
         category = categories_by_id[item["category"]]
         if item_id in research:
             pages.append(write_page(output, research_page(
-                item, research[item_id], category, reading_footer, editorial.get(item_id), details[item_id], topics,
+                item, research[item_id], category, reading_footer, editorial[item_id], details[item_id], topics,
                 translations.get(item_id))))
             if item_id in translations:
                 pages.append(write_page(output, english_research_page(
                     item, translations[item_id], english_details[item_id], english_footer)))
         else:
-            note = editorial.get(item_id)
-            detail = write_page(output, story_page(item, note, category, reading_footer, details[item_id], topics))
-            (pages if note else detail_pages).append(detail)
+            pages.append(write_page(output, story_page(item, editorial[item_id], category, reading_footer, details[item_id], topics)))
     for key in topics:
         localized = {item_id: translations[item_id] for item_id, row in english_details.items()
                      if key in row["topics"]} if key in english_topic_ids else None
@@ -1069,7 +1063,7 @@ def render_archive(source, database, output):
     write_feeds(release, feed)
 
     files = [
-        *(output / page.path.strip("/") / "index.html" for page in [*pages, *detail_pages]),
+        *(output / page.path.strip("/") / "index.html" for page in pages),
         *(output / alias.strip("/") / "index.html" for alias in aliases),
         *(release / name for name in ("sitemap.xml", "rss.xml", "atom.xml", "article-links.js", "data.js")),
         release / "data" / "archive.js", release / "data" / "three-months.js", seo_index,
@@ -1084,7 +1078,7 @@ def render_archive(source, database, output):
         json.dumps({"version": 1, "files": entries}, sort_keys=True, indent=2) + "\n",
         encoding="utf-8",
     )
-    return len(pages) + len(detail_pages)
+    return len(pages)
 
 
 def main():

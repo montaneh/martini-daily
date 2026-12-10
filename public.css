@@ -236,7 +236,9 @@
 }
 .public-editorial-question strong { display: block; }
 .public-research-notes { margin-block-start: 1.35rem; border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
-.public-research-notes summary { width: fit-content; cursor: pointer; font-weight: 650; }
+.public-research-notes > h2 { margin-block: .35rem .9rem; }
+.public-research-notes .public-research-field h3 { font-size: 1.025rem; line-height: 1.45; }
+.public-research-notes .public-research-field + .public-research-field { margin-block-start: 1.1rem; }
 .public-detail-figure {
   min-width: 0;
   margin: 0;

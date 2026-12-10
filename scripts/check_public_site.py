@@ -423,18 +423,20 @@ def verify_english_article(main, path):
     require(len(dates) >= 2, f"{path}: missing visible publication and source dates")
     for value in dates:
         parse_timestamp(value)
-    fields = list(article.find("section", css="public-research-field", visible_only=True))
+    body = exactly_one(article.find("section", css="public-research-notes", visible_only=True),
+                       f"{path}: missing expanded English research notes")
+    fields = list(body.find("section", css="public-research-field", visible_only=True))
     require(len(fields) >= 4, f"{path}: missing English research question, findings, limits or interpretation")
     headings = set()
     notes = []
     for field_block in fields:
-        heading = exactly_one(field_block.find("h2", visible_only=True), f"{path}: missing research section heading").text()
+        heading = exactly_one(field_block.find("h3", visible_only=True), f"{path}: missing research section heading").text()
         text = " ".join(readable_paragraphs(field_block))
         require(english_words(heading) and heading not in headings and english_words(text) >= 12 and text not in notes,
                 f"{path}: empty or duplicate English research section {heading}")
         headings.add(heading)
         notes.append(text)
-    return tuple(notes)
+    return tuple(notes) + verify_editorial(article, path, english=True)
 
 
 def verify_wordmarks(doc, path, kind):
@@ -542,21 +544,22 @@ def verify_readable(doc, path, kind):
             )
         return tuple(summaries) if kind == "category" else None
     if kind in ("detail", "editorial"):
-        return verify_detail(main, path, kind)
+        return verify_detail(main, path)
     research = exactly_one(main.find("article", css="public-research"), f"{path}: missing readable research article")
     summary = exactly_one(research.find("p", css="public-research-summary"), f"{path}: missing research summary")
     require(bool(summary.text()), f"{path}: empty research summary")
     original_source(research, path)
     require("原始发布日期" in research.text(), f"{path}: missing visible original publication date")
-    disclosure = exactly_one(research.find("details", css="public-research-notes", visible_only=True),
-                             f"{path}: missing research notes disclosure")
-    label = exactly_one(disclosure.find("summary"), f"{path}: missing research notes label")
-    require("open" not in disclosure.attrs and label.text() == "研究笔记",
-            f"{path}: research notes must start collapsed")
+    research_notes = exactly_one(research.find("section", css="public-research-notes", visible_only=True),
+                                 f"{path}: missing expanded research notes")
+    label = exactly_one(research_notes.find("h2", visible_only=True), f"{path}: missing research notes heading")
+    require(label.text() == "研究笔记" and research_notes.attrs.get("aria-labelledby") == label.attrs.get("id"),
+            f"{path}: invalid research notes heading")
+    require(not list(research_notes.find("details")), f"{path}: research notes must stay expanded")
     headings = set()
     notes = []
-    for section in disclosure.find("section", css="public-research-field", visible_only=True):
-        name = exactly_one(section.find("h2"), f"{path}: missing research section heading").text()
+    for section in research_notes.find("section", css="public-research-field", visible_only=True):
+        name = exactly_one(section.find("h3"), f"{path}: missing research section heading").text()
         paragraphs = " ".join(element.text() for element in section.find("p")).strip()
         require(bool(paragraphs), f"{path}: empty research section {name}")
         headings.add(name)
@@ -569,14 +572,12 @@ def verify_readable(doc, path, kind):
     return tuple(notes) + verify_editorial(research, path)
 
 
-def verify_editorial(article, path, *, required=False):
-    blocks = list(article.find("section", css="public-editorial", visible_only=True))
-    if not blocks and not required:
-        return ()
-    editorial = exactly_one(blocks, f"{path}: missing readable editorial")
+def verify_editorial(article, path, *, english=False):
+    editorial = exactly_one(article.find("section", css="public-editorial", visible_only=True),
+                            f"{path}: missing readable editorial")
     heading = exactly_one(editorial.find("h2", visible_only=True), f"{path}: missing editorial heading")
     sections = list(editorial.find("section", css="public-editorial-section", visible_only=True))
-    expected_heading = "马天尼解读" if sections else "马天尼速读"
+    expected_heading = "Montane’s Analysis" if english else "马天尼解读"
     require(heading.text() == expected_heading and editorial.attrs.get("aria-labelledby") == heading.attrs.get("id"),
             f"{path}: editorial label doesn't identify its section")
     lead = exactly_one(editorial.find("p", css="public-editorial-lead", visible_only=True),
@@ -607,7 +608,7 @@ def verify_editorial(article, path, *, required=False):
     return tuple(notes)
 
 
-def verify_detail(main, path, kind):
+def verify_detail(main, path):
     article = exactly_one(main.find("article", css="public-reader-detail", visible_only=True),
                           f"{path}: missing readable article detail")
     require(article.attrs.get("data-article-id") == path.rstrip("/").split("/")[-1],
@@ -630,10 +631,7 @@ def verify_detail(main, path, kind):
         embed = urlsplit(player.attrs.get("src", ""))
         require(embed.scheme == "https" and bool(embed.hostname) and bool(player.attrs.get("title", "").strip()),
                 f"{path}: detail player must have a secure source and an accessible title")
-    if kind == "detail":
-        require(not verify_editorial(article, path), f"{path}: curated detail has inconsistent indexability")
-        return None
-    notes = verify_editorial(article, path, required=True)
+    notes = verify_editorial(article, path)
     require(summary.text() not in notes, f"{path}: editorial repeats the story summary")
     return notes
 

@@ -15,7 +15,44 @@
         "auditory perception",
         "acoustic regularity",
         "auditory cortex"
-      ]
+      ],
+      "editorial": {
+        "lead": "Seven trained mice detected calls more readily when separate frequency bands in the background rose and fell together. For a mixing test, keep the speech and playback level fixed, change only the texture of the background, and count the words listeners get right. Human listening needs a separate test.",
+        "sources": [
+          {
+            "label": "PLOS Biology · Background texture and detection, Fig. 4",
+            "url": "https://doi.org/10.1371/journal.pbio.3004082.g004"
+          }
+        ],
+        "sections": [
+          {
+            "title": "Vary the texture of the background",
+            "text": "The researchers placed calls in synthetic backgrounds and varied how closely the amplitude envelopes across frequency bands changed together. They also varied how long the background played before the call. That let them test the structure of the noise and the listener’s time to get used to it separately.",
+            "source": {
+              "label": "PLOS Biology · Stimuli and task",
+              "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082"
+            }
+          },
+          {
+            "title": "Read the behavioral and neural results together",
+            "text": "Greater synchrony across background frequency bands improved detection in the trained mice and made the representation of calls in auditory cortex clearer. Animal calls and spoken dialogue involve different listeners, signals, and experience. The evidence supports testing background texture as a separate variable in a human listening task.",
+            "source": {
+              "label": "PLOS Biology · Fig. 5 and the animal-level comparisons",
+              "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082#pbio.3004082.g005"
+            }
+          },
+          {
+            "title": "Try a mix that changes only the background",
+            "text": "Use the same clip of dialogue at the same speech level on the same device. Match the overall loudness of several backgrounds, randomize the playback order, and ask listeners to write down the words they hear. Record word errors separately from ratings of perceived clarity.",
+            "source": {
+              "label": "PLOS Biology · Comparison of synchronized fluctuations",
+              "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004082#pbio.3004082.g005"
+            }
+          }
+        ],
+        "question": "When two backgrounds sound equally loud, can you count which version lets listeners recognize more words?"
+      },
+      "updatedAt": "2026-12-10"
     }
   }
 }
