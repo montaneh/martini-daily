@@ -3272,5 +3272,237 @@
       }
     ],
     "question": "如果有人愿意回来练，却没有购买，下一轮访谈该追问他是把它当补充，还是正在替换一种已有付费习惯？"
+  },
+  "arxiv-eco-audiovisual-evidence-robustness": {
+    "lead": "面对一段画质模糊、人声也被盖住的视频，模型可能从第一句就选错证据。ECO 把学习描述证据和学习据此作答拆成两件事。",
+    "sources": [
+      {
+        "label": "ECO 预印本 v1",
+        "url": "https://arxiv.org/html/2612.11808v1"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "先限定受损画面中仍有什么",
+        "text": "模型先分别描述干净和受损输入。干净版在训练中用来核对受损版的描述，同时过滤受损版看不见或听不见的信息。测试阶段只有受损版。图 2 的作用是分清教学时可用的核对材料与实际作答时能看到的输入。",
+        "source": {
+          "label": "论文图 2 与证据构建方法",
+          "url": "https://arxiv.org/html/2612.11808v1#S3.SS2"
+        }
+      },
+      {
+        "title": "看清与什么比较",
+        "text": "标准 GRPO 和 ECO 每题都采四条回答。ECO 给两组证据各接两条推理，同一组内比较推理，跨组比较证据。WorldSense 上得到 2.09 个百分点的改善，其他三套数据中最小增幅只有 0.32 个百分点，模型能多答对多少取决于测试集。",
+        "source": {
+          "label": "表 1 与结果分析",
+          "url": "https://arxiv.org/html/2612.11808v1#S4.SS2"
+        }
+      },
+      {
+        "title": "把正确率和可核验性分开",
+        "text": "一个后续测试可以把自然收录的风噪、遮挡和设备压缩加进来，请人逐条核对模型关于声源、时间和画面的描述。由于目前只有单底模和人工干扰，结果可以指导这种测评设计，已有设备的可靠性仍要实测。",
+        "source": {
+          "label": "实验设置",
+          "url": "https://arxiv.org/html/2612.11808v1#S4.SS1"
+        }
+      }
+    ]
+  },
+  "arxiv-multicover-greek-music-instrument-arrangement": {
+    "lead": "MultiCover 的问题很具体。学会一种曲库的旋律习惯，再学另一把乐器的表达，组合起来能不能做出可辨认的翻唱？",
+    "sources": [
+      {
+        "label": "MultiCover 预印本 v1",
+        "url": "https://arxiv.org/html/2612.13366v1"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "把两种迁移拆开看",
+        "text": "数据一边是希腊歌曲的钢琴版本，一边是流行曲的吉他翻唱。顺序微调试着把曲库与乐器两种变化分阶段处理。这个设置适合分析数据缺少直接目标配对时哪些能力仍能迁移，也保留了两种变化可能互相干扰的可能。",
+        "source": {
+          "label": "数据集与训练策略",
+          "url": "https://arxiv.org/html/2612.13366v1#S3"
+        }
+      },
+      {
+        "title": "三种评分回答不同的问题",
+        "text": "26 位听众分开打相似、连贯和享受分。图 2 画了相似度的均值与区间，在希腊吉他上顺序部分微调评分高于基础模型，仍低于人演奏。读图时可再对照表 II，看相似度、连贯度和喜好是否同向。",
+        "source": {
+          "label": "图 2 与表 II",
+          "url": "https://arxiv.org/html/2612.13366v1#S5.F2"
+        }
+      },
+      {
+        "title": "把工具交还给编配者",
+        "text": "相似度有助于判断旋律是否留得住，吉他声部还得考虑手指够不够得着、乐句怎么换把和强拍需要哪种力度。可以先用生成片段做草稿，再以整段试奏核验这些细节。论文的 10 秒听评还无法回答完整编配的问题。",
+        "source": {
+          "label": "论文听评与讨论",
+          "url": "https://arxiv.org/html/2612.13366v1#S5.SS2"
+        }
+      }
+    ]
+  },
+  "spotify-textual-user-taste-negative-preferences": {
+    "lead": "文字能让人看懂推荐系统如何理解自己。真正决定人有没有控制权的，是一句修正能否改变下一次推荐。",
+    "sources": [
+      {
+        "label": "Spotify Research 官方解读",
+        "url": "https://research.atspotify.com/2026/12/textual-user-taste-building-and-evaluating-natural-language-user-context-at-spotify/"
+      },
+      {
+        "label": "原始论文与实验表格",
+        "url": "https://arxiv.org/html/2609.35285v1"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "画像让什么变得可读",
+        "text": "模型用聚合后的行为和内容资料生成四个字段，分开写音乐、播客、有声书和收听节奏。书写出的条目要进入下游搜索与推荐。一个听众夜间常放背景音，不必被推成他始终最爱这类作品。分字段保留了检索时选择上下文的空间。",
+        "source": {
+          "label": "图 1 和画像结构",
+          "url": "https://arxiv.org/html/2609.35285v1#S3"
+        }
+      },
+      {
+        "title": "能读懂画像也得查排序",
+        "text": "作者以之后收听的曲目做保留集。文字画像单用在作者报告的指标上低于行为向量，二者一起才改善 NDCG@10。数值反映这套排序实验。它能证明文字含有一些额外预测信号，尚未证明描述准确覆盖了听众的所有偏好。",
+        "source": {
+          "label": "论文第 5.1 节",
+          "url": "https://arxiv.org/html/2609.35285v1#S5.SS1"
+        }
+      },
+      {
+        "title": "把正向偏好和排除偏好分开验证",
+        "text": "向量容易记住提到的音乐类别，却没保留否定词的意思。产品可以把「多听」作为排序信号，把「暂时别推」作为独立约束，同时让听众看得见可撤销的设置。该实验提示了这个设计方向，未测过这种界面的用户满意度。",
+        "source": {
+          "label": "论文第 5.3 节",
+          "url": "https://arxiv.org/html/2609.35285v1#S5.SS3"
+        }
+      }
+    ]
+  },
+  "mix-the-odyssey-sound-team-wind-and-bronze": {
+    "lead": "这场访谈的价值在于，三位主创分别负责录到什么、编辑成什么、最后观众听清什么。听一段海上的戏，可以同时追踪这三步。",
+    "sources": [
+      {
+        "label": "Mix 原始访谈与人员分工",
+        "url": "https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "同期录音先保留表演",
+        "text": "Willie Burton 谈的是拍摄现场。风和海浪可以给地点身份，但也会遮住演员说话。听他讲现场限制时，可以记下哪些素材只在当时能录到，哪些环境声以后可以重新布置，这是理解同期选择的起点。",
+        "source": {
+          "label": "Mix 官方访谈：现场录音与风浪",
+          "url": "https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026"
+        }
+      },
+      {
+        "title": "声音编辑负责找能讲故事的材料",
+        "text": "Craig Henighan 所处的环节可以把青铜兵器等实际材料和神话声音放在同一套声响里。可比较近距离的金属碰撞、环境反射和观众对重量的判断。访谈列出了青铜兵器和独眼巨人等对象，具体创作取舍以主创叙述为准。",
+        "source": {
+          "label": "Mix 官方访谈：兵器与神话角色",
+          "url": "https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026"
+        }
+      },
+      {
+        "title": "混音要决定每个时刻听谁",
+        "text": "重录混音师 Gary A. Rizzo 处理的是成片中的前后层级。听的时候留意切到人物说话时，风和音乐还在不在，以及它们是否让出了注意力。节目是由片方呈献的制作回顾，可以学习工作方法；最终听感还需回到成片和同一播放条件核对。",
+        "source": {
+          "label": "Mix 官方访谈与制作说明",
+          "url": "https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026"
+        }
+      }
+    ]
+  },
+  "dazed-zendaya-mcqueen-platos-atlantis-armadillo": {
+    "lead": "这次红毯让一件旧作品重新被看见。把镜头从人物移到鞋履，会发现 McQueen 用同一系列的几种做法，让人体看起来像在改变物种。",
+    "sources": [
+      {
+        "label": "Dazed 现场报道",
+        "url": "https://www.dazeddigital.com/fashion/article/71506/1/zendaya-alexander-lee-mcqueen-armadillo-shoe-holy-grail-platos-atlantis-ss10"
+      },
+      {
+        "label": "V&A 鞋履解读",
+        "url": "https://www.vam.ac.uk/articles/three-shoe-designs-by-alexander-mcqueen"
+      },
+      {
+        "label": "SHOWstudio 与 McQueen 的合作档案",
+        "url": "https://shop.showstudio.com/blogs/projects-exhibitions/nick-knight-alexander-mcqueen"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "先看脚的轮廓在哪里消失",
+        "text": "V&A 把 Armadillo 形容成一种脱离可见脚部构造的鞋形。策展影片把鞋和整套造型放在一起，适合观察服装轮廓怎样从头部延伸到地面。红毯穿的是 2009 年发表的 2010 春夏压轴造型。",
+        "source": {
+          "label": "V&A 鞋履设计与策展说明",
+          "url": "https://www.vam.ac.uk/articles/three-shoe-designs-by-alexander-mcqueen"
+        }
+      },
+      {
+        "title": "比较同系列三种变形",
+        "text": "V&A 同列 Armadillo、Alien 和 Titanic。前者包起脚部自然轮廓，Alien 用类似脊柱的三维形状，Titanic 则把可辨认的铆钉和活动形态带进鞋跟。以这三项作比较，可以把生物、机械和沉船想象拆开再看设计如何连回同一主题。",
+        "source": {
+          "label": "V&A 三种作品原始陈列说明",
+          "url": "https://www.vam.ac.uk/articles/three-shoe-designs-by-alexander-mcqueen"
+        }
+      },
+      {
+        "title": "直播也参与了这场秀的传播",
+        "text": "SHOWstudio 的项目档案记载 Nick Knight 与 McQueen 为该系列合作，并通过其网站直播。Dazed 还记录了直播因需求过高中断。可以把这段传播史和红毯回顾放在一起看，一件服装如何先后由现场、直播与后来的馆方影像被重新理解。",
+        "source": {
+          "label": "SHOWstudio 参与方档案",
+          "url": "https://shop.showstudio.com/blogs/projects-exhibitions/nick-knight-alexander-mcqueen"
+        }
+      }
+    ]
+  },
+  "grm-guitar-v070-physical-model": {
+    "lead": "这个项目把吉他的可演奏性也放进软件里。它值得用两个很小的实验去听，一次比较手指动作如何影响音高，一次比较拾音电路如何改变失真。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "0.7.0 原始版本记录",
+        "url": "https://github.com/innermost47/grm-guitar-vst/releases/tag/v0.7.0"
+      },
+      {
+        "label": "项目源码与编排文档",
+        "url": "https://github.com/innermost47/grm-guitar-vst"
+      }
+    ],
+    "sections": [
+      {
+        "title": "听同一音被按到多准",
+        "text": "更新把按弦时的附加张力纳入模型。可在同一根弦和同一品位上保留力度、拨弦与音箱设置，只调整按弦压力，再用调音器和耳朵一起听。首几品的和弦尤其适合拿来观察相近音之间的拍频。",
+        "source": {
+          "label": "发布记录：Fretted notes",
+          "url": "https://github.com/innermost47/grm-guitar-vst/releases/tag/v0.7.0"
+        }
+      },
+      {
+        "title": "音色旋钮是在模拟电路里转动",
+        "text": "版本记录列出了拾音器、电位器、电容以及线缆和音箱输入。用同一段乐句调低吉他端音量，再与插件输出端等响度的变化做对照，可以听见频谱和失真一起变化的具体区别。",
+        "source": {
+          "label": "发布记录：Volume and tone knobs",
+          "url": "https://github.com/innermost47/grm-guitar-vst/releases/tag/v0.7.0"
+        }
+      },
+      {
+        "title": "用按位限制检验编排",
+        "text": "逐弦视图让每个音有具体的弦与品位。把一段键盘和弦移进吉他时，试着换成低把位实琴手能够按到的指法，再对比两个版本。演示仅说明作者选择的声音有何表现，其他设备和奏法仍需要亲自复核。",
+        "source": {
+          "label": "作者项目说明",
+          "url": "https://github.com/innermost47/grm-guitar-vst"
+        }
+      }
+    ]
   }
 }

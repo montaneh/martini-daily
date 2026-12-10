@@ -66,6 +66,10 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | [Global Wellness Institute《Global Wellness Economy Monitor 2026》](https://globalwellnessinstitute.org/wp-content/uploads/2026/11/2026_GWI_Wellness-Economy-Monitor_v5.pdf#page=88) | [2026-11-11 发布](https://globalwellnessinstitute.org/press-room/press-releases/global-wellness-economy-monitor-2026/) | 研究机构估算。图 5.4（报告第 74 页）给出 2025 年全球正念运动支出约 557 亿美元，涵盖瑜伽、普拉提等多项活动。报告中的这一总额不区分瑜伽单项或线上订阅。 |
 | [ClassPass《2026 Look Back Report》](https://classpass.com/blog/2026-classpass-look-back-report/) | 2026-12-09 | 平台披露。样本涵盖 2026-01-01 至 10-09 北美、拉美、亚太及欧洲／中东／非洲的平台记录，瑜伽居训练预约第三位。[月度积分会员](https://help.classpass.com/hc/en-us/articles/204335629-What-is-ClassPass)可预约不同场馆课程，排名口径仅限平台预约，无法据此推算整体瑜伽市场、居家练习付费或用户续订。 |
 
+## 每日选题线索
+
+- [夹缝日报](https://daily.jiafeng.live/) · 每天查看最新一期，兼顾符合日报主题的各类选题。沿条目外链核验作者、论文、项目、机构、博物馆或媒体首发，按原始链接、DOI 或同一事件去重。依据原始发布的日期和证据撰写马天尼解读，配图照常核对公开展示权限。夹缝日报用于发现线索，条目出处标记实际核验的原始来源。当天没有合格线索时继续常规选题。
+
 ## 持续关注的来源
 
 每天在各栏目主动寻找清单之外的专业期刊、研究机构、项目、媒体、出版社、博物馆和创作者。优先发现能持续提供可靠知识、原创观点或权威技术动态，且能补充现有覆盖的来源。
@@ -96,6 +100,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | AI Thinker Watch、新兴科技 | [NeurIPS · Virtual Program](https://neurips.cc/virtual/2026/) | 会议官方论文、作者和报告日程，适合核对收录版本。工作坊与正式会议论文分别标示。 | [PotARCin](https://neurips.cc/virtual/2026/loc/sydney/poster/139746)，2026-09-23 首发于 arXiv | 2026-12-10 |
 | 音乐科技与乐器、新兴科技 | [The GitHub Podcast](https://the-github-podcast.simplecast.com/) | 访谈创作者和开源维护者，核对原始单集、署名、工具及发布时间。 | [Char Stiles 谈现场编程](https://www.youtube.com/watch?v=L9YOFAglB04)，2026-11-25 | 2026-12-10 |
 | 音乐科技与乐器 | [Tonebenders](https://tonebenderspodcast.com/) | 声音编辑师与声音设计师的单集访谈，适合追踪制作实践和原始工作流程。 | [第 389 集](https://tonebenderspodcast.com/389-werwulf-no-spoilers/)，2026-12-08 | 2026-12-10 |
+| 音乐科技与乐器 | [Mix](https://www.mixonline.com/) | 专业音频媒体刊载声音团队的原始访谈，适合追踪录音、声音编辑与混音如何分工。注明影片方赞助。 | [《The Odyssey》声音团队访谈](https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026)，2026-12-07；[《Dune: Part Three》声音团队访谈](https://www.mixonline.com/news/video-the-sound-of-dune-part-three-mix-sound-for-film-awards-season-2026)，2026-12-09 | 2026-12-10 |
 | 每日书籍推荐 | [House of Anansi Press](https://houseofanansi.com/) | 加拿大独立出版社。文学、思想与科技社会议题可从其正式书目、讲座系列及授权试读发掘。 | [The Real World of Technology](https://houseofanansi.com/products/the-real-world-of-technology)，1999-06-01 扩充版 | 2026-12-10 |
 
 ## 书籍选题

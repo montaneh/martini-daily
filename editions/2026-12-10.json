@@ -1135,6 +1135,211 @@
         "credit": "Down Dog · 居家跟练官方样片 · 产品参照",
         "license": "https://support.google.com/youtube/answer/171780"
       }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "arxiv-eco-audiovisual-evidence-robustness",
+      "category": "emerging-tech",
+      "title": "画面和声音都失真时，AI 能先说清自己听见了什么吗？",
+      "summary": "KAIST 团队在同一段视频上配对干净和受损版本，让模型学习只陈述在受损输入里仍然能找到的线索，再依据线索作答。在作者测试的四套音视频问答数据上，ECO 相对同预算的标准强化学习提高了 0.32 到 2.09 个百分点的受损输入准确率。论文只用一个底模，在人工设置的噪声条件下测试。",
+      "source": "Kyeongha Rho、Tae Wook Haam 等 · KAIST",
+      "sourceType": "原始研究 · arXiv",
+      "evidence": "预印本／未经同行评审",
+      "paper": true,
+      "peerReviewed": false,
+      "url": "https://arxiv.org/abs/2612.11808v1",
+      "publishedAt": "2026-11-30",
+      "dateLabel": "研究长读",
+      "tags": [
+        "多模态 AI",
+        "音视频理解",
+        "证据可核验",
+        "鲁棒性"
+      ],
+      "supportingSource": {
+        "label": "论文全文及对照实验",
+        "url": "https://arxiv.org/html/2612.11808v1"
+      },
+      "image": {
+        "src": "https://arxiv.org/html/2612.11808v1/reliable_cot_v34.png",
+        "alt": "ECO 论文图 2，干净及受损音视频配对用于校验仍可观察的证据",
+        "credit": "Rho、Haam 等 · 论文图 2 原图 · CC BY-NC-ND 4.0",
+        "page": "https://arxiv.org/html/2612.11808v1#S1.F2",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "同时出现声学干扰和视频退化时，分开训练证据描述和后续推理，能否改善音视频问答？",
+        "findings": "作者用 Qwen2.5-Omni-7B，在约 1.06 万条核验训练样本上微调，再以每题四条候选回答的相同预算比较标准 GRPO 与 ECO。五种测试干扰类型与训练设置不重叠。WorldSense 的受损输入平均正确率由微调加 GRPO 的 44.36% 到 46.45%，四个数据集增幅在 0.32–2.09 个百分点。",
+        "limitations": "测试依赖人工施加的干扰、指定强度和多项选择任务。只在一款底模上检验，训练证据由模型提取和复核。论文没有评估真实辅助听觉设备或开放场景中的实际判断。",
+        "implications": "比较不同系统时可以分别核对它听见或看见的线索、线索是否确实出现在输入、结论是否依赖这些线索，避免只用答对率掩盖证据错误。",
+        "updatedAt": "2026-12-10"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "arxiv-multicover-greek-music-instrument-arrangement",
+      "category": "music-tech",
+      "title": "把希腊歌曲改成吉他版，模型能保留什么？",
+      "summary": "雅典国立理工大学团队让 Pop2Piano 先适应希腊歌曲，再学习吉他编配。26 位熟悉希腊音乐的听众匿名比较 10 秒片段，顺序部分微调的希腊吉他改编在相似度上得到 3.31/5，原模型为 2.37，人类版本为 4.17。本次可看懂旋律辨识、编配连贯与好听程度为什么要分开评估。",
+      "source": "Gerasimos Markantonatos 等 · 雅典国立理工大学",
+      "sourceType": "原始研究 · arXiv",
+      "evidence": "预印本 · 已列工作坊接收",
+      "paper": true,
+      "peerReviewed": false,
+      "url": "https://arxiv.org/abs/2612.13366v1",
+      "publishedAt": "2026-12-08",
+      "tags": [
+        "AI 乐器",
+        "音乐编配",
+        "迁移学习",
+        "听众评价"
+      ],
+      "supportingSource": {
+        "label": "论文全文及作者公布的数据集入口",
+        "url": "https://arxiv.org/html/2612.13366v1"
+      },
+      "image": {
+        "src": "https://arxiv.org/html/2612.13366v1/similarity_compact.svg",
+        "alt": "MultiCover 论文图 2，各任务听众相似度评分与置信区间",
+        "credit": "Markantonatos、Papaioannou、Potamianos · 论文图 2 原图 · CC BY 4.0",
+        "page": "https://arxiv.org/html/2612.13366v1#S5.F2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "利用分别覆盖希腊歌曲和吉他翻唱的数据微调一个既有钢琴改编模型，能否迁移到希腊吉他改编？",
+        "findings": "作者以 659 首希腊歌曲与钢琴版本、40 首流行歌曲与吉他版本开展迁移。26 位听众对匿名、随机呈现的 10 秒节选评分。希腊吉他条件下，顺序部分微调的相似度为 3.31（95% 置信区间半宽 0.33），基础模型 2.37（±0.32），人工改编 4.17（±0.28），量表为 1–5。",
+        "limitations": "吉他配对数据量小。听众均熟悉希腊音乐，且无人以演奏为职业。短节选无法考查全曲结构，也未证明能迁移到其他文化、乐器或达到专业编配水准。",
+        "implications": "测试编配工具时同时保留相似、连贯和听感评价，可另请吉他演奏者核对把位、和弦可演奏性与完整段落的过渡。",
+        "updatedAt": "2026-12-10"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "spotify-textual-user-taste-negative-preferences",
+      "category": "music-tech",
+      "title": "Spotify 把音乐偏好写成文字，为什么「少推这种歌」还难生效？",
+      "summary": "Spotify Research 把聚合收听信号写成可给不同推荐系统复用的文字画像，分开记录音乐、播客、有声书和收听节奏。论文测试发现文字与旧行为向量结合时排序更好，但把「少推某类音乐」直接编码进向量，可能反而推近这种音乐。官方 12 月 9 日解读了这项已在 9 月首发的工作。",
+      "source": "Ghazal Fazelnia 等 · Spotify Research",
+      "sourceType": "企业研究 · 工作坊论文与官方解读",
+      "evidence": "arXiv 预印本 · RecSys CARS 工作坊报告",
+      "paper": true,
+      "peerReviewed": false,
+      "url": "https://arxiv.org/abs/2609.35285v1",
+      "publishedAt": "2026-09-28",
+      "dateLabel": "研究长读",
+      "tags": [
+        "音乐推荐",
+        "用户偏好",
+        "可控性",
+        "语言模型"
+      ],
+      "supportingSource": {
+        "label": "Spotify Research 12 月 9 日官方解读",
+        "url": "https://research.atspotify.com/2026/12/textual-user-taste-building-and-evaluating-natural-language-user-context-at-spotify/"
+      },
+      "image": {
+        "src": "https://montaneh.github.io/martini-daily/images/spotify-textual-user-taste-figure-1.png",
+        "alt": "Spotify 论文图 1，用户信号经结构化后生成、评估并更新文字画像",
+        "credit": "Fazelnia 等 · 论文图 1 原图（从 PDF 渲染）· CC BY 4.0",
+        "page": "https://arxiv.org/html/2609.35285v1#S3.F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "自然语言画像能否补充行为向量，并允许听众用文字控制个性化推荐？",
+        "findings": "离线未来曲目排序中，行为向量单独使用的 NDCG@10 是 0.932，叠加文字画像后是 0.941。正向调节测试的平均 Top-20 精确率从 56% 到 74%。负向指令在该嵌入方案中有时把排序推向提到的类型。",
+        "limitations": "排序与调节是 Spotify 自有数据上的离线测评，正向精确率衡量类型匹配，未直接测用户满意度。负向结果对应把文字变成向量的实现，不能外推至所有过滤方法。工作坊官方报告和企业论文不能替代独立复测。",
+        "implications": "把偏好当作用户能审阅、纠正的界面，并对「不要」设置明确过滤和回归测试。对照用户主动纠正是否实际改变推荐，要看结果而非仅看画像表述。",
+        "updatedAt": "2026-12-10"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "mix-the-odyssey-sound-team-wind-and-bronze",
+      "category": "music-tech",
+      "title": "风浪和青铜兵器都很响，《奥德赛》怎样让对白仍然听得见？",
+      "summary": "Mix 原始访谈请录音师 Willie Burton、声音编辑 Craig Henighan 和重录混音师 Gary A. Rizzo 并排讲述《奥德赛》的风浪、青铜器和独眼巨人。值得按同期、后期制作与混音三个角色来听，比较哪些声响保住了演员的表演，哪些用来建立场景。节目由 Universal Pictures 呈献。",
+      "source": "Tom Kenny · Mix",
+      "sourceType": "专业媒体 · 制作团队原始访谈",
+      "evidence": "从业者一手访谈 · 片方呈献",
+      "peerReviewed": false,
+      "url": "https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026",
+      "publishedAt": "2026-12-07",
+      "tags": [
+        "声音设计",
+        "同期录音",
+        "重录混音",
+        "电影声音"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/DmsNA6TqtPA",
+        "alt": "Mix 原始访谈，《奥德赛》三位声音制作人员与主持人对谈",
+        "credit": "Mix · Sound For Film 2026 · 官方访谈嵌入",
+        "page": "https://www.youtube.com/watch?v=DmsNA6TqtPA",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "dazed-zendaya-mcqueen-platos-atlantis-armadillo",
+      "category": "fashion-art",
+      "title": "从 McQueen 的 2009 秀场到今天，Armadillo 靴怎样重画脚的轮廓？",
+      "summary": "Zendaya 在 12 月 9 日的伦敦首映穿上 McQueen《Plato’s Atlantis》的压轴造型。Dazed 的现场报道提供回看契机，V&A 策展视频把 Armadillo 靴放回整套设计：鞋头遮蔽脚的自然轮廓，而同系列的 Alien 鞋用脊柱般的形状表现生物与机械。也可回看当年 SHOWstudio 把服装带入网络直播的尝试。",
+      "source": "Elliot Hoste · Dazed",
+      "sourceType": "专业时尚媒体现场报道与馆藏参照",
+      "evidence": "署名报道 · 博物馆策展资料",
+      "peerReviewed": false,
+      "url": "https://www.dazeddigital.com/fashion/article/71506/1/zendaya-alexander-lee-mcqueen-armadillo-shoe-holy-grail-platos-atlantis-ss10",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "Alexander McQueen",
+        "时尚档案",
+        "鞋履设计",
+        "身体形态",
+        "数字时装传播"
+      ],
+      "supportingSource": {
+        "label": "V&A 回看系列中的三种鞋履设计",
+        "url": "https://www.vam.ac.uk/articles/three-shoe-designs-by-alexander-mcqueen"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/wgs6aLATOJ8",
+        "alt": "V&A 策展人 Claire Wilcox 讲解《Plato’s Atlantis》系列原版 Armadillo 靴",
+        "credit": "Victoria and Albert Museum · 馆方原始策展视频嵌入",
+        "page": "https://www.youtube.com/watch?v=wgs6aLATOJ8",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "grm-guitar-v070-physical-model",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "用物理模型做吉他，按弦力道也能改变音准",
+      "summary": "Anthony Charretier 的开源虚拟乐器 GRM Guitar 0.7.0 在 12 月 9 日发布。此次更新模拟被动拾音电路，并把手指下压改变弦张力带来的轻微升音做成可调参数。逐弦编排还会遇到手指够不够得着、和弦按位能不能同时成立的问题。作者演示方便试听，逼真程度取决于参数、演奏和后期处理。",
+      "source": "Anthony Charretier · GRM Guitar",
+      "sourceType": "开源项目发布",
+      "evidence": "官方版本记录 · 作者演示",
+      "url": "https://github.com/innermost47/grm-guitar-vst/releases/tag/v0.7.0",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "虚拟乐器",
+        "吉他",
+        "物理建模",
+        "开源"
+      ],
+      "supportingSource": {
+        "label": "GRM Guitar 开源项目与编排文档",
+        "url": "https://github.com/innermost47/grm-guitar-vst"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/37J0cTczl-M",
+        "page": "https://www.youtube.com/watch?v=37J0cTczl-M",
+        "alt": "作者使用 GRM Guitar 模拟快速金属吉他演奏",
+        "credit": "Anthony Charretier · GRM Guitar 作者演示",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
     }
   ]
 }
