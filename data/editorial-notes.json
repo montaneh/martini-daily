@@ -2640,5 +2640,490 @@
       }
     ],
     "question": "如果要把结果写给一般读者，你会如何同时交代变化幅度和证据把握？"
+  },
+  "potarcin-mitchell-arc-skill-neurips-2026": {
+    "lead": "同一条视觉规则一旦学会，应该能解释它、识别不合规则的例子，并从结果反推一个可行的输入。PotARCin 把这些可迁移的动作放在同一套评估里，帮助读者检查「答对」究竟提供了多少证据。",
+    "sources": [
+      {
+        "label": "arXiv 论文 v2",
+        "url": "https://arxiv.org/html/2609.27288v2"
+      },
+      {
+        "label": "NeurIPS 会议原始记录",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139746"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看图 2，一道题怎样换五种问法",
+        "text": "图中跑通标准输出网格的示例，在五项变体里均未通过。顺着图把题目分别改成说清规则、识别错例、另造一例、修补错误和找出可行输入，就能看出测试关注怎样复用一条规则。这个案例用于理解设计，结果强弱仍要看整体样本。",
+        "source": {
+          "label": "论文图 2 和评估方法",
+          "url": "https://arxiv.org/html/2609.27288v2#S2.F2"
+        }
+      },
+      {
+        "title": "把严格计分和跨任务困难拆开",
+        "text": "五项必须同时通过，会自然比一个网格正确更难。作者做了同预算的跨维度与同维度对照，并另外检查已正确写出规则的模型是否还能贯彻它。这些分析帮助读者判断差距有多少来自组合计分，有多少与变换使用场景有关。各维度验证负荷仍有差异，读单项排名时尤其要留意。",
+        "source": {
+          "label": "论文第 3 节与对照实验",
+          "url": "https://arxiv.org/html/2609.27288v2#S3"
+        }
+      },
+      {
+        "title": "把多问几次用在自己的验收题里",
+        "text": "对规则明确的工作流，可拿同一套条件问三次：先处理常规样本，再识别一份违例结果，最后修掉那个错误。编辑启发是把这三次都能完成看作单独指标，同时保留每一项的成绩，才知道系统应该补哪种能力。",
+        "source": {
+          "label": "论文第 4 节讨论",
+          "url": "https://arxiv.org/html/2609.27288v2#S4"
+        }
+      }
+    ],
+    "question": "你会用哪一条自己熟悉的规则，设计出足以区分答对、理解和稳定应用的三道题？",
+    "updatedAt": "2026-12-10"
+  },
+  "book-a-brain-for-europe-tara-mahfoud": {
+    "lead": "同一天阅读新脑信号模型的榜单和这本书，会看到两类不同的统一任务：让多种数据用同一种方式处理，以及让不同学科同意什么算有用的脑模型。后者牵涉谁出题、谁能复用数据，以及哪种预测值得投入资源。",
+    "sources": [
+      {
+        "label": "MIT Press 书目与开放阅读入口",
+        "url": "https://mitpress.mit.edu/9780262054645/a-brain-for-europe/"
+      },
+      {
+        "label": "The Transmitter 授权选段和作者访谈",
+        "url": "https://www.thetransmitter.org/community/a-brain-for-europe-an-excerpt-mahfoud/"
+      },
+      {
+        "label": "出版方发行书目与日期",
+        "url": "https://www.penguinrandomhouse.com/books/830566/a-brain-for-europe-by-tara-mahfoud/9780262054645/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从一篇论文追踪合作摩擦",
+        "text": "作者观察了一个重建大鼠感觉皮层局部组织的团队如何修改给 Cell 的稿件。她让读者看到，模型的细节程度、哪些预测仍需要验证、外部研究者能否使用数据，都会影响论文能否说服其他脑科学家。",
+        "source": {
+          "label": "作者公开选段 The Megapaper",
+          "url": "https://www.thetransmitter.org/community/a-brain-for-europe-an-excerpt-mahfoud/"
+        }
+      },
+      {
+        "title": "读清这本书用了什么证据",
+        "text": "Mahfoud 结合多国实验室和项目会议的民族志田野，分析研究者如何谈论和协调大型建模计划。看同一争论在实验室和治理会议上变成什么问题，是这本书的独到之处。她也明确说明参与者可能有不同叙述，书中观察和自然科学实验回答的问题不同。",
+        "source": {
+          "label": "MIT Press 与作者访谈",
+          "url": "https://mitpress.mit.edu/9780262054645/a-brain-for-europe/"
+        }
+      },
+      {
+        "title": "用一个具体问题回看当代脑模型",
+        "text": "若基础模型声称可服务多种科研任务，可以分别问哪项指标变好、哪些数据可供外部团队独立复核、不同团队要不要为各自的研究问题改用不同表示。把这些标准写到项目计划里，会比只写「统一」更容易检验进展。",
+        "source": {
+          "label": "The Transmitter 作者的选段导读",
+          "url": "https://www.thetransmitter.org/community/a-brain-for-europe-an-excerpt-mahfoud/"
+        }
+      }
+    ],
+    "question": "搭建跨实验室的脑研究平台时，你会优先统一数据格式、指标，还是被研究者采用的理论假设？",
+    "updatedAt": "2026-12-10"
+  },
+  "deepmind-pacc-creative-agency-wang-pushkarna": {
+    "lead": "输入「猫咪派对」后第一张图就出现，画面里可能已经有了你从未选过的桌子或镜头。PaCC 把这些推测提前呈现，给创作者一次在作品成形前决定什么重要的机会。",
+    "sources": [
+      {
+        "label": "PaCC 论文全文",
+        "url": "https://arxiv.org/html/2611.21405v1"
+      },
+      {
+        "label": "Google NeurIPS 日程",
+        "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "让创作者看见模型补过什么",
+        "text": "图 1 把明确输入的元素和模型推测的元素画成不同边框，再把人物关系、媒体属性和澄清问题分开。设计的重点是让读者看懂谁决定了什么，并能只对一个选择授权，而不用调整整个系统的主动程度。",
+        "source": {
+          "label": "原文图 1 与原型说明",
+          "url": "https://arxiv.org/html/2611.21405v1#S0.F1"
+        }
+      },
+      {
+        "title": "控制感和作者感分开测量",
+        "text": "参与者认为可见的假设帮助他们补上遗漏细节，同时对最终作品是否算自己的有不同回应。对产品设计而言，能频繁操作界面、觉得生成过程由自己引导，和愿意为成品署名是不同的评价指标。",
+        "source": {
+          "label": "第 4 节探索性用户研究",
+          "url": "https://arxiv.org/html/2611.21405v1#S4"
+        }
+      },
+      {
+        "title": "检验它是否真的打开探索空间",
+        "text": "可以让同一位创作者交叉体验两种生成顺序，记录生成前提出的新方向、成品相似度、决策用时和授权次数。如果额外步骤只增加编辑负担，问卷里的控制感需要和创作过程实际发生的变化一起解读。",
+        "source": {
+          "label": "第 5 节研究局限",
+          "url": "https://arxiv.org/html/2611.21405v1#S5"
+        }
+      }
+    ],
+    "question": "如果制作一个创作工具，你会在哪三个决定出现时先问用户，再继续生成？",
+    "updatedAt": "2026-12-10"
+  },
+  "github-podcast-char-stiles-algorave-live-coding": {
+    "lead": "算法锐舞把代码和演出放到同一个现场。观众既能听到变化，也能看到它什么时候被写进去。Char Stiles 的访谈提供了一种判断何处值得保留人工决策的实际经验。",
+    "sources": [
+      {
+        "label": "GitHub 官方节目",
+        "url": "https://www.youtube.com/watch?v=L9YOFAglB04"
+      },
+      {
+        "label": "GitHub 访谈导读",
+        "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把无聊的连接和有意思的选择分开",
+        "text": "她举的自动化例子是把 MIDI 连入浏览器。声音怎样变形、哪次中断能形成意外、声画如何呼应，则是她愿意亲自决定的演出部分。这条分工可以作为创作者制定自己的 AI 使用规则时的参照。",
+        "source": {
+          "label": "GitHub Blog：Use AI for its strengths",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/#use-ai-for-its-strengths"
+        }
+      },
+      {
+        "title": "现场为什么值得把代码投出来",
+        "text": "代码被投影后，修改会成为观众能跟上的演出动作。可以把这段经验带回练习：保留一个简短循环，只改节奏分割或采样顺序，再听连续几轮的差异，选择能够被耳朵辨认的变化。",
+        "source": {
+          "label": "GitHub 原始访谈与导读",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/"
+        }
+      },
+      {
+        "title": "把量子计算段落听成一次试探",
+        "text": "她从声音频谱怎样变成调律方式出发，试图联系到图搜索与声码器。节目也交代了专家对当前量子硬件效率的保留。值得学的是怎样把艺术问题翻译成可交流的计算问题，并及时知道该在哪里停。",
+        "source": {
+          "label": "GitHub Blog：Start before you're an expert",
+          "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/#start-before-youre-an-expert"
+        }
+      }
+    ],
+    "question": "在你的一次表演或声音设计中，哪一层适合自动完成，哪一处手动变化最容易被听见？",
+    "updatedAt": "2026-12-10"
+  },
+  "heartfulness-meditation-eeg-bursts-singh-2026": {
+    "lead": "一段练习里，注意、安静与时间可能都在变化。此文展示了研究者怎样尝试在连续脑电里保留短时事件，同时也展示了阶段名称给得越细，就越需要能区分「经过了多久」和「眼下在做什么」的对照。",
+    "sources": [
+      {
+        "label": "Frontiers 论文原文",
+        "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先对照图 1 的时间轴",
+        "text": "35 分钟拆成七个连续区间，每段五分钟。各组都按基线、正式冥想、方案标注的传导时段、后测的顺序完成。用这个时间轴读结果，可以看到比较是在同一段记录内发生，并明确哪些环节没有被独立操纵。",
+        "source": {
+          "label": "原文图 1 及实验流程",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full#F1"
+        }
+      },
+      {
+        "title": "把频率、持续时间和背景拆开",
+        "text": "短暂事件出现得更频繁、单次维持得更长、整个频带的平均功率变大，可以分别发生。文中部分事件指标出现阶段与经验组的交互，频带功率未显示同一结果。指标也不会直接回答参与者是否更放松或练习是否带来长期变化。",
+        "source": {
+          "label": "论文结果与讨论",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full"
+        }
+      },
+      {
+        "title": "怎样让下一次比较更有说服力",
+        "text": "如果把任务做成对照，可在同样长的静坐中加入相同时间标记，并安排不同可行的环节顺序，再事先约定最关心的生理指标和体验指标。这样有机会区分练习内容、闭眼时长和测量波动。",
+        "source": {
+          "label": "论文方法与局限",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full"
+        }
+      }
+    ],
+    "question": "如果两组脑电都随闭眼时间改变，你会用哪一项比较判断变化还与练习内容有关？",
+    "updatedAt": "2026-12-10"
+  },
+  "va-burberry-margaret-whigham-ski-suit": {
+    "lead": "运动服的历史可以从关节附近读起。V&A 同时拿出原件与穿着照片，让一套平放的羊毛装束重新有了身体、姿势和场景。",
+    "sources": [
+      {
+        "label": "V&A 原件、档案图及服装说明",
+        "url": "https://www.vam.ac.uk/articles/unboxing-1920s-burberry-ski-suit"
+      },
+      {
+        "label": "馆方开箱原片",
+        "url": "https://www.youtube.com/watch?v=NqPY_z5UYNI"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看衣物怎样跟着人动",
+        "text": "在开箱中留意踩脚裤如何固定裤脚、腰带怎么收束外套，然后对照圣莫里茨照片的身体姿势。把腿脚部件和上身层次分开看，会比单听品牌历史更容易理解一套运动服的每个设计选择。",
+        "source": {
+          "label": "V&A 原件、档案图及服装说明",
+          "url": "https://www.vam.ac.uk/articles/unboxing-1920s-burberry-ski-suit"
+        }
+      },
+      {
+        "title": "用一套原件提出能复查的问题",
+        "text": "亮红外层、较贴身的裤型和藏在里的格纹各承担什么角色？可从原片里分别找造型、使用场合和材料的线索。单件馆藏有明确的穿着者与环境，要了解同期更广泛的女性运动服，还需比较不同价格和用途的同年代实物。",
+        "source": {
+          "label": "馆方开箱原片",
+          "url": "https://www.youtube.com/watch?v=NqPY_z5UYNI"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "question": "如果只能从历史运动服里借来一个细节改善今天的装备，你会选哪一个？"
+  },
+  "timo-rozendal-filler-drum-rhythm-variation": {
+    "lead": "给鼓组增加变化时，机器最好接的是演奏者已经定下来的律动。Filler 的切入点是在不同轨上听取已有节奏，再把变化的时机交还给演奏者。",
+    "sources": [
+      {
+        "label": "开发者功能与原始演示入口",
+        "url": "https://www.timorozendal.com/modules/filler/"
+      },
+      {
+        "label": "Metamyther × Timo Rozendal 演示存档",
+        "url": "https://www.matrixsynth.com/2026/12/with-filler-say-goodbye-to-boring-drums.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "只在一句末尾调用鼓花",
+        "text": "先设一个只有底鼓、军鼓和镲的节奏，录下未处理的小节。只在四小节的最后一拍触发一次变化，比较它有没有让下一拍的回归更明确。这样可以把“填进更多声音”与“帮助听者辨认段落”分开评估。",
+        "source": {
+          "label": "开发者功能与原始演示入口",
+          "url": "https://www.timorozendal.com/modules/filler/"
+        }
+      },
+      {
+        "title": "听幽灵音是在帮忙还是盖过重拍",
+        "text": "保留一样的触发输入，比较只用鼓花和另外打开 Drummer 层。重点听强拍是否还站得稳、弱击有没有给段落加出弹性。示范可供尝试，判断应取决于自己节奏需要空出的位置。",
+        "source": {
+          "label": "Metamyther × Timo Rozendal 演示存档",
+          "url": "https://www.matrixsynth.com/2026/12/with-filler-say-goodbye-to-boring-drums.html"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "question": "四小节里，你会把变化留在哪一个听者最需要提示的位置？"
+  },
+  "amd-xjtu-foleystream-live-sound-design": {
+    "lead": "镜头外的声音常常比画面本身更能交代空间。FoleyStream 的实验让我们观察一种尚未经过剪辑师挑选的模型，哪些时候能保住空间感，哪些时候会错把前一个镜头接进来。",
+    "sources": [
+      {
+        "label": "FoleyStream 预印本与版本记录",
+        "url": "https://arxiv.org/abs/2612.12604"
+      },
+      {
+        "label": "作者的架构图、实验与实例",
+        "url": "https://arxiv.org/html/2612.12604v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把同步和空间连续性分开听",
+        "text": "先看脚落地的那一帧，听瞬态是否跟得上。再闭眼听人走出画面前后，比较距离、强弱和音色是不是仍像同一双脚、同一条路。当画面切到另一处，反过来检查系统能否及时结束旧世界的声音。",
+        "source": {
+          "label": "作者的架构图与实例",
+          "url": "https://arxiv.org/html/2612.12604v1"
+        }
+      },
+      {
+        "title": "按工作流程判断实时数字",
+        "text": "可以分别记录开播前需要等几秒、播放起来以后多久听到新声音、改了视频片段又需要多久重听。论文的实验设置与硬件结果可以帮你安排这样的比较，真正把声音放进项目还要判断对白是否留有空间、不同声源能否分轨重配。",
+        "source": {
+          "label": "作者的实验与设备说明",
+          "url": "https://arxiv.org/html/2612.12604v1"
+        }
+      }
+    ],
+    "question": "你希望 AI 自动保持哪些声音的连续，哪些连续性应该由剪辑师决定？",
+    "updatedAt": "2026-12-10"
+  },
+  "pamm-techno-firma-reggio-fitzgerald-interactive-installation": {
+    "lead": "在这件装置里，看展的身体本身成了作品的输入。现场录像和馆方导览并排读，能让人分辨在场经验与可被语言描述的规则。",
+    "sources": [
+      {
+        "label": "VernissageTV 原始现场记录",
+        "url": "https://vernissage.tv/2026/12/02/john-fitzgerald-godfrey-reggio-techno-firma-perez-art-museum-miami-pamm/"
+      },
+      {
+        "label": "PAMM 馆方作品导览",
+        "url": "https://www.pamm.org/en/guide/techno-firma/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看屏幕以外的画面",
+        "text": "播放现场录像时可以先留意观众究竟站多远，多人一起移动时又发生了什么。把那一段重看一遍，再把注意力交给风景的尺度和切换节奏。现场一段录像保留了观看距离和经过的身体，也只记录了当时那一轮交互。",
+        "source": {
+          "label": "VernissageTV 原始现场记录",
+          "url": "https://vernissage.tv/2026/12/02/john-fitzgerald-godfrey-reggio-techno-firma-perez-art-museum-miami-pamm/"
+        }
+      },
+      {
+        "title": "把生成素材和参与规则分开追问",
+        "text": "馆方导览让人能分别追问两件事：原来由创作者挑选的影像素材在这里如何演变，以及观看者的存在具体影响作品的哪些变化。如果把装置连看两轮，第一轮保持安静，第二轮在空间里走动，可以观察自己能体会到多少变化，以及哪些变化仍无法归因。",
+        "source": {
+          "label": "PAMM 馆方作品导览",
+          "url": "https://www.pamm.org/en/guide/techno-firma/"
+        }
+      }
+    ],
+    "question": "如果系统感知了你的身体，你怎样从作品本身判断它到底听见了多少？",
+    "updatedAt": "2026-12-10"
+  },
+  "tonebenders-werwulf-damian-volpe-michael-fentum": {
+    "lead": "这期的趣味在混音台上。恐惧既可以来自音色的变化，也可以来自一个声音似乎已挪到你身后。节目给了两条可以分开复听的线索。",
+    "sources": [
+      {
+        "label": "Tonebenders 节目与原始音频",
+        "url": "https://tonebenderspodcast.com/389-werwulf-no-spoilers/"
+      },
+      {
+        "label": "Focus Features 电影预告",
+        "url": "https://www.youtube.com/watch?v=cmjpadVj-Vk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先从一条声线听音色",
+        "text": "听主创谈狼声与人声怎么合成时，可以追问：哪部分仍让你认出人的呼吸或发声，哪部分给了异常的重量？打开预告选一个短片段重放，可以用它练习辨别相同的听感。预告有自己的剪辑和混音，具体声音是否用了节目谈到的处理，要以主创描述或正片为准。",
+        "source": {
+          "label": "Tonebenders 节目与原始音频",
+          "url": "https://tonebenderspodcast.com/389-werwulf-no-spoilers/"
+        }
+      },
+      {
+        "title": "再听声源怎样改变空间",
+        "text": "把同一段先用耳机听一次，再用手机扬声器放一次，留意方向、远近和遮挡还剩多少。立体声预告可以作为小练习，影院的环绕布局和放映音轨会带来不同的定位信息。",
+        "source": {
+          "label": "Focus Features 电影预告",
+          "url": "https://www.youtube.com/watch?v=cmjpadVj-Vk"
+        }
+      }
+    ],
+    "question": "当画面暂时藏起声源时，哪些线索会让观众相信它仍在同一个空间里？",
+    "updatedAt": "2026-12-10"
+  },
+  "gq-rexhep-rexhepi-flyback-watch-survey": {
+    "lead": "把这篇榜单当成一份品味样本，可以比只看名次学到更多。文章呈现了从业者和藏家谈起不同腕表时，分别看重什么。",
+    "sources": [
+      {
+        "label": "GQ 原始调查与受访者名单",
+        "url": "https://www.gq.com/story/watch-survey-best-watch-2026"
+      },
+      {
+        "label": "Hodinkee 制表师采访",
+        "url": "https://www.youtube.com/watch?v=wzEUZ1gCpg4"
+      },
+      {
+        "label": "日内瓦钟表大赏官方奖项",
+        "url": "https://www2.gphg.org/en/news/prize-list-of-the-26th-grand-prix-dhorlogerie-de-geneve-gphg-rexhep-rexhepi-wins-the-2026-aiguille-dor"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先观察一根针与一个操作",
+        "text": "飞返（flyback）的用途是让正在运行的计时迅速归零并重新开始。先看采访中制表师展示的操作，再看细长中央针与小表盘在不同光线下如何组织信息。问一问造型是否帮助你更快读到刚刚重启的计时。",
+        "source": {
+          "label": "Hodinkee 制表师采访",
+          "url": "https://www.youtube.com/watch?v=wzEUZ1gCpg4"
+        }
+      },
+      {
+        "title": "用两张评选名单读设计分歧",
+        "text": "GQ 让同一份名单同时出现尺寸更收敛的 Bvlgari、低频摆轮的 Dominique Renaud 和独立制表师的飞返表。对照正式奖项时可以读读 GPHG 怎样把工艺、精密、计时分成不同奖项。两份名单都偏爱这枚表，但各自的参与者与评价方式值得单独看。",
+        "source": {
+          "label": "日内瓦钟表大赏官方奖项",
+          "url": "https://www2.gphg.org/en/news/prize-list-of-the-26th-grand-prix-dhorlogerie-de-geneve-gphg-rexhep-rexhepi-wins-the-2026-aiguille-dor"
+        }
+      }
+    ],
+    "question": "实际佩戴时，你更在意直接可用的计时功能，还是操作时能感到的机械反馈？",
+    "updatedAt": "2026-12-10"
+  },
+  "google-magenta-realtime-3-live-accompaniment": {
+    "lead": "最值得听的一段是演奏者和模型交出主导权的时刻。一个能稳稳跟拍的伴奏可以很好用，能在乐句空隙给出新材料的工具则会改变即兴的方式。",
+    "sources": [
+      {
+        "label": "Magenta 官方发布与模型机制",
+        "url": "https://magenta.withgoogle.com/magenta-realtime-3"
+      },
+      {
+        "label": "Google Zeitgeist × Charles Yang 现场演出",
+        "url": "https://www.youtube.com/watch?v=2xl2aTaBdPA"
+      },
+      {
+        "label": "Google 项目设备要求与模型代码",
+        "url": "https://github.com/magenta/magenta-realtime"
+      }
+    ],
+    "sections": [
+      {
+        "title": "听同一个动机怎样被接住",
+        "text": "先找小提琴反复出现的短句，听伴奏是跟着它落拍、重奏相同轮廓，还是换了一种音色或节奏回应。团队描述模型早期容易学会模仿输入，艺术家的反馈推动了产品往合奏方向调整。现场一段示范给了我们听觉线索，其他曲风仍值得单独试。",
+        "source": {
+          "label": "Google Zeitgeist × Charles Yang 现场演出",
+          "url": "https://www.youtube.com/watch?v=2xl2aTaBdPA"
+        }
+      },
+      {
+        "title": "用突然停下来测试合作体验",
+        "text": "试玩时先固定鼓或贝斯角色，之后突然停顿、变速，再换和弦，分开比较它在三种变化中的反应。开发团队的 320 毫秒指训练的预判窗口。实际设备的往返延迟还要另测，项目记录了不同 Mac 芯片能否实时生成。",
+        "source": {
+          "label": "Magenta 官方发布与模型机制",
+          "url": "https://magenta.withgoogle.com/magenta-realtime-3"
+        }
+      }
+    ],
+    "question": "如果你有一个一直听着的 AI 乐手，会希望它在哪些时刻安静下来？",
+    "updatedAt": "2026-12-10"
+  },
+  "techspressionism-expression-technological-age-documentary": {
+    "lead": "这部短片把创作手段相差几十年的作者剪到一起。可以把它当成一条艺术家自己的索引，围绕一段话回看作品，再沿档案去查那句话是如何说出来的。",
+    "sources": [
+      {
+        "label": "纪录片原片与首发日期",
+        "url": "https://www.youtube.com/watch?v=B08j_Rf8Ww8"
+      },
+      {
+        "label": "制作方的时间标记与逐字稿",
+        "url": "https://techspressionism.com/documentary/"
+      },
+      {
+        "label": "MoMA 视频艺术展馆方资料",
+        "url": "https://www.moma.org/calendar/exhibitions/5224"
+      },
+      {
+        "label": "艺术家访谈档案的转写说明",
+        "url": "https://techspressionism.com/archive/about/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "并排听两种时代的创作语言",
+        "text": "先看 Sasha Stiles 在 01:27 谈技术如何帮人读世界，再去 11:22 看早期影像艺术家 Frank Gillette 和艺术史学家 Helen Harrison 的回望。把它们放在一起可以追问：生成式语言和电子影像各自让创作者注意到什么原先很难表现的经验？",
+        "source": {
+          "label": "制作方的时间标记与逐字稿",
+          "url": "https://techspressionism.com/documentary/"
+        }
+      },
+      {
+        "title": "顺着一个片段回到作品",
+        "text": "从 Frank Gillette 的发言切入，可以用 MoMA 的《Signals》馆方文档看到闭路监控、广播与影像装置更大的历史。纪录片给的是运动内部的回顾。选定一句话用于研究时，再往原始访谈定位，档案也说明了自动转写的局限。",
+        "source": {
+          "label": "MoMA 视频艺术展馆方资料",
+          "url": "https://www.moma.org/calendar/exhibitions/5224"
+        }
+      }
+    ],
+    "question": "哪一种你习以为常的数字工具，仍有可能被重新用来表达一种难以形容的感受？",
+    "updatedAt": "2026-12-10"
   }
 }

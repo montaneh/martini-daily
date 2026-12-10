@@ -575,6 +575,455 @@
         "credit": "Gresham College · 公开讲座原片",
         "license": "https://support.google.com/youtube/answer/171780"
       }
+    },
+    {
+      "id": "timo-rozendal-filler-drum-rhythm-variation",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "Filler 先听六路鼓点，再在你要的时候加一小段鼓花",
+      "summary": "Metamyther 与开发者 Timo Rozendal 演示 Filler 如何从六路触发读取现有鼓点，在时钟下加入鼓花。演出者可以指定转场，也可以让另一层增加轻击和滚奏。最值得听的是主拍如何保持清楚，变化又能不能真的提示下一段。",
+      "source": "Metamyther × Timo Rozendal",
+      "sourceType": "乐器演示",
+      "evidence": "创作者与开发者演示",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-09",
+      "url": "https://www.matrixsynth.com/2026/12/with-filler-say-goodbye-to-boring-drums.html",
+      "supportingSource": {
+        "label": "开发者的 Filler 技术说明",
+        "url": "https://www.timorozendal.com/modules/filler/"
+      },
+      "tags": [
+        "音乐交互",
+        "鼓机",
+        "Eurorack",
+        "节奏"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/csrfT11cjgU",
+        "alt": "Metamyther 与 Timo Rozendal 原始演示 Filler 根据现有节奏添加鼓花",
+        "credit": "Metamyther × Timo Rozendal · Filler 原始演示",
+        "page": "https://www.youtube.com/watch?v=csrfT11cjgU",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "gq-rexhep-rexhepi-flyback-watch-survey",
+      "issueDate": "2026-12-10",
+      "category": "fashion-art",
+      "title": "45 位钟表从业者及藏家投票，为什么这枚独立制作的飞返计时表排第一？",
+      "summary": "GQ 的年度调查中，Rexhep Rexhepi Chronograph Flyback 排第一，也曾获得日内瓦钟表大赏的金指针奖。读图时可以从细长中央针、阶梯式表壳和机芯对称布局看它如何呼应早期计时仪器。右侧是同款表由制表师亲自讲解的采访原片，榜单反映业内受访者的取舍。",
+      "source": "GQ · Cam Wolf",
+      "sourceType": "独立报道",
+      "evidence": "编辑组织的业内调查",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-09",
+      "url": "https://www.gq.com/story/watch-survey-best-watch-2026",
+      "supportingSource": {
+        "label": "日内瓦钟表大赏官方获奖公告",
+        "url": "https://www2.gphg.org/en/news/prize-list-of-the-26th-grand-prix-dhorlogerie-de-geneve-gphg-rexhep-rexhepi-wins-the-2026-aiguille-dor"
+      },
+      "tags": [
+        "独立制表",
+        "设计史",
+        "机械工艺",
+        "时尚"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/wzEUZ1gCpg4",
+        "alt": "Hodinkee 原始采访，Rexhep Rexhepi 现场介绍自己的 Chronograph Flyback",
+        "credit": "Hodinkee · 制表师亲自讲解同款表的采访原片",
+        "page": "https://www.youtube.com/watch?v=wzEUZ1gCpg4",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "book-a-brain-for-europe-tara-mahfoud",
+      "issueDate": "2026-12-10",
+      "category": "brain-cognition",
+      "title": "《A Brain for Europe》：造一个统一的脑模型，为什么先要回答组织问题？",
+      "summary": "Tara Mahfoud 追踪欧洲人脑计划在实验室、治理会议和论文审稿中的实际运转。她从一篇重建幼年大鼠感觉皮层局部组织的 Cell 论文，写到研究者如何争论模型究竟需要多细、什么算验证。适合参与跨学科研究或构建科学基础设施的人，作者在 The Transmitter 的选段和公开访谈可作为入口。",
+      "source": "Tara Mahfoud · MIT Press",
+      "sourceType": "学术出版社原著",
+      "evidence": "科学社会学专著",
+      "publishedAt": "2026-12-08",
+      "dateLabel": "书籍",
+      "url": "https://www.penguinrandomhouse.com/books/830566/a-brain-for-europe-by-tara-mahfoud/9780262054645/",
+      "supportingSource": {
+        "label": "The Transmitter · 作者公开选段与访谈",
+        "url": "https://www.thetransmitter.org/community/a-brain-for-europe-an-excerpt-mahfoud/"
+      },
+      "tags": [
+        "脑科学史",
+        "人脑计划",
+        "计算神经科学",
+        "科研治理",
+        "书籍"
+      ],
+      "book": {
+        "author": "Tara Mahfoud",
+        "edition": "MIT Press 英文平装版",
+        "isbn": "9780262054645"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/UOMSOylLmMc",
+        "page": "https://www.youtube.com/watch?v=UOMSOylLmMc",
+        "alt": "The Transmitter 与作者 Tara Mahfoud 讨论《A Brain for Europe》的官方访谈",
+        "credit": "The Transmitter · 作者原访谈 · 官方嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "va-burberry-margaret-whigham-ski-suit",
+      "issueDate": "2026-12-10",
+      "category": "fashion-art",
+      "title": "V&A 开箱：一套 1920 年代的女式滑雪服怎样兼顾动作与保暖",
+      "summary": "V&A 策展人把 Margaret Whigham 1929 年在圣莫里茨穿过的红色 Burberry 滑雪服和档案照放在一起。可以从踩脚裤、系带上衣和搭配的羊毛内层，看当时的女装如何回应弯腿、活动和保暖这些具体动作。影片还让人看到格纹藏在外套的什么位置。",
+      "source": "Victoria and Albert Museum",
+      "sourceType": "博物馆馆藏解说",
+      "evidence": "官方原始影像",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-08",
+      "url": "https://www.vam.ac.uk/articles/unboxing-1920s-burberry-ski-suit",
+      "supportingSource": {
+        "label": "V&A Fashion Unpicked 原片",
+        "url": "https://www.youtube.com/watch?v=NqPY_z5UYNI"
+      },
+      "tags": [
+        "服装史",
+        "运动服装",
+        "纺织",
+        "馆藏"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/NqPY_z5UYNI",
+        "alt": "V&A 策展人开箱 Margaret Whigham 的红色 Burberry 滑雪装束",
+        "credit": "V&A · 原始馆藏解说影片",
+        "page": "https://www.youtube.com/watch?v=NqPY_z5UYNI",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "amd-xjtu-foleystream-live-sound-design",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "FoleyStream 让视频边播边生成拟音：人物走出画面后，脚步还在",
+      "summary": "AMD 与西安交通大学团队尝试在视频逐段到来的同时生成拟音，并保留前段画面与声音的线索。最有意思的演示是脚步：人走出当前画面后，声音还可以继续。作者在 200 段 30 至 60 秒的视频上做了比较。据此可以看模型怎样延续环境线索，实际剪辑能否沿用还取决于镜头切换、声场和本地播放延迟。",
+      "source": "AMD + 西安交通大学 · arXiv",
+      "sourceType": "学术预印本",
+      "evidence": "预印本／未经同行评审",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-08",
+      "url": "https://arxiv.org/abs/2612.12604",
+      "supportingSource": {
+        "label": "预印本全文与实验设置",
+        "url": "https://arxiv.org/html/2612.12604v1"
+      },
+      "tags": [
+        "拟音",
+        "声音设计",
+        "实时生成",
+        "视频后期"
+      ],
+      "research": {
+        "question": "视频只能逐段到达时，拟音模型怎样让音效跟上动作，同时保持跨片段的延续？",
+        "findings": "作者将视觉和音频历史分别缓存在模型中。在作者的演示里，人离开画面后，先前的脚步还有可能延续。实验比较覆盖 200 段时长 30 至 60 秒的视频。",
+        "limitations": "这是预印本，比较依据作者选取的视频、基线与评估方式。实时结果依赖论文测试设备和缓冲安排，片中样例无法说明模型在音乐、对白、多层环境和复杂剪辑下都稳定。",
+        "implications": "后期可以对同一段素材比较模型输出和人工拟音，分别判断触发对齐、镜头外声源、距离变化与镜头切换，识别哪些音轨值得保留为初稿。",
+        "updatedAt": "2026-12-10"
+      },
+      "image": {
+        "src": "https://arxiv.org/html/2612.12604v1/worldfoley_kvcache_new.png",
+        "alt": "作者绘制的 FoleyStream 结构图，展示视觉与音频历史的缓存安排",
+        "credit": "FoleyStream 论文作者 · 图 3 · CC BY 4.0",
+        "page": "https://arxiv.org/html/2612.12604v1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "paper": true
+    },
+    {
+      "id": "tonebenders-werwulf-damian-volpe-michael-fentum",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "Tonebenders：怎么让狼的声音从人的喉咙里长出来？",
+      "summary": "声音团队 Damian Volpe 与 Michael Fentum 在 56 分钟的无剧透对谈里，讲《Werwulf》怎样把狼的声音混进人声，用声像移动塑造空间，再让整体音色贴合影片的世界。右侧是节目原页也收录的 Focus Features 预告，可和访谈分开听。",
+      "source": "Tonebenders #389",
+      "sourceType": "播客",
+      "evidence": "创作团队访谈",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-08",
+      "url": "https://tonebenderspodcast.com/389-werwulf-no-spoilers/",
+      "supportingSource": {
+        "label": "Apple Podcasts 收听（分发日期 12 月 9 日）",
+        "url": "https://podcasts.apple.com/gb/podcast/389-werwulf-no-spoilers/id599310888?i=1000806386394"
+      },
+      "tags": [
+        "声音设计",
+        "影视混音",
+        "声像",
+        "播客"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/cmjpadVj-Vk",
+        "alt": "Focus Features 发布的《Werwulf》官方预告，也是 Tonebenders 节目页收录的预告",
+        "credit": "Focus Features · 节目原页收录的官方电影预告",
+        "page": "https://www.youtube.com/watch?v=cmjpadVj-Vk",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "podcast": {
+        "participants": "Timothy Muirhead、Damian Volpe、Michael Fentum",
+        "duration": "56 分钟",
+        "listenUrl": "https://podcasts.apple.com/gb/podcast/389-werwulf-no-spoilers/id599310888?i=1000806386394"
+      }
+    },
+    {
+      "id": "google-magenta-realtime-3-live-accompaniment",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "Magenta RealTime 3：把即兴演奏接进去，听 AI 怎样接你的下一句",
+      "summary": "Google DeepMind 的 Magenta 团队把实况音频变成配器输入。演奏者用琴声、人声或工作站音轨给出乐句，模型持续生成伴奏，还可指定鼓、贝斯等角色。和小提琴家 Charles Yang 的合作演出可以直接听。团队报告训练时让模型预判 320 毫秒来留出音频管线时间，实时表现还与 Mac 芯片及外部设备有关。",
+      "source": "Google DeepMind · Magenta",
+      "sourceType": "官方发布",
+      "evidence": "开发者技术说明与合作演出",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-08",
+      "url": "https://magenta.withgoogle.com/magenta-realtime-3",
+      "supportingSource": {
+        "label": "Magenta 项目代码与实时设备要求",
+        "url": "https://github.com/magenta/magenta-realtime"
+      },
+      "tags": [
+        "AI 乐器",
+        "实时伴奏",
+        "即兴演奏",
+        "音乐交互",
+        "生成式 AI"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/2xl2aTaBdPA",
+        "alt": "Google Zeitgeist 与 Charles Yang 联合发布的 Magenta RealTime 3 小提琴现场合作原片",
+        "credit": "Google Zeitgeist × CharlesYangMusic · 官方现场原片",
+        "page": "https://www.youtube.com/watch?v=2xl2aTaBdPA",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "pamm-techno-firma-reggio-fitzgerald-interactive-installation",
+      "issueDate": "2026-12-10",
+      "category": "fashion-art",
+      "title": "《Techno Firma》：观众一靠近，《失衡生活》的影像世界就开始重组",
+      "summary": "约翰·菲茨杰拉德与戈弗雷·雷吉奥在迈阿密佩雷斯艺术博物馆把《失衡生活》的创作脉络带进一件三通道装置。摄像头与计算机视觉让观众的聚集和行动参与调节景象，VernissageTV 的现场录像能看到屏幕、空间和人的尺度，馆方导览则解释作品的影像素材与规则。",
+      "source": "VernissageTV",
+      "sourceType": "现场影像记录",
+      "evidence": "原始展览实录",
+      "peerReviewed": false,
+      "publishedAt": "2026-12-02",
+      "dateLabel": "长看",
+      "url": "https://vernissage.tv/2026/12/02/john-fitzgerald-godfrey-reggio-techno-firma-perez-art-museum-miami-pamm/",
+      "supportingSource": {
+        "label": "PAMM 馆方作品导览",
+        "url": "https://www.pamm.org/en/guide/techno-firma/"
+      },
+      "tags": [
+        "科技艺术",
+        "生成影像",
+        "互动装置",
+        "数字艺术"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/h5eqSF1xX4c",
+        "alt": "VernissageTV 的原始展览视频，记录 PAMM 的《Techno Firma》三通道影像装置",
+        "credit": "VernissageTV · 原始现场记录",
+        "page": "https://www.youtube.com/watch?v=h5eqSF1xX4c",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "heartfulness-meditation-eeg-bursts-singh-2026",
+      "issueDate": "2026-12-10",
+      "category": "yoga-science",
+      "title": "冥想的脑电研究，能不能把一整段练习拆开看？",
+      "summary": "Gyaneshwar Singh 与 Deepeshwar Singh 对 29 人一段 35 分钟的 Heartfulness 冥想方案做高密度脑电分析。短暂节律爆发、宽频谱背景与阶段有不同关系，单看平均频段功率会遗漏部分变化。每个人都按相同顺序完成，阶段和时间无法分开，结果不能证明某一环节有效。",
+      "source": "Singh 与 Singh · Frontiers in Human Neuroscience",
+      "sourceType": "原始脑电研究",
+      "evidence": "同行评审 · 固定次序实验",
+      "peerReviewed": true,
+      "paper": true,
+      "publishedAt": "2026-12-01",
+      "dateLabel": "研究长读",
+      "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full",
+      "tags": [
+        "瑜伽科学",
+        "冥想",
+        "脑电",
+        "Heartfulness",
+        "研究设计"
+      ],
+      "image": {
+        "src": "https://www.frontiersin.org/files/Articles/1959658/xml-images/fnhum-20-1959658-g0001.webp",
+        "alt": "论文图 1，35 分钟 Heartfulness 冥想流程的七个记录阶段",
+        "credit": "Gyaneshwar Singh、Deepeshwar Singh · 论文图 1 原图 · CC BY 4.0",
+        "page": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2026.1959658/full#F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "在固定时序的 Heartfulness 冥想方案中，短暂脑电节律爆发与非周期谱背景的变化，是否随记录阶段与既有练习经验而不同？",
+        "findings": "40 人招募后有 29 人达到质量及阶段完整性要求。校正多重比较后，爆发频率、峰事件频率及时间占比等存在阶段与组别的交互，平均频带功率未检出同类交互。非周期谱斜率也显示阶段与组别的交互。",
+        "limitations": "各经验组样本较小且并非随机分配。所有人采用同一阶段顺序，持续闭眼的时间与阶段变化不可拆分。记录没有验证传统练习中的人际「传导」说法，也没有测量临床收益。",
+        "implications": "下一步可对照同样长的闭眼静坐或随机平衡允许重排的环节，同时保留对短暂事件、整体频谱和主观体验的独立测量。",
+        "updatedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "github-podcast-char-stiles-algorave-live-coding",
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "title": "Char Stiles 如何把屏幕上的代码变成现场音乐？",
+      "summary": "计算艺术家 Char Stiles 在 GitHub Podcast 谈到用 Strudel 现场修改音乐、用 Hydra 写实时视觉，以及如何决定哪些代码可以交给 AI。她愿意让模型处理浏览器 MIDI 连接，把演出的声画逻辑留给自己。11 月 25 日发布本集视频，12 月 9 日 GitHub 刊出节目的读后整理。",
+      "source": "The GitHub Podcast · Char Stiles",
+      "sourceType": "一手人物访谈",
+      "evidence": "创作者访谈 · 工作流经验",
+      "publishedAt": "2026-11-25",
+      "dateLabel": "长听",
+      "url": "https://blog.github.com/ai-and-ml/generative-ai/podcast-from-algoraves-to-quantum-computing/",
+      "supportingSource": {
+        "label": "GitHub Podcast 官方完整单集",
+        "url": "https://www.youtube.com/watch?v=L9YOFAglB04"
+      },
+      "tags": [
+        "现场编程",
+        "Strudel",
+        "Hydra",
+        "音乐交互",
+        "AI 辅助创作"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/L9YOFAglB04",
+        "page": "https://www.youtube.com/watch?v=L9YOFAglB04",
+        "alt": "GitHub Podcast 与 Char Stiles 讨论现场编程的原始访谈",
+        "credit": "GitHub · The GitHub Podcast S02E08 · 官方嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "podcast": {
+        "participants": "GPS、Cassidy Williams 对谈 Char Stiles",
+        "duration": "36 分钟",
+        "listenUrl": "https://www.youtube.com/watch?v=L9YOFAglB04"
+      }
+    },
+    {
+      "id": "deepmind-pacc-creative-agency-wang-pushkarna",
+      "issueDate": "2026-12-10",
+      "category": "emerging-tech",
+      "title": "AI 生成之前，能不能先把它对创作意图的假设摊开？",
+      "summary": "Google DeepMind 的 PaCC 原型在生成图片或视频前，把人物、关系、风格及机器推测的细节展示出来，允许创作者逐项更改和委托。8 位同机构参与者报告了更强的过程控制感，但对创作归属的看法不同。论文于 11 月公开，12 月 8 日列入 NeurIPS 创意 AI 日程。值得读的是如何给人留出生成前的决策空间。",
+      "source": "Zi Wang、Mahima Pushkarna · Google DeepMind",
+      "sourceType": "交互原型与用户研究",
+      "evidence": "预印本 · 单组探索性研究",
+      "peerReviewed": false,
+      "paper": true,
+      "publishedAt": "2026-11-16",
+      "dateLabel": "长读",
+      "url": "https://arxiv.org/abs/2611.21405v1",
+      "supportingSource": {
+        "label": "Google 公开的 NeurIPS 创意 AI 日程",
+        "url": "https://research.google/conferences-and-events/google-at-neurips-2026-sydney/"
+      },
+      "tags": [
+        "人机共创",
+        "人类自主权",
+        "生成艺术",
+        "交互设计",
+        "AI"
+      ],
+      "image": {
+        "src": "https://arxiv.org/html/2611.21405v1/figures/1.initial_page_with_user_prompt.png",
+        "alt": "PaCC 的初始界面和创作者输入示例",
+        "credit": "Zi Wang、Mahima Pushkarna · PaCC 论文原始界面图 · CC BY 4.0",
+        "page": "https://arxiv.org/html/2611.21405v1#S0.F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "将 AI 对提示词的解读变成生成前可编辑的步骤，创作者会如何理解和控制自己的创作过程？",
+        "findings": "研究团队以 PaCC 为设计探针，让 8 位参与者用它完成自选的多模态任务。相对于自己熟悉的工具，参与者主观报告更多可感知的过程控制，也提到澄清问题有助于意识到自己没有交代的细节。关于作者身份与作品归属的看法分散。",
+        "limitations": "所有参与者来自同一机构。这是短时单组探索，未随机分配、未以同一任务和当场基线工具对照，未纳入以 AI 为主要创作媒介的商业艺术家。主观反馈只能用于产生可继续检验的假设。",
+        "implications": "可以在同样的任务中比较直接生成、先澄清和可编辑假设三种流程，并记录作品分歧、时间成本、修改路径和参与者感受到的控制权。",
+        "updatedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "techspressionism-expression-technological-age-documentary",
+      "issueDate": "2026-12-10",
+      "category": "fashion-art",
+      "title": "从生成诗到早期视频装置，13 分钟看艺术家如何用技术表达感受",
+      "summary": "艺术家发起的 Techspressionism 把多年访谈、展览实录和线上沙龙剪成一部短纪录片。01:27 听诗人 Sasha Stiles 谈机器怎样改变我们感知世界的方式，11:22 听策展人 Helen Harrison 和早期视频艺术家 Frank Gillette 回顾工具与表达的关系。正文有分章、逐字稿和原始谈话链接，适合顺着具体作品往下看。",
+      "source": "Techspressionism",
+      "sourceType": "艺术家自制纪录片",
+      "evidence": "一手访谈与展览档案",
+      "peerReviewed": false,
+      "publishedAt": "2026-11-04",
+      "dateLabel": "长看",
+      "url": "https://www.youtube.com/watch?v=B08j_Rf8Ww8",
+      "supportingSource": {
+        "label": "制作方的章节与逐字稿",
+        "url": "https://techspressionism.com/documentary/"
+      },
+      "tags": [
+        "科技艺术",
+        "数字艺术",
+        "生成诗",
+        "视频艺术",
+        "创造力"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/B08j_Rf8Ww8",
+        "alt": "Techspressionism 纪录片《Expression in a Technological Age》官方原片",
+        "credit": "Techspressionism · 艺术家社区纪录片原片",
+        "page": "https://www.youtube.com/watch?v=B08j_Rf8Ww8",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "potarcin-mitchell-arc-skill-neurips-2026",
+      "issueDate": "2026-12-10",
+      "category": "ai-thinker-watch",
+      "title": "Melanie Mitchell 等用五种任务追问：模型做对一道题，算学会了规则吗？",
+      "summary": "Claas Beger、Ryan Yi 与 Melanie Mitchell 用五项测试检验模型能否定义、辨认、生成、修正和反推同一套图形变换规则。五个模型在 ARC-AGI-1 训练题上的标准网格准确率，比五项全过的成绩高 25–52 个百分点。这个差距包含更严格的计分影响，论文还做了同预算的对照，检查模型跨任务复用规则时是否更容易失手。读图 2 可以看见同一道题怎样换五种问法。",
+      "source": "Claas Beger、Ryan Yi、Melanie Mitchell · NeurIPS",
+      "sourceType": "学术会议论文",
+      "evidence": "NeurIPS 同行评审论文 · arXiv v2",
+      "peerReviewed": true,
+      "paper": true,
+      "publishedAt": "2026-09-23",
+      "dateLabel": "长读",
+      "url": "https://arxiv.org/abs/2609.27288v2",
+      "supportingSource": {
+        "label": "NeurIPS 2026 论文与报告页",
+        "url": "https://neurips.cc/virtual/2026/loc/sydney/poster/139746"
+      },
+      "tags": [
+        "AI 评估",
+        "抽象推理",
+        "元认知",
+        "ARC",
+        "Melanie Mitchell"
+      ],
+      "image": {
+        "src": "https://arxiv.org/html/2609.27288v2/PotARCin_Overview_cropped.png",
+        "alt": "PotARCin 图 2 用同一道 ARC 图形题展示定义、分类、约束生成、编辑与反推五个评估维度",
+        "credit": "Claas Beger、Ryan Yi、Melanie Mitchell · 论文图 2 原图 · CC BY 4.0",
+        "page": "https://arxiv.org/html/2609.27288v2#S2.F2",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "单次输出网格的得分，能在多大程度上反映模型掌握并复用任务中抽象变换规则的能力？",
+        "findings": "在 ARC-AGI-1 的 400 道训练集任务上，五个模型的五项全过率比其标准输出网格准确率低 25–52 个百分点。作者另设 50 道人工编写的留出任务，模型的五项全过率为 1%–8%。论文还比较了同预算的跨维度和维度内测试，并测量模型在写出正确规则后能否贯彻该规则。",
+        "limitations": "五项全过比单项通过严格，维度之间的题量和评估负荷也不相同。人为判定的规则有时只是对题目示例的一种解释。留出集只检验图形网格任务，样本与模型数量不足以概括所有推理或跨场景能力。",
+        "implications": "评估 AI 助手时，可用同一业务规则分别考核正常处理、解释判定依据、发现反例和修正错误，再单列任务组合的通过率。这样更容易识别一次成功会掩盖的能力缺口。",
+        "updatedAt": "2026-12-10"
+      }
     }
   ]
 }

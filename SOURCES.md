@@ -79,6 +79,9 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 时尚与艺术品 | [Uffizi Galleries](https://www.uffizi.it/en/news) | 博物馆官方来源，追踪藏品研究、出借档案及跨媒介策展。图像可用性按实际馆藏权利声明核对。 | [从 1492 年清单重建美第奇收藏](https://www.uffizi.it/en/news/magnifico-1492)，2026-12-03；[永井豪漫画与十六世纪绘画的但丁主题对展](https://www.uffizi.it/en/news/lucca-comics-and-games-go-nagais-manga-and-sixteenth-century-drawings-from-the-uf)，2026-10-26 | 2026-12-09 |
 | 时尚与艺术品 | [Grand Palais · Magazine](https://www.grandpalais.fr/en/magazine) | 博物馆官方策展文章及原始影像，关注时装、摄影与跨媒介艺术的文化背景。 | [《Girls》策展预告](https://www.grandpalais.fr/en/node/2664)，2026-11-20；[从塞尚的静物到波普艺术](https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings)，2026-11-26 | 2026-12-09 |
 | 瑜伽、AI Thinker Watch | [Gresham College · Lectures](https://www.gresham.ac.uk/watch-now/browse-all) | 学者公开讲座，提供完整录像和讲稿，可追溯论证及参考材料。持续关注瑜伽思想史和 AI 如何影响创作。 | [瑜伽的目标：超越还是转化](https://podcast.gresham.ac.uk/1904814/episodes/20046351-what-is-the-purpose-of-yoga-transcendence-or-transformation-jim-mallinson)，2026-11-03（播客版）；[创造力的未来](https://www.gresham.ac.uk/watch-now/future-creativity)，2026-09-22（公开讲座） | 2026-12-10 |
+| AI Thinker Watch、新兴科技 | [NeurIPS · Virtual Program](https://neurips.cc/virtual/2026/) | 会议官方论文、作者和报告日程，适合核对收录版本。工作坊与正式会议论文分别标示。 | [PotARCin](https://neurips.cc/virtual/2026/loc/sydney/poster/139746)，2026-09-23 首发于 arXiv | 2026-12-10 |
+| 音乐科技与乐器、新兴科技 | [The GitHub Podcast](https://the-github-podcast.simplecast.com/) | 访谈创作者和开源维护者，核对原始单集、署名、工具及发布时间。 | [Char Stiles 谈现场编程](https://www.youtube.com/watch?v=L9YOFAglB04)，2026-11-25 | 2026-12-10 |
+| 音乐科技与乐器 | [Tonebenders](https://tonebenderspodcast.com/) | 声音编辑师与声音设计师的单集访谈，适合追踪制作实践和原始工作流程。 | [第 389 集](https://tonebenderspodcast.com/389-werwulf-no-spoilers/)，2026-12-08 | 2026-12-10 |
 
 ## 书籍选题
 
