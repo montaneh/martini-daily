@@ -355,7 +355,34 @@ html:lang(en) .brand-note-cn { white-space: normal; overflow-wrap: anywhere; }
 .source-filter-clear:hover { background: var(--button); color: var(--button-ink); }
 
 .main-content { min-width: 0; margin-left: var(--sidebar-width); }
-.mobile-bar { display: none; }
+.mobile-bar, .desktop-sidebar-toggle { display: none; }
+
+@media (width > 900px) {
+  .site-shell { --desktop-sidebar-space: var(--sidebar-width); }
+  .site-shell[data-sidebar-collapsed] { --desktop-sidebar-space: 3rem; }
+  .site-shell[data-sidebar-collapsed] .main-content { margin-left: var(--desktop-sidebar-space); }
+  .site-shell[data-sidebar-collapsed] .sidebar { display: none; }
+
+  .desktop-sidebar-toggle:not([hidden]) {
+    position: fixed;
+    inset-block-start: var(--issue-padding);
+    inset-inline-start: calc(var(--desktop-sidebar-space) - 1rem);
+    z-index: 31;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: .4rem;
+    background: var(--theme-surface, #fff);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .desktop-sidebar-toggle:hover { border-color: var(--button-border); background: var(--button); color: var(--button-ink); }
+  .site-shell[data-sidebar-collapsed] .desktop-sidebar-toggle svg { transform: scaleX(-1); }
+}
 
 .issue-hero {
   position: relative;

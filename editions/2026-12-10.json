@@ -1340,6 +1340,162 @@
         "credit": "Anthony Charretier · GRM Guitar 作者演示",
         "license": "https://support.google.com/youtube/answer/171780"
       }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "id": "ivors-2027-ai-songwriting-eligibility",
+      "title": "The Ivors 改写词曲创作奖门槛：含 AI 生成素材的作品不得参评",
+      "summary": "英国 The Ivors Academy 在 12 月 7 日公布 2027 年 Ivor Novello Awards 规则。上一届要求至少 90% 由人类创作，新规则明确排除含 AI 生成素材的作品。同时，三个奖项取消共同创作者获得提名所需的最低个人创作比例。两项变化合在一起，值得看评奖如何处理工具生成、作品归属和真人合作。",
+      "source": "The Ivors Academy",
+      "sourceType": "主办方公布",
+      "evidence": "官方规则 · 2027 词曲创作奖",
+      "url": "https://ivorsacademy.com/news/entries-open-for-the-72nd-ivor-novello-awards-as-the-ivors-enters-a-new-era/",
+      "publishedAt": "2026-12-07",
+      "tags": [
+        "音乐行业",
+        "生成式 AI",
+        "词曲创作",
+        "作者署名"
+      ],
+      "supportingSource": {
+        "label": "2027 年官方规则第 7 页",
+        "url": "https://ivorsacademy.com/wp-content/uploads/2026/12/TheIvors2027_Rulebook.pdf#page=7"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/6H0tjXQTy4w",
+        "page": "https://www.youtube.com/watch?v=6H0tjXQTy4w",
+        "alt": "主办方发布的 2026 年 The Ivors 典礼回顾",
+        "credit": "The Ivors Academy · 2026 年典礼档案影像",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "id": "la-monte-young-dream-house-listening",
+      "title": "La Monte Young 去世，重听 Dream House：移动几步，声音就变了",
+      "summary": "MELA Foundation 确认作曲家 La Monte Young 于 12 月 4 日去世，享年 91 岁。12 月 8 日 MusicRadar 的回顾可搭配 Dia 的原始访谈读。Young 与 Marian Zazeela、Jung Hee Choi 创作的 Dream House 把持续音和光放在一个可走动的空间里。改变站位，会听见不同的频率关系，让听觉本身成为作品的一部分。",
+      "source": "Beth Simpson · MusicRadar",
+      "sourceType": "专业媒体报道",
+      "evidence": "署名讣闻 · 基金会声明互证",
+      "url": "https://www.musicradar.com/artists/the-daddy-of-us-all-la-monte-young-ambient-and-leftfield-giant-has-died-aged-91",
+      "publishedAt": "2026-12-08",
+      "tags": [
+        "声音艺术",
+        "极简音乐",
+        "空间聆听",
+        "持续音"
+      ],
+      "supportingSource": {
+        "label": "MELA Foundation 原始声明",
+        "url": "https://melafoundation.org/index.htm"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/q2wOM_2PS1M",
+        "page": "https://www.youtube.com/watch?v=q2wOM_2PS1M",
+        "alt": "Dia Art Foundation 采访 La Monte Young 与 Jung Hee Choi",
+        "credit": "Dia Art Foundation · 2022 年艺术家原始对谈",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "category": "music-tech",
+      "id": "dyski-sound-maps-duets-graphic-scores",
+      "title": "把两地河流和道路画成同一张乐谱，让陌生人共同作曲",
+      "summary": "Dyski 的 Sound Maps | Duets 随机配对异地创作者，为每组把两地的地图线条绘成一张图形乐谱。参与者可以用乐器、软件或田野录音，在一月远程完成一首作品。Sound and Music 于 11 月 30 日刊登征集，报名截至 2027 年 1 月 3 日。可以先听主办方公开的多伦多驻留录音，再看这次远程双人版本怎样把共同的图变成创作约定。",
+      "source": "Christopher Lillywhite · Sound and Music",
+      "sourceType": "艺术项目征集",
+      "evidence": "征集公告 · 主办方规则与往期录音",
+      "url": "https://soundandmusic.org/opportunities/listing/sound-maps-duets-make-a-piece-of-music-with-someone-in-another-part-of-the-world/",
+      "publishedAt": "2026-11-30",
+      "dateLabel": "开放征集",
+      "tags": [
+        "图形乐谱",
+        "音乐协作",
+        "田野录音",
+        "Sound Maps"
+      ],
+      "supportingSource": {
+        "label": "Dyski 官方项目与报名页",
+        "url": "https://soundmaps.dyski.co/"
+      },
+      "image": {
+        "embed": "https://bandcamp.com/EmbeddedPlayer/album=3348224861/size=large/bgcol=ffffff/linkcol=0687f5/transparent=true/",
+        "page": "https://dyski.bandcamp.com/album/sound-maps-toronto",
+        "alt": "Dyski 的往期多伦多 Sound Maps 驻留作品官方试听",
+        "credit": "Dyski ·《Sound Maps, Toronto》2026 年 4 月公开录音",
+        "license": "https://get.bandcamp.help/en/articles/15263071-how-do-i-create-a-bandcamp-embedded-player"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "id": "neural-echoes-of-prometheus-copper-sound",
+      "category": "fashion-art",
+      "title": "《普罗米修斯的回声》让铜发声，听技术在现场留下什么",
+      "summary": "12 月 9 日，数字艺术媒体 Neural 回看 Kika Echeverría 与 Carlos Sfeir 的《普罗米修斯的回声》。作品曾亮相 2025 年 Ars Electronica，接触式麦克风把铜板的短暂震动变成可听的声场。看创作者原片时，可以留意视觉事件消失后，声音怎样延长现场经验，以及智利采矿背景怎样改变对这件作品的理解。",
+      "source": "Neural · Media Art",
+      "sourceType": "专业媒体艺术评论",
+      "evidence": "作品评论 · 艺术家与展览档案互证",
+      "url": "https://neural.it/2026/12/the-echoes-of-prometheus-progress-ambiguity-left-lying-within-fire/",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "科技艺术",
+        "声音装置",
+        "Ars Electronica",
+        "聆听"
+      ],
+      "supportingSource": {
+        "label": "Ars Electronica 2025 官方作品档案",
+        "url": "https://ars.electronica.art/panic/en/view/the-echoes-of-prometheus-21638ddb450c81ad9487dd618683e7c7/"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/xvHJs_yfFXk",
+        "page": "https://www.youtube.com/watch?v=xvHJs_yfFXk",
+        "alt": "艺术家记录《普罗米修斯的回声》铜板与声音装置",
+        "credit": "Carlos Sfeir · 艺术家原始作品纪录",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "issueDate": "2026-12-10",
+      "category": "emerging-tech",
+      "id": "nature-communications-edible-tensegrity-robot",
+      "title": "饼干当骨架，明胶当外膜：可食用机器人怎样滚出第一段路？",
+      "summary": "研究团队用食用级饼干搭骨架、用明胶膜提供张力。膜鼓起时重心偏移，原型由此在实验中滚动。论文报告四次驱动共移动约 16 厘米，平均约 4 厘米每秒。VICE 在 12 月 8 日报道了这项研究。论文的七天小鼠喂食实验只提供初步动物证据，人体食用安全和灾区部署均未验证。",
+      "source": "Jingyi Yu、Shihui Yu 等 · Nature Communications",
+      "sourceType": "原始研究 · 期刊在线早期版",
+      "evidence": "同行评审已接收 · 实验室原型",
+      "paper": true,
+      "peerReviewed": true,
+      "url": "https://www.nature.com/articles/s41467-026-79994-5",
+      "publishedAt": "2026-12-02",
+      "tags": [
+        "软体机器人",
+        "张拉整体",
+        "食品材料",
+        "气动驱动"
+      ],
+      "supportingSource": {
+        "label": "VICE 12 月 8 日报道",
+        "url": "https://www.vice.com/en/article/this-fully-edible-robot-could-one-day-save-your-life-heres-how-it-works/"
+      },
+      "image": {
+        "src": "https://montaneh.github.io/martini-daily/images/nature-communications-edible-robot-figure-4.jpg",
+        "alt": "Yu 等原论文图 4，展示原型滚动、压缩和跌落的实验记录",
+        "credit": "Jingyi Yu、Shihui Yu 等 · Nature Communications 图 4 原图 · CC BY-NC-ND 4.0",
+        "page": "https://www.nature.com/articles/s41467-026-79994-5_reference.pdf#page=8",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "display": "contain"
+      },
+      "research": {
+        "question": "承重、变形和驱动部件都用可食用材料，能否搭出一个能滚动的机器人？",
+        "findings": "饼干杆承受压力，明胶膜提供张力。气动系统使膜偏离原有平面，借重心转移造成滚动。论文第 7 页报告四次驱动移动约 16 厘米，平均约 4 厘米每秒，并在三个分别制作的样机上作了重复性测试。",
+        "limitations": "目前是实验室里的一段短距离滚动。研究另有模拟消化和七天小鼠喂食，不能据此推断人体安全。论文未验证复杂地形导航、实际救援或现场供给。",
+        "implications": "把材料功能、驱动机制和现场任务拆开评估。可从图 4 分别检查原型移动、受压和跌落时的表现，再判断什么还需要独立试验。",
+        "updatedAt": "2026-12-10"
+      }
     }
   ]
 }

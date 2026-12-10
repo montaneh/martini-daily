@@ -32,7 +32,7 @@
 
 ## 编辑约束
 
-- 原型未收录无法确认发布日期或原始页面的条目。
+- 收录可核验的首发报道、独立调查、深度采访、行业报告、创作项目、官方发布与论文。新闻引用首发媒体与署名作者，涉及政策、产品性能或研究结论时，另查对应公告、文档、数据或研究。原始页面和发布日期须能核验。
 - 预印本标注为「预印本／未经同行评审」。同行评审、官方发布、媒体报道与学术讲座使用各自的证据标签。
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
@@ -68,7 +68,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 
 ## 每日选题线索
 
-- [夹缝日报](https://daily.jiafeng.live/) · 每天查看最新一期，兼顾符合日报主题的各类选题。沿条目外链核验作者、论文、项目、机构、博物馆或媒体首发，按原始链接、DOI 或同一事件去重。依据原始发布的日期和证据撰写马天尼解读，配图照常核对公开展示权限。夹缝日报用于发现线索，条目出处标记实际核验的原始来源。当天没有合格线索时继续常规选题。
+- [夹缝日报](https://daily.jiafeng.live/) · 每天查看最新一期及之前三期，补读仍有价值的选题。追到首发媒体、作者、项目方或发布机构，核对原始日期、证据类型及媒体使用权限。按原始链接、DOI 或同一事件去重，独立撰写马天尼解读。当天没有合格线索时继续常规选题。
 
 ## 持续关注的来源
 
@@ -101,6 +101,8 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 音乐科技与乐器、新兴科技 | [The GitHub Podcast](https://the-github-podcast.simplecast.com/) | 访谈创作者和开源维护者，核对原始单集、署名、工具及发布时间。 | [Char Stiles 谈现场编程](https://www.youtube.com/watch?v=L9YOFAglB04)，2026-11-25 | 2026-12-10 |
 | 音乐科技与乐器 | [Tonebenders](https://tonebenderspodcast.com/) | 声音编辑师与声音设计师的单集访谈，适合追踪制作实践和原始工作流程。 | [第 389 集](https://tonebenderspodcast.com/389-werwulf-no-spoilers/)，2026-12-08 | 2026-12-10 |
 | 音乐科技与乐器 | [Mix](https://www.mixonline.com/) | 专业音频媒体刊载声音团队的原始访谈，适合追踪录音、声音编辑与混音如何分工。注明影片方赞助。 | [《The Odyssey》声音团队访谈](https://www.mixonline.com/news/video-the-sound-of-the-odyssey-mix-sound-for-film-awards-season-2026)，2026-12-07；[《Dune: Part Three》声音团队访谈](https://www.mixonline.com/news/video-the-sound-of-dune-part-three-mix-sound-for-film-awards-season-2026)，2026-12-09 | 2026-12-10 |
+| 音乐科技与乐器 | [The Ivors Academy](https://ivorsacademy.com/news/) | 英国词曲创作奖主办方。追踪创作署名、评奖资格及行业规则，以原始规则文件为准。 | [2027 年参评资格公告](https://ivorsacademy.com/news/entries-open-for-the-72nd-ivor-novello-awards-as-the-ivors-enters-a-new-era/)，2026-12-07；[第 71 届提名公告](https://ivorsacademy.com/news/nominations-announced-for-the-ivors-with-amazon-music-2026/)，2026-03-25 | 2026-12-10 |
+| 时尚与艺术品、音乐科技与乐器 | [Neural](https://neural.it/) | 数字文化与媒体艺术专业刊物，跟踪声音装置和创意技术。区分评论发布日与作品首展日期，另核艺术家档案。 | [《普罗米修斯的回声》](https://neural.it/2026/12/the-echoes-of-prometheus-progress-ambiguity-left-lying-within-fire/)，2026-12-09；[《Infinity Gradient》](https://neural.it/2026/12/tristan-perich-james-mcvinnie-infinity-gradient/)，2026-12-04 | 2026-12-10 |
 | 每日书籍推荐 | [House of Anansi Press](https://houseofanansi.com/) | 加拿大独立出版社。文学、思想与科技社会议题可从其正式书目、讲座系列及授权试读发掘。 | [The Real World of Technology](https://houseofanansi.com/products/the-real-world-of-technology)，1999-06-01 扩充版 | 2026-12-10 |
 
 ## 书籍选题

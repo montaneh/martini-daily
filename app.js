@@ -1152,6 +1152,18 @@
       if (isIsoDate(date)) void navigate({ ...state, date, showFavorites: false }, { scroll: true });
     });
   }
+  const desktopSidebarToggle = $("#desktop-sidebar-toggle");
+  if (desktopSidebarToggle) {
+    const shell = desktopSidebarToggle.closest(".site-shell");
+    desktopSidebarToggle.addEventListener("click", () => {
+      const collapsed = shell.toggleAttribute("data-sidebar-collapsed");
+      const label = collapsed ? "展开侧栏" : "收起侧栏";
+      desktopSidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+      desktopSidebarToggle.setAttribute("aria-label", label);
+      desktopSidebarToggle.title = label;
+    });
+    desktopSidebarToggle.hidden = false;
+  }
   $("#menu-button").addEventListener("click", () => setSidebar(true));
   $("#sidebar-close").addEventListener("click", () => setSidebar(false));
   $("#scrim").addEventListener("click", () => setSidebar(false));

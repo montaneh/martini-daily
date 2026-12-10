@@ -3504,5 +3504,225 @@
         }
       }
     ]
+  },
+  "ivors-2027-ai-songwriting-eligibility": {
+    "lead": "创作者值得核对的两项变化都写进了规则。一项管作品能否进入评审，另一项影响具体共同作者能否获得提名。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "学院原始公告",
+        "url": "https://ivorsacademy.com/news/entries-open-for-the-72nd-ivor-novello-awards-as-the-ivors-enters-a-new-era/"
+      },
+      {
+        "label": "2027 规则第 7 页",
+        "url": "https://ivorsacademy.com/wp-content/uploads/2026/12/TheIvors2027_Rulebook.pdf#page=7"
+      }
+    ],
+    "sections": [
+      {
+        "title": "变化发生在作品资格上",
+        "text": "上一届用人类创作比例设门槛。2027 年规则改为排除含 AI 生成素材的作品，并要求创作者为人类。读第 7 页时，可以留意条款看的是送审作品实际含有什么。规则没有逐一举例说明混音辅助、修复或素材处理工具怎样判定，遇到临界用法需向主办方确认。",
+        "source": {
+          "label": "官方规则：Generative Artificial Intelligence",
+          "url": "https://ivorsacademy.com/wp-content/uploads/2026/12/TheIvors2027_Rulebook.pdf#page=7"
+        }
+      },
+      {
+        "title": "共同作者的创作比例另看",
+        "text": "官方同时为三个奖项取消了共同作者获考虑提名时的最低个人创作比例。最佳专辑的个人比例门槛仍保留，部分项目仍有作品层面的英爱作者资格要求。读报名表时可以分开核对作品、作者和奖项，避免把这几层混在一起。",
+        "source": {
+          "label": "官方公告：Eligibility and rule changes",
+          "url": "https://ivorsacademy.com/news/entries-open-for-the-72nd-ivor-novello-awards-as-the-ivors-enters-a-new-era/"
+        }
+      },
+      {
+        "title": "把素材的来路留在工程记录里",
+        "text": "共同创作时可给歌词草稿、旋律、采样与生成片段分别留出处和作者，方便在准备申报时说明哪些进入了送审版本。这里讨论的是一个奖项的资格条件，平台分成和版权归属各有适用的规则。右侧影像是学院公开的 2026 年典礼回顾。",
+        "source": {
+          "label": "官方规则：Works Registrations",
+          "url": "https://ivorsacademy.com/wp-content/uploads/2026/12/TheIvors2027_Rulebook.pdf#page=7"
+        }
+      }
+    ]
+  },
+  "la-monte-young-dream-house-listening": {
+    "lead": "在一件持续发声的作品里，谁在做变化？从 Dream House 的现场说明看，听者自己的移动就足以让作品呈现新的层次。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "MusicRadar 原始署名报道",
+        "url": "https://www.musicradar.com/artists/the-daddy-of-us-all-la-monte-young-ambient-and-leftfield-giant-has-died-aged-91"
+      },
+      {
+        "label": "基金会原始声明",
+        "url": "https://melafoundation.org/index.htm"
+      },
+      {
+        "label": "Dream House 艺术家说明",
+        "url": "https://www.melafoundation.org/LY_MZ_JHC_DH_33.html"
+      },
+      {
+        "label": "Dia 与两位艺术家的原始对谈",
+        "url": "https://www.diaart.org/media/watch-listen/la-monte-young-and-jung-hee-choi-in-conversation-with-andy-battaglia/media-type/video/page/5"
+      }
+    ],
+    "sections": [
+      {
+        "title": "在长音里听见空间",
+        "text": "基金会的艺术家说明邀请观众以不同位置聆听。持续音有足够时间让人比较站位带来的差别。站立、坐下或转头会改变耳朵所在的位置，声音强弱和组合也随之变化。现场感知与房间和身体位置有关。",
+        "source": {
+          "label": "Dream House：艺术家说明",
+          "url": "https://www.melafoundation.org/LY_MZ_JHC_DH_33.html"
+        }
+      },
+      {
+        "title": "把声、光与协作者一起读",
+        "text": "Young 的声音与 Zazeela 长期创作的光环境并置。Choi 后来参与多次共同展览，艺术家说明记录了不同版本的声音怎样并置。看展览史时可分辨纽约长期展出的版本和 Dia Chelsea 的展场版本。",
+        "source": {
+          "label": "基金会：Dream House 展览沿革",
+          "url": "https://www.melafoundation.org/LY_MZ_JHC_DH_33.html"
+        }
+      },
+      {
+        "title": "从《Trio for Strings》打开长时间的聆听",
+        "text": "右侧是 Dia 于 2022 年举办的对谈。Young 和 Choi 回顾《Trio for Strings》，该作品首次正式发行的录音取自 2015 年 Dia Chelsea 的 Dream House。在谈话中可以留意他们如何描述持续时间和演奏条件，作品录音也可和空间装置资料对照。",
+        "source": {
+          "label": "Dia：访谈与录音背景",
+          "url": "https://www.diaart.org/media/watch-listen/la-monte-young-and-jung-hee-choi-in-conversation-with-andy-battaglia/media-type/video/page/5"
+        }
+      }
+    ]
+  },
+  "dyski-sound-maps-duets-graphic-scores": {
+    "lead": "一张没有五线谱的地图，足以让两位创作者讨论节奏、路线和停顿。这个开放项目适合用来观察共同的约束怎样促成不同背景的人合作。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "Sound and Music 原始征集发布",
+        "url": "https://soundandmusic.org/opportunities/listing/sound-maps-duets-make-a-piece-of-music-with-someone-in-another-part-of-the-world/"
+      },
+      {
+        "label": "Dyski 远程计划官方页",
+        "url": "https://soundmaps.dyski.co/"
+      },
+      {
+        "label": "Dyski 图形乐谱历年驻留与录音",
+        "url": "https://dyski.co/sound-maps"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先约定如何把图读成声音",
+        "text": "两地的等高线、河流、道路和小径是素材。同一条线可以约为音高变化、录音进入的路线，或者段落边界。可以先各自解释一个图形，再合成同一段音乐，比较哪些规则需要共享、哪些可留给个人。",
+        "source": {
+          "label": "Dyski：项目规则与乐谱方法",
+          "url": "https://soundmaps.dyski.co/"
+        }
+      },
+      {
+        "title": "远程合作靠交换可以回应的片段",
+        "text": "报名截止日为 2027 年 1 月 3 日，配对在 1 月 4 日，作品交付截至 2 月 1 日。从发一段较短的录音和一句说明开始，会比先约定整首曲子的风格更容易听出对方在跟什么。已经约定的图形也可以在合作中改写或标记。",
+        "source": {
+          "label": "征集说明：日期和提交方式",
+          "url": "https://soundandmusic.org/opportunities/listing/sound-maps-duets-make-a-piece-of-music-with-someone-in-another-part-of-the-world/"
+        }
+      },
+      {
+        "title": "先听此前录音里的不同解法",
+        "text": "右侧试听来自 Dyski 2026 年 3 月的多伦多驻留，4 月 15 日正式发行。驻留同样从地图乐谱出发，使用现场录音、磁带循环及模块合成器等工具。新一期 Duets 的专辑是 2027 年 2 月的计划，当前可用往期录音理解方法。",
+        "source": {
+          "label": "Dyski：多伦多驻留录音和制作说明",
+          "url": "https://dyski.bandcamp.com/album/sound-maps-toronto"
+        }
+      }
+    ]
+  },
+  "neural-echoes-of-prometheus-copper-sound": {
+    "lead": "铜板在这件作品里既是视觉材料，也是被聆听的表面。接触式麦克风让观众注意到肉眼看不见的震动，作品也借此把技术进步的代价变成可感知的问题。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "Neural 原始评论",
+        "url": "https://neural.it/2026/12/the-echoes-of-prometheus-progress-ambiguity-left-lying-within-fire/"
+      },
+      {
+        "label": "艺术家原始作品记录",
+        "url": "https://carlossfeir.cl/The-Echoes-of-Prometheus"
+      },
+      {
+        "label": "Ars Electronica 官方展览档案",
+        "url": "https://ars.electronica.art/panic/en/view/the-echoes-of-prometheus-21638ddb450c81ad9487dd618683e7c7/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先听事件过去之后发生什么",
+        "text": "观看原片时，留意短暂的火光和之后的低频震动。接触式麦克风拾取的是铜板上的机械振动。被扩大的声音让一个很快消失的视觉事件得到更长的聆听时间。可以先听一次，再对照画面找出哪些声音来自铜板，哪些仍难判断。",
+        "source": {
+          "label": "艺术家原始作品记录",
+          "url": "https://carlossfeir.cl/The-Echoes-of-Prometheus"
+        }
+      },
+      {
+        "title": "材料有它自己的地理和历史",
+        "text": "作品从智利阿塔卡马的采掘景观取意，并借 Gabriela Mistral 的《铜》把矿石、火和人的劳动连在一起。认识这层背景后，铜板表面留下的痕迹也可以当作时间记录。诗与材料在同一件作品里提供彼此不同的视角。",
+        "source": {
+          "label": "原始评论与艺术节背景",
+          "url": "https://neural.it/2026/12/the-echoes-of-prometheus-progress-ambiguity-left-lying-within-fire/"
+        }
+      },
+      {
+        "title": "把展览的事实和评论分开",
+        "text": "艺术节资料确认这是一件在 2025 年展出的合作装置，记录了声音与空间的制作方法。Neural 在 2026 年的文章借普罗米修斯的故事读出进步与开采之间的矛盾，这是媒体对作品的诠释。把两份材料并排读，能看清哪些来自现场，哪些是观看者的判断。",
+        "source": {
+          "label": "艺术节档案：作品与创作者",
+          "url": "https://ars.electronica.art/panic/en/view/the-echoes-of-prometheus-21638ddb450c81ad9487dd618683e7c7/"
+        }
+      }
+    ]
+  },
+  "nature-communications-edible-tensegrity-robot": {
+    "lead": "食物在这台装置里同时承担结构和运动功能。论文最直接验证的是一台没有电子驱动组件的原型怎样移动，值得从图 4 的连拍和测试曲线开始读。",
+    "updatedAt": "2026-12-10",
+    "sources": [
+      {
+        "label": "Nature Communications 在线早期版",
+        "url": "https://www.nature.com/articles/s41467-026-79994-5"
+      },
+      {
+        "label": "论文原图 4 与图注",
+        "url": "https://www.nature.com/articles/s41467-026-79994-5_reference.pdf#page=8"
+      },
+      {
+        "label": "VICE 原始报道",
+        "url": "https://www.vice.com/en/article/this-fully-edible-robot-could-one-day-save-your-life-heres-how-it-works/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "支撑和改变形状各由什么承担",
+        "text": "张拉整体依靠刚性杆与受拉部件共同维持形状。饼干杆承压，明胶膜受拉。论文里的气动系统使一侧膜鼓起，重心改变，于是原型翻向下一面。先看图 4 A 中连续四步的姿态变化，再看 B 和 C 各自记录的受压表现与跌落反弹。",
+        "source": {
+          "label": "论文图 4 与图注",
+          "url": "https://www.nature.com/articles/s41467-026-79994-5_reference.pdf#page=8"
+        }
+      },
+      {
+        "title": "四步和三个样机回答了什么",
+        "text": "四次驱动约 16 厘米、平均约 4 厘米每秒，说明样机能在测试条件下移动。作者用三个分别制作的样机检查重复性。要判断能否前往指定位置，还需要拿障碍地形、路线控制和故障条件做单独测试。",
+        "source": {
+          "label": "论文实验结果，第 7 页",
+          "url": "https://www.nature.com/articles/s41467-026-79994-5_reference.pdf#page=7"
+        }
+      },
+      {
+        "title": "救援设想还缺哪些证据",
+        "text": "VICE 用救援场景解释研究动机，论文用模拟消化和为期七天的小鼠喂食做了早期评估。实际应用还要核对人体食用安全、环境耐受和导航可靠性。期刊在 12 月 2 日上线的是已接收的同行评审早期版。",
+        "source": {
+          "label": "论文动物实验，第 9 页",
+          "url": "https://www.nature.com/articles/s41467-026-79994-5_reference.pdf#page=9"
+        }
+      }
+    ]
   }
 }
