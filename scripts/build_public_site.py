@@ -267,11 +267,27 @@ def picture_markup(item):
     )
 
 
+def somaflow_attribute(item):
+    record = item.get("somaFlow")
+    return f' data-somaflow="{html(record["kind"])}"' if record else ""
+
+
+def source_action(item):
+    label = "查看练习依据" if (item.get("somaFlow") or {}).get("kind") == "practice" else "阅读原文"
+    return link(item["url"], label, "button original-link", new_tab=True)
+
+
+def source_name(item):
+    if (item.get("somaFlow") or {}).get("kind") == "practice":
+        return f'<span class="source-name">{html(item["source"])}</span>'
+    return link(item["url"], item["source"], "source-name", new_tab=True)
+
+
 def render_card(item, *, category=None):
     item_id = item["id"]
     detail = article_path(item_id)
     title = link(detail, item["title"], "public-card-title article-title-link")
-    source = link(item["url"], item["source"], "source-name", new_tab=True)
+    source = source_name(item)
     picture = picture_markup(item)
     issue = item["issueDate"]
     context = time_html(issue)
@@ -282,7 +298,7 @@ def render_card(item, *, category=None):
     review = " is-reviewed" if item.get("peerReviewed") else ""
     topic = f'<span class="card-topic">{html(item["topic"])}</span>' if item.get("topic") else ""
     tags = "".join(f"<span>{html(tag)}</span>" for tag in item["tags"])
-    links = [link(item["url"], "阅读原文", "button original-link", new_tab=True)]
+    links = [source_action(item)]
     podcast = item.get("podcast")
     book = item.get("book")
     details = ""
@@ -298,7 +314,7 @@ def render_card(item, *, category=None):
             links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
         f'<article class="article-card{" has-image" if picture else ""}{" is-book" if book else ""}" '
-        f'id="article-{item_id}" data-article-id="{item_id}"><div class="card-body">'
+        f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
         f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide}'
@@ -783,7 +799,7 @@ def story_page(item, note, category, footer, details, topics):
                     kind="article", published=details["datePublished"], modified=details["dateModified"],
                     image=visual, image_alt=(item.get("image") or {}).get("alt"),
                     topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
-    evidence = link(item["url"], item["source"], "source-name", new_tab=True)
+    evidence = source_name(item)
     header = (
         '<header class="public-detail-header">'
         f'<p class="public-detail-meta">{evidence} <span>{html(item["evidence"])}</span> '
@@ -796,7 +812,7 @@ def story_page(item, note, category, footer, details, topics):
     body = []
     book = item.get("book")
     podcast = item.get("podcast")
-    actions = [link(item["url"], "阅读原文", "button original-link", new_tab=True)]
+    actions = [source_action(item)]
     if book:
         reading_guide = book_reading_guide(book)
         body.extend((book_metadata(book), reading_guide))
@@ -813,7 +829,7 @@ def story_page(item, note, category, footer, details, topics):
         actions.append(link(support["url"], support["label"], "supporting-link", new_tab=True))
     tags = ''.join(f'<span>{html(tag)}</span>' for tag in item["tags"])
     content = (
-        f'<article class="public-reader-detail public-detail-editorial" data-article-id="{item_id}">'
+        f'<article class="public-reader-detail public-detail-editorial" data-article-id="{item_id}"{somaflow_attribute(item)}>'
         f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
         f'<div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}{article_topics(details, topics)}</div>{story_figure(item)}</div></article>'

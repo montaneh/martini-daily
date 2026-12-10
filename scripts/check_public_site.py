@@ -15,6 +15,7 @@ from unicodedata import normalize
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
+from archive_store import SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
 from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
     ORIGIN, SITE_URL, SITEMAP_NS, canonical,
@@ -366,6 +367,8 @@ def verify_topic_schema(doc, path, schema, docs, *, english):
 
 def original_source(element, path, *, english=False):
     label = "查看书籍" if list(element.find("dl", css="book-reading-guide")) else "阅读原文"
+    if element.attrs.get("data-somaflow") == "practice":
+        label = "查看练习依据"
     anchor = exactly_one(
         (link for link in element.find("a", css="original-link", visible_only=True)
          if (bool(link.text()) if english else link.text() == label)),
@@ -539,10 +542,15 @@ def verify_readable(doc, path, kind):
             require(all("original-link" in link.attrs.get("class", "").split() for link in actions.find("a")),
                     f"{path}: supplemental links belong in the story detail")
             original = original_source(card, path)
-            require(
-                any(link.attrs.get("href") == original and link.text() for link in card.find("a", css="source-name")),
-                f"{path}: original source and publisher link disagree",
-            )
+            if card.attrs.get("data-somaflow") == "practice":
+                publisher = exactly_one(card.find("span", css="source-name", visible_only=True),
+                                        f"{path}: missing original practice byline")
+                require(bool(publisher.text()), f"{path}: missing original practice publisher")
+            else:
+                require(
+                    any(link.attrs.get("href") == original and link.text() for link in card.find("a", css="source-name")),
+                    f"{path}: original source and publisher link disagree",
+                )
         return tuple(summaries) if kind == "category" else None
     if kind in ("detail", "editorial"):
         return verify_detail(main, path)
@@ -690,9 +698,23 @@ def verify_aggregates(docs):
         day = path.strip("/").split("/")[-1]
         sections = doc.find("section", css="content-section")
         cards = {}
+        practice = None
         for section in sections:
             category = section.attrs.get("aria-labelledby", "").removeprefix("section-")
             entries = list(section.find("article", css="article-card"))
+            for card in (entry for entry in entries if "data-somaflow" in entry.attrs):
+                kind = card.attrs["data-somaflow"]
+                require(category == YOGA_CATEGORY and kind in SOMAFLOW_TOPICS,
+                        f"{path}: SomaFlow entries must be in the yoga section")
+                detail = docs[ARTICLE_PATH + card.attrs["data-article-id"] + "/"]
+                body = exactly_one(detail.find("article", css="public-reader-detail"),
+                                   f"{path}: missing SomaFlow article")
+                require(body.attrs.get("data-somaflow") == kind,
+                        f"{path}: SomaFlow kind must match its detail page")
+                if kind == "practice":
+                    require(practice is None and card is entries[0],
+                            f"{path}: the first yoga card must be its only SomaFlow practice")
+                    practice = card
             if category == "daily-books":
                 book = exactly_one(entries, f"{path}: expected one daily book")
                 detail = docs[BASE + "articles/" + book.attrs["data-article-id"] + "/"]
@@ -704,6 +726,8 @@ def verify_aggregates(docs):
                     require(len([entry for entry in guide.find("dd") if entry.text()]) == 2,
                             f"{path}: incomplete daily book guide")
             cards.update({card.attrs["id"]: BASE + category + "/" for card in entries})
+        require(day < SOMAFLOW_FIRST_ISSUE or practice is not None,
+                f"{path}: missing daily SomaFlow practice")
         catalog[day] = cards
 
     category_counts = Counter(path.removeprefix(BASE).strip("/") for cards in catalog.values() for path in cards.values())

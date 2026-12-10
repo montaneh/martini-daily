@@ -528,7 +528,8 @@
       : podcast ? podcastAnalysisPrompt(article)
       : paper ? paperAnalysisPrompt(article) : "";
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
-    const primaryLabel = podcast ? "收听本集" : (book ? "查看书籍" : "阅读原文");
+    const primaryLabel = podcast ? "收听本集" : book ? "查看书籍"
+      : article.somaFlow?.kind === "practice" ? "查看练习依据" : "阅读原文";
     const primaryUrl = podcast?.listenUrl || article.url;
     const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
     const episodeLink = !detailHref && podcast && primaryUrl !== article.url ? `
@@ -544,6 +545,7 @@
       <a class="favorite-issue-link" href="${editionHref}">收录于 ${formatShortDate(article.issueDate)}</a>
     ` : "";
     const articleId = escapeHtml(article.id);
+    const somaFlow = article.somaFlow ? ` data-somaflow="${escapeHtml(article.somaFlow.kind)}"` : "";
     const articleTitle = escapeHtml(article.title);
     const titleMarkup = detailHref
       ? `<a class="public-card-title article-title-link" href="${detailHref}">${articleTitle}</a>` : articleTitle;
@@ -553,7 +555,7 @@
       : `<button class="card-category" data-category="${category.id}" type="button">${escapeHtml(category.name)}</button>`)
       : "";
     return `
-      <article class="article-card${book ? " is-book" : ""}" data-article-id="${articleId}"${inFavorites ? "" : ` id="article-${articleId}"`}>
+      <article class="article-card${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>

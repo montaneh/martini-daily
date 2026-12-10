@@ -41,6 +41,10 @@ def validate_article(article, index, day):
     return origin
 
 
+def is_somaflow_practice(article):
+    return (article.get("somaFlow") or {}).get("kind") == "practice"
+
+
 def import_edition(database, submission, today):
     document = read_document(submission)
     issue = document["issue"]
@@ -57,7 +61,7 @@ def import_edition(database, submission, today):
         archive = [json.loads(row[0]) for row in db.execute("SELECT payload FROM articles")]
 
     existing = {article["id"]: article for article in archive}
-    used_urls = {url_key(article["url"]): article["id"] for article in archive}
+    used_urls = {url_key(article["url"]) for article in archive if not is_somaflow_practice(article)}
     submitted_ids = set()
     added = []
     for index, article in enumerate(articles):
@@ -68,9 +72,12 @@ def import_edition(database, submission, today):
         submitted_ids.add(identifier)
         if identifier in existing and existing[identifier]["issueDate"] == day:
             continue
-        if identifier in existing or origin in used_urls:
+        practice = is_somaflow_practice(article)
+        # An original practice may cite a reference already used by another article.
+        if identifier in existing or (not practice and origin in used_urls):
             raise ValueError(f"{identifier} duplicates an article already in the archive.")
-        used_urls[origin] = identifier
+        if not practice:
+            used_urls.add(origin)
         added.append(article)
 
     if not added:

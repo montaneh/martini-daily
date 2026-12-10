@@ -21,6 +21,13 @@ PROJECT = Path(__file__).resolve().parents[1]
 DATABASE = PROJECT / "storage" / "archive.sqlite3"
 MAX_ISSUE_ARTICLES = 100
 DAILY_BOOKS = {"id": "daily-books", "name": "每日书籍推荐", "short": "BOOKS"}
+YOGA_CATEGORY = "yoga-science"
+SOMAFLOW_FIRST_ISSUE = "2026-12-10"
+SOMAFLOW_TOPICS = {"practice": "练习", "market": "商业"}
+SOMAFLOW_FOCUSES = {
+    "practice": ("呼吸", "动作衔接", "身体觉察", "注意", "练习编排"),
+    "market": ("订阅课", "创作者会员", "体感交互", "设备"),
+}
 SCHEMA = """
 CREATE TABLE site (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -93,7 +100,47 @@ def article_row(article, position):
     category = string_field(article, "category")
     if category == DAILY_BOOKS["id"]:
         validate_daily_book(article.get("book"), identifier)
+    if "somaFlow" in article:
+        validate_somaflow(article)
     return (identifier, issue, category, position, json_text(article))
+
+
+def validate_somaflow(article):
+    identifier = article["id"]
+    record = article["somaFlow"]
+    if not isinstance(record, dict) or article["category"] != YOGA_CATEGORY:
+        raise ValueError(f"{identifier}: SomaFlow must be an object on a yoga article.")
+    kind = string_field(record, "kind")
+    focus = string_field(record, "focus")
+    if kind not in SOMAFLOW_TOPICS or focus not in SOMAFLOW_FOCUSES[kind]:
+        raise ValueError(f"{identifier}: unknown SomaFlow kind or focus.")
+    if article.get("topic") != SOMAFLOW_TOPICS[kind]:
+        raise ValueError(f"{identifier}: SomaFlow {kind} belongs in the {SOMAFLOW_TOPICS[kind]} topic.")
+
+
+def position_somaflow(day, articles):
+    practices = []
+    for index, article in enumerate(articles):
+        if "somaFlow" in article:
+            validate_somaflow(article)
+            if article["somaFlow"]["kind"] == "practice":
+                practices.append(index)
+    if len(practices) > 1 or (articles and day >= SOMAFLOW_FIRST_ISSUE and not practices):
+        raise ValueError(f"{day}: each new published issue needs exactly one SomaFlow practice.")
+    if not practices:
+        return articles
+    start = next(index for index, article in enumerate(articles) if article["category"] == YOGA_CATEGORY)
+    practice = practices[0]
+    return [*articles[:start], articles[practice], *articles[start:practice], *articles[practice + 1:]]
+
+
+def ensure_yoga_practice_topic(db):
+    row = db.execute("SELECT payload FROM categories WHERE id = ?", (YOGA_CATEGORY,)).fetchone()
+    yoga = json.loads(row["payload"])
+    topics = yoga.setdefault("topics", [])
+    if SOMAFLOW_TOPICS["practice"] not in topics:
+        topics.insert(0, SOMAFLOW_TOPICS["practice"])
+        db.execute("UPDATE categories SET payload = ? WHERE id = ?", (json_text(yoga), YOGA_CATEGORY))
 
 
 def validate_daily_book(book, identifier):
@@ -249,7 +296,7 @@ def upsert_issue(database, source):
     count = len(submitted_articles)
     if count > MAX_ISSUE_ARTICLES:
         raise ValueError(f"{day} contains {count} articles. The limit is {MAX_ISSUE_ARTICLES} per issue.")
-    articles = [editorial_content(article) for article in submitted_articles]
+    articles = position_somaflow(day, [editorial_content(article) for article in submitted_articles])
 
     with connect(database) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -274,6 +321,8 @@ def upsert_issue(database, source):
             raise ValueError(f"Each article's issueDate must match {day}.")
         if any(row[2] == DAILY_BOOKS["id"] for row in rows):
             ensure_daily_books_category(db)
+        if any(article.get("somaFlow", {}).get("kind") == "practice" for article in articles):
+            ensure_yoga_practice_topic(db)
 
         db.execute(
             """INSERT INTO issues(date, payload) VALUES (?, ?)

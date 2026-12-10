@@ -3166,5 +3166,111 @@
     ],
     "question": "下一次使用 AI 工具时，你最想在过程中保留哪一项临场判断？",
     "updatedAt": "2026-12-10"
+  },
+  "somaflow-music-cues-self-paced-transitions": {
+    "lead": "这次只改变一个决定：谁来选换动作的时机。音乐、动作和时长保持一样，比较有外部提示和可以自主等待时，你在转换那一刻更容易注意到什么。",
+    "sources": [
+      {
+        "label": "Down Dog 官方 FAQ · 动作衔接速度和保持时长",
+        "url": "https://www.downdogapp.com/contact-us/"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "适合谁",
+        "text": "适合已经有一组熟悉的小动作、能不看屏幕独立做的人。任选几个轻松、稳定的动作，把幅度留小。若预选的音乐提示太密，可以等下一个提示，随时停下；不为赶拍而加速。",
+        "source": {
+          "label": "设计参照：Down Dog 的节奏设置",
+          "url": "https://www.downdogapp.com/contact-us/"
+        }
+      },
+      {
+        "title": "两轮怎么做",
+        "text": "选择同一段音乐、同一音量和同样长度的练习，动作顺序保持一致。第一轮预先选出几个容易听清的提示，例如一段旋律每次重复的开头，到提示时尝试转换。第二轮让音乐照常播，在自己觉得到了转换时机时换动作。有条件隔一轮休息，下次交换两轮顺序，看看差别是否只是因为第二轮更熟悉。",
+        "source": {
+          "label": "对照设计参照：Down Dog 的衔接与保持设置",
+          "url": "https://www.downdogapp.com/contact-us/"
+        }
+      },
+      {
+        "title": "观察一次具体转换",
+        "text": "每轮结束后只记一处，可用一句话写「从哪个动作到哪个动作，我先感到重心移动，先听见提示，还是发现自己在赶」。允许记录没有差异。把当时的身体注意和对整轮的喜好分开，喜欢一段音乐与能否察觉动作变化是两回事。",
+        "source": {
+          "label": "产品参照：Down Dog 的音乐与提示设置",
+          "url": "https://www.downdogapp.com/contact-us/"
+        }
+      },
+      {
+        "title": "什么值得沉淀",
+        "text": "Down Dog 将衔接速度与保持时长设为不同的设置，说明两者在产品里可以分别控制。本练习把「由谁决定何时换动作」作为另外一个可比较的变量。两轮体验只提供个人记录，尚未验证普遍差异或健康效果。可先将「单独保留转换时机」记作待复测的编排原则。",
+        "source": {
+          "label": "依据范围：Down Dog 的官方功能说明",
+          "url": "https://www.downdogapp.com/contact-us/"
+        }
+      }
+    ],
+    "question": "如果留一个慢半拍的机会，你会多等一个呼吸，还是在重心站稳时立刻换？"
+  },
+  "somaflow-yoga-market-test-self-paced-practice": {
+    "lead": "预约、下载、持续付费是三个不同的信号。前两个能帮助找到值得访谈的人群。SomaFlow 能否靠自主换动作和声音回应让人回来，需要在居家练习场景里单独验证。",
+    "sources": [
+      {
+        "label": "ClassPass 2026 年预约报告",
+        "url": "https://classpass.com/blog/2026-classpass-look-back-report/"
+      },
+      {
+        "label": "GWI 2026 报告图 5.4",
+        "url": "https://globalwellnessinstitute.org/wp-content/uploads/2026/11/2026_GWI_Wellness-Economy-Monitor_v5.pdf#page=88"
+      },
+      {
+        "label": "Down Dog 产品与订阅说明",
+        "url": "https://www.downdogapp.com/contact-us/"
+      },
+      {
+        "label": "Google Play 公开下载档位",
+        "url": "https://play.google.com/store/apps/details?gl=US&hl=en_US&id=com.downdogapp"
+      },
+      {
+        "label": "ClassPass 月度积分预约说明",
+        "url": "https://help.classpass.com/hc/en-us/articles/204335629-What-is-ClassPass"
+      }
+    ],
+    "updatedAt": "2026-12-10",
+    "sections": [
+      {
+        "title": "看规模时先看统计口径",
+        "text": "GWI 在 2026 年 11 月发布的报告中，估算 2025 年全球正念运动消费为 557 亿美元，范围包含瑜伽、普拉提、太极等。这个合计可说明大类已有消费，无法拆出瑜伽单项收入，也无法按这一个数字换算线上市场规模。",
+        "source": {
+          "label": "GWI 报告图 5.4（印刷第 74 页）",
+          "url": "https://globalwellnessinstitute.org/wp-content/uploads/2026/11/2026_GWI_Wellness-Economy-Monitor_v5.pdf#page=88"
+        }
+      },
+      {
+        "title": "看预约时先看谁在用",
+        "text": "ClassPass 用 2026 年 1 月 1 日至 10 月 9 日的平台预约和搜索数据，列出全球训练预约榜。瑜伽排在普拉提、力量训练之后。ClassPass 用户按月购买额度，以积分预约合作商户的课程，所需积分受地区和场次影响。这个榜单说明平台内的预约选择，无法推断全市场份额、瑜伽单项收入或居家课程续费。",
+        "source": {
+          "label": "ClassPass 预约口径与榜单",
+          "url": "https://classpass.com/blog/2026-classpass-look-back-report/"
+        }
+      },
+      {
+        "title": "居家订阅已经提供什么",
+        "text": "Down Dog 面向想在家自练的不同水平用户，按时长、难度、重点、语音和音乐生成课程，试用后可按月或年订阅。Google Play 美国区页面展示 500 万以上累计下载档位，页面未给出美国单独下载、付费转化或留存。可以把它当作应用分发规模的线索，后续仍需直接查练习者为何持续付费。",
+        "source": {
+          "label": "Down Dog 官方 Google Play 产品页与下载档位",
+          "url": "https://play.google.com/store/apps/details?gl=US&hl=en_US&id=com.downdogapp"
+        }
+      },
+      {
+        "title": "SomaFlow 先验证哪一个行为",
+        "text": "先找已有居家自练习惯的人，让两组体验同一套动作、时长和音乐。一组按普通引导切换，一组自己选转换时机并听到简短声音回应。分别记录一周内主动回来练的人数，以及看到同一价格后完成购买的人数。若结果有差异，再把自主切换和声音回应拆开比较。这里是待验证的产品设想。",
+        "source": {
+          "label": "产品对照：Down Dog 的可定制居家练习",
+          "url": "https://www.downdogapp.com/"
+        }
+      }
+    ],
+    "question": "如果有人愿意回来练，却没有购买，下一轮访谈该追问他是把它当补充，还是正在替换一种已有付费习惯？"
   }
 }

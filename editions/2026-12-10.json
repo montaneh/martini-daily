@@ -1068,6 +1068,73 @@
         "license": "https://creativecommons.org/licenses/by-sa/3.0/",
         "display": "contain"
       }
+    },
+    {
+      "id": "somaflow-music-cues-self-paced-transitions",
+      "issueDate": "2026-12-10",
+      "category": "yoga-science",
+      "topic": "练习",
+      "title": "让音乐带动作，还是自己决定何时进入下一步？",
+      "summary": "选一组熟悉、轻松的小幅动作，用同一段音乐做两轮。第一轮在选定的音乐提示处换动作，第二轮让音乐继续播放，把转换时机交给自己。结束后记下一次转换，看看自己先注意到重心、声音，还是想赶上提示。这是 SomaFlow 的原创探索练习。",
+      "source": "Montane · SomaFlow",
+      "sourceType": "原创练习设计",
+      "evidence": "原创探索 · 非研究结论",
+      "peerReviewed": false,
+      "url": "https://www.downdogapp.com/contact-us/",
+      "publishedAt": "2026-12-10",
+      "tags": [
+        "SomaFlow",
+        "动作衔接",
+        "身体觉察",
+        "音乐提示"
+      ],
+      "somaFlow": {
+        "kind": "practice",
+        "focus": "动作衔接"
+      },
+      "image": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Woman_doing_yoga_exercise_at_home_on_a_mat_while_in_a_focused_position.jpg/960px-Woman_doing_yoga_exercise_at_home_on_a_mat_while_in_a_focused_position.jpg",
+        "alt": "一位练习者在家中瑜伽垫上做坐姿动作，居家练习场景资料照",
+        "page": "https://commons.wikimedia.org/wiki/File:Woman_doing_yoga_exercise_at_home_on_a_mat_while_in_a_focused_position.jpg",
+        "credit": "Nenad Stojković（Shixart1985）· 居家瑜伽场景资料照 · CC BY 2.0",
+        "license": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    },
+    {
+      "id": "somaflow-yoga-market-test-self-paced-practice",
+      "issueDate": "2026-12-10",
+      "category": "yoga-science",
+      "topic": "商业",
+      "title": "居家瑜伽已经能定制，练习者还会为什么回来？",
+      "summary": "ClassPass 2026 年报告里，瑜伽是平台第三常被预约的训练。GWI 估算 2025 年全球正念运动消费约 557 亿美元，涵盖瑜伽和普拉提等。Down Dog 也已提供多项课程设置。SomaFlow 可以先验证一个更具体的问题：已经居家自练的人，是否会为能自主换动作、并听见声音回应的体验回来或付费。",
+      "source": "ClassPass",
+      "sourceType": "平台预约报告与产品对照",
+      "evidence": "SomaFlow · 市场观察",
+      "peerReviewed": false,
+      "url": "https://classpass.com/blog/2026-classpass-look-back-report/",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "SomaFlow",
+        "订阅课",
+        "居家练习",
+        "用户留存",
+        "体感交互"
+      ],
+      "somaFlow": {
+        "kind": "market",
+        "focus": "订阅课"
+      },
+      "supportingSource": {
+        "label": "GWI 2026 报告 · 图 5.4 全球正念运动",
+        "url": "https://globalwellnessinstitute.org/wp-content/uploads/2026/11/2026_GWI_Wellness-Economy-Monitor_v5.pdf#page=88"
+      },
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/-nWYadGoPaA",
+        "alt": "Down Dog 发布的初级居家跟练视频，供比较固定视频体验",
+        "page": "https://www.youtube.com/watch?v=-nWYadGoPaA",
+        "credit": "Down Dog · 居家跟练官方样片 · 产品参照",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
     }
   ]
 }
