@@ -911,7 +911,7 @@ def verify_article_seo(output, article_pages, topic_paths, manifest):
 def check(output, source):
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
-    for name in ("theme.js", "themes.css"):
+    for name in ("theme.js", "themes.css", "fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt"):
         relative = BASE.strip("/") + "/" + name
         require_manifest_blob(manifest, relative, (output / relative).read_bytes())
     docs, types, aliases = read_documents(output, sitemap, manifest)

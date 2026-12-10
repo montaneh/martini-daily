@@ -35,7 +35,8 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-full-editorials"
 THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
-THEME_STYLE = HOME + "themes.css?v=20261210-themes"
+THEME_STYLE = HOME + "themes.css?v=20261210-newspaper-type"
+NEWSPAPER_FONT_ASSETS = ("fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt")
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -1067,9 +1068,10 @@ def render_archive(source, database, output):
     )
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
-    theme_assets = [release / name for name in ("theme.js", "themes.css")]
+    theme_assets = [release / name for name in ("theme.js", "themes.css", *NEWSPAPER_FONT_ASSETS)]
     for path in theme_assets:
-        path.write_bytes((source / path.name).read_bytes())
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes((source / path.relative_to(release)).read_bytes())
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
     research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
     links_script = release / "article-links.js"

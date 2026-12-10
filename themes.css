@@ -82,6 +82,14 @@
 :root[data-theme-changing] .calendar-viewport { overflow-anchor: none; scroll-snap-type: none; }
 
 /* Each additional theme can set its own tokens and layout under one selector. */
+@font-face {
+  font-family: "Montane Newspaper Serif";
+  src: url("./fonts/newspaper-serif.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 [data-theme="newspaper"] {
   --paper: #f6efe0;
   --theme-surface: #fcf7eb;
@@ -93,8 +101,15 @@
   --button-hover: #dfcfb3;
   --button-border: #78533d;
   --button-ink: #33251b;
-  --headline: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", "STSong", Georgia, serif;
+  --newspaper-serif: "Montane Newspaper Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+    "SimSun", "STSong", Georgia, "Times New Roman", serif;
   --theme-accent: #7a3d2a;
+}
+
+[data-theme="newspaper"] body { font-family: var(--newspaper-serif); }
+[data-theme="newspaper"] :is(.card-summary, .public-detail-summary) { line-height: 1.75; }
+[data-theme="newspaper"] :is(time, .issue-hero h1, .calendar-month, .section-count) {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 [data-theme="newspaper"] :focus-visible,
@@ -132,12 +147,12 @@
 [data-theme="newspaper"] :is(.issue-hero h1, .section-heading h2, .article-card h3,
   .public-reading h1, .public-reading h2, .public-reading h3, .calendar-controls h2, .calendar-header h1,
   .favorites-heading, .empty-state h2) {
-  font-family: var(--headline);
   font-weight: 700;
-  letter-spacing: -.025em;
+  letter-spacing: -.01em;
 }
 [data-theme="newspaper"] .issue-hero h1 {
   font-size: clamp(1.85rem, 4.3vw, 4.1rem);
+  font-weight: 800;
   line-height: 1.13;
 }
 [data-theme="newspaper"] :is(.issue-nav :disabled, .issue-nav [aria-disabled="true"]) {
@@ -230,6 +245,7 @@
   [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child h3 {
     max-width: 24ch;
     font-size: clamp(2.15rem, 3.55vw, 3.55rem);
+    font-weight: 800;
     line-height: 1.14;
   }
   [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child .card-visual {
