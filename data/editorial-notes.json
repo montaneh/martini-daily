@@ -3724,5 +3724,201 @@
         }
       }
     ]
+  },
+  "astrocade-creator-funding-dec-2026": {
+    "lead": "对创作平台而言，解决制作门槛和解决分发，是两项不同的产品工作。Astrocade 的这次公告更值得用来拆后一项。",
+    "sources": [
+      {
+        "label": "Astrocade",
+        "url": "https://www.astrocade.com/blog/astrocade-125-million-funding"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "这轮融资在公司公告中被标为 B-1，由 Sequoia 和 Peak XV 共同领投。公告给出玩家规模，没有同时披露创作者数量、收入分布或有多少独立游戏获得持续流量。",
+        "source": {
+          "label": "Astrocade",
+          "url": "https://www.astrocade.com/blog/astrocade-125-million-funding"
+        }
+      },
+      {
+        "title": "第一批玩家是创作者带来的，还是平台带来的？",
+        "text": "一个小规模平台实验可以分别记录两类试玩者：创作者自己邀请的，以及从站内发现页点进来的。接着比较两组里谁能玩完第一关、谁次日会回来。只看生成量，会把创作工具的采用误当成作品已经找到观众。",
+        "source": {
+          "label": "Astrocade",
+          "url": "https://www.astrocade.com/blog/astrocade-125-million-funding"
+        }
+      }
+    ]
+  },
+  "flanagan-beltzner-size-weight-illusion": {
+    "lead": "同一个人可以准确拿起一件东西，却仍然不准确地说出它比另一件轻还是重。这给运动学习提供了两套观察指标。",
+    "sources": [
+      {
+        "label": "Flanagan 与 Beltzner · Nature Neuroscience",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10862708/"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "经典解释曾推测，只要大脑记住真实重量，错觉就会消失。研究的关键观察是：指尖力量已经匹配真实负载，主观错觉却没消失。",
+        "source": {
+          "label": "Flanagan 与 Beltzner · Nature Neuroscience",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10862708/"
+        }
+      },
+      {
+        "title": "用力正确之后，描述还可能没变",
+        "text": "如果一个产品只测使用者能否在动作反馈下做对，很难知道他能否判断自己做得怎样。可在同一个任务中先记主观判断，再记录实际动作，让两项结果有机会彼此不同。",
+        "source": {
+          "label": "Flanagan 与 Beltzner · Nature Neuroscience",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10862708/"
+        }
+      }
+    ]
+  },
+  "somaflow-mirror-to-floor-contact": {
+    "lead": "这次练习只换你看的对象，不追求站得更久，也不把身体感受当成测量结果。",
+    "sources": [
+      {
+        "label": "马天尼DAILY · SomaFlow",
+        "url": "https://doi.org/10.1177/00315125241253634"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "一轮看向镜中眼睛附近，下一轮注视正前方舒服的固定点。两轮保持站距，记一句身体感觉；不需要判断哪轮站得更好。",
+        "source": {
+          "label": "马天尼DAILY · SomaFlow",
+          "url": "https://doi.org/10.1177/00315125241253634"
+        }
+      },
+      {
+        "title": "把变化留给自己描述",
+        "text": "选舒适站距，保持睁眼，两轮各十几秒；不稳就扶靠、坐下或停止。Hamada 等在健康参与者的实验中未发现镜像反馈改变静立摇晃程度，并报告身体前后位置变化。研究未检验脚底注意；这一练习只比较注意对象。",
+        "source": {
+          "label": "马天尼DAILY · SomaFlow",
+          "url": "https://doi.org/10.1177/00315125241253634"
+        }
+      }
+    ]
+  },
+  "deep-drawing-nime-wood-surface": {
+    "lead": "画画时，笔尖落纸前有安静，落下后有摩擦，停手时声音又被截断。这三个时刻本来就能形成节奏。",
+    "sources": [
+      {
+        "label": "Seiders 等 · NIME 2026",
+        "url": "https://nime.org/proceedings/2026/nime2026_166.html"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "接触麦克风收的是木板振动，而不是让模型根据画面推测声音。位置信号与实际摩擦音可以一起为表演提供反馈。",
+        "source": {
+          "label": "Seiders 等 · NIME 2026",
+          "url": "https://nime.org/proceedings/2026/nime2026_166.html"
+        }
+      },
+      {
+        "title": "先听起笔和收笔，再考虑做设备",
+        "text": "试录两种笔迹：慢起快收、快起慢收。让另一人只听声音分辨，或自己有意重复其中一种。能听出来和能稳定重做，是两个不同的判断。",
+        "source": {
+          "label": "Seiders 等 · NIME 2026",
+          "url": "https://nime.org/proceedings/2026/nime2026_166.html"
+        }
+      }
+    ]
+  },
+  "mercer-labs-hokusai-2026": {
+    "lead": "从一张海浪版画到人在展厅里挥手触发海浪，最值得看的是观众能否发现动作与结果的关系。",
+    "sources": [
+      {
+        "label": "Mercer Labs Museum of Art and Technology",
+        "url": "https://mercerlabs.com/press/hokusai/"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "主办方把部分房间做成固定时序的投影，另一些允许动手触发效果。前者组织观看节奏，后者要让人发现动作与变化的对应。",
+        "source": {
+          "label": "Mercer Labs Museum of Art and Technology",
+          "url": "https://mercerlabs.com/press/hokusai/"
+        }
+      },
+      {
+        "title": "选择一处真正能由观众改变的东西",
+        "text": "投影变大本身不会让人有参与感。观察手臂的大小或速度能不能改变浪的行为，而且第二次是否还能做出来。能重复的关系更容易被观众发现和拿来表达。",
+        "source": {
+          "label": "Mercer Labs Museum of Art and Technology",
+          "url": "https://mercerlabs.com/press/hokusai/"
+        }
+      }
+    ]
+  },
+  "rachel-thomas-ai-problem-finding-2026": {
+    "lead": "有些任务一开始就知道要改什么；有些任务必须看到两个版本以后，才能说出真正不满意的地方。Thomas 讨论的是第二类。",
+    "sources": [
+      {
+        "label": "Rachel Thomas · fast.ai",
+        "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/index.html"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "她把过程拆为找问题和解问题：构图者先换物体、材料和排列，才逐渐知道自己想画什么。这类观察不能直接证明使用生成式 AI 必然损害创造力。",
+        "source": {
+          "label": "Rachel Thomas · fast.ai",
+          "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/index.html"
+        }
+      },
+      {
+        "title": "把生成结果变成可以试的草图",
+        "text": "音乐工具可以给同一段旋律两个可撤回的收尾，再问玩家想保留哪一处张力。如果试听后玩家能说出一个比原提示更准确的目标，模型就在帮人找题，而不仅仅是答题。",
+        "source": {
+          "label": "Rachel Thomas · fast.ai",
+          "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/index.html"
+        }
+      }
+    ]
+  },
+  "book-nan-shepherd-the-living-mountain": {
+    "lead": "如果想读一本把感官写得很具体的书，《活山》不靠抽象概念，而靠一连串可见、可听、可走到的细节。",
+    "sources": [
+      {
+        "label": "Scribner",
+        "url": "https://www.simonandschuster.com/books/The-Living-Mountain/Jenny-Odell/9781668066591"
+      }
+    ],
+    "updatedAt": "2026-12-11",
+    "sections": [
+      {
+        "title": "这条材料支持什么",
+        "text": "这不是按海拔征服高峰的叙事。作者把经验组织成地形、水、天气和感官变化，让同一个地方因观察尺度不同而一次次显出新内容。",
+        "source": {
+          "label": "Scribner",
+          "url": "https://www.simonandschuster.com/books/The-Living-Mountain/Jenny-Odell/9781668066591"
+        }
+      },
+      {
+        "title": "从一条溪流开始读",
+        "text": "读到她写高原的溪水时，可以留意：哪些细节来自远望，哪些只有在停下脚步、改变视线之后才看清？这能让身体感知变成读者可以复述的细节，而不是抽象形容词。",
+        "source": {
+          "label": "Scribner",
+          "url": "https://www.simonandschuster.com/books/The-Living-Mountain/Jenny-Odell/9781668066591"
+        }
+      }
+    ]
   }
 }
