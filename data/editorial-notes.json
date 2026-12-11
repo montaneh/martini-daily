@@ -3920,5 +3920,997 @@
         }
       }
     ]
+  },
+  "meta-brain-perception-decoder-fmri-movies": {
+    "lead": "两个人对着一张账单发愁。模型保留了这幕戏的冲突，却换掉了台词和数字。这样一个半对半错的片段，恰好能帮我们分清大脑记录提供了什么线索，生成模型又补进了什么。",
+    "sources": [
+      {
+        "label": "Careil、Raugel 等 · Meta FAIR · 论文原文",
+        "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf"
+      },
+      {
+        "label": "研究团队交互演示",
+        "url": "https://aidemos.atmeta.com/brain-perception-decoder/"
+      },
+      {
+        "label": "Meta FAIR · 项目与稿件状态",
+        "url": "https://github.com/facebookresearch/brain-perception-decoder"
+      },
+      {
+        "label": "Jean-Rémi King · 12 月 10 日发布原帖",
+        "url": "https://x.com/JeanRemiKing/status/2130973845553090665"
+      },
+      {
+        "label": "Meta FAIR · Universal Brain Model 基础模型说明",
+        "url": "https://github.com/facebookresearch/universal-brain"
+      }
+    ],
+    "sections": [
+      {
+        "title": "四个人，为什么能积累两百多小时的记录？",
+        "text": "研究者重新分析了 Courtois NeuroMod 的公开数据。四位参与者看过《老友记》前六季、三部电影和约 50 分钟的自然纪录片。功能磁共振成像（fMRI）合计 262.5 小时，平均每人 65.6 小时。训练时能利用多人共同观看同一场景的信息。论文图 3 的测试则逐人进行，每次只取一位参与者第一次观看时的 29.8 秒记录。反复深入地测量四个人，很适合追踪同一个人的反应，跨人推广还需要更多样本。",
+        "source": {
+          "label": "原稿第 3、12 页 · 单次测试与数据来源",
+          "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf"
+        }
+      },
+      {
+        "title": "把整部电影拿走，再考一次",
+        "text": "一组测试留出训练作品中的片段，另一组让整部测试影片都不参与解码器训练。研究者把生成视频与候选原片段逐一比对，看配对正确的原片段能排多靠前。随机排序约为 0.5，最高为 1。两组平均得分分别为 0.889 和 0.687，后者仍高于最佳对照的 0.549。熟悉的角色、声音与布景都可能帮上忙。0.687 衡量的是排序，不能理解成画面有 68.7% 还原正确。",
+        "source": {
+          "label": "原稿第 4–5 页图 3、第 15 页 · 生成检索指标",
+          "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf"
+        }
+      },
+      {
+        "title": "为什么能看出有人坐着，却未必看见了那把椅子？",
+        "text": "Universal Brain Model 在这里负责把脑信号转成一组特征，再由专门的生成模型合成画面、声音与文字。作者用椅子举例，坐姿线索可能让模型自行补出椅子。看演示时，可以先记下能核对的物件、人物和动作，再比对两段对白里的人名、数字和关系。研究有明确的外部影片可供核对，尚未验证能从自发想象、私人意图或记忆里得到同样的结果。",
+        "source": {
+          "label": "原稿第 10–12 页 · 生成偏差、伦理与模型结构",
+          "url": "https://github.com/facebookresearch/brain-perception-decoder/blob/2dd06b003e5b2c469f92052083258948dbc5d800/paper/brain_perception_decoder.pdf"
+        }
+      }
+    ],
+    "question": "如果把人物和布景几乎一样、唯独对话含义相反的片段放在一起，解码器还能分辨是哪一段吗？",
+    "updatedAt": "2026-12-11"
+  },
+  "mit-algopilot-strategy-routing": {
+    "lead": "把要求翻译成一句自然语言、几行代码或一组约束，会改变接下来能检查什么。AlgoPilot 留给使用者的一个实用问题是，能否在运行前先看一眼机器打算求解的题目？",
+    "sources": [
+      {
+        "label": "Adam Zewe · MIT News · 机构报道",
+        "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210"
+      },
+      {
+        "label": "Hao 等 · AlgoPilot 论文（arXiv）",
+        "url": "https://arxiv.org/abs/2611.04079"
+      }
+    ],
+    "sections": [
+      {
+        "title": "选解法，也选择是否需要指导",
+        "text": "系统先在自然语言、编程和三种专用求解方式中做选择，再决定是否需要额外指导。遇到复杂约束，指导模块帮助列出变量、目标和限制。简单任务也被套进长流程，反而可能增加成本、干扰推理。",
+        "source": {
+          "label": "Adam Zewe · MIT News · 机构报道",
+          "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210"
+        }
+      },
+      {
+        "title": "把进步放回比较条件",
+        "text": "Hao 等的论文以 Qwen3-8B 为基础，测试覆盖 66 个领域、13 个基准。38.4% 和 72.9% 是两种配置的平均成绩，相差 34.5 个百分点。这里同时改变了选解法和列条件的过程，不能把提升全归给某一款数学工具。",
+        "source": {
+          "label": "Hao 等 · AlgoPilot 论文（arXiv）",
+          "url": "https://arxiv.org/abs/2611.04079"
+        }
+      },
+      {
+        "title": "求解器也会认真求解一道错题",
+        "text": "假如排班员说「周三下午要接孩子」，程序可能把这句话当成尽量满足的偏好，也可能当成不可违反的限制。两份排班表都可能通过各自的检查。编辑建议在执行前给当事人看条件清单，让他能改回真正的优先级。",
+        "source": {
+          "label": "Adam Zewe · MIT News · 机构报道",
+          "url": "https://news.mit.edu/2026/reasoning-system-guides-llms-choose-best-problem-solving-strategy-1210"
+        }
+      }
+    ],
+    "question": "若只能给用户看一个中间步骤，你会展示求解方法、约束清单，还是最终方案里被牺牲的偏好？",
+    "updatedAt": "2026-12-11"
+  },
+  "mit-meridian-ground-aerial-localization": {
+    "lead": "从上往下看是一条小路，站在路上看却可能只有两排树。Meridian 利用两种视角仍然共有的线索，把机器人刚刚走过的路线也变成了定位证据。",
+    "sources": [
+      {
+        "label": "Jennifer Chu · MIT News · 机构报道",
+        "url": "https://news.mit.edu/2026/no-gps-no-problem-1210"
+      },
+      {
+        "label": "Peterson 等 · Meridian 研究原稿",
+        "url": "https://arxiv.org/abs/2606.06312"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两种照片，保留哪些共同点",
+        "text": "算法把场地边界和小路边缘这样的连续轮廓记作线，把树和长椅等独立物体记作点。地面与空中各做一次转换。只要点和线之间的位置关系还能对得上，季节不同造成的颜色差异就未必会破坏匹配。",
+        "source": {
+          "label": "Jennifer Chu · MIT News · 机构报道",
+          "url": "https://news.mit.edu/2026/no-gps-no-problem-1210"
+        }
+      },
+      {
+        "title": "走过的距离也能排除错误答案",
+        "text": "同一片公园里，很多岔路口看上去几乎一样。小车沿路前进二十米，下一次匹配的位置也应该相应移动。研究团队据此比较一连串可能的地点，剔除与小车自身运动对不上的候选。",
+        "source": {
+          "label": "Peterson 等 · Meridian 研究原稿",
+          "url": "https://arxiv.org/abs/2606.06312"
+        }
+      },
+      {
+        "title": "看平均误差，也看何时第一次认出路",
+        "text": "论文汇总了公园、校园、野外营地及驾驶数据等场景。优化后的轨迹描述整条路线的贴合程度。若把这个思路带进辅助导航，还需单独考察第一次可靠定位要走多远、走错分岔时多快能察觉，以及系统会不会主动报告不确定。",
+        "source": {
+          "label": "Peterson 等 · Meridian 研究原稿",
+          "url": "https://arxiv.org/abs/2606.06312"
+        }
+      }
+    ],
+    "question": "一套个人导航工具遇到两个几乎相同的路口，什么时候应该停下来请使用者确认？",
+    "updatedAt": "2026-12-11"
+  },
+  "subramanian-scalp-eeg-intracranial-prediction": {
+    "lead": "头皮上测到的信号混合了许多来源。要问一种非侵入式设备能否追踪更深部位的变化，最有说服力的一步，是在同一个人、同一时刻取得内外两份记录，再把其中一份留给模型去猜。",
+    "sources": [
+      {
+        "label": "Subramanian 等 · Nature Communications · 论文原文",
+        "url": "https://www.nature.com/articles/s41467-026-80628-z"
+      },
+      {
+        "label": "作者原预印本与图 1（2025 年）",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12026988/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "每个触点都是一道单独的题",
+        "text": "研究者利用患者已有的临床电极，同时获取头皮与颅内记录。在个体内，他们用正则化线性回归把头皮信号映射到颅内活动，拿没有参加拟合的时段评估。1,918 个触点扩大了可观察的位置，参与者仍然只有 20 人。",
+        "source": {
+          "label": "Subramanian 等 · Nature Communications · 论文原文",
+          "url": "https://www.nature.com/articles/s41467-026-80628-z"
+        }
+      },
+      {
+        "title": "6%–9% 的分母是什么",
+        "text": "这个比例描述低频颅内信号中，模型能解释的变异占多少。不同位置、深度和参与者之间的差别很大。作者还用逐人留出的模型检验跨人迁移，在部分认知与情绪相关脑区报告约 9%–12%。选取的区域和验证方法都变了，两组数字不宜直接比高低。",
+        "source": {
+          "label": "Subramanian 等 · Nature Communications · 论文原文",
+          "url": "https://www.nature.com/articles/s41467-026-80628-z"
+        }
+      },
+      {
+        "title": "回到日常设备之前",
+        "text": "文中另用 11 名患者的刺激记录检验对应关系。这个验证补充了信号来源的线索，仍然没有检验消费者头带能否识别情绪。评估类似产品时，先看它测的是哪一段频率、哪一种任务，以及离开医院后还剩多少稳定性。",
+        "source": {
+          "label": "Subramanian 等 · Nature Communications · 论文原文",
+          "url": "https://www.nature.com/articles/s41467-026-80628-z"
+        }
+      }
+    ],
+    "question": "如果把测试者换成一个从未参与建模的人，哪些部位的预测仍能重复？",
+    "updatedAt": "2026-12-11"
+  },
+  "long-collision-physical-simulation": {
+    "lead": "接一颗滚来的球时，有些问题可以很早判断，例如它会不会碰到路上的障碍物。碰到之后会偏向哪里，则要把位置、方向和相对质量放在一起考虑。研究者把这两种判断放进了同一段被遮住的动画里。",
+    "sources": [
+      {
+        "label": "Long 等 · Nature Communications · 论文原文",
+        "url": "https://www.nature.com/articles/s41467-026-79835-5"
+      },
+      {
+        "label": "论文接收稿 · 图 1 与实验设计",
+        "url": "https://www.nature.com/articles/s41467-026-79835-5_reference.pdf#page=2"
+      }
+    ],
+    "sections": [
+      {
+        "title": "让关键一刻消失",
+        "text": "实验设计了 432 段动画，蓝球从圆盘边缘的十二个位置之一出发，约一半情形会撞上白球。画面在可能碰撞之前消失。研究团队按物理规则算出离开圆盘的位置，再和参与者的回答比较。",
+        "source": {
+          "label": "论文接收稿 · 图 1 与实验设计",
+          "url": "https://www.nature.com/articles/s41467-026-79835-5_reference.pdf#page=2"
+        }
+      },
+      {
+        "title": "同样的白球也能成为背景",
+        "text": "研究者在脑磁图实验中改变任务指令，让白球有时是会改变蓝球轨迹的物体，有时只是背景图案。这样一来，眼前相似的画面就对应着不同的预测需求。能否提前读出碰撞信息，和能否追踪蓝球最终方向，可以分别检验。",
+        "source": {
+          "label": "Long 等 · Nature Communications · 论文原文",
+          "url": "https://www.nature.com/articles/s41467-026-79835-5"
+        }
+      },
+      {
+        "title": "约 700 毫秒指的是什么",
+        "text": "这是相对于两球预计接触时刻，信号里已出现可区分信息的大致提前量。作者提出，大脑可能先估计问题值不值得投入更多计算。模型可以同时解释多种数据，仍无法证明人有意识地提前做完了决定，更不能把这个时间套到真实比赛。",
+        "source": {
+          "label": "Long 等 · Nature Communications · 论文原文",
+          "url": "https://www.nature.com/articles/s41467-026-79835-5"
+        }
+      }
+    ],
+    "question": "如果把场景改成两颗都会改变方向的球，提前出现的信号还能预测什么？",
+    "updatedAt": "2026-12-11"
+  },
+  "mit-network-of-theseus-deployment": {
+    "lead": "一套网络在服务器上容易训练，未必适合在腕带上整天运行。研究者把两个时刻分开考虑，先借助一种结构形成有用的内部表示，再考察别的结构能接手多少。",
+    "sources": [
+      {
+        "label": "Adam Zewe · MIT News · 机构报道",
+        "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209"
+      },
+      {
+        "label": "Subramaniam 等 · Network of Theseus 论文",
+        "url": "https://arxiv.org/abs/2512.04198"
+      }
+    ],
+    "sections": [
+      {
+        "title": "换掉一层，先检查中间结果",
+        "text": "作者逐层替换网络部件，用表示相似度判断新部件是否保留了原有的计算特征。这样，每换一层都有一个可检查的中间目标。最后还可以用具体任务的数据微调目标网络。",
+        "source": {
+          "label": "Adam Zewe · MIT News · 机构报道",
+          "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209"
+        }
+      },
+      {
+        "title": "最有意思的一组对照",
+        "text": "团队还尝试了随机初始化的引导网络。MIT 报道称，在部分设置里，这样得到的性能与使用已训练引导网络接近。这个现象让人重新追问，收益有多少来自原模型学到的知识，又有多少来自训练路径本身？",
+        "source": {
+          "label": "Adam Zewe · MIT News · 机构报道",
+          "url": "https://news.mit.edu/2026/designing-deep-learning-models-require-less-memory-power-when-deployed-1209"
+        }
+      },
+      {
+        "title": "从模型到腕带，还少一张实测表",
+        "text": "论文展示的是不同网络形态之间的迁移。拿同一款设备、同一组动作识别样本来测，除了正确率，还应并排记录峰值内存、推理延迟与连续运行的耗电量。这些才是决定手腕上能否常开一项功能的条件。",
+        "source": {
+          "label": "Subramaniam 等 · Network of Theseus 论文",
+          "url": "https://arxiv.org/abs/2512.04198"
+        }
+      }
+    ],
+    "question": "如果体积更小的模型频繁唤醒主处理器，整机一天的能耗还会更低吗？",
+    "updatedAt": "2026-12-11"
+  },
+  "lesche-chess-after-error-slowing": {
+    "lead": "我们很容易把多想几秒当成谨慎的证据。一盘棋留下的时间戳和局面变化，恰好允许我们把两件事分开看，棋手花了多久，以及那一步究竟走得怎么样。",
+    "sources": [
+      {
+        "label": "Lesche 与 Hagemann · Scientific Reports · 论文原文",
+        "url": "https://www.nature.com/articles/s41598-026-82917-5"
+      }
+    ],
+    "sections": [
+      {
+        "title": "用棋局评价界定失误",
+        "text": "作者取用 Lichess 有引擎分析的等级分对局，以走子前后的引擎评价变化衡量质量，比较四类时限。这样可以观察真实对局中的连续选择，却不能直接知道棋手什么时候发现自己走错了。",
+        "source": {
+          "label": "Lesche 与 Hagemann · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-82917-5"
+        }
+      },
+      {
+        "title": "同样停顿，下一步的代价不同",
+        "text": "图 1 把失误后的减速程度与走子质量放在一起。整体来看，棋手用时增加，下一步质量依然降低。即使对手思考超过十秒，这种现象仍能观察到。棋力更高的人也会放慢，却较少出现随后质量下降的情况。",
+        "source": {
+          "label": "Lesche 与 Hagemann · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-82917-5"
+        }
+      },
+      {
+        "title": "复盘时多留一个问题",
+        "text": "失误有时直接制造了更棘手的局面。作者做了局面匹配等分析，真实对局里仍有未观测的差异。复盘可以把「上一手错在哪里」和「当下局面多了什么威胁」分开记，看看自己是否把后续思考都花在了已经不能改的那一步上。",
+        "source": {
+          "label": "Lesche 与 Hagemann · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-82917-5"
+        }
+      }
+    ],
+    "question": "下一次犯错后，你有证据表明自己重新看过当前局面，还是只知道自己多想了几秒？",
+    "updatedAt": "2026-12-11"
+  },
+  "hamilos-dopamine-next-trial-movement-timing": {
+    "lead": "一次成功以后，最直观的猜测是动物会努力复制刚才那个动作时刻。这项研究把注意力放在相邻两轮的时间差上，结果更接近另一种解释，上一轮的结果会改变下一轮有多快愿意行动。",
+    "sources": [
+      {
+        "label": "Hamilos 等 · Nature · 论文原文",
+        "url": "https://www.nature.com/articles/s41586-026-11286-w"
+      }
+    ],
+    "sections": [
+      {
+        "title": "跨过两轮之间的空白",
+        "text": "研究者记录小鼠自己决定何时开始舔取奖励的过程，把一轮结果出现时的多巴胺活动，与十几秒乃至更久以后下一轮的动作联系起来。较强的瞬时信号与随后更早的动作有关，较弱的信号则对应较晚的动作。",
+        "source": {
+          "label": "Hamilos 等 · Nature · 论文原文",
+          "url": "https://www.nature.com/articles/s41586-026-11286-w"
+        }
+      },
+      {
+        "title": "主动改变信号之后",
+        "text": "图 3 的一组光遗传实验中，4 只小鼠共完成 40 次实验场次。与未刺激的试次相比，激活相关神经元后，下一轮动作时机的更新平均向前偏移 88 毫秒。缺少相应光敏蛋白的对照小鼠没有出现同样的显著差异。",
+        "source": {
+          "label": "Hamilos 等 · Nature · 论文原文",
+          "url": "https://www.nature.com/articles/s41586-026-11286-w"
+        }
+      },
+      {
+        "title": "提前不等于做得更好",
+        "text": "如果任务要求等到合适的时机，抢先行动也可能错失奖励。作者据此讨论多巴胺如何调整行动倾向。这个结果关乎小鼠在特定奖励规则下的行为，无法推出人练习时只要增加奖励就能改善节奏或专注。",
+        "source": {
+          "label": "Hamilos 等 · Nature · 论文原文",
+          "url": "https://www.nature.com/articles/s41586-026-11286-w"
+        }
+      }
+    ],
+    "question": "如果把评价标准从「动作多快」改成「时机多合适」，同一次提前应该怎样计分？",
+    "updatedAt": "2026-12-11"
+  },
+  "blindtest-visual-detail-language-gap": {
+    "lead": "读趋势图和数交点是两件不同的事。前者有时凭整体走向就能说得像模像样，后者要求模型盯住局部，还要把每一个交点都准确地说出来。BlindTest 把检查范围缩小到了这些容易验证的动作。",
+    "sources": [
+      {
+        "label": "Rahmanzadehgervi 等 · Communications AI & Computing · 论文原文",
+        "url": "https://www.nature.com/articles/s44488-026-00020-0"
+      }
+    ],
+    "sections": [
+      {
+        "title": "刻意拿掉常识能帮的忙",
+        "text": "图 1 展示七类任务。比如同一个词里，圈可以套在任何字母上，熟悉这个单词并不能推出答案。团队还改变线宽、分辨率和提问方式，检查失败是否只是某一种画法造成的。",
+        "source": {
+          "label": "Rahmanzadehgervi 等 · Communications AI & Computing · 论文原文",
+          "url": "https://www.nature.com/articles/s44488-026-00020-0"
+        }
+      },
+      {
+        "title": "先看清 46% 指哪一组",
+        "text": "正文摘要报告八个受测模型的平均准确率为 46%。图 1 说明另列四个专有模型，均值为 58%。两个数字的分母不同。作者发现，当图形挨得很近或者彼此遮叠时，出错尤其常见。评测范围限于文中列出的模型版本。",
+        "source": {
+          "label": "Rahmanzadehgervi 等 · Communications AI & Computing · 论文原文",
+          "url": "https://www.nature.com/articles/s44488-026-00020-0"
+        }
+      },
+      {
+        "title": "视觉里有线索，回答里却可能丢掉",
+        "text": "研究者用额外的线性读出方法，从视觉编码器的内部表示里获取解题信息。这表明部分失误可能发生在信息向文字传递的过程中。用 AI 辅助读图时，可以要求它逐一指明位置，再对照原图，尤其要检查交界、重叠和密集标注区域。",
+        "source": {
+          "label": "Rahmanzadehgervi 等 · Communications AI & Computing · 论文原文",
+          "url": "https://www.nature.com/articles/s44488-026-00020-0"
+        }
+      }
+    ],
+    "question": "当模型能说对一张图的主题时，你会用哪个局部问题检查它是否也看清了细节？",
+    "updatedAt": "2026-12-11"
+  },
+  "mirzazadeh-antidepressant-breathing-privacy": {
+    "lead": "睡眠设备通常先征求记录呼吸的许可。假如同一段呼吸记录还能用来推断用药情况，用户最初按下的那次同意，究竟覆盖了什么？这篇论文把这个问题带到了家用传感器面前。",
+    "sources": [
+      {
+        "label": "Mirzazadeh 等 · Nature Biomedical Engineering · 论文原文",
+        "url": "https://www.nature.com/articles/s41551-026-01830-4"
+      },
+      {
+        "label": "MIT CSAIL · 12 月 9 日研究报道",
+        "url": "https://news.mit.edu/2026/ai-sensor-can-tell-when-someone-takes-an-antidepressant-1209"
+      }
+    ],
+    "sections": [
+      {
+        "title": "模型见到的是夜间呼吸",
+        "text": "团队分析了 20,013 名参与者的 62,606 夜数据，其中 1,842 人有抗抑郁药使用记录。文章图 2 把专家从脑电标注的睡眠特征与模型从呼吸推测的特征并排展示，说明呼吸里可能留下了与睡眠结构有关的线索。",
+        "source": {
+          "label": "Mirzazadeh 等 · Nature Biomedical Engineering · 论文原文",
+          "url": "https://www.nature.com/articles/s41551-026-01830-4"
+        }
+      },
+      {
+        "title": "0.84 无法证明某晚吃了药",
+        "text": "AUROC 衡量模型区分两组记录的排序能力。给定一位具体使用者，误报有多少，还取决于阈值和实际使用比例。作者指出，处方与自述可能出错，二分类指标也无法回答药物剂量与服用时间是否恰当。",
+        "source": {
+          "label": "Mirzazadeh 等 · Nature Biomedical Engineering · 论文原文",
+          "url": "https://www.nature.com/articles/s41551-026-01830-4"
+        }
+      },
+      {
+        "title": "把新用途单独交还本人决定",
+        "text": "作者特别提出知情同意和防止第三方滥用。对产品而言，一个可落实的选择是分开询问是否允许记录睡眠、是否允许推断用药、是否愿意分享给医护人员。算法输出不宜单独触发治疗调整或依从性惩罚。",
+        "source": {
+          "label": "Mirzazadeh 等 · Nature Biomedical Engineering · 论文原文",
+          "url": "https://www.nature.com/articles/s41551-026-01830-4"
+        }
+      }
+    ],
+    "question": "一项健康推断后来才出现，设备是否应该先停用这项推断，等本人重新选择？",
+    "updatedAt": "2026-12-11"
+  },
+  "gharghabi-vr-cue-localization-dual-task": {
+    "lead": "一声提示有没有用，不能只看人有没有听见。正忙着控制方向的人，还得判断它从哪里来，同时保持原来的动作。把这两个任务放在同一段时间里，才能看见注意力被调走的代价。",
+    "sources": [
+      {
+        "label": "Gharghabi 等 · Scientific Data · 论文原文",
+        "url": "https://www.nature.com/articles/s41597-026-08811-x"
+      }
+    ],
+    "sections": [
+      {
+        "title": "让三种提示面对同一个难题",
+        "text": "参与者操纵摇杆避开障碍，每次只出现一种感觉通道的提示。三种通道、八个方向和三个距离档组合成每档 72 次提示，三个难度共 216 次。这样的设计便于在同一个人身上比较提示方式。",
+        "source": {
+          "label": "Gharghabi 等 · Scientific Data · 论文原文",
+          "url": "https://www.nature.com/articles/s41597-026-08811-x"
+        }
+      },
+      {
+        "title": "从图 1 开始看偏差",
+        "text": "图中的红箭头表示设定位置，其他标记记录参与者感知到的位置。先看回答是否向某个方向集中，再看散布有多宽。方向总是偏到一侧，和每次都偏到不同地方，需要两种不同的界面调整。",
+        "source": {
+          "label": "Gharghabi 等 · Scientific Data · 论文原文",
+          "url": "https://www.nature.com/articles/s41597-026-08811-x"
+        }
+      },
+      {
+        "title": "把主任务的损失也算进去",
+        "text": "研究团队还记录反应时间、碰撞次数、主观疲劳和偏好。设计者可以据此追问，提示更快被定位的那些回合，避障是否也做得更好？这仍需具体分析，不能从一张分布图直接选出对所有人最好的通道。",
+        "source": {
+          "label": "Gharghabi 等 · Scientific Data · 论文原文",
+          "url": "https://www.nature.com/articles/s41597-026-08811-x"
+        }
+      }
+    ],
+    "question": "一个人自己最喜欢的提示，和他最少出错的提示，是同一种吗？",
+    "updatedAt": "2026-12-11"
+  },
+  "sharma-tactile-pattern-scale": {
+    "lead": "看图时，我们可以一眼比较两个角的位置。靠指尖读图，常常要先摸到一个角，移动一段距离，再把另一个角和记忆里的位置连起来。放大图形会让局部更容易区分，也会拉长这段路。",
+    "sources": [
+      {
+        "label": "Sharma 等 · Scientific Reports · 论文原文",
+        "url": "https://www.nature.com/articles/s41598-026-74507-2"
+      }
+    ],
+    "sections": [
+      {
+        "title": "同样的凸点，改变间距",
+        "text": "团队选用 15 种不直接对应日常物品的点阵，每放大一档，点间距离就加倍。图形跨度从约 8 毫米延伸到 128 毫米。参与者凭触觉探索，之后通过绘画或压印复现，评分者再将复现图与原图比较。",
+        "source": {
+          "label": "Sharma 等 · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-74507-2"
+        }
+      },
+      {
+        "title": "表现最好的是第二档",
+        "text": "早盲者、晚盲者和蒙眼的视力正常者共 38 人参加。合并分析中，第二档的还原度最高，明显优于尺度两端。视觉对照组的表现随尺寸变化较小，这让单纯的图案辨认难度较难解释所有差别。",
+        "source": {
+          "label": "Sharma 等 · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-74507-2"
+        }
+      },
+      {
+        "title": "给设计师的另一项测试",
+        "text": "研究同时涉及探索、记忆和复现，不能直接给所有触觉教材规定一个尺寸。设计触觉地图时，可以请使用者完成两件事，先找到两个相邻标记，再说清它们相对入口的位置。前者检验局部辨认，后者检验整体关系，两者未必在同一个尺寸上都最好。",
+        "source": {
+          "label": "Sharma 等 · Scientific Reports · 论文原文",
+          "url": "https://www.nature.com/articles/s41598-026-74507-2"
+        }
+      }
+    ],
+    "question": "一张为手指设计的地图，哪些内容应该在一个指幅里读完，哪些需要沿路线逐段探索？",
+    "updatedAt": "2026-12-11"
+  },
+  "world-labs-atlas-view-synthesis": {
+    "lead": "把相机移到一把椅子背后，有照片能核对椅背，和只有正面照、需要想象椅背，交给模型的是同一个生成任务。对使用者来说，两张结果却需要不同的验收方法。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "arXiv 预印本 v1",
+        "url": "https://arxiv.org/abs/2612.12474"
+      },
+      {
+        "label": "World Labs 官方交互图解",
+        "url": "https://worldlabs.ai/blog/atlas-paper"
+      },
+      {
+        "label": "论文第 4 节、图 9 与第 5 节",
+        "url": "https://arxiv.org/html/2612.12474v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看照片怎样约束想象",
+        "text": "项目页把 64 个视角的厨房和单张照片里的城堡放在一起。厨房里，另一台相机也许早已拍到了桌子的背面。城堡被挡住的一侧则可以有好几种合理的样子。团队把两端都表述成合成新视角。李飞飞在项目中负责科学指导，报告由 Atlas 团队共同署名。",
+        "source": {
+          "label": "World Labs 官方交互图解",
+          "url": "https://worldlabs.ai/blog/atlas-paper"
+        }
+      },
+      {
+        "title": "生成的顺序会留下痕迹",
+        "text": "图 9 的一组测试用 20 个场景、每个场景 8 张输入图，将相机路径加密到 128 至 2048 个视角。沿着路径逐帧向前走，早先看过的地方会逐渐离开模型的窗口。先生成分散的关键视角，再回头补中间位置，长路径上的画面误差较小。",
+        "source": {
+          "label": "论文第 4 节、图 9 与第 5 节",
+          "url": "https://arxiv.org/html/2612.12474v1"
+        }
+      },
+      {
+        "title": "创作和测量要各自验收",
+        "text": "做布景预演时，顺畅的新视角可以帮助人选机位。要据此判断门后有没有障碍，则需要另外拍一张此前没交给模型的照片。从文中报告的长程漂移和闪烁看，镜头运动自然，仍可能伴随局部物件位置的改变。",
+        "source": {
+          "label": "论文第 4 节、图 9 与第 5 节",
+          "url": "https://arxiv.org/html/2612.12474v1"
+        }
+      }
+    ],
+    "question": "如果只能多拍一张照片，你会选哪个最能排除错误想象的角度？"
+  },
+  "fialoke-yoga-nidra-connectivity-rest": {
+    "lead": "把报道的日期和研究的日期分开，才能看见这次值得重读的发现。练习中浮现的组间差别，离开那段有语音引导的时间后，还能不能看到？",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "同行评审论文及发表日期",
+        "url": "https://www.nature.com/articles/s41598-024-63765-7"
+      },
+      {
+        "label": "India Today 近期报道",
+        "url": "https://www.indiatoday.in/amp/health/story/yoga-nidra-brain-study-reduced-mind-wandering-network-connectivity-3056998-2026-12-09"
+      },
+      {
+        "label": "研究图 3 与图 4",
+        "url": "https://www.nature.com/articles/s41598-024-63765-7#Fig3"
+      }
+    ],
+    "sections": [
+      {
+        "title": "听见口令时，大脑还做了什么",
+        "text": "参与者躺在扫描仪里进行约 20 分钟有语音引导的练习。按照语音提示出现的时刻分析，听觉相关区域有反应，默认模式网络并没有同时出现整体的活动下降。光看「安静」两个字，很容易把两个不同指标混在一起。",
+        "source": {
+          "label": "同行评审论文及发表日期",
+          "url": "https://www.nature.com/articles/s41598-024-63765-7"
+        }
+      },
+      {
+        "title": "连接变弱和活动减少有什么区别",
+        "text": "功能连接说的是不同区域的信号随时间共同变化到什么程度。图 3 横向比较两组，图 4 再把每组的练习和静息分别对照。有经验者与新手在练习期间的变化方向不同。读图时先确认比较对象，再解释颜色。",
+        "source": {
+          "label": "研究图 3 与图 4",
+          "url": "https://www.nature.com/articles/s41598-024-63765-7#Fig3"
+        }
+      },
+      {
+        "title": "怎样读这周的新闻标题",
+        "text": "就算网络常与自发思维相关，扫描结果也不能替某个人报告他刚才想了什么。既有练习时数来自自述，研究也没把新手随机分配去练很多年。要回答日常走神是否减少，还需要直接记录思维内容，并跟踪练习之外的表现。",
+        "source": {
+          "label": "同行评审论文及发表日期",
+          "url": "https://www.nature.com/articles/s41598-024-63765-7"
+        }
+      }
+    ],
+    "question": "如果在引导语后加一段安静时间，你想再对照哪一项实际感受？"
+  },
+  "chen-student-yoga-choreography": {
+    "lead": "如果学生第一次主动删掉一个不舒服的动作，这个选择值得被老师看见。要判断一套课是否让更多学生获得了这种能力，还要看对照组发生了什么。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Frontiers 正式论文",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1922470/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一门课里多给了哪些决定",
+        "text": "实验组 42 人在课程中承担动作编排任务，尝试从练习里归纳规律，再把规律用到新的组合。对照组 41 人接受教师示范、模仿和纠正。两种课都持续 18 周。研究比较的是整套教学安排，单独一个环节的作用很难拆开。",
+        "source": {
+          "label": "Frontiers 正式论文",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1922470/full"
+        }
+      },
+      {
+        "title": "学生的作品和问卷各回答了什么",
+        "text": "研究团队从实验组作品和视频中归纳出身体觉察、创造性任务和独立练习者身份等主题。这能描述变化如何被表达。两组期末内化总分差异很小，效应量 d 为 −0.02，p 为 0.944。校正多重比较后，动机各维度也未见显著差异。",
+        "source": {
+          "label": "Frontiers 正式论文",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1922470/full"
+        }
+      },
+      {
+        "title": "下一次可以怎样观察",
+        "text": "把同一个新情境留给两组，例如缩短练习时间，请学生选一个想保留的过渡并说明理由。过一周再问他在家有没有实际调整。这样能分别记录当场解释、迁移到新场景和课后复练。这个追问属于编辑建议，论文未报告这样的随访。",
+        "source": {
+          "label": "Frontiers 正式论文",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1922470/full"
+        }
+      }
+    ],
+    "question": "离开课堂之后，哪一个自己做过的选择还留在练习里？"
+  },
+  "hora-geco-visual-vcv-rack-development": {
+    "lead": "如果改一个旋钮的位置，就得在代码、绘图工具和宿主软件之间来回切换，很多小想法会被搁下。Geco 这次更新值得观察的是它缩短了其中哪几步。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Synthtopia 产品报道",
+        "url": "https://www.synthtopia.com/content/2026/12/09/geco-makes-building-vcv-rack-2-plugins-visual/"
+      },
+      {
+        "label": "Raphaël 在 VCV 社区的发布说明",
+        "url": "https://community.vcvrack.com/t/geco-plugin-maker/26449"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先把面板和处理逻辑放到一起",
+        "text": "在节点图上连接处理模块，在面板里安排控件，软件据此生成 C++ 代码和对应尺寸的 SVG 面板。两种输出分属不同的工作。一个旋钮画得很顺眼，仍然需要接到正确的参数上。",
+        "source": {
+          "label": "Synthtopia 产品报道",
+          "url": "https://www.synthtopia.com/content/2026/12/09/geco-makes-building-vcv-rack-2-plugins-visual/"
+        }
+      },
+      {
+        "title": "从现成例子改一个变量",
+        "text": "开发者 12 月 2 日列出的更新包含九个示例工程，可从已有 C++ 类创建模块，也可以生成代码、构建并打开 VCV Rack 试用。这里最值得比较的是改动前后的结果是否容易来回验证。",
+        "source": {
+          "label": "Raphaël 在 VCV 社区的发布说明",
+          "url": "https://community.vcvrack.com/t/geco-plugin-maker/26449"
+        }
+      },
+      {
+        "title": "原型之后还有一段路",
+        "text": "报道涉及的是开发流程。跨系统兼容、不同采样率下的行为、CPU 占用和项目后续维护，仍要拿生成的插件分别检验。对于准备开放第三方创作的平台，能否重开别人分享的工程，是比第一次成功运行更实际的观察点。",
+        "source": {
+          "label": "Synthtopia 产品报道",
+          "url": "https://www.synthtopia.com/content/2026/12/09/geco-makes-building-vcv-rack-2-plugins-visual/"
+        }
+      }
+    ],
+    "question": "一名初次使用者能否接手别人的例子，改动一个参数，再把可复用的工程交回去？"
+  },
+  "djay-pro-6-tracksense-phrase-analysis": {
+    "lead": "两首歌的拍子能对上，前一首的人声却可能刚唱到半句。把一首歌切在什么位置，涉及对乐句和段落的判断。这个版本把软件的判断摆到了演出者面前。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Attack Magazine 署名报道",
+        "url": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/"
+      },
+      {
+        "label": "Algoriddim 12 月 1 日产品公告",
+        "url": "https://cdn.algoriddim.com/press_releases/462-algoriddim-unveils-groundbreaking-tracksense-music-intelligence-that-understands-every-song-in-djay-pro-6"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从找拍子到找段落",
+        "text": "报道把节拍对齐与乐句对齐分开。前者处理速度和落点，后者尝试识别一段材料从哪里开始、到哪里结束。段落识别早有先例，这次值得留意的是同一份分析如何被用于不同操作。",
+        "source": {
+          "label": "Attack Magazine 署名报道",
+          "url": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/"
+        }
+      },
+      {
+        "title": "一份分析如何影响多个选择",
+        "text": "按厂商说明，Mac 和 Windows 版在设备上运行 TrackSense。它可以建议提示点，也可以把两首曲子的乐句边界配到一起。若某处有提前进入的人声，一次边界误判就可能同时影响多个建议。",
+        "source": {
+          "label": "Algoriddim 12 月 1 日产品公告",
+          "url": "https://cdn.algoriddim.com/press_releases/462-algoriddim-unveils-groundbreaking-tracksense-music-intelligence-that-understands-every-song-in-djay-pro-6"
+        }
+      },
+      {
+        "title": "把判断留给现场",
+        "text": "可以用自己熟悉、结构变化明显的曲目来评估工具，记录需要手动移动哪些提示点，再看自动过渡有没有保留本来想听到的细节。官方演示提供了一个人的用法，报道没有给出跨风格的错误率。",
+        "source": {
+          "label": "Attack Magazine 署名报道",
+          "url": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/"
+        }
+      }
+    ],
+    "question": "你更希望软件帮你找出可能的切点，还是直接替你选定其中一个？"
+  },
+  "claude-duet-approval-workflows": {
+    "lead": "把一封邮件写成草稿，和让一封邮件代表自己出现在别人的收件箱里，隔着一个很小的按钮。主动型助手能不能用得放心，取决于这个按钮在什么情况下还握在你手里。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Anthropic 产品说明",
+        "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+      },
+      {
+        "label": "12 月 10 日版本记录",
+        "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先确认开放范围",
+        "text": "Duet 支持连接工作工具，能够主动检查邮件和日历、拟出会议安排。版本记录列出 Pro、Max、Ultra 与 Team 套餐，当天尚未覆盖欧洲经济区、英国和瑞士。是否能用，还取决于所在组织允许连接哪些工具。",
+        "source": {
+          "label": "12 月 10 日版本记录",
+          "url": "https://claude.com/changelog/claude-duet-out-of-research-preview"
+        }
+      },
+      {
+        "title": "授权的对象要足够具体",
+        "text": "产品页给的例子是允许助手在指定的 Slack 频道里发布更新。一个具体频道、固定类型的更新，和允许它向任何对象发送内容，后果差别很大。官方称涉及付款和删除等高风险动作仍设计为先询问。",
+        "source": {
+          "label": "Anthropic 产品说明",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      },
+      {
+        "title": "怎样评估减少打扰的代价",
+        "text": "可以先只授权整理和起草，随后再逐项开放。评估时把省下的确认、事后要撤回的行为，以及漏掉的重要信息分别记录。官方给出的用例说明产品打算怎样运作，还不能说明它在每个人的工作环境里都判断正确。",
+        "source": {
+          "label": "Anthropic 产品说明",
+          "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        }
+      }
+    ],
+    "question": "你愿意让助手先替你做完哪一步，又希望在哪一步看到原始依据？"
+  },
+  "stage-tour-controller-sensitivity-companion": {
+    "lead": "一次没有得分的敲击，可能是人没有赶上，也可能是设备没有识别到。允许用户调整输入条件，会改变他怎样理解这次失误。",
+    "updatedAt": "2026-12-11",
+    "sources": [
+      {
+        "label": "Stage Tour 社区公告",
+        "url": "https://stagetour.com/blogs/newsroom/stage-tour-community-update-december-9-2026"
+      },
+      {
+        "label": "产品说明与输入设备支持",
+        "url": "https://stagetour.com/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先分清游戏和输入设备",
+        "text": "项目说明列出了专用乐器控制器，也允许使用普通手柄或键盘。几种方式可以进入同一个游戏，手指按键与手臂敲击涉及的动作范围却不一样。讨论可及性时，先问手边能用什么来参与。",
+        "source": {
+          "label": "产品说明与输入设备支持",
+          "url": "https://stagetour.com/"
+        }
+      },
+      {
+        "title": "调整发生在什么地方",
+        "text": "12 月 9 日的公告介绍了配套应用中的设备设置。用蓝牙连接鼓组后可以更改鼓垫灵敏度。这个入口让人有机会把设备对轻触的反应调到自己习惯的范围，再判断是否真的需要改变动作。",
+        "source": {
+          "label": "Stage Tour 社区公告",
+          "url": "https://stagetour.com/blogs/newsroom/stage-tour-community-update-december-9-2026"
+        }
+      },
+      {
+        "title": "还需要怎样的实际体验",
+        "text": "灵敏度调高可能减少漏掉的轻敲，也可能把不经意的碰触算进去。可以分别观察这两类现象，再比较一段时间后的疲劳感。公告没有提供误触率、动作负担或技能迁移的实验数据。",
+        "source": {
+          "label": "Stage Tour 社区公告",
+          "url": "https://stagetour.com/blogs/newsroom/stage-tour-community-update-december-9-2026"
+        }
+      }
+    ],
+    "question": "让初学者按自己的力度完成校准，会不会比直接给一个默认难度更容易找到问题？"
+  },
+  "ren-affective-haptics-context-robot": {
+    "lead": "一只袖套振动起来，人可以很快感到这次反馈强不强。至于它传来的是兴奋、愤怒还是宽慰，还得看刚才发生了什么。这项研究把「有多激动」和「心情有多好」拆开问，发现两种判断对情境的依赖不同。",
+    "sources": [
+      {
+        "label": "Ren 等 · arXiv · 论文原文",
+        "url": "https://arxiv.org/abs/2612.09190"
+      },
+      {
+        "label": "arXiv 2612.09190v1 · 实验及图表",
+        "url": "https://arxiv.org/html/2612.09190v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先弄清评分给了谁",
+        "text": "参与者看见人和 Pepper 机器人互动，有时只有画面，有时只收到振动，也有先看情境再感受振动的回合。他们判断的是机器人呈现出怎样的情绪。不能把这份评分理解为佩戴者自身的生理反应。",
+        "source": {
+          "label": "arXiv 2612.09190v1 · 实验及图表",
+          "url": "https://arxiv.org/html/2612.09190v1"
+        }
+      },
+      {
+        "title": "同一列数据里，先看画面本身",
+        "text": "表 2 中，作者标作「愤怒」的振动单独出现时，平均效价评分为 2.06。若先见到亲吻场景，评分为 7.94，若先见到拍打场景则为 1.50。对应场景只看视频时已分别达到 8.12 和 1.72。差别很大程度上随场景而变，不能单独算作振动的效果。",
+        "source": {
+          "label": "arXiv 2612.09190v1 · 实验及图表",
+          "url": "https://arxiv.org/html/2612.09190v1"
+        }
+      },
+      {
+        "title": "把触感设计成可校准的线索",
+        "text": "每一类情绪只选了一种振动序列，强度、节奏与空间分布还没有一一分开。要给穿戴设备设计安抚提示，可以先让同一个人分别在等待、任务成功和出错之后试用，再问他觉得这段反馈在表达什么。",
+        "source": {
+          "label": "arXiv 2612.09190v1 · 实验及图表",
+          "url": "https://arxiv.org/html/2612.09190v1"
+        }
+      }
+    ],
+    "question": "如果拿掉屏幕和情境，使用者仍能辨认的，究竟是情绪方向，还是刺激强弱？",
+    "updatedAt": "2026-12-11"
+  },
+  "rey-multisensory-redundant-mappings-vr": {
+    "lead": "手碰到一个虚拟物体时，轻轻一振就能告诉你「碰到了」。但把振动强弱也变成需要比较的数据，便多了一件要同时完成的事。这篇 2025 年发表、最近才上传 arXiv 的研究，恰好把两种用途分了出来。",
+    "sources": [
+      {
+        "label": "Rey 等 · Virtual Reality · 论文原文",
+        "url": "https://link.springer.com/article/10.1007/s10055-025-01257-3"
+      },
+      {
+        "label": "arXiv 存档 · 2026 年 12 月 7 日上传",
+        "url": "https://arxiv.org/abs/2612.10668"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把同一个数值交给眼、耳和手",
+        "text": "研究者故意让八个球的大小不容易区分。参与者触碰球体时，还可以在部分条件下听见声音或感受振动。对应数值越高，音调越低、振动越强。实验要求找出数值最大的球，四种反馈组合由同一批人轮流体验。",
+        "source": {
+          "label": "Rey 等 · Virtual Reality · 论文原文",
+          "url": "https://link.springer.com/article/10.1007/s10055-025-01257-3"
+        }
+      },
+      {
+        "title": "最准确的一组没有用齐三种提示",
+        "text": "52 人参与，论文方法部分说明排除 4 人后实际分析 48 人。大小加音高的正确率高于其余三组，其中相对三种提示全开的标准化差异为 0.472。各组完成时间未见显著差别，所以更准确也不意味着更快。",
+        "source": {
+          "label": "Rey 等 · Virtual Reality · 论文原文",
+          "url": "https://link.springer.com/article/10.1007/s10055-025-01257-3"
+        }
+      },
+      {
+        "title": "给每种感觉分配一件具体的事",
+        "text": "访谈里，有参与者用振动来确认手与虚拟球相遇。若要重新设计同类工具，可以保留这种碰触回执，把比较数值交给音高，再与三种线索一同编码数值的条件对照。这个分工仍需实测，不能据此断定振动没有用。",
+        "source": {
+          "label": "Rey 等 · Virtual Reality · 论文原文",
+          "url": "https://link.springer.com/article/10.1007/s10055-025-01257-3"
+        }
+      }
+    ],
+    "question": "遇到视觉信息太密的界面，哪一种提示承担比较，哪一种只负责确认操作成功？",
+    "updatedAt": "2026-12-11"
+  },
+  "book-design-justice-sasha-costanza-chock": {
+    "lead": "有些设计错误，换一个选项也无从纠正。Costanza-Chock 从一段亲历写到产品的决策过程，提出一个可以拿进评审会的问题。使用者能否质疑这道题为什么非答不可？",
+    "sources": [
+      {
+        "label": "MIT Press · 英文电子版书目",
+        "url": "https://mitpress.mit.edu/9780262356879/design-justice/"
+      },
+      {
+        "label": "MIT Press 开放全文 · 导言第 2–4 页",
+        "url": "https://designjustice.mitpress.mit.edu/pub/ap8rgw5e/download/pdf#page=2"
+      },
+      {
+        "label": "第二章 · 参与式设计的权力关系，第 19–20 页",
+        "url": "https://designjustice.mitpress.mit.edu/pub/cfohnud7/download/pdf#page=19"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两个答案都装不下的人",
+        "text": "作者在导言中回忆，2017 年途经底特律机场时，工作人员需要在界面上替来客选择二元性别。作为非二元性别者，作者描述了被要求接受额外检查的经过。这段经历把一个分类假设怎样变成具体负担讲得很清楚。它记录的是当年的个案，无法据此估计发生率或推断今天的现场流程。",
+        "source": {
+          "label": "MIT Press 开放全文 · 导言第 2–4 页",
+          "url": "https://designjustice.mitpress.mit.edu/pub/ap8rgw5e/download/pdf#page=2"
+        }
+      },
+      {
+        "title": "受邀到场后，谁能改需求",
+        "text": "第二章讨论参与式设计的一个难处。管理者和一线员工一起开会，后者未必愿意当场说出工作中的困难。即使谈得充分，创意进入产品之后，署名、专利和收益也可能主要留给设计机构。读这段时，可以把谁提供了知识、谁能据此改变产品、谁获得回报分开记录。",
+        "source": {
+          "label": "第二章 · 参与式设计的权力关系，第 19–20 页",
+          "url": "https://designjustice.mitpress.mit.edu/pub/cfohnud7/download/pdf#page=19"
+        }
+      },
+      {
+        "title": "把一条反馈追到产品里去",
+        "text": "以动作识别产品为例，假如使用者说某个标准动作不适合自己，团队可能增加示范，也可能让使用者另设目标。前一种修改保留原有标准，后一种把选择标准的权力交还了一部分。这是从书中引出的产品问题。要判断哪种做法有用，还要让相关使用者实际试用并说明理由。",
+        "source": {
+          "label": "MIT Press · 全书开放阅读",
+          "url": "https://designjustice.mitpress.mit.edu/"
+        }
+      }
+    ],
+    "question": "你最近一次参与产品测试时，能改动的是操作步骤，还是评判成功的标准？",
+    "updatedAt": "2026-12-11"
+  },
+  "book-the-experience-machine-andy-clark": {
+    "lead": "克拉克的例子有两个同样重要的瞬间。他以为听见鸟鸣，随后又清楚地听见了安静。把第二个瞬间也讲出来，才看得见预测会怎样被修正。",
+    "sources": [
+      {
+        "label": "Penguin · 2024 年英文平装版",
+        "url": "https://www.penguin.co.uk/books/313594/the-experience-machine-by-clark-andy/9780141990583"
+      },
+      {
+        "label": "Penguin 试读 · 第一章开头，PDF 第 20 页",
+        "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141990583/9780141990583-sample.pdf#page=20"
+      },
+      {
+        "label": "第一章 · 预测与感觉证据，PDF 第 21 页",
+        "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141990583/9780141990583-sample.pdf#page=21"
+      }
+    ],
+    "sections": [
+      {
+        "title": "鸟鸣从哪里来",
+        "text": "第一章开头，克拉克写到伴侣换了一种手机闹铃，鸟叫声会慢慢变响。习惯了这种醒来的方式，他有时会在闹铃启动前就仿佛听见鸟鸣。那天他集中注意去听，连平日里催着吃饭的猫也没有出声。这个例子有意选在刚睡醒、线索还很模糊的时刻。",
+        "source": {
+          "label": "Penguin 试读 · 第一章开头，PDF 第 20 页",
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141990583/9780141990583-sample.pdf#page=20"
+        }
+      },
+      {
+        "title": "一间安静的卧室也提供了信息",
+        "text": "按克拉克的解释，先前经验让微弱的鸟鸣显得很可能发生。接下来持续的安静与这种预期不符，差异成为修正判断的依据。作者借此引出预测误差。一次自述能说明这个理论如何解释一种体验，要分辨它和睡醒时的其他机制，还需要独立实验。",
+        "source": {
+          "label": "第一章 · 预测与感觉证据，PDF 第 21 页",
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141990583/9780141990583-sample.pdf#page=21"
+        }
+      },
+      {
+        "title": "给身体感知留一点核对时间",
+        "text": "书中明确提醒，预期能影响体验，并不意味着人可以随意改变疼痛或饥饿。把这个提醒带进动作练习，可以只问一个很小的问题。熟悉的提示快要出现时，我是已经听到了它，还是已经准备好行动？能分清或一时分不清都值得记录，身体不适时可以直接停下。",
+        "source": {
+          "label": "第一章 · 作者对适用范围的说明，PDF 第 23 页",
+          "url": "https://cdn.penguin.co.uk/dam-assets/books/9780141990583/9780141990583-sample.pdf#page=23"
+        }
+      }
+    ],
+    "question": "如果熟悉的提示比平常晚了一点，最先让你注意到变化的是声音，还是已经开始准备的动作？",
+    "updatedAt": "2026-12-11"
+  },
+  "book-roots-of-yoga-mallinson-singleton": {
+    "lead": "一个姿势可以是为了坐稳，好让注意力转向呼吸。它也可以成为练习者专门学习和打磨的对象。两位编译者把不同时期的材料放在一起，让读者看见这个重心怎样移动。",
+    "sources": [
+      {
+        "label": "Penguin Classics · 2017 年英文平装版",
+        "url": "https://www.penguin.co.uk/books/254332/roots-of-yoga-by-james-mallinson-mark-singleton/9780241253045"
+      },
+      {
+        "label": "企鹅电子版试读 · 导言中的第三、四章提要",
+        "url": "https://www.everand.com/book/813263931/Roots-of-Yoga"
+      },
+      {
+        "label": "The New York Society Library · 两位编译者的讲座",
+        "url": "https://www.youtube.com/watch?v=_3hPjoPXA6Y"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先把第三章当成一条时间线",
+        "text": "编译者在导言中说明，早期文献中的 āsana 常指开展调息或冥想时的坐姿。在所选哈他瑜伽材料中，比较复杂的姿势逐渐出现，其中也包括非坐姿。到了十七世纪以后，文本列出的姿势数量明显增加。这里能追踪的是文献的记载，还不能推算当时每个人花多少时间练体式。",
+        "source": {
+          "label": "企鹅电子版试读 · 导言中的第三、四章提要",
+          "url": "https://www.everand.com/book/813263931/Roots-of-Yoga"
+        }
+      },
+      {
+        "title": "再跨一章，看看呼吸占什么位置",
+        "text": "第四章提要把读者带到另一种实践安排。有些文本把专注与冥想描述为调息延长后出现的结果。读到这里，可以回头找第三章的一种坐姿，看原文要求练习者安顿下来后继续做什么。这是历史文本中的修习观，不能拿来推定延长呼吸练习的健康效果。",
+        "source": {
+          "label": "企鹅电子版试读 · 导言中的第三、四章提要",
+          "url": "https://www.everand.com/book/813263931/Roots-of-Yoga"
+        }
+      },
+      {
+        "title": "别让目录替你决定一堂课的顺序",
+        "text": "编译者解释，体式一章按年代排列，讨论瑜伽身体观的第五章则先分主题，再按年代排列。不同章节之间还有相互重叠的内容。适合老师和长期练习者的一种读法，是先写下刚才那个动作服务的目的，再查同名动作在另一种传统里是否承担相同任务。",
+        "source": {
+          "label": "编译者导言 · 章节结构与文本年代",
+          "url": "https://www.everand.com/book/813263931/Roots-of-Yoga"
+        }
+      }
+    ],
+    "question": "如果把这段练习想培养的能力写在最前面，你还会用动作的难度来安排先后吗？",
+    "updatedAt": "2026-12-11"
   }
 }
