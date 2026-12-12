@@ -151,12 +151,10 @@
   border-inline-start: .2rem solid var(--button);
   font-weight: 750;
 }
-.public-category-intro, .public-research { max-width: 76ch; }
+.public-category-intro { max-width: 76ch; }
 .public-section-stack { padding-bottom: 2rem; }
-.public-research { padding: clamp(1rem, 3vw, 2rem); margin: 0 0 2rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper, #fff); line-height: 1.75; overflow-wrap: anywhere; }
-.public-research h2 { font-size: clamp(1.1rem, 2.6vw, 1.5rem); margin-top: 1.55rem; }
-.public-research-summary { font-weight: 650; }
 .public-source-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }
+.public-detail-page .public-reading-frame { max-width: 55rem; }
 .public-detail-page .public-reading-header { padding-block: .85rem; }
 .public-detail-page .public-reading-header .public-reading-frame {
   display: flex;
@@ -179,28 +177,50 @@
 }
 .public-detail-return:is(:hover, :focus-visible) { border-color: var(--button); color: var(--button); }
 .public-detail-return:focus-visible { outline: 2px solid var(--button); outline-offset: .22rem; }
-.public-reader-detail {
-  margin-block: clamp(1rem, 3vw, 2.25rem) clamp(2rem, 5vw, 4rem);
+.public-detail-page .public-crumbs ol {
+  margin: 0;
+  padding-block: .8rem;
+  border-block-end: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
-.public-detail-header { margin-block-end: clamp(1.25rem, 3.25vw, 2.5rem); }
+.public-detail-page :is(.public-reader-detail, .public-research) {
+  margin-block: clamp(1.35rem, 3.5vw, 2.8rem) clamp(2rem, 5vw, 4rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.public-detail-header { margin-block-end: 1rem; }
 .public-detail-header h1 {
-  max-width: 22ch;
-  margin: .55rem 0 .8rem;
-  font-size: clamp(2rem, 3.8vw, 3.65rem);
-  line-height: 1.09;
-  letter-spacing: -.045em;
+  margin: .55rem 0 .85rem;
+  font-size: clamp(1.9rem, 4vw, 3.05rem);
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: balance;
 }
-.public-detail-meta { color: var(--muted); font-size: .85rem; }
-.public-detail-summary { max-width: 61ch; font-size: clamp(1.125rem, 2.4vw, 1.35rem); line-height: 1.6; }
-.public-detail-grid:has(> .public-detail-figure) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  align-items: start;
-  gap: clamp(1.5rem, 5.5vw, 4.75rem);
+.public-detail-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.5;
 }
-.public-detail-copy { min-width: 0; max-width: 71ch; line-height: 1.8; }
-.public-detail-copy > :first-child { margin-block-start: 0; }
+.public-detail-summary {
+  margin: 0;
+  font-size: clamp(1.075rem, 2vw, 1.3rem);
+  line-height: 1.65;
+}
+.public-detail-header .public-byline { margin: .7rem 0 0; }
+.public-detail-page .public-source-links {
+  align-items: center;
+  margin-block: .9rem 0;
+}
+.public-detail-body {
+  margin-block-start: clamp(1.4rem, 3.5vw, 2.1rem);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+.public-detail-body > :first-child { margin-block-start: 0; }
 .public-editorial {
   margin-block: 1.25rem 0;
   border-inline-start: .2rem solid var(--button);
@@ -236,40 +256,53 @@
 }
 .public-editorial-question strong { display: block; }
 .public-research-notes { margin-block-start: 1.35rem; border-block-start: 1px solid var(--line); padding-block-start: .75rem; }
-.public-research-notes > h2 { margin-block: .35rem .9rem; }
+.public-research-notes > h2 { margin-block: .35rem .9rem; font-size: clamp(1.2rem, 2.5vw, 1.45rem); }
 .public-research-notes .public-research-field h3 { font-size: 1.025rem; line-height: 1.45; }
 .public-research-notes .public-research-field + .public-research-field { margin-block-start: 1.1rem; }
-.public-detail-figure {
-  min-width: 0;
-  margin: 0;
-  padding: clamp(.55rem, 1.4vw, 1rem);
-  border: 1px solid var(--line);
-  border-radius: .7rem;
-  background: #fff;
+/* Detail media uses its own sizing so the list cards can keep their fixed crops. */
+.public-detail-page figure.public-detail-figure {
+  margin: clamp(1.25rem, 3vw, 2.1rem) 0 0;
+  border-radius: .65rem;
+  background: transparent;
 }
-.public-detail-figure .card-visual { min-height: 0; background: transparent; }
-.public-detail-figure img {
-  position: static;
+.public-detail-figure > :is(.public-detail-image, iframe) {
   display: block;
-  width: 100%;
-  height: auto;
-  max-height: 44rem;
-  object-fit: contain;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  border-radius: inherit;
 }
-.public-detail-figure iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
-.public-detail-figure .public-detail-player-square { aspect-ratio: 1; }
-.public-research > .public-detail-figure { margin-block-start: 1.35rem; }
-.public-detail-figure figcaption { padding-block-start: .6rem; color: var(--muted); font-size: .78rem; line-height: 1.5; }
+.public-detail-image { inline-size: fit-content; }
+.public-detail-image:focus-visible { outline: 2px solid var(--button-border); outline-offset: .25rem; }
+.public-detail-image img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(65svh, 36rem);
+  inline-size: auto;
+  block-size: auto;
+  border-radius: inherit;
+}
+.public-detail-figure iframe {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--ink);
+}
+.public-detail-figure .public-detail-player-square { max-inline-size: 27rem; aspect-ratio: 1; }
+.public-detail-figure figcaption {
+  margin-block-start: .55rem;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-align: center;
+}
 .public-detail-figure figcaption a { color: inherit; text-underline-offset: .15em; }
+[data-theme="newspaper"] .public-detail-page figure.public-detail-figure { border-radius: 0; }
 .public-archive-list ol { padding-left: 1.3rem; }
 .public-archive-list li { padding: .45rem 0; }
 .public-archive-list li span { color: var(--muted); display: inline-block; margin-inline-start: .4rem; }
 @media (max-width: 48rem) {
   .issue-nav a.button { min-height: 2.75rem; padding-inline: .5rem; }
-  .public-detail-grid:has(> .public-detail-figure) { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
-  .public-detail-grid:has(> .public-detail-figure) .public-detail-copy { display: contents; }
-  .public-detail-grid:has(> .public-detail-figure) .public-detail-header { grid-row: 1; margin-block-end: 0; }
-  .public-detail-grid > .public-detail-figure { grid-row: 2; }
 }
 
 .byline-brand-names { margin-block: .65rem 0; }

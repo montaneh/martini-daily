@@ -33,7 +33,7 @@ ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-full-editorials"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261212-detail-layout"
 THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
 THEME_STYLE = HOME + "themes.css?v=20261212-newspaper-rows"
 NEWSPAPER_FONT_ASSETS = ("fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt")
@@ -254,16 +254,18 @@ def resolve_visual(item):
     return source
 
 
-def picture_markup(item):
+def picture_markup(item, *, detail=False):
     source = resolve_visual(item)
     if not source:
         return ""
     image = item["image"]
     page = image.get("page")
     page = page if external(page) else item["url"]
-    modifier = " preserve-image" if image.get("display") == "contain" else ""
+    visual_class = "public-detail-image" if detail else "card-visual"
+    if not detail and image.get("display") == "contain":
+        visual_class += " preserve-image"
     return (
-        f'<a class="card-visual{modifier}" href="{html(page)}" target="_blank" rel="noopener noreferrer">'
+        f'<a class="{visual_class}" href="{html(page)}" target="_blank" rel="noopener noreferrer">'
         f'<img src="{html(source)}" alt="{html(image.get("alt", ""))}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>'
     )
 
@@ -569,7 +571,8 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
     if not english:
         wordmark = '<span class="brand-wordmark-cn"><span class="brand-name">马天尼</span><span class="brand-daily" lang="en">DAILY</span></span>' + wordmark
     compact = " public-detail-page" if return_path else ""
-    heading = link(return_path, "← 返回本期", "public-detail-return") if return_path else f'<h1>{html(title)}</h1>'
+    return_label = "← Back to the issue" if english else "← 返回本期"
+    heading = link(return_path, return_label, "public-detail-return") if return_path else f'<h1>{html(title)}</h1>'
     robots = '' if indexable else '<meta name="robots" content="noindex,follow">'
     return f'''<!doctype html>
 <html lang="{meta.language}">
@@ -721,6 +724,18 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
+def detail_header(title, metadata, summary, byline, *, research=False):
+    summary_class = "public-detail-summary"
+    if research:
+        summary_class += " public-research-summary"
+    return (
+        '<header class="public-detail-header">'
+        f'<p class="public-detail-meta">{metadata}</p>'
+        f'<h1>{html(title)}</h1><p class="{summary_class}">{html(summary)}</p>'
+        f'<p class="public-byline">{byline}</p></header>'
+    )
+
+
 def research_page(item, note, category, footer, editorial, details, topics, translation=None):
     route = article_path(item["id"])
     day = item["issueDate"]
@@ -740,12 +755,16 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     source_type = html(item["sourceType"])
     evidence = html(item["evidence"])
     revised = f' · 笔记更新于 {time_html(changed)}' if changed != day else ""
-    facts = (
-        f'<p class="public-byline">策展与解读：{AUTHOR} · 收录于 '
-        f'<a href="{issue_path(day)}#article-{item["id"]}">{time_html(day, chinese_date(day))}日报</a>{revised}</p>'
-        f'<p>原始来源：{source} · {source_type} · {evidence} · 原始发布日期 {time_html(item["publishedAt"])}</p>'
-        f'<p class="public-research-summary">{html(item["summary"])}</p>'
+    return_path = f'{issue_path(day)}#article-{item["id"]}'
+    byline = (
+        f'策展与解读：{AUTHOR} · 收录于 '
+        f'<a href="{return_path}">{time_html(day, chinese_date(day))}日报</a>{revised}'
     )
+    metadata = (
+        f'{source} <span>{source_type} · {evidence}</span> '
+        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
+    )
+    header = detail_header(title, metadata, item["summary"], byline, research=True)
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
@@ -756,18 +775,19 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
     localized = language_link(english_article_path(item["id"]), "en") if translation else ""
-    content = (f'<article class="public-research">{localized}{facts}'
-               f'<p class="public-source-links">{links}</p>{render_editorial(editorial)}'
+    content = (f'<article class="public-research">{localized}{header}'
+               f'<p class="public-source-links">{links}</p>{story_figure(item)}'
+               f'<div class="public-detail-body">{render_editorial(editorial)}'
                '<section class="public-research-notes" aria-labelledby="research-notes-heading">'
                f'<h2 id="research-notes-heading">研究笔记</h2>{sections}</section>'
-               f'{article_topics(details, topics)}{story_figure(item)}</article>')
-    return reader_page(meta, title, nav, content, footer, article(meta)), meta
+               f'{article_topics(details, topics)}</div></article>')
+    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
 
 def story_figure(item):
     image = item.get("image") or {}
     embed = image.get("embed")
-    media = picture_markup(item)
+    media = picture_markup(item, detail=True)
     if external(embed):
         parsed = urlsplit(embed)
         paths = {"www.youtube-nocookie.com": "/embed/", "player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}
@@ -807,16 +827,15 @@ def story_page(item, note, category, footer, details, topics):
                     kind="article", published=details["datePublished"], modified=details["dateModified"],
                     image=visual, image_alt=(item.get("image") or {}).get("alt"),
                     topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
-    evidence = source_name(item)
-    header = (
-        '<header class="public-detail-header">'
-        f'<p class="public-detail-meta">{evidence} <span>{html(item["evidence"])}</span> '
-        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span></p>'
-        f'<h1>{html(title)}</h1><p class="public-detail-summary public-detail-lede">{html(item["summary"])}</p>'
-        f'<p class="public-byline">策展与摘要：{AUTHOR} · 收录于 {link(issue, chinese_date(day) + "日报")}'
-        f' · 日报期次 {time_html(day)}'
-        f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}</p></header>'
+    metadata = (
+        f'{source_name(item)} <span>{html(item["evidence"])}</span> '
+        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
     )
+    byline = (
+        f'策展与摘要：{AUTHOR} · 收录于 <a href="{issue}">{time_html(day, chinese_date(day))}日报</a>'
+        f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}'
+    )
+    header = detail_header(title, metadata, item["summary"], byline)
     body = []
     book = item.get("book")
     podcast = item.get("podcast")
@@ -838,9 +857,10 @@ def story_page(item, note, category, footer, details, topics):
     tags = ''.join(f'<span>{html(tag)}</span>' for tag in item["tags"])
     content = (
         f'<article class="public-reader-detail public-detail-editorial" data-article-id="{item_id}"{somaflow_attribute(item)}>'
-        f'<div class="public-detail-grid"><div class="public-detail-copy">{header}{"".join(body)}'
-        f'<div class="tag-list" aria-label="关键词">{tags}</div>'
-        f'<p class="public-source-links">{"".join(actions)}</p>{render_editorial(note)}{article_topics(details, topics)}</div>{story_figure(item)}</div></article>'
+        f'{header}<div class="tag-list" aria-label="关键词">{tags}</div>'
+        f'<p class="public-source-links">{"".join(actions)}</p>{story_figure(item)}'
+        f'<div class="public-detail-body">{"".join(body)}{render_editorial(note)}'
+        f'{article_topics(details, topics)}</div></article>'
     )
     return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
@@ -979,14 +999,17 @@ def english_research_page(item, translation, details, footer):
     references = ""
     for index, row in enumerate(details["sourceLinks"][1:], start=1):
         references += link(row["url"], f"Supporting source {index}", "supporting-link", new_tab=True)
-    content = (f'<article class="public-research">{language_link(chinese, "zh-CN")}'
-               f'<p class="public-byline">Curated and interpreted by {AUTHOR} · Published {time_html(meta.published)}</p>'
-               f'<p>Original peer-reviewed study published {time_html(item["publishedAt"])}.</p>'
-               f'<p class="public-research-summary">{html(translation["summary"])}</p>'
-               f'<p class="public-source-links">{original}{references}</p>{render_editorial(translation["editorial"], english=True)}'
+    day = item["issueDate"]
+    return_path = f'{issue_path(day)}#article-{item["id"]}'
+    byline = f'Curated and interpreted by {AUTHOR} · Published {time_html(meta.published)}'
+    metadata = f'<span>Original peer-reviewed study published {time_html(item["publishedAt"])}</span>'
+    header = detail_header(title, metadata, translation["summary"], byline, research=True)
+    content = (f'<article class="public-research">{language_link(chinese, "zh-CN")}{header}'
+               f'<p class="public-source-links">{original}{references}</p>'
+               f'<div class="public-detail-body">{render_editorial(translation["editorial"], english=True)}'
                '<section class="public-research-notes" aria-labelledby="research-notes-heading">'
-               f'<h2 id="research-notes-heading">Research notes</h2>{sections}</section></article>')
-    return reader_page(meta, title, nav, content, footer, article(meta)), meta
+               f'<h2 id="research-notes-heading">Research notes</h2>{sections}</section></div></article>')
+    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
 
 def write_page(output, page, *, alias=None):
