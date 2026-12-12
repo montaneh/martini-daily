@@ -8093,5 +8093,46 @@
     ],
     "question": "两门课都叫瑜伽时，关于注意的哪一条实际指令最值得记录下来比较？",
     "updatedAt": "2026-12-12"
+  },
+  "fli-hinton-ai-safety-incentives-oversight": {
+    "lead": "这段对谈最适合用来追问一件事：当研究人员发现危险行为，组织有没有一条足以影响发布决定的反馈路径？节目把商业激励、举报人保护和国际协调摆到了同一张桌上。",
+    "sources": [
+      {
+        "label": "Future of Life Institute · 官方单集与节目章节点",
+        "url": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/"
+      },
+      {
+        "label": "Anthropic · 12 月 10 日官方风险评估更新",
+        "url": "https://www.anthropic.com/news/risk-report-updates"
+      }
+    ],
+    "sections": [
+      {
+        "title": "在 09:06 追问谁决定发布",
+        "text": "节目把部署速度和安全检查之间的张力放在商业激励下讨论。可以借它区分两件事：机构是否有能力发现风险，以及查到风险之后是否允许改变发布计划。前者看测试设计，后者才看谁拥有延迟发布或要求复测的权力。对谈提出的是治理判断，没有提供行业范围的比较结果。",
+        "source": {
+          "label": "Future of Life Institute · 官方单集与节目章节点",
+          "url": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/"
+        }
+      },
+      {
+        "title": "从举报人保护想到普通的风险上报",
+        "text": "10:08 的章节点转向举报人保护与监督。编辑建议先把讨论转成可检查的流程问题：风险由谁登记、被报告团队是否能独自结案、什么情况下升级给有权限的独立审查者。流程的有效性需要检查实际案例，不能单从制度名称推出。",
+        "source": {
+          "label": "Future of Life Institute · 官方单集与节目章节点",
+          "url": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/"
+        }
+      },
+      {
+        "title": "对照一份企业自己的风险报告",
+        "text": "Anthropic 前一天公布对自动化 AI 研发和系统错配的两项评估更新。阅读时值得对照企业披露了哪些具体措施，以及哪些评估仍依赖内部判断。一份公司报告也无法证明所有实验室具备独立的监督能力。",
+        "source": {
+          "label": "Anthropic · 官方风险更新",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      }
+    ],
+    "question": "什么证据能让你相信，一位研究员可以在产品发布前提出并推动复核？",
+    "updatedAt": "2026-12-12"
   }
 }

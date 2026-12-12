@@ -344,6 +344,41 @@
         "label": "Daly 等人的 16 周学校瑜伽随机试验",
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4556863/"
       }
+    },
+    {
+      "id": "fli-hinton-ai-safety-incentives-oversight",
+      "issueDate": "2026-12-12",
+      "category": "ai-thinker-watch",
+      "title": "Geoffrey Hinton：实验室里发现风险的人，怎样才能说出来？",
+      "summary": "Future of Life Institute 采访 Geoffrey Hinton，讨论当速度和市场份额得到奖励时，谁有权上报模型风险、谁能要求暂停复查。从节目章节点 09:06 听商业激励，接着听 10:08 的举报人保护与监督。两段连着听，可以把宏观的竞赛叙事落到具体制度。节目是受访者观点，不能预测灾难发生概率。",
+      "source": "Future of Life Institute · AI Alignment Podcast",
+      "sourceType": "播客",
+      "evidence": "播客访谈 · 嘉宾观点",
+      "url": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "研究治理",
+        "AI 安全",
+        "举报人保护",
+        "播客"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/B-HMzJ-ixyg",
+        "page": "https://www.youtube.com/watch?v=B-HMzJ-ixyg",
+        "credit": "Future of Life Institute · 节目官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Future of Life Institute 访问 Geoffrey Hinton"
+      },
+      "peerReviewed": false,
+      "podcast": {
+        "participants": "Geoffrey Hinton、Gus Docker",
+        "duration": "14 分 06 秒",
+        "listenUrl": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/"
+      },
+      "supportingSource": {
+        "label": "节目官方音频",
+        "url": "https://share.transistor.fm/e/cca61213/"
+      }
     }
   ]
 }
