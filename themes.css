@@ -219,7 +219,9 @@
 [data-theme="newspaper"] .calendar-legend::before { --button: #83e35d; --button-ink: #142713; --button-border: #4b7b34; --button-hover: #71d247; }
 [data-theme="newspaper"] .calendar-views button[aria-pressed="true"] { background: var(--button); }
 [data-theme="newspaper"] .section-stack .article-card.has-image,
-[data-theme="newspaper"] .section-stack .article-card.is-book.has-image { grid-template-columns: minmax(0, 1fr); }
+[data-theme="newspaper"] .section-stack .article-card.is-book.has-image {
+  grid-template-columns: var(--newspaper-card-columns, minmax(0, 1fr));
+}
 [data-theme="newspaper"] .section-stack .article-card .card-visual {
   height: auto;
   min-height: 0;
@@ -233,14 +235,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 3vw, 3rem);
   }
-  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child {
+  /* The lead takes a full row, shifting the parity of the first section's unpaired card. */
+  [data-theme="newspaper"] .section-stack :is(
+    .content-section:first-of-type .article-list > .article-card:is(:first-child, :nth-child(even):last-child),
+    .content-section:not(:first-of-type) .article-list > .article-card:nth-child(odd):last-child
+  ) {
+    --newspaper-card-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     grid-column: 1 / -1;
     gap: clamp(1.3rem, 2.6vw, 2.5rem);
+  }
+  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child {
     padding-block: .3rem .8rem;
     border-block-end: 3px double var(--line);
-  }
-  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child.has-image {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
   [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child h3 {
     max-width: 24ch;

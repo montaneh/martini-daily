@@ -35,7 +35,7 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261210-full-editorials"
 THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
-THEME_STYLE = HOME + "themes.css?v=20261210-newspaper-type"
+THEME_STYLE = HOME + "themes.css?v=20261212-newspaper-rows"
 NEWSPAPER_FONT_ASSETS = ("fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt")
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
