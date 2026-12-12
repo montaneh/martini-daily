@@ -7678,5 +7678,420 @@
       }
     ],
     "updatedAt": "2026-12-11"
+  },
+  "openai-gpt63-astra-native-audio-video": {
+    "lead": "原生音视频理解的实际价值，在于能把同时发生、却分散在字幕和画面里的线索重新对齐。",
+    "sources": [
+      {
+        "label": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "示例里，声音提供了什么？",
+        "text": "网球示例中，击球声是一个时间坐标。再把这一刻和球员的动作、球的位置对应，便可以把视频中的许多候选时刻缩小到几处。这里的球路是模型对单视角素材的推断。",
+        "source": {
+          "label": "官方视频",
+          "url": "https://www.youtube.com/watch?v=DGDYHz6j2-8"
+        }
+      },
+      {
+        "title": "什么时候值得让模型再看一遍？",
+        "text": "长录像可以先定位某个现象，再集中复查关键几秒。编辑建议先让模型只列可见或可听到的事件，标明时间位置，然后再回答这些事件可能意味着什么。这样更容易检查推断有没有越过素材。",
+        "source": {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      },
+      {
+        "title": "哪些地方还要自己核？",
+        "text": "发布示例是厂商选取的演示，网球录像也是生成素材。若用它分析音乐排练或辅助无障碍说明，仍应分别检查噪声、遮挡、多源同时发声等条件，尤其要核对时间定位和误报。",
+        "source": {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "sony-elf-mn1-xyn-desktop-stereo": {
+    "lead": "屏幕小了以后，可留意观看者如何进入和退出最佳位置，以及创作者能把多少动作放进同一观看范围。",
+    "sources": [
+      {
+        "label": "Sony · XYN",
+        "url": "https://www.sony.jp/CorporateCruise/Press/202610/26-1028/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "为什么不需要戴眼镜？",
+        "text": "索尼的产品说明把观察者位置检测与分配给左右眼的影像联系起来。两眼在各自位置收到不同图像，创作者便能借视差做出深度。近距离桌面场景让观看行为更像观察一件摆件，这也给可移动的范围设了边界。",
+        "source": {
+          "label": "Sony · XYN",
+          "url": "https://www.sony.jp/CorporateCruise/Press/202610/26-1028/"
+        }
+      },
+      {
+        "title": "原型测试可以记什么？",
+        "text": "可把演示中的正前方、轻移动和从侧面看这三个情境分开。每次记下立体感是否还在、哪些部件先失去辨识度、双人同时看时哪一个位置仍有效。厂商影片提供一种创作方向，不能代替使用者的原位观察。",
+        "source": {
+          "label": "Sony 官方视频",
+          "url": "https://www.youtube.com/watch?v=QbMqOXgmu28"
+        }
+      },
+      {
+        "title": "把日期与技术主张分开",
+        "text": "官方新闻公告为 10 月 28 日，产品表列 12 月 11 日为日本上市日期。这次据上市节点回看原公告。并未实测不同显示角度、长时间观看舒适度或第三方角色兼容性。",
+        "source": {
+          "label": "Sony · XYN",
+          "url": "https://www.sony.jp/CorporateCruise/Press/202610/26-1028/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "you-visual-attention-response-geometry": {
+    "lead": "注意会改变神经群体编码中的可区分性。这篇文章贡献了一种办法，把几种同时出现的变化拆开看。",
+    "sources": [
+      {
+        "label": "You 等 · Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-80340-y"
+      }
+    ],
+    "sections": [
+      {
+        "title": "为什么让两组任务看同样的画面？",
+        "text": "被试一直盯住屏幕中央。中央数字和周边面孔都出现，只切换需要作出哪种判断。这样，视觉输入的物理差异被尽量固定，研究问题变成任务要求改变后，视觉皮层中关于面孔位置的信息怎样变化。",
+        "source": {
+          "label": "北大麦戈文团队说明",
+          "url": "https://mgv.pku.edu.cn/kxyj/kxjz/6802300587674a1fa4e732d8d509f18f.htm"
+        }
+      },
+      {
+        "title": "几何分解揭示了什么？",
+        "text": "可以把每次刺激引起的群体响应想成高维空间中的一个点。同样的刺激形成一团点。两团中心间距增加有利于区分位置，整团变宽却可能抵消这个好处。研究者用线性费雪信息把这两个变化分开，发现中心分离提供主要正向贡献。",
+        "source": {
+          "label": "北大麦戈文团队图 3–4",
+          "url": "https://mgv.pku.edu.cn/kxyj/kxjz/6802300587674a1fa4e732d8d509f18f.htm"
+        }
+      },
+      {
+        "title": "能据此说注意消除了噪声吗？",
+        "text": "研究观察到多个噪声相关变化，分解并未发现它们在这个任务中提供稳定的正向贡献。fMRI 在这里衡量体素层面的群体信号，结论依赖所比较的视觉任务与估计方法。可用来读懂编码机制，离教人如何全面提升注意还有距离。",
+        "source": {
+          "label": "原论文及权利说明",
+          "url": "https://www.nature.com/articles/s41467-026-80340-y"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "somaflow-reach-attention-hand-path": {
+    "lead": "这次只换注意的落点，留出一点时间观察：手还没明显移出去以前，你已经感觉到动作开始了吗？",
+    "sources": [
+      {
+        "label": "Ma、Marshall 与 Wright · 研究依据",
+        "url": "https://link.springer.com/article/10.1186/s12984-022-01059-7"
+      }
+    ],
+    "sections": [
+      {
+        "title": "怎么让两轮可以比较？",
+        "text": "适合能舒适坐稳并轻松活动手臂的人。双脚有支撑，先选熟悉的轻小幅度，每轮两三次。两轮之间停一拍。如果有疼痛、麻木、眩晕或不适，就停下。感觉不出差别也可以记录下来。",
+        "source": {
+          "label": "Ma、Marshall 与 Wright · 研究依据",
+          "url": "https://link.springer.com/article/10.1186/s12984-022-01059-7"
+        }
+      },
+      {
+        "title": "比较什么才有用？",
+        "text": "第一轮写下肩、肘或前臂哪里先进入注意。第二轮写下指尖走向、速度或转折何时变得清楚。如果幅度变了，另外记下这件事，别把差异全解释成注意的效果。下一次可以交换顺序。",
+        "source": {
+          "label": "Ma、Marshall 与 Wright · 研究依据",
+          "url": "https://link.springer.com/article/10.1186/s12984-022-01059-7"
+        }
+      },
+      {
+        "title": "研究支持到哪一步？",
+        "text": "作为参考的研究让 42 名健康成人站在平衡板上，在虚拟视觉与其他感觉冲突时改变注意指向。注意平衡板运动的一组较无指令组表现更好，注意脚的一组没有对应变化。实验任务与本练习不同，只借来一个提问方法：更换注意指向时，身体会利用哪些线索？",
+        "source": {
+          "label": "Ma、Marshall 与 Wright · 研究依据",
+          "url": "https://link.springer.com/article/10.1186/s12984-022-01059-7"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "virgil-abloh-the-codes-archive-method": {
+    "lead": "值得看的是一个创作动作怎样被迁移到新的媒介里。档案让观众可以沿着试验和修改，追到作品为什么变成这样。",
+    "sources": [
+      {
+        "label": "Wallpaper* · Virgil Abloh Foundation",
+        "url": "https://www.wallpaper.com/design-interiors/design-events/virgil-abloh-the-codes-new-york-review"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从物件看见方法",
+        "text": "基金会用 codes 形容反复出现的想法和视觉策略。看展时可以找两件用途很远的作品，辨认它们是否通过相近的标签、语汇或修改方法，让熟悉的物件变得有一点陌生。",
+        "source": {
+          "label": "基金会展览说明",
+          "url": "https://virgilablohfoundation.com/the-codes"
+        }
+      },
+      {
+        "title": "把草稿和成品放到一起有什么用？",
+        "text": "跨媒介风格常被简化成若干符号。档案能增加一个约束：这个符号出现之前，已经有哪些选项被取消？保留原型和物料实验，观众才有机会看到不同设计之间真正共享的决策。",
+        "source": {
+          "label": "Wallpaper* · Virgil Abloh Foundation",
+          "url": "https://www.wallpaper.com/design-interiors/design-events/virgil-abloh-the-codes-new-york-review"
+        }
+      },
+      {
+        "title": "区分展览叙事和独立判断",
+        "text": "档案由基金会与合作机构组织，展览的选择必然有角度。Wallpaper* 的署名展评适合与基金会说明并读。CBS 的访问则能补上家属如何看待档案和传承这一层。",
+        "source": {
+          "label": "CBS 原始访谈",
+          "url": "https://www.youtube.com/watch?v=RaI0tFjaFhQ"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "bengio-ai-rd-control-part2": {
+    "lead": "研发任务中可以快速得到反馈的部分先加速，是一种值得追踪的假设。衡量这个变化还需要看验证跑得有多快，以及谁能叫停流程。",
+    "sources": [
+      {
+        "label": "Yoshua Bengio · Substack",
+        "url": "https://yoshuabengio.substack.com/p/current-ai-agents-risks-of-reward-hacking-and-tampering-part2"
+      }
+    ],
+    "sections": [
+      {
+        "title": "第二篇新增的是什么？",
+        "text": "上一篇的重点是奖励优化下代理的行为。本篇追问当 AI 本身参与算法、编程和实验优化时，研发节奏如何变化。数学或程序任务常有比较直接的判据，所以可获得大量反馈；现实问题中的长周期实验和不可测目标会限制这种循环。",
+        "source": {
+          "label": "Yoshua Bengio · Substack",
+          "url": "https://yoshuabengio.substack.com/p/current-ai-agents-risks-of-reward-hacking-and-tampering-part2"
+        }
+      },
+      {
+        "title": "独立评估到底测了什么？",
+        "text": "作者引述 METR 对一家公司的研究。报告估计的是特定基准对应的能力进步速率，访谈和调查也参与解释。它可以作为发现机制的线索，仍需要独立的因果设计来分离工具采用、流程变化及其他解释。",
+        "source": {
+          "label": "METR 独立评估",
+          "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        }
+      },
+      {
+        "title": "项目里如何对待这个问题？",
+        "text": "追踪产出的速度之外，也追踪有多少工作是人能明确复核、复跑、撤回的。分别记录验证成本和遴选依据，才能看见什么任务真正省了力，什么只是把时间移到了后续审查。",
+        "source": {
+          "label": "Yoshua Bengio · Substack",
+          "url": "https://yoshuabengio.substack.com/p/current-ai-agents-risks-of-reward-hacking-and-tampering-part2"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "book-varela-thompson-rosch-embodied-mind": {
+    "lead": "这本书最值得追问的是，哪些东西只有在具身行动中才显现，又能怎样转化成可以讨论和研究的问题。",
+    "sources": [
+      {
+        "label": "The MIT Press",
+        "url": "https://mitpress.mit.edu/9780262529365/the-embodied-mind/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "它提出了怎样的认识观？",
+        "text": "作者讨论的生成式认知（enaction）把环境与第一人称经验一并纳入。读这个概念时，可以想一个熟练的动作：乐手的节奏感既和肌肉运动有关，也和听到同伴、空间反响和乐器反馈之后如何继续有关。这个例子用来理解书的命题。",
+        "source": {
+          "label": "The MIT Press",
+          "url": "https://mitpress.mit.edu/9780262529365/the-embodied-mind/"
+        }
+      },
+      {
+        "title": "为什么从修订版的导言开始？",
+        "text": "2017 年版保留原书的立场，同时加入 Thompson 与 Rosch 的新导言与 Kabat-Zinn 的前言。导言适合绘制争论地图，辨认哪些是原作者在 1991 年提出的问题，哪些在后续观察和研究中获得了新的表述。",
+        "source": {
+          "label": "The MIT Press",
+          "url": "https://mitpress.mit.edu/9780262529365/the-embodied-mind/"
+        }
+      },
+      {
+        "title": "怎样把哲学带回实践？",
+        "text": "练习中可以把体验描述和解释分开放：先记动作或感觉怎样变化，再写准备如何说明它。书里并置多种传统的做法有启发性，但哲学论证、主观报告和实验结果各自有不同的证据要求。",
+        "source": {
+          "label": "The MIT Press",
+          "url": "https://mitpress.mit.edu/9780262529365/the-embodied-mind/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "galaxy-brain-hank-green-uncertainty": {
+    "lead": "要保留的学习过程，可以通过一个很具体的检验来辨别：看过答案之后，能否对新情形作出自己的预测？",
+    "sources": [
+      {
+        "label": "The Atlantic · Galaxy Brain",
+        "url": "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "知道答案会省去什么？",
+        "text": "对话用数学和编程切入。快速得到结果的好处很具体，尤其是当目标只是完成一个明确的任务。对于要迁移到后面问题的能力，过程里的试错仍会决定下一次能否在失去答案提示后继续做下去。",
+        "source": {
+          "label": "The Atlantic · Galaxy Brain",
+          "url": "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/"
+        }
+      },
+      {
+        "title": "怎样阅读一次关于“不确定”的对谈？",
+        "text": "可以留意两位谈话者什么时候在引用一个外部现象，什么时候只是在报告自己对变化幅度的判断。出版方有全文，可对照问答上下文。节目没有提供教育干预研究，个人判断不能当成学习效果的统计证据。",
+        "source": {
+          "label": "The Atlantic · Galaxy Brain",
+          "url": "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/"
+        }
+      },
+      {
+        "title": "什么值得带回自己的工作？",
+        "text": "给自己保留一个回合：先预测或画出问题结构，再让 AI 给解法，最后用另一个例子检查判断有没有变准确。这个做法体现的是编辑建议，可以根据任务是否需要长期学习来决定成本是否值得。",
+        "source": {
+          "label": "The Atlantic · Galaxy Brain",
+          "url": "https://www.theatlantic.com/podcasts/2026/12/hank-green-on-math-intelligence-and-what-humans-are-really-good-at/689754/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-12"
+  },
+  "courtauld-the-art-of-looking": {
+    "lead": "这次线上策展值得慢慢看。它把一幅画的材料、作者做过的修改，以及观众怎样解读这些线索摆在一起，让人练习先观察，再找证据。",
+    "sources": [
+      {
+        "label": "Courtauld 线上专题",
+        "url": "https://artsandculture.google.com/project/courtauld"
+      },
+      {
+        "label": "11 月 4 日联合发布",
+        "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/the-art-of-looking/"
+      },
+      {
+        "label": "11 月 5 日 Courtauld 馆方公告",
+        "url": "https://courtauld.ac.uk/news-blogs/2026/the-courtauld-launches-the-art-of-looking-on-google-arts-and-culture/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一瓶花下面有什么？",
+        "text": "先看修拉《扑粉的年轻女子》左上的小画框。策展故事指出，它的直角轮廓和周围的曲线形成反差，而花瓶所在区域的颜料也更厚。馆方借助成像看到下面的持笔男子，并将其与修拉已知的肖像比较。成像使被覆盖的人像可见；据说朋友的嘲笑促使修拉改画，这是馆方另行叙述的创作背景。",
+        "source": {
+          "label": "Courtauld｜修拉画作的隐藏层",
+          "url": "https://artsandculture.google.com/story/FQUBl3WQXhPhAA"
+        }
+      },
+      {
+        "title": "细节怎样改变你对创作顺序的理解？",
+        "text": "馆方也展示塞尚在水彩《苹果、瓶子和椅背》中先上颜色、后加铅笔线的例子。可以观察线条在哪里覆盖色块、两者在哪里错开，再回看说明。这样读作品能帮助区分画面最终的轮廓和画家实际操作的先后。",
+        "source": {
+          "label": "Courtauld 公告与策展例子",
+          "url": "https://courtauld.ac.uk/news-blogs/2026/the-courtauld-launches-the-art-of-looking-on-google-arts-and-culture/"
+        }
+      },
+      {
+        "title": "如何借用这套看画方法？",
+        "text": "试着先挑一处让你意外的局部，分别记下你看见的颜色、边缘或质地，你对它形成过程的猜想，以及有哪种材料能帮助判断。专题里放大的图像适合反复对照。涉及颜料层和创作顺序时，再回看馆方的技术图像或策展说明。",
+        "source": {
+          "label": "The Art of Looking 互动专题",
+          "url": "https://artsandculture.google.com/project/courtauld"
+        }
+      }
+    ],
+    "question": "挑一幅你熟悉的画，哪个细节最可能让你修正第一次观看时的判断？",
+    "updatedAt": "2026-12-12"
+  },
+  "mfkne-daw-beat-grid-loop-workbench": {
+    "lead": "MFKNE 把段落、切片和打击垫连在同一个工作台。它最适合拿来思考一个编曲问题：如果软件先让整段音频进入当前节拍，哪些手工调整值得还给耳朵和手？",
+    "sources": [
+      {
+        "label": "MFKNE 发布与工作台说明",
+        "url": "https://mfkne.com/daw.html"
+      },
+      {
+        "label": "开发者演示",
+        "url": "https://www.youtube.com/watch?v=Pyyk7o_ZsEY"
+      }
+    ],
+    "sections": [
+      {
+        "title": "自动对齐从哪里开始",
+        "text": "软件先尝试估计拍点和调性。开发者介绍的整曲流程会在原始速度漂移时逐拍对齐，让录音贴合当前工程速度。它还能将录音按段落归类，但允许手动挪动边界。第一次用同一个段落尝试不同的节奏之前，值得先听一遍切点前后的重音，确认对齐保留了原来想要的段落开头。",
+        "source": {
+          "label": "官方工作台的 Drop a record 和 PARTS 两步",
+          "url": "https://mfkne.com/daw.html"
+        }
+      },
+      {
+        "title": "让切过的音频变成可演奏材料",
+        "text": "工作台可按瞬态设定切片，也能手工在波形上标切点。切片可直接铺进时间线，或映射到 16 个垫子上。把同一段人声或鼓组分别做成固定排列和可手弹的片段，会保留两种可回听的结果。前者便于对照结构，后者会让节奏的微小偏移成为创作选择。",
+        "source": {
+          "label": "开发者操作演示",
+          "url": "https://www.youtube.com/watch?v=Pyyk7o_ZsEY"
+        }
+      },
+      {
+        "title": "什么会限制这条工作流",
+        "text": "官方说明分轨在本机运行，输出鼓、贝斯和其余声音三组，并明确称偏向电子音乐素材。它没有提供跨风格的比较测试。Mac 版本支持 VST3，使用 AU 乐器或效果器的旧工程需要另外处理。如果要评估能否采用，可以用自己录的一段拍点有漂移的素材，分别听切片前后起音、尾音和段落交界。",
+        "source": {
+          "label": "官方规格、FAQ 与 SEPARATOR 说明",
+          "url": "https://mfkne.com/daw.html"
+        }
+      }
+    ],
+    "question": "当循环片段已经完全跟上拍点，单独把哪些音符放回原位置，会让它更像有人在演奏？",
+    "updatedAt": "2026-12-12"
+  },
+  "wang-movement-mindfulness-adolescent-narrative-review": {
+    "lead": "学校里的瑜伽课可能同时改变运动方式、师生互动和注意指令。读这篇综述，可以把好几个常被合称为身体觉察的东西区分开，进而看懂现有研究到底测到了什么。",
+    "sources": [
+      {
+        "label": "Wang 等人发表的综述",
+        "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2045130/full"
+      },
+      {
+        "label": "Daly 等人的随机试验全文",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4556863/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "是否教过明确的注意任务",
+        "text": "综述将瑜伽、太极等归为沉思性运动的一种交付方式，同时区别导师是否明确引导练习者注意呼吸或感受。给班级安排同样的活动和给每个参与者同样的注意任务是两件事。读表 2 时，值得单独找课程剂量、授课者及真正说出的提示，才更容易判断内容能不能复现。",
+        "source": {
+          "label": "综述第 3 节与表 2",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2045130/full"
+        }
+      },
+      {
+        "title": "一项小试验改善了什么",
+        "text": "在一所学校的随机比较中，37 名高中生参加 16 周瑜伽或普通体育课。瑜伽组的情绪调节自评相对更好，但研究测量的正念注意、自我同情和身体觉察变化与该结果没有呈显著关联。这个差别可以告诉我们该样本如何给自己打分，尚难确认是哪一段课程内容或哪一种心理过程带来的。",
+        "source": {
+          "label": "Daly 等人试验的方法和结果",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4556863/"
+        }
+      },
+      {
+        "title": "如果只能加一组对照",
+        "text": "综述没有找到让两组接受相同注意课程、只改变是否有运动的研究。这个缺口很实际：如果希望知道某一个动作是否让注意提示更有用，最好固定措辞、时间、授课方式和测量，再比较提示出现时有没有动作，并提前记录哪些体验可以不回答、何时能暂停，以及是否测到课外还能保持的变化。",
+        "source": {
+          "label": "综述第 6 至 7 节的研究问题与局限",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2045130/full"
+        }
+      }
+    ],
+    "question": "两门课都叫瑜伽时，关于注意的哪一条实际指令最值得记录下来比较？",
+    "updatedAt": "2026-12-12"
   }
 }
