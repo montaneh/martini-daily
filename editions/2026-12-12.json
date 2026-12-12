@@ -379,6 +379,935 @@
         "label": "节目官方音频",
         "url": "https://share.transistor.fm/e/cca61213/"
       }
+    },
+    {
+      "id": "apa-duckworth-beyond-grit-situations",
+      "issueDate": "2026-12-12",
+      "category": "brain-cognition",
+      "title": "只靠毅力很难坚持，Angela Duckworth 为什么开始重看环境？",
+      "summary": "APA 主持人 Kim I. Mills 与心理学家 Angela Duckworth 谈环境如何影响我们能不能坚持一件事。值得听她怎样把提问从「我缺多少毅力」换成「开始行动时遇到了什么阻力」。这是访谈中的研究解读，具体策略的效果仍需看对应实验和使用场景。",
+      "source": "American Psychological Association · Speaking of Psychology",
+      "sourceType": "播客",
+      "evidence": "播客访谈 · 学者观点",
+      "url": "https://www.youtube.com/watch?v=vH1LpY5-zdA",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "行为科学",
+        "学习环境",
+        "毅力",
+        "播客"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/vH1LpY5-zdA",
+        "page": "https://www.youtube.com/watch?v=vH1LpY5-zdA",
+        "credit": "American Psychological Association · 节目官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "APA 访问 Angela Duckworth"
+      },
+      "supportingSource": {
+        "label": "APA 节目与嘉宾介绍",
+        "url": "https://www.apa.org/news/podcasts/speaking-of-psychology"
+      },
+      "podcast": {
+        "participants": "Angela Duckworth、Kim I. Mills",
+        "duration": "约 43 分钟",
+        "listenUrl": "https://www.youtube.com/watch?v=vH1LpY5-zdA"
+      },
+      "peerReviewed": false
+    },
+    {
+      "id": "sound-connections-jongpil-lee-ai-attribution",
+      "issueDate": "2026-12-12",
+      "category": "music-tech",
+      "title": "一段 AI 音乐用了谁的声音？从片段归因谈到授权与分账",
+      "summary": "Sound Connections 访问 Jongpil Lee，从给声音片段记录出处聊到生成式音乐的许可。01:51 附近可以先听他如何定义问题：究竟追踪的是音源、片段，还是整首歌。访谈是产品从业者的观点，实际归因准确度、授权效力和分账规则仍需分别核验。",
+      "source": "Sound Connections · Jakob Wredstrøm",
+      "sourceType": "播客",
+      "evidence": "播客访谈 · 业内观点",
+      "url": "https://soundconnections.io/sound-connections/175-ai-attribution-and-the-new-music-economy-jongpil-lee/",
+      "publishedAt": "2026-12-09",
+      "tags": [
+        "音乐产业",
+        "AI 音乐",
+        "版权与归因",
+        "播客"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/n5NpKGP1WdI",
+        "page": "https://www.youtube.com/watch?v=n5NpKGP1WdI",
+        "credit": "Sound Connections · 节目官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Sound Connections 访谈 Jongpil Lee"
+      },
+      "supportingSource": {
+        "label": "节目官方视频",
+        "url": "https://www.youtube.com/watch?v=n5NpKGP1WdI"
+      },
+      "podcast": {
+        "participants": "Jongpil Lee、Jakob Wredstrøm",
+        "duration": "约 45 分钟",
+        "listenUrl": "https://soundconnections.io/sound-connections/175-ai-attribution-and-the-new-music-economy-jongpil-lee/"
+      },
+      "peerReviewed": false
+    },
+    {
+      "id": "slip-robotics-series-c-dock-workflow",
+      "issueDate": "2026-12-12",
+      "category": "emerging-tech",
+      "title": "Slip Robotics 融资 6000 万美元，装卸车为什么先改码头流程？",
+      "summary": "Slip Robotics 公布 6000 万美元 C 轮融资，计划扩大制造和现场服务。一年前的官方视频适合对照看产品想解决哪一段工作：让平台一次带着货物往返车厢，把码放留在码头一侧。融资是公司披露，典型现场的节省仍取决于待车、设备异常和人工接管等环节。",
+      "source": "Slip Robotics",
+      "sourceType": "公司公告",
+      "evidence": "公司融资披露 · 媒体报道",
+      "url": "https://www.sliprobotics.com/resources/articles/slip-robotics-series-c-60-million",
+      "publishedAt": "2026-12-10",
+      "tags": [
+        "仓储机器人",
+        "物流",
+        "硬件融资"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/jltW60tWw9U",
+        "page": "https://www.youtube.com/watch?v=jltW60tWw9U",
+        "credit": "Slip Robotics · 2025 年官方装卸演示",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Slip Robotics 载货平台进入车厢"
+      },
+      "supportingSource": {
+        "label": "Axios 对融资与业务的报道",
+        "url": "https://www.axios.com/pro/supply-chain-deals/2026/12/09/slip-robotics-60m-fundraise-truck-loading-robots"
+      }
+    },
+    {
+      "id": "luxonis-oak-4-lite-edge-depth",
+      "issueDate": "2026-12-12",
+      "category": "emerging-tech",
+      "title": "机器人要看懂距离，OAK 4 Lite 把哪些视觉工作放到了相机里？",
+      "summary": "Luxonis 公布 OAK 4 Lite 及 ToF 版本，组合 RGB、双目与惯性传感，并提供本机视觉处理。值得看的是同一设备如何把感知结果交给主机，以及可选 ToF 能否补上特定场景的深度需求。规格和上市时间来自厂商，部署前仍需用目标距离、材质与照明实测。",
+      "source": "Luxonis",
+      "sourceType": "开发者发布",
+      "evidence": "厂商规格 · 官方演示",
+      "url": "https://discuss.luxonis.com/blog/7104-introducing-oak-4-lite-and-oak-4-lite-tof",
+      "publishedAt": "2026-12-03",
+      "tags": [
+        "智能硬件",
+        "边缘 AI",
+        "深度相机",
+        "机器人感知"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/HwWlNLAImt8",
+        "page": "https://www.youtube.com/watch?v=HwWlNLAImt8",
+        "credit": "Luxonis · 官方产品视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Luxonis 官方 OAK 4 Lite 设备演示"
+      },
+      "supportingSource": {
+        "label": "OAK 4 Lite 官方规格",
+        "url": "https://www.luxonis.com/oak-4-lite"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "ai2-next-olmo-tpu-porting-training",
+      "issueDate": "2026-12-12",
+      "category": "emerging-tech",
+      "title": "Ai2 把下一代 Olmo 训上 TPU，迁移框架时要核对什么？",
+      "summary": "Ai2 公布下一代 Olmo 模型的部分预训练信息：约 726 亿总参数，每次激活约 41 亿，用 TPU 训练。值得细读的是团队如何检查迁移后的训练曲线和数据一致性。发布的是初步技术披露，最终评测与可复核性仍需看完整报告及后续开放材料。所附官方视频介绍的是早期合作。",
+      "source": "Ai2 · Allen Institute for AI",
+      "sourceType": "官方技术报告",
+      "evidence": "研究机构技术披露 · 初步结果",
+      "url": "https://allenai.org/blog/google-cloud-neurips",
+      "publishedAt": "2026-12-10",
+      "tags": [
+        "开放模型",
+        "TPU",
+        "预训练",
+        "AI 基础设施"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/IgWfhzHxf0s",
+        "page": "https://www.youtube.com/watch?v=IgWfhzHxf0s",
+        "credit": "Google Cloud · 与 Ai2 的早期合作介绍（与本次披露不同）",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Google Cloud 介绍与 Ai2 的训练基础设施合作"
+      },
+      "supportingSource": {
+        "label": "Google Cloud · 与 Ai2 的早期合作介绍",
+        "url": "https://www.youtube.com/watch?v=IgWfhzHxf0s"
+      }
+    },
+    {
+      "id": "mirak-atoma-xy-spatial-canvas",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-09",
+      "title": "Atoma 把音色和位置放进同一张画布，四个角可以怎么配？",
+      "summary": "Mirak Audio 的 Atoma 把声音模块摆在二维画布上，还能在四个场景之间进行 XY 渐变。值得试想的是，能不能让同一段旋律从近处的干声，逐渐变成远处的颗粒声，而不用在混音器里分别找回每条自动化。12 月 9 日发布方演示，12 月 10 日专业媒体报道。",
+      "source": "Mirak Audio",
+      "sourceType": "开发者发布",
+      "evidence": "开发者发布 · 官方演示",
+      "tags": [
+        "模块化",
+        "空间音频",
+        "XY 控制",
+        "音乐交互"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/wwZvhF3dQhk",
+        "page": "https://www.youtube.com/watch?v=wwZvhF3dQhk",
+        "credit": "Mirak Audio · 官方 YouTube 视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Mirak Audio 官方演示"
+      },
+      "url": "https://mirak.io/atoma",
+      "supportingSource": {
+        "label": "Rekkerd 12 月 10 日报道",
+        "url": "https://rekkerd.org/mirak-audio-releases-atoma-modular-spatial-workstation-plugin-suite/"
+      }
+    },
+    {
+      "id": "behringer-aq64l-grid-developer-kit",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-09",
+      "title": "同一块 8×8 打击垫，为什么还要开放固件示例？",
+      "summary": "Behringer 的 AQ64L 把 64 个发光打击垫做成可触发片段、步进音序和音符的 MIDI 控制界面。开发包另外提供电路图、示例固件和更新工具，方便探索自定义映射。开发包存在不等于任意宿主已适配，官方预览也未确认售价或交付。",
+      "source": "Behringer",
+      "sourceType": "开发者发布",
+      "evidence": "官方硬件预览与设备开发文档",
+      "tags": [
+        "MIDI",
+        "打击垫",
+        "开源固件",
+        "现场演奏"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/LlgCH7A78lc",
+        "page": "https://www.youtube.com/watch?v=LlgCH7A78lc",
+        "credit": "Behringer · 官方 YouTube 视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Behringer 官方演示"
+      },
+      "url": "https://www.youtube.com/watch?v=LlgCH7A78lc",
+      "supportingSource": {
+        "label": "官方开发包",
+        "url": "https://github.com/MusicTribeOpenSource/0715-AAX"
+      }
+    },
+    {
+      "id": "strezov-balkan-evolutions-four-corners",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-09",
+      "title": "当民间乐手的真实乐句被放进四个角，键盘手能改变什么？",
+      "summary": "Strezov Sampling 的 Balkan Evolutions 把保加利亚乐手录下的拉弦、拨弦、木管与声乐表演，以及独立电子音色，编排进可实时渐变的 Kontakt 界面。值得看的是，真实乐句保留了原演奏的速度和起伏，而制作者可以重新决定四组素材怎样彼此过渡。",
+      "source": "Strezov Sampling",
+      "sourceType": "开发者发布",
+      "evidence": "开发者发布 · 官方演示",
+      "tags": [
+        "采样乐器",
+        "保加利亚音乐",
+        "XY 控制",
+        "Kontakt"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/xqU5lSd3hVQ",
+        "page": "https://www.youtube.com/watch?v=xqU5lSd3hVQ",
+        "credit": "Strezov Sampling · 官方 YouTube 视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Strezov Sampling 官方演示"
+      },
+      "url": "https://www.strezov-sampling.com/products/view/balkan-evolutions",
+      "supportingSource": {
+        "label": "George Strezov 官方演示",
+        "url": "https://www.youtube.com/watch?v=xqU5lSd3hVQ"
+      }
+    },
+    {
+      "id": "cabbage3-csound-web-synth-interface",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-10",
+      "title": "同一件合成器换四套面板，声音底层可以保持一样吗？",
+      "summary": "Cabbage 3 用 Csound 7 定义合成算法，让界面用网页技术独立实现，再将乐器封装成音频插件。官网的 Savoy 示例把同一音源接到四种面板。12 月 10 日测试构建更新了扩展的构建环境；声音与界面的分离是这一代框架本身值得看的一点。",
+      "source": "Cabbage · Rory Walsh",
+      "sourceType": "开发者发布",
+      "evidence": "开源框架 · 测试版更新与官方架构演示",
+      "tags": [
+        "Csound",
+        "插件开发",
+        "自定义界面",
+        "DAW 自动化"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/tBcK2GkMOQQ",
+        "page": "https://www.youtube.com/watch?v=tBcK2GkMOQQ",
+        "credit": "Cabbage · Rory Walsh · 官方 YouTube 视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Cabbage · Rory Walsh 官方演示"
+      },
+      "url": "https://github.com/rorywalsh/vscabbage/releases/tag/3.0.85-beta",
+      "supportingSource": {
+        "label": "官网互动示例",
+        "url": "https://cabbageaudio.com/"
+      }
+    },
+    {
+      "id": "torso-s4-sampler-14gb-controls-revision",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-08",
+      "title": "采样器的旋钮更细、空间更大，现场演出会先受益于哪一项？",
+      "summary": "Torso Electronics 公告 S4 硬件修订版可用存储为 14 GB，重新设计了旋钮。两代继续使用同一软件。这次值得注意的是，厂商把改进放在素材能否随手带走和现场调节是否顺手。嵌入的官方视频演示共享的 S4 软件工作流，早于此次硬件修订。",
+      "source": "Torso Electronics",
+      "sourceType": "开发者发布",
+      "evidence": "开发者发布 · 官方演示",
+      "tags": [
+        "硬件采样器",
+        "现场演奏",
+        "颗粒采样",
+        "人机交互"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/6uF9H1ujykM",
+        "page": "https://www.youtube.com/watch?v=6uF9H1ujykM",
+        "credit": "Torso Electronics · S4 共享软件工作流官方嵌入（2025 年，非此次硬件修订）",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Torso Electronics 演示两代 S4 共用的软件工作流"
+      },
+      "url": "https://torsoelectronics.com/notes/meet-the-updated-s4",
+      "supportingSource": {
+        "label": "Synthtopia 硬件修订报道",
+        "url": "https://www.synthtopia.com/content/2026/12/11/torso-electronics-updates-s4-sampler-14gb-storage-redesigned-controls/"
+      }
+    },
+    {
+      "id": "r-kontrol-bitwig-18-retrospective-note-capture",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-02",
+      "title": "即兴弹完才想起没按录音，R-KONTROL 怎样把那段找回来？",
+      "summary": "R-KONTROL 1.8 在 iPhone 和 iPad 上提供和弦垫、键盘与音符回捕，可把刚才即兴演奏找回到 Bitwig 的 Launcher 片段里。值得看的是同一块屏既负责发出音符，也把宿主正在播放的音符亮回来。12 月 2 日应用商店上线，12 月 10 日获专业媒体报道。",
+      "source": "R-KONTROL",
+      "sourceType": "开发者发布",
+      "evidence": "官方版本更新与开发者演示",
+      "tags": [
+        "Bitwig",
+        "MIDI",
+        "即兴演奏",
+        "触屏乐器"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/Os_jJNMzmZw",
+        "page": "https://www.youtube.com/watch?v=Os_jJNMzmZw",
+        "credit": "nessbeth · R-KONTROL 开发方官方嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "R-KONTROL 1.8 演示 Bitwig 的键盘、和弦垫与音符回捕"
+      },
+      "url": "https://www.r-kontrol.com/",
+      "supportingSource": {
+        "label": "官方 1.8 演示",
+        "url": "https://www.youtube.com/watch?v=Os_jJNMzmZw"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "zhang-visual-search-single-neuron-manifolds",
+      "category": "brain-cognition",
+      "title": "在人群里找一张脸，大脑怎样在每次扫视后更新目标？",
+      "summary": "研究者记录神经外科患者搜寻图片时的单神经元活动。在眼睛陆续查看不同物体时，目标与干扰项在神经活动中的相对距离会变化。较快的搜索对应内侧额叶里更易区分的目标表征。患者样本、眼动条件和关联性分析限制了外推。",
+      "source": "Jie Zhang、Shuo Wang · PLOS Biology",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "人类颅内单神经元记录与眼动实验",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004097",
+      "publishedAt": "2026-12-10",
+      "tags": [
+        "视觉搜索",
+        "单神经元",
+        "注意力"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://journals.plos.org/plosbiology/article/figure/image?id=10.1371%2Fjournal.pbio.3004097.g001&size=inline",
+        "page": "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.3004097#article1.body1.sec2.sec1.fig1.caption1.p1",
+        "credit": "Jie Zhang、Shuo Wang · PLOS Biology · 论文图 1 · CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "alt": "论文图 1，三种视觉搜索任务、作答和反应时间",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "搜索任务中，内侧颞叶和内侧额叶怎样联合编码视觉类别、目标状态和注视顺序？",
+        "findings": "颅内单元与眼动数据表明，目标重复注视时表征聚拢，找到目标后干扰项表征间距增大，较快搜索时内侧额叶目标与干扰项更易区分。",
+        "limitations": "临床样本量较小，电极覆盖有限。活动差异与表现关联，未用干预证明必要性。",
+        "implications": "编辑解读：评估视觉搜索可同时记录目标是否找到、扫视路径与回看次数。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "negels-cerebellar-working-memory-load",
+      "category": "brain-cognition",
+      "title": "记忆任务越难，小脑的反应会一直增强吗？",
+      "summary": "20 名年轻成人完成四档 N-back 字母任务。小脑第 VI 小叶在中等负荷的回忆表现分析中提供了额外解释力，最高负荷时部分小脑反应下降，且参与者的命中率未显著高于机会水平。难度上限改变了脑信号与表现的读法。",
+      "source": "Negelspach 等 · Scientific Reports",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "人类 fMRI · 已评审在线接收稿",
+      "url": "https://www.nature.com/articles/s41598-026-82628-x",
+      "publishedAt": "2026-12-10",
+      "tags": [
+        "小脑",
+        "工作记忆",
+        "N-back"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://media.springernature.com/w685/springer-static/image/art%3A10.1038%2Fs41598-026-82628-x/MediaObjects/41598_2026_82628_Fig1_HTML.png",
+        "page": "https://www.nature.com/articles/s41598-026-82628-x_reference.pdf#page=5",
+        "credit": "Negelspach 等 · Scientific Reports · 论文图 1 · CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "alt": "论文图 1，三个相邻 N-back 难度之间的小脑活动对比",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "言语工作记忆负荷变化时，小脑活动和皮层连接如何随表现变化？",
+        "findings": "低到中等负荷增加时部分小脑活动增强，第 VI 小叶反应有助解释中等难度的回忆表现。最难一档部分活动下降，整体命中率未显著高于机会水平。",
+        "limitations": "小样本单任务；fMRI 及模型拟合是相关证据，最难一档行为接近机会水平限制了解读。读到的是期刊在线接收稿。",
+        "implications": "编辑解读：比较记忆工具时，应挑选表现仍有区分度的题目，并同时记录准确率。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "rossbroich-zenke-local-error-ei-balance",
+      "category": "brain-cognition",
+      "title": "神经网络怎样知道只该改变某一批连接？",
+      "summary": "FMI 团队提出一个计算方案：平时互相抵消的兴奋与抑制，在特定反馈出现后短暂失衡，差值可以指导局部连接增强或减弱。模拟网络学会绘制轨迹和识别衣物类别。这个机制提出了可检验的预测，尚需活体实验验证。",
+      "source": "Rossbroich、Zenke · Nature Communications",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "计算模型与已发表实验现象对照",
+      "url": "https://www.nature.com/articles/s41467-026-79423-7",
+      "publishedAt": "2026-12-08",
+      "tags": [
+        "学习机制",
+        "神经可塑性",
+        "计算神经科学"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://media.springernature.com/w685/springer-static/image/art%3A10.1038%2Fs41467-026-79423-7/MediaObjects/41467_2026_79423_Fig1_HTML.png",
+        "page": "https://www.nature.com/articles/s41467-026-79423-7_reference.pdf#page=2",
+        "credit": "Rossbroich、Zenke · Nature Communications · 论文图 1 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "alt": "论文图 1，局部误差信号如何指导网络更新连接",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "兴奋和抑制的短暂失衡，能否当作给特定神经元的本地学习信号？",
+        "findings": "模型中带方向的局部反馈可以推动多层网络学习，部分结果与以往动物实验现象一致。",
+        "limitations": "计算模型与既有实验对照不能证明活体脑回路实施了这一规则，构建与反馈条件也可能影响性能。",
+        "implications": "编辑解读：评价类脑学习解释时，分别看它如何分配误差、给出可证伪预测，以及是否通过活体干预测试。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "bartossek-midfrontal-theta-task-switch",
+      "category": "brain-cognition",
+      "title": "一句「保持专注」能改变行为，脑电能读出我们用了多少力吗？",
+      "summary": "一项预注册实验用不同策略提示，让同一批人在字母和颜色分类任务中更强调保持或切换。行为指标随策略变化，额中部 theta 功率却没有出现假设中的对应差异。研究提醒，不宜把单一脑电指标当成通用的认知努力读数。",
+      "source": "Bartossek、Senftleben 等 · Psychophysiology",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "预注册的人类脑电与任务切换实验",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13832451/",
+      "publishedAt": "2026-12-03",
+      "tags": [
+        "认知控制",
+        "脑电",
+        "任务切换"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/4011/13832451/0a90d8e49c05/PSYP-63-e70433-g001.webp",
+        "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13832451/figure/psyp70433-fig-0001/",
+        "credit": "Bartossek、Senftleben 等 · Psychophysiology · 论文图 1 · CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "alt": "论文图 1，字母与颜色分类的任务切换线索",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "能否用策略提示分别增强认知稳定性或灵活性，额中部 theta 是否随之改变？",
+        "findings": "被试内的策略提示改变了行为指标，未观察到作者预期的额中部 theta 区分。",
+        "limitations": "未检出差异不等于任意任务中都没有神经差异。研究检查的是特定指标、时段和操作。",
+        "implications": "编辑解读：区分任务策略、表现、主观努力和单一脑电代理量。",
+        "updatedAt": "2026-12-12"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "doyon-cvi-vr-pedestrian-detection",
+      "category": "brain-cognition",
+      "title": "在人群里怎样避开碰撞？VR 把看见和绕开分开测",
+      "summary": "团队让 12 名脑源性视觉障碍者和 14 名对照在模拟商场中自由行走。前者发现即将相撞的行人较慢，也更容易碰撞，眼动显示他们在更大范围内寻找目标。研究提出了一种量化拥挤场景困难的方法，尚不能据此预测个人在街道上的风险。",
+      "source": "Doyon 等 · Scientific Reports",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "人类沉浸式 VR、步行和眼动 · 同行评审接收稿",
+      "url": "https://www.nature.com/articles/s41598-026-83417-2",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "无障碍",
+        "视觉搜索",
+        "虚拟现实",
+        "眼动"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://media.springernature.com/w685/springer-static/image/art%3A10.1038%2Fs41598-026-83417-2/MediaObjects/41598_2026_83417_Fig1_HTML.png",
+        "page": "https://www.nature.com/articles/s41598-026-83417-2_reference.pdf#page=12",
+        "credit": "Jonathan K. Doyon 等 · Scientific Reports · 论文图 2 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "alt": "论文图 2，脑源性视觉障碍组与对照组的习惯步行速度及个体差异",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "用可自由步行的 VR 商场，能否识别脑源性视觉障碍者的行人碰撞检测和避让特点？",
+        "findings": "12 名脑源性视觉障碍者相对 14 名对照更慢发现可能相撞的目标，更常碰撞，视觉搜索范围更大，组内差异较大。",
+        "limitations": "小样本虚拟环境和特定人群；公开接收稿摘要与图能说明研究范围，不支持外推个人街道风险。",
+        "implications": "编辑解读：把遇到危险前的发现、判断和避让拆开验证，避免把所有困难合并为一个成绩。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "labache-language-attention-number-lateralization",
+      "category": "brain-cognition",
+      "title": "语言偏左或偏右，注意和计算也会跟着翻转吗？",
+      "summary": "研究团队从 287 人队列中分析静息和完成视空间注意、心算、数字间隔比较时的 fMRI。语言右侧占优的人，其余任务的活化模式往往更接近双侧，没有整齐的左右翻转。静息连接中，语言侧化分类对非语言网络也没有同样影响。",
+      "source": "Labache、Hesling、Zago · Scientific Reports",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "人类任务和静息 fMRI",
+      "url": "https://www.nature.com/articles/s41598-026-70272-4",
+      "publishedAt": "2026-12-11",
+      "tags": [
+        "大脑半球",
+        "语言",
+        "视空间注意",
+        "数字认知"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://media.springernature.com/w685/springer-static/image/art%3A10.1038%2Fs41598-026-70272-4/MediaObjects/41598_2026_70272_Fig1_HTML.png",
+        "page": "https://www.nature.com/articles/s41598-026-70272-4#Fig1",
+        "credit": "Labache、Hesling、Zago · Scientific Reports · 论文图 1 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "alt": "论文图 1，对比视空间注意、计算和数字比较网络",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "任务和静息时，一项语言功能的偏侧是否普遍约束注意力及数字加工的偏侧？",
+        "findings": "287 人队列的任务 fMRI 中，右侧语言优势组在注意和数字任务呈更弱、更双侧的偏侧，且缺乏典型模式的镜像翻转。静息非语言网络中的连接差异并未随语言分组出现。",
+        "limitations": "单队列跨人比较；右侧语言优势组仅 30 人，各任务和成像分析使用的亚组也不同。分类和图谱方法会影响估计。",
+        "implications": "编辑解读：遇到左脑右脑的概括，可先问测的是哪项任务、用的是什么指标、有没有做同一个人的跨任务对照。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "yoo-resting-eeg-reconstruction-cognitive-load",
+      "category": "brain-cognition",
+      "title": "四个电极补成二十一个，波形更像就更能识别认知负荷吗？",
+      "summary": "Yoo 等使用静息脑电训练重建模型，再把它用于没有参与训练的工作记忆任务脑电。最佳波形重建的电极组合，与最能保住任务频谱差异、分类表现更好的组合不同。少戴几个电极时，选择要保留的信号仍取决于实际用途。",
+      "source": "Yoo 等 · Journal of Neural Engineering",
+      "sourceType": "同行评审期刊论文",
+      "evidence": "静息到工作记忆任务的脑电重建验证",
+      "url": "https://iopscience.iop.org/article/10.1088/1741-2552/aec3d8/pdf",
+      "publishedAt": "2026-11-18",
+      "tags": [
+        "脑电",
+        "认知负荷",
+        "工作记忆",
+        "信号重建"
+      ],
+      "issueDate": "2026-12-12",
+      "image": {
+        "src": "https://montaneh.github.io/martini-daily/images/yoo-jne-eeg-reconstruction-figure-page.jpg",
+        "page": "https://iopscience.iop.org/article/10.1088/1741-2552/aec3d8/pdf#page=4",
+        "credit": "So-Hyeon Yoo 等 · Rest-to-task transfer of sparse-to-full EEG reconstruction for cognitive-load decoding · J. Neural Eng. 23 (2026) 066053 · DOI 10.1088/1741-2552/aec3d8 · 原版 PDF 第 4 页（含图 1） · CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "alt": "论文原版 PDF 第 4 页，含图 1，静息态训练到 N-back 任务脑电的重建流程",
+        "display": "contain"
+      },
+      "peerReviewed": true,
+      "paper": true,
+      "research": {
+        "question": "只用静息训练的少通道脑电重建，能否保留工作记忆任务的负荷相关信息？",
+        "findings": "模型能保留部分任务频谱信息。一般波形质量、频谱保留与分类表现的最佳电极配置并不一致。",
+        "limitations": "特定临床样本与任务、离线重建、被试内分类，不能据此诊断疾病或推广到实时通用脑机接口。",
+        "implications": "编辑解读：按最终用途分别验收波形、任务信号和下游表现。",
+        "updatedAt": "2026-12-12"
+      },
+      "dateLabel": "定稿回看"
+    },
+    {
+      "id": "gac-see-in-cmyk-printer-feedback",
+      "category": "fashion-art",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-06-09",
+      "title": "一张照片怎样变成四色海报？See in CMYK 把印刷原理做成了操作",
+      "summary": "Stefanie Posavec、Exploratorium 与 Google Arts & Culture Lab 把照片拆成青、品红、黄、黑四色，传统网点变成与照片内容相关的图标。改变印刷设置即可对照结果。值得参考的是它用熟悉的照片作为起点，让玩家通过调整参数发现原理。",
+      "source": "Stefanie Posavec · Exploratorium · Google Arts & Culture",
+      "sourceType": "官方交互项目",
+      "evidence": "项目方资料与官方演示",
+      "url": "https://artsandculture.google.com/experiment/see-in-cmyk/8AEAytzXr9rLvQ",
+      "tags": [
+        "交互设计",
+        "印刷",
+        "生成式艺术",
+        "创意工具"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/KP8t6pbRYyo",
+        "page": "https://www.youtube.com/watch?v=KP8t6pbRYyo",
+        "alt": "See in CMYK 的四色图标海报与互动印刷界面",
+        "credit": "Google Arts & Culture · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "gac-blob-opera-directional-gesture",
+      "category": "music-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2020-12-15",
+      "title": "拖动两个方向就能配出四声部，Blob Opera 把什么留给了演奏者？",
+      "summary": "David Li 与 Google Arts & Culture 把音高和元音映射到两个拖动方向，其余角色即时配和声。对音乐界面最有参考价值的是，演奏者能通过重复动作塑造乐句，和声复杂度则由系统处理。",
+      "source": "David Li · Google Arts & Culture",
+      "sourceType": "官方交互项目",
+      "evidence": "项目方资料与官方演示",
+      "url": "https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw",
+      "tags": [
+        "音乐交互",
+        "数字乐器",
+        "手势映射",
+        "生成伴奏"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/ZfLYuXi6sDI",
+        "page": "https://www.youtube.com/watch?v=ZfLYuXi6sDI",
+        "alt": "David Li 和 Google Arts & Culture 讲解 Blob Opera 的控制与模型",
+        "credit": "Google Arts & Culture · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "gac-splash-canvas-brush-personality",
+      "category": "fashion-art",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-06-18",
+      "title": "当画笔会评论刚画的线条，Splash Canvas 怎样把反馈放进创作？",
+      "summary": "David Li 用海洋生物代替传统画笔。换角色会改变涂抹、飞溅或刮除效果，角色还会在绘画时提供风格提示与评论。值得试的是先比较画笔的行为，再判断语言反馈是否帮助继续作画。",
+      "source": "David Li · Google Arts & Culture",
+      "sourceType": "官方交互项目",
+      "evidence": "项目方资料与官方演示",
+      "url": "https://artsandculture.google.com/experiment/splash-canvas/vQFCtQB7FDnYkA",
+      "tags": [
+        "创意工具",
+        "交互设计",
+        "数字绘画",
+        "实时反馈"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/yuZrcbaPnLw",
+        "page": "https://www.youtube.com/watch?v=yuZrcbaPnLw",
+        "alt": "Splash Canvas 的角色画笔及绘画反馈官方演示",
+        "credit": "Google Arts & Culture · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "chm-project-aria-spatial-audio-tour",
+      "category": "emerging-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-10-08",
+      "title": "不用盯屏幕，AI 眼镜怎样用声音把人带到下一件展品？",
+      "summary": "计算机历史博物馆和 Meta 的 Project Aria 原型用有方向感的声音指示下一站，允许参观者打断讲解、继续追问，回答依据由馆方策展人整理。馆方将此特定演示标为早期研究，公开展览可见研究眼镜。",
+      "source": "Computer History Museum · Meta Project Aria",
+      "sourceType": "合作机构原型说明",
+      "evidence": "项目方资料与官方演示",
+      "url": "https://computerhistory.org/blog/ai-guided-tour-project/",
+      "tags": [
+        "空间音频",
+        "智能眼镜",
+        "无障碍",
+        "人机交互"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/RlXisxLm8lM",
+        "page": "https://www.youtube.com/watch?v=RlXisxLm8lM",
+        "alt": "Project Aria 眼镜在计算机历史博物馆演示方向声音和展品讲解",
+        "credit": "Meta Open Source · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "gac-met-art-aura-taste-exploration",
+      "category": "fashion-art",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-07-14",
+      "title": "可以拿一件藏品当搜索词吗？The Met 用 Art Aura 试了一次",
+      "summary": "The Met 与 Google Arts & Culture Lab 让观众把作品、风格或描述拖进探索区，系统返回跨部门的主题关联，并把探索过程整理成可分享的偏好画像。可以测试同一件作品和一条不同提示如何引出不同路径。",
+      "source": "The Met · Google Arts & Culture Lab",
+      "sourceType": "官方交互项目",
+      "evidence": "项目方资料与官方演示",
+      "url": "https://artsandculture.google.com/experiment/art-aura/lwGxtUKTKB6-cg",
+      "tags": [
+        "馆藏发现",
+        "交互设计",
+        "多模态检索",
+        "数字博物馆"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/lzhYCCb-4jQ",
+        "page": "https://www.youtube.com/watch?v=lzhYCCb-4jQ",
+        "alt": "Art Aura 的多模态拖放发现区和作品关联演示",
+        "credit": "Google Arts & Culture · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读"
+    },
+    {
+      "id": "guggenheim-abu-dhabi-commissions-moving-and-listening",
+      "category": "fashion-art",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-12-11",
+      "title": "阿布扎比古根海姆开馆，怎么把去美术馆的路也变成艺术体验？",
+      "summary": "开馆首日，Hella Jongerius 的织物电动接驳车把停车场到入口的路变成作品的一部分，Joe Namy 的声音装置则把人带进圆锥空间。两件委托作品值得一起看：人怎么移动、停下和听见，都是策展的组成部分。",
+      "source": "Guggenheim Abu Dhabi · Wallpaper*",
+      "sourceType": "馆方公告与独立设计采访",
+      "evidence": "2026 年 12 月 11 日开馆公报、委托作品资料及设计师采访",
+      "url": "https://www.guggenheim.org/press-release/guggenheim-abu-dhabi-opening-day",
+      "tags": [
+        "空间交互",
+        "工业设计",
+        "声音装置",
+        "艺术委托"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/bG-Myy9MZG4",
+        "page": "https://www.youtube.com/watch?v=bG-Myy9MZG4",
+        "alt": "阿布扎比官方旅游机构发布的古根海姆开幕周末预告",
+        "credit": "Visit Abu Dhabi · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "invisispeech-mouth-vibration-walking-validation",
+      "category": "emerging-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-11-02",
+      "title": "不出声也能给设备下指令？InvisiSpeech 走路时遇到了什么难题",
+      "summary": "Jiang 等人的口腔内传感原型通过牙齿振动识别无声口令。在 15 人实验中，按人校准后，坐姿准确率约 92%，步行降到约 48%。对穿戴交互设计来说，这组对照比最佳数字更有用。",
+      "source": "Jiang、Lu 等 · ACM UIST",
+      "sourceType": "论文",
+      "evidence": "ACM UIST 同行评审论文 · 表 2",
+      "url": "https://interactivematterlab.org/invisispeech.html",
+      "tags": [
+        "可穿戴硬件",
+        "无声语音",
+        "人机交互",
+        "输入设计"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/k7NIL8xTCW8",
+        "page": "https://www.youtube.com/watch?v=k7NIL8xTCW8",
+        "alt": "InvisiSpeech 口腔内感测及无声命令的作者演示",
+        "credit": "论文第一作者 Yijing Jiang · 官方视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780"
+      },
+      "dateLabel": "长读",
+      "paper": true,
+      "peerReviewed": true,
+      "research": {
+        "question": "小型口腔内振动传感原型能否识别预设无声口令，运动与校准会怎样改变结果？",
+        "findings": "15 人在坐姿、模拟噪声、步行条件完成预设任务。个体校准平均准确率分别为 91.54%、86.27%、47.63%。",
+        "limitations": "短时研究。准确率对应预设口令，量化识别使用有线研究原型，不能外推到任意语音、长期无线佩戴或医疗用途。",
+        "implications": "编辑解读：评价语音式可穿戴设备时，单列移动状态和校准成本，同时测试误识反馈。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "sakana-dream-cubed-preserve-blocks-infill",
+      "category": "emerging-tech",
+      "issueDate": "2026-12-12",
+      "publishedAt": "2026-04-22",
+      "title": "生成地图时怎么把已搭好的部分留给玩家？Dream-Cubed 试了固定方块",
+      "summary": "NYU 与 Sakana AI 用 Minecraft 方块网格生成地图。离散模型可把玩家指定的方块保持原状，只补选中的区域。原始论文版 4 月公开，12 月报道介绍了会议展示安排；公开证据仍主要来自测试，不等于一个实时创作工具。",
+      "source": "NYU · Sakana AI · arXiv",
+      "sourceType": "论文",
+      "evidence": "arXiv 预印本 · 本条解读核验 arXiv v1",
+      "url": "https://arxiv.org/abs/2604.22847",
+      "tags": [
+        "可控生成",
+        "游戏创作",
+        "三维编辑",
+        "人机交互"
+      ],
+      "image": {
+        "src": "https://arxiv.org/html/2604.22847v1/imgs/md4p2_md4p4_ddpm_fid_difference_fig.png",
+        "page": "https://arxiv.org/html/2604.22847v1#S4.F2",
+        "alt": "论文图 2 为三种模型和不同地貌的调整后 FID 比较",
+        "credit": "Tim Merino 等 · 论文图 2，原图 · CC BY-NC-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "display": "contain"
+      },
+      "dateLabel": "长读",
+      "paper": true,
+      "peerReviewed": false,
+      "research": {
+        "question": "按方块建模能否生成仍可编辑的地图，并为用户手工定义的区域边界保留控制？",
+        "findings": "作者报告离散与连续扩散在相同条件下的整体调整后 FID 分别约 59.26、59.29。离散遮掩方法提供补洞和区域外扩的硬约束，文中给出例子。",
+        "limitations": "渲染 FID 无法直接衡量 3D 内部结构和功能。19 人偏好研究主要看特定地貌块，未评估可控编辑。训练覆盖的 Minecraft 版本较旧，推理成本较高。",
+        "implications": "编辑解读：给编辑者提供锁定范围、结果预览和撤销选项，另测保留部分是否确实没动及其功能性。",
+        "updatedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "ywa-morning-mobility-short-practice",
+      "issueDate": "2026-12-12",
+      "category": "yoga-science",
+      "topic": "练习",
+      "title": "一场晨间瑜伽只有 12 分钟，怎样让练习真正开始？",
+      "summary": "Adriene Mishler 在 12 月 8 日发布一段免费的 12 分钟晨间瑜伽，以轻柔流动作为一天的开始。值得留意短课程怎样缩小开始时的准备成本，并给练习者留出缩小幅度、放慢或停下的余地。视频是教学示范，不能据此推断专注或淋巴相关的健康效果。",
+      "source": "Yoga With Adriene",
+      "sourceType": "创作者官方示范",
+      "evidence": "教学视频 · 无干预研究",
+      "url": "https://yogawithadriene.com/morning-mobility-12-minute-yoga-practice/",
+      "publishedAt": "2026-12-08",
+      "tags": [
+        "晨间瑜伽",
+        "短练习",
+        "动作选择",
+        "课程设计"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/sw-UQPz3ggI",
+        "page": "https://www.youtube.com/watch?v=sw-UQPz3ggI",
+        "credit": "Yoga With Adriene · 官方 YouTube 视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "Adriene Mishler 示范短时晨间瑜伽"
+      }
+    },
+    {
+      "id": "smithsonian-yogic-art-objects-as-evidence",
+      "issueDate": "2026-12-12",
+      "category": "yoga-science",
+      "topic": "哲学",
+      "title": "一件寺庙雕塑能证明怎么练瑜伽吗？史密森把图像也当作历史线索",
+      "summary": "史密森国立亚洲艺术博物馆《Yoga: The Art of Transformation》把神庙雕塑、手稿、宫廷绘画和早期摄影放在同一展览。重看这支 2013 年的官方短片，可以从作品的制作目的入手，追问它能说明怎样的身体观，哪些实际练法还要靠文本和其他材料交叉核对。",
+      "source": "Smithsonian National Museum of Asian Art",
+      "sourceType": "馆方策展资料",
+      "evidence": "官方展览档案与策展者研究",
+      "dateLabel": "长读",
+      "url": "https://www.youtube.com/watch?v=-gM8z8yNofw",
+      "publishedAt": "2013-09-20",
+      "tags": [
+        "瑜伽艺术",
+        "视觉史",
+        "馆藏策展",
+        "瑜伽哲学"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/-gM8z8yNofw",
+        "page": "https://www.youtube.com/watch?v=-gM8z8yNofw",
+        "credit": "Smithsonian National Museum of Asian Art · 官方展览介绍嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "史密森瑜伽艺术展的官方介绍视频"
+      },
+      "supportingSource": {
+        "label": "史密森原展图录目录",
+        "url": "https://asia.si.edu/wp-content/uploads/2023/07/09-9_yoga_1.pdf#page=3"
+      }
+    },
+    {
+      "id": "soas-yoga-ways-of-knowing-science-truth",
+      "issueDate": "2026-12-12",
+      "category": "yoga-science",
+      "title": "身体亲身知道的事，怎样和瑜伽科学放在一起讨论？",
+      "summary": "SOAS 的 Karen O’Brien-Kop 与 Suzanne Newcombe 讨论瑜伽中的不同认识方式，以及科学语言如何改变经验被理解的方式。值得听她们怎么区分练习者的体会、传统用来解释这些体会的概念、以及研究能够测量的指标。讲座于 10 月 19 日举行，官方录像于 10 月 21 日公开。",
+      "source": "SOAS Centre of Yoga Studies",
+      "sourceType": "学术讲座",
+      "evidence": "学者公开讲座 · 哲学与历史讨论",
+      "url": "https://www.youtube.com/watch?v=wq7iyQrksoE",
+      "publishedAt": "2026-10-21",
+      "tags": [
+        "瑜伽哲学",
+        "身体觉察",
+        "经验知识"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/wq7iyQrksoE",
+        "page": "https://www.youtube.com/watch?v=wq7iyQrksoE",
+        "credit": "SOAS Centre of Yoga Studies · 官方讲座视频嵌入",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "alt": "SOAS 瑜伽研究中心关于宗教、科学和真理的讲座"
+      },
+      "supportingSource": {
+        "label": "SOAS 讲座说明",
+        "url": "https://yso.soas.ac.uk/product/religion-science-and-truth-suzanne-newcombe-karen-obrien-kop/"
+      },
+      "topic": "哲学",
+      "dateLabel": "长听"
+    },
+    {
+      "id": "ghosh-navaratna-yoga-attention-adolescents",
+      "issueDate": "2026-12-12",
+      "category": "yoga-science",
+      "title": "练习把注意力向外和向内转移，青少年先导研究测到了什么？",
+      "summary": "Ghosh 与 Navaratna 让 27 名印度中学生完成由凝视练习和瑜伽休息术组成的 10 周课程，并重复测量认知任务和静息脑电。这篇长读特别适合观察研究者如何把练习里不同的注意指向转成可记录的数据。小样本单组设计无法排除熟悉测试、成长或期待等原因。",
+      "source": "Ghosh 与 Navaratna · Frontiers in Psychology",
+      "sourceType": "同行评审论文",
+      "evidence": "同行评审 · 单组探索研究",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1886222/full",
+      "publishedAt": "2026-11-16",
+      "tags": [
+        "瑜伽科学",
+        "青少年",
+        "注意训练",
+        "静息脑电"
+      ],
+      "image": {
+        "src": "https://www.frontiersin.org/files/Articles/1886222/xml-images/fpsyg-17-1886222-g001.webp",
+        "page": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1886222/full",
+        "alt": "论文图 1：学生纳入流程与认知、脑电的分析人数",
+        "credit": "Ghosh 与 Navaratna · 原论文图 1 · CC BY 4.0",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "supportingSource": {
+        "label": "论文 DOI 及版权信息",
+        "url": "https://doi.org/10.3389/fpsyg.2026.1886222"
+      },
+      "topic": "科学",
+      "dateLabel": "长读",
+      "paper": true,
+      "peerReviewed": true,
+      "research": {
+        "question": "把 Trataka 凝视练习和瑜伽休息术放进同一套课程后，学生的认知测试及静息态脑电指标在 4 周和 10 周时如何变化？",
+        "findings": "作者报告部分认知成绩随时间改善，变化集中在前 4 周。静息脑电的组内时间差异未达统计显著，闭眼时的频带变化只是描述性趋势。最终分析分别纳入 26 人的认知测试及 25 人的脑电。",
+        "limitations": "单校便利样本、无对照、没有事先计算样本量，且课程同时包含两种练习。无法区分课程与测试熟悉、青春期发展、学校活动或参与期待的影响，也无法比较单项练习效果。",
+        "implications": "将注意训练拆成可清楚描述的指令，再用有对照的设计检验具体任务。如果关注实际学习或身体觉察，还应分别报告在真实场景里的变化。",
+        "updatedAt": "2026-12-12"
+      }
     }
   ]
 }

@@ -113,6 +113,8 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 每日书籍推荐 | [House of Anansi Press](https://houseofanansi.com/) | 加拿大独立出版社。文学、思想与科技社会议题可从其正式书目、讲座系列及授权试读发掘。 | [The Real World of Technology](https://houseofanansi.com/products/the-real-world-of-technology)，1999-06-01 扩充版 | 2026-12-10 |
 | 音乐科技与乐器 | [Spotify Research](https://research.atspotify.com/) | 平台研究团队的署名技术文章与论文索引。跟踪音频发现、推荐与节目分发的产品实验。核对数据口径和实验限制，区分公司披露、会议论文与独立证据。 | [Textual User Taste](https://research.atspotify.com/2026/12/textual-user-taste-building-and-evaluating-natural-language-user-context-at-spotify)，2026-12-09；[Cold-Starting Podcast Ads](https://research.atspotify.com/2026/3/cold-starting-podcast-ads-with-multi-task-learning)，2026-03-17 | 2026-12-12 |
 
+| 音乐科技与乐器 | [Sound Connections](https://soundconnections.io/) | 关注音乐技术、制作流程与产业变化的署名访谈，部分单集提供逐字稿。核对产品方背景，把嘉宾观点与可独立验证的性能、授权和分账规则分开。 | [Jongpil Lee 谈 AI 音乐归因](https://soundconnections.io/sound-connections/175-ai-attribution-and-the-new-music-economy-jongpil-lee/)，2026-12-09 | 2026-12-12 |
+
 ## 书籍选题
 
 [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) 每期有一个推荐位，轮换文学、历史、哲学、认知科学、艺术与身体实践。按作品在全站归档去重，译本及新版沿用原作品标识。经典和新书均可入选，理由落在一个具体场景、论证或章节。小说可以从人物处境或叙事形式切入。非虚构区分作者论点与支撑它的证据，可补一个反例或问题。标出出版社或可靠试读、建议从哪里开始，并照常保留每周、每月深读。
