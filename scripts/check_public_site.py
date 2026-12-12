@@ -610,15 +610,17 @@ def verify_readable(doc, path, kind):
         required_headings.issubset(headings) and bool(headings.intersection({"主要发现", "论文主要主张"})),
         f"{path}: research sections are incomplete",
     )
-    return tuple(notes) + verify_editorial(research, path)
+    return tuple(notes) + verify_editorial(research, path, required=False)
 
 
-def verify_editorial(article, path, *, english=False):
-    editorial = exactly_one(article.find("section", css="public-editorial", visible_only=True),
-                            f"{path}: missing readable editorial")
+def verify_editorial(article, path, *, english=False, required=True):
+    editorials = list(article.find("section", css="public-editorial", visible_only=True))
+    if not editorials and not required:
+        return ()
+    editorial = exactly_one(editorials, f"{path}: missing readable editorial")
     heading = exactly_one(editorial.find("h2", visible_only=True), f"{path}: missing editorial heading")
     sections = list(editorial.find("section", css="public-editorial-section", visible_only=True))
-    expected_heading = "Montane’s Analysis" if english else "马天尼解读"
+    expected_heading = "Montane’s Analysis" if english else ("马天尼解读" if sections else "马天尼速读")
     require(heading.text() == expected_heading and editorial.attrs.get("aria-labelledby") == heading.attrs.get("id"),
             f"{path}: editorial label doesn't identify its section")
     lead = exactly_one(editorial.find("p", css="public-editorial-lead", visible_only=True),
@@ -672,9 +674,11 @@ def verify_detail(main, path):
         embed = urlsplit(player.attrs.get("src", ""))
         require(embed.scheme == "https" and bool(embed.hostname) and bool(player.attrs.get("title", "").strip()),
                 f"{path}: detail player must have a secure source and an accessible title")
-    notes = verify_editorial(article, path)
+    expanded = "public-detail-editorial" in article.attrs.get("class", "").split()
+    notes = verify_editorial(article, path, required=expanded)
+    require(bool(notes) == expanded, f"{path}: editorial and indexing status disagree")
     require(summary.text() not in notes, f"{path}: editorial repeats the story summary")
-    return notes
+    return notes or None
 
 
 def verify_byline(doc, path, expected_intro):

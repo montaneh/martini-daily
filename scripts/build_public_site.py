@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
-from archive_store import check_integrity, connect, export_archive, iso_date, read_articles, read_index
+from archive_store import check_integrity, connect, export_archive, iso_date, read_articles, read_index, reading_reason
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
     PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
@@ -194,7 +194,7 @@ def load_editorial(source, items):
     notes = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(notes, dict):
         raise ValueError("Editorial notes must map article IDs to reading notes.")
-    return {item["id"]: validate_editorial(notes.get(item["id"]), item["id"]) for item in items}
+    return {item["id"]: validate_editorial(notes[item["id"]], item["id"]) for item in items if item["id"] in notes}
 
 
 def original_and_support(item):
@@ -217,11 +217,13 @@ def editorial_sources(item, note):
 
 
 def render_editorial(note, *, english=False):
+    if note is None:
+        return ""
     citations = "".join(
         link(reference["url"], reference["label"], "supporting-link", new_tab=True) for reference in note["sources"]
     )
     sections = note.get("sections", [])
-    label = "Montane’s Analysis" if english else "马天尼解读"
+    label = "Montane’s Analysis" if english else ("马天尼解读" if sections else "马天尼速读")
     body = []
     for section in sections:
         reference = section["source"]
@@ -286,6 +288,13 @@ def source_name(item):
     return link(item["url"], item["source"], "source-name", new_tab=True)
 
 
+def reading_reason_markup(item):
+    reason = reading_reason(item)
+    if not reason or (item.get("book") or {}).get("whyRead"):
+        return ""
+    return f'<p class="reading-reason"><strong>值得看</strong> {html(reason)}</p>'
+
+
 def render_card(item, *, category=None):
     item_id = item["id"]
     detail = article_path(item_id)
@@ -320,7 +329,7 @@ def render_card(item, *, category=None):
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
-        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide}'
+        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_reason_markup(item)}{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<div class="card-links">{"".join(links)}</div></div></div>{picture}</article>'
@@ -339,7 +348,7 @@ def book_reading_guide(book):
         return ""
     return (
         '<dl class="book-reading-guide"><div><dt>为什么值得读</dt>'
-        f'<dd>{html(book["whyRead"])}</dd></div><div><dt>建议从哪里开始</dt>'
+        f'<dd class="reading-reason">{html(book["whyRead"])}</dd></div><div><dt>建议从哪里开始</dt>'
         f'<dd>{html(book["startHere"])}</dd></div></dl>'
     )
 
@@ -724,7 +733,7 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
-def detail_header(title, metadata, summary, byline, *, research=False):
+def detail_header(title, metadata, summary, byline, *, reason="", research=False):
     summary_class = "public-detail-summary"
     if research:
         summary_class += " public-research-summary"
@@ -732,7 +741,7 @@ def detail_header(title, metadata, summary, byline, *, research=False):
         '<header class="public-detail-header">'
         f'<p class="public-detail-meta">{metadata}</p>'
         f'<h1>{html(title)}</h1><p class="{summary_class}">{html(summary)}</p>'
-        f'<p class="public-byline">{byline}</p></header>'
+        f'{reason}<p class="public-byline">{byline}</p></header>'
     )
 
 
@@ -764,7 +773,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
         f'{source} <span>{source_type} · {evidence}</span> '
         f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
     )
-    header = detail_header(title, metadata, item["summary"], byline, research=True)
+    header = detail_header(title, metadata, item["summary"], byline, reason=reading_reason_markup(item), research=True)
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
@@ -835,7 +844,7 @@ def story_page(item, note, category, footer, details, topics):
         f'策展与摘要：{AUTHOR} · 收录于 <a href="{issue}">{time_html(day, chinese_date(day))}日报</a>'
         f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}'
     )
-    header = detail_header(title, metadata, item["summary"], byline)
+    header = detail_header(title, metadata, item["summary"], byline, reason=reading_reason_markup(item))
     body = []
     book = item.get("book")
     podcast = item.get("podcast")
@@ -856,13 +865,14 @@ def story_page(item, note, category, footer, details, topics):
         actions.append(link(support["url"], support["label"], "supporting-link", new_tab=True))
     tags = ''.join(f'<span>{html(tag)}</span>' for tag in item["tags"])
     content = (
-        f'<article class="public-reader-detail public-detail-editorial" data-article-id="{item_id}"{somaflow_attribute(item)}>'
+        f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" '
+        f'data-article-id="{item_id}"{somaflow_attribute(item)}>'
         f'{header}<div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<p class="public-source-links">{"".join(actions)}</p>{story_figure(item)}'
         f'<div class="public-detail-body">{"".join(body)}{render_editorial(note)}'
         f'{article_topics(details, topics)}</div></article>'
     )
-    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
+    return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path, indexable=note is not None), meta
 
 
 def topic_navigation(links, label):
@@ -1062,11 +1072,11 @@ def render_archive(source, database, output):
     for item in items:
         item_id = item["id"]
         day = item["issueDate"]
-        note, edit = research.get(item_id), editorial[item_id]
+        note, edit = research.get(item_id), editorial.get(item_id)
         translation = translations.get(item_id)
         curated = [key for key, topic in topics.items() if item_id in topic["featured"]]
         references = editorial_sources(item, edit)
-        rendered = dict(item, summary=note["findings"] if note else edit["lead"])
+        rendered = dict(item, summary=note["findings"] if note else edit["lead"] if edit else item["summary"])
         details[item_id] = article_metadata(
             rendered, keywords, canonical_url=canonical(article_path(item_id)), author=AUTHOR,
             modified=max(updated(note or {}, day), updated(edit or {}, day)),
@@ -1141,13 +1151,13 @@ def render_archive(source, database, output):
         category = categories_by_id[item["category"]]
         if item_id in research:
             pages.append(write_page(output, research_page(
-                item, research[item_id], category, reading_footer, editorial[item_id], details[item_id], topics,
+                item, research[item_id], category, reading_footer, editorial.get(item_id), details[item_id], topics,
                 translations.get(item_id))))
             if item_id in translations:
                 pages.append(write_page(output, english_research_page(
                     item, translations[item_id], english_details[item_id], english_footer)))
         else:
-            pages.append(write_page(output, story_page(item, editorial[item_id], category, reading_footer, details[item_id], topics)))
+            pages.append(write_page(output, story_page(item, editorial.get(item_id), category, reading_footer, details[item_id], topics)))
     for key in topics:
         localized = {item_id: translations[item_id] for item_id, row in english_details.items()
                      if key in row["topics"]} if key in english_topic_ids else None
@@ -1159,7 +1169,9 @@ def render_archive(source, database, output):
     seo_index = release / "data" / "article-seo.json"
     seo_index.write_text(json.dumps({"articles": details, "translations": english_details, "topics": list(topics)},
                                     ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
-    write_sitemap(release, pages)
+    summary_only = {article_path(item["id"]) for item in items
+                    if item["id"] not in research and item["id"] not in editorial}
+    write_sitemap(release, [page for page in pages if page.path not in summary_only])
     write_feeds(release, feed)
 
     files = [

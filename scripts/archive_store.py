@@ -89,10 +89,19 @@ def issue_date(issue):
     return iso_date(string_field(issue, "date")).isoformat()
 
 
+def reading_reason(article):
+    book = article.get("book") or {}
+    return book.get("whyRead") or article.get("whyRead")
+
+
 def article_row(article, position):
     issue = iso_date(string_field(article, "issueDate")).isoformat()
     for field in ("title", "summary", "source", "sourceType", "evidence", "url"):
         string_field(article, field)
+    if "whyRead" in article:
+        reason = string_field(article, "whyRead").strip()
+        if reason in (article["title"].strip(), article["summary"].strip()):
+            raise ValueError(f'{article["id"]}: whyRead must add a reason to read.')
     iso_date(string_field(article, "publishedAt"))
     if not isinstance(article["tags"], list) or not all(isinstance(tag, str) for tag in article["tags"]):
         raise ValueError("Article tags must be an array of strings.")

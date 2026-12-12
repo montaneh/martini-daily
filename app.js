@@ -533,9 +533,11 @@
     const bookDetails = book ? [book.author, book.edition, book.publisher, book.genre, book.isbn && `ISBN ${book.isbn}`]
       .filter(Boolean).map(escapeHtml).join(" · ") : "";
     const bookGuide = book?.whyRead ? `<dl class="book-reading-guide">
-      <div><dt>为什么值得读</dt><dd>${escapeHtml(book.whyRead)}</dd></div>
+      <div><dt>为什么值得读</dt><dd class="reading-reason">${escapeHtml(book.whyRead)}</dd></div>
       <div><dt>建议从哪里开始</dt><dd>${escapeHtml(book.startHere)}</dd></div>
     </dl>` : "";
+    const readingReason = article.whyRead && !bookGuide
+      ? `<p class="reading-reason"><strong>值得看</strong> ${escapeHtml(article.whyRead)}</p>` : "";
     const podcast = article.podcast;
     const paper = !book && !podcast && isResearchPaper(article);
     const prompt = book ? bookAnalysisPrompt(article)
@@ -546,7 +548,7 @@
       : article.somaFlow?.kind === "practice" ? "查看练习依据" : "阅读原文";
     const primaryUrl = podcast?.listenUrl || article.url;
     const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
-    const episodeLink = !detailHref && podcast && primaryUrl !== article.url ? `
+    const episodeLink = podcast && primaryUrl !== article.url ? `
       <a class="supporting-link" href="${article.url}" target="_blank" rel="noopener noreferrer">单集详情</a>
     ` : "";
     const tagMarkup = article.tags.map((tag) => `<span>${tag}</span>`).join("");
@@ -582,7 +584,7 @@
           <h3>${titleMarkup}</h3>
           ${bookDetails ? `<p class="book-details">${bookDetails}</p>` : ""}
           ${podcast ? `<p class="podcast-details">${podcast.participants} · ${podcast.duration}</p>` : ""}
-          <p class="card-summary">${article.summary}</p>${bookGuide}
+          <p class="card-summary">${article.summary}</p>${readingReason}${bookGuide}
           <div class="card-footer">
             <div class="tag-list" aria-label="关键词">${tagMarkup}</div>
             <div class="card-links">
