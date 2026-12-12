@@ -70,6 +70,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 ## 每日选题线索
 
 - [夹缝日报](https://daily.jiafeng.live/) · 每天查看最新一期及之前三期，补读仍有价值的选题。追到首发媒体、作者、项目方或发布机构，核对原始日期、证据类型及媒体使用权限。按原始链接、DOI 或同一事件去重，独立撰写马天尼解读。当天没有合格线索时继续常规选题。
+- [Google Arts & Culture](https://artsandculture.google.com/) · 每日在「时尚与艺术品」中至少推荐一条通过核验、往期未收录的内容，计入全期上限。优先找值得看的新项目，也可回看馆方专题和馆藏并标为「长读」。保留平台项目页，注明实际策展方，核对首发日期与逐件图像或视频权限。
 
 ## 持续关注的来源
 
@@ -87,6 +88,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 瑜伽 | [International Journal of Yoga Therapy](https://www.iayt.org/page/Publications_of_IAYT) | 同行评审期刊，关注瑜伽干预试验和综述，抽查样本、对照与局限。 | [调息与挺尸式随机对照试验](https://pubmed.ncbi.nlm.nih.gov/42526897/)，2026-07-28 | 2026-12-09 |
 | 音乐科技与乐器 | [CDM Create Digital Music](https://cdm.link/) | 音乐科技专业媒体，关注合成、插件试用与创作工作流。 | [Sól 混响算法的上手解析](https://cdm.link/free-supermassive-6/)，2026-12-01 | 2026-12-09 |
 | 时尚与艺术品 | [Cooper Hewitt, Smithsonian Design Museum](https://www.cooperhewitt.org/press/) | 博物馆新闻室，跟踪设计收藏、展览与策展资料。 | [Frederic Church in Jamaica 展览公告](https://www.cooperhewitt.org/2026/10/05/frederic-church-in-jamaica-to-open-this-fall-at-cooper-hewitt-as-part-of-global-celebrations-of-churchs-200th-birth-anniversary/)，2026-10-05 | 2026-12-09 |
+| 时尚与艺术品 | [Google Arts & Culture](https://artsandculture.google.com/) | 博物馆与文化机构的数字策展平台。追踪服饰工艺、艺术史与馆藏细读、线上展览和数字艺术。作品背景、原始日期及媒体许可另查实际发布方或权利方。 | [We Wear Culture](https://artsandculture.google.com/project/we-wear-culture)，2017-06-08（[上线公告](https://blog.google/company-news/outreach-and-initiatives/arts-culture/we-wear-culture-discover-why-we-wear-what-we-wear/)）；Courtauld 的 [The Art of Looking](https://artsandculture.google.com/project/courtauld)，2026-11-04（[上线公告](https://blog.google/company-news/outreach-and-initiatives/arts-culture/the-art-of-looking/)） | 2026-12-12 |
 | 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
 | 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
 | AI Thinker Watch | [Yoshua Bengio · Research](https://yoshuabengio.org/en/research) | 作者研究清单，追踪 AI 安全与评估的原始论文。按论文版本标记证据。 | [Reward Optimization Favors Undetected Violations and Motivated Reasoning](https://arxiv.org/abs/2612.04113)，2026-12-02 预印本 | 2026-12-09 |
