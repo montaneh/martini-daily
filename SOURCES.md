@@ -111,6 +111,7 @@ AI Thinker Watch 从已有追踪任务择优发现候选，发表前回到作者
 | 脑认知科学、瑜伽 | [Huberman Lab](https://www.hubermanlab.com/all-episodes) | 科学访谈和精编节目，适合对照注意力练习与认知机制。区分嘉宾解释、赞助口播和原始证据，健康主张回查论文。 | [冥想和觉察](https://www.hubermanlab.com/episode/essentials-the-science-of-meditation-and-effective-meditation-practices)，2026-12-10；[Vinod Menon 谈脑网络与创造力](https://www.hubermanlab.com/episode/master-focus-learning-and-creativity-vinod-menon)，2026-12-07 | 2026-12-11 |
 | 时尚与艺术品 | [VernissageTV](https://vernissage.tv/) | 展场影像和艺术家访谈，可核对交互装置、空间编排和创作者的设计选择。区分现场观察、受访者判断和附录里的画廊宣传材料。 | [Random International 灯光雕塑访谈](https://vernissage.tv/2026/12/05/random-international-in-all-chaos-there-is-a-cosmos-art-basel-miami-beach-2026/)，2026-12-05；[舞蹈与跨媒介群展](https://vernissage.tv/2026/12/04/true-american-crime-group-show-meredith-rosen-gallery-art-basel-miami-beach-2026/)，2026-12-04 | 2026-12-11 |
 | 每日书籍推荐 | [House of Anansi Press](https://houseofanansi.com/) | 加拿大独立出版社。文学、思想与科技社会议题可从其正式书目、讲座系列及授权试读发掘。 | [The Real World of Technology](https://houseofanansi.com/products/the-real-world-of-technology)，1999-06-01 扩充版 | 2026-12-10 |
+| 音乐科技与乐器 | [Spotify Research](https://research.atspotify.com/) | 平台研究团队的署名技术文章与论文索引。跟踪音频发现、推荐与节目分发的产品实验。核对数据口径和实验限制，区分公司披露、会议论文与独立证据。 | [Textual User Taste](https://research.atspotify.com/2026/12/textual-user-taste-building-and-evaluating-natural-language-user-context-at-spotify)，2026-12-09；[Cold-Starting Podcast Ads](https://research.atspotify.com/2026/3/cold-starting-podcast-ads-with-multi-task-learning)，2026-03-17 | 2026-12-12 |
 
 ## 书籍选题
 
