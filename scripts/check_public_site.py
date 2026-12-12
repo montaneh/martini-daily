@@ -762,19 +762,33 @@ def verify_aggregates(docs):
                 f"{path}: missing daily SomaFlow practice")
         catalog[day] = cards
 
-    category_counts = Counter(path.removeprefix(BASE).strip("/") for cards in catalog.values() for path in cards.values())
-    category_counts["all"] = sum(category_counts.values())
+    issue_counts = {day: Counter(path.removeprefix(BASE).strip("/") for path in cards.values())
+                    for day, cards in catalog.items()}
+    archive_counts = sum(issue_counts.values(), Counter())
+    archive_total = sum(archive_counts.values())
     for path, doc in docs.items():
         kind = page_type(path)
         if kind in ("home", "category", "issue"):
+            day = path.strip("/").split("/")[-1]
+            expected_counts = issue_counts[day] if kind == "issue" else archive_counts
+            expected_sidebar = {category: f"{expected_counts[category]:02}" for category in archive_counts}
+            expected_sidebar["all"] = f"{sum(expected_counts.values()):02}"
             counts = {}
             for anchor in doc.find("a", css="filter-item"):
                 spans = list(anchor.find("span"))
                 category = anchor.attrs.get("data-category")
                 require(len(spans) == 2 and category not in counts, f"{path}: malformed category count")
                 counts[category] = spans[1].text()
-            require(counts == {category: f"{count:02}" for category, count in category_counts.items()},
-                    f"{path}: sidebar category counts differ from the full archive")
+            require(counts == expected_sidebar, f"{path}: sidebar category counts differ from the selected date scope")
+
+            date_control = exactly_one(
+                (anchor for anchor in doc.find("a", css="archive-item") if anchor.attrs.get("id") == "archive-all-dates"),
+                f"{path}: missing all-dates link",
+            )
+            expected_href = path if kind == "category" else BASE + "?view=all"
+            require(date_control.attrs.get("href") == expected_href, f"{path}: wrong all-dates URL")
+            require([span.text() for span in date_control.find("span")] == ["全部日期", str(archive_total)],
+                    f"{path}: all-dates count differs from the full archive")
         if kind not in ("home", "category"):
             continue
         aggregate = list(doc.find("section", css="issue-date-group"))
@@ -793,13 +807,6 @@ def verify_aggregates(docs):
                 badge = exactly_one(card.find("a", css="card-category"), f"{path}: missing card category link")
                 actual[card.attrs["id"]] = badge.attrs.get("href")
             require(actual == expected[day], f"{path}: issue group {day} differs from the issue's articles")
-
-        date_control = exactly_one(
-            (anchor for anchor in doc.find("a", css="archive-item") if anchor.attrs.get("id") == "archive-all-dates"),
-            f"{path}: missing all-dates link",
-        )
-        expected_href = BASE + "?view=all" if kind == "home" else path
-        require(date_control.attrs.get("href") == expected_href, f"{path}: wrong all-dates URL")
 
 
 def public_path(path, output, source):

@@ -415,10 +415,11 @@ def replace_re(source, expression, value):
 
 
 def static_sidebar(template, issues, categories, items, *, issue=None, category_id=None):
-    counts = Counter(item["category"] for edition in issues for item in edition["articles"])
-    total = sum(counts.values())
+    articles = issue["articles"] if issue else (item for edition in issues for item in edition["articles"])
+    counts = Counter(item["category"] for item in articles)
+    archive_total = sum(edition["count"] for edition in issues)
     all_content = issue_path(issue["date"]) if issue else HOME + "?view=all"
-    links = [("all", "全部内容", all_content, total)]
+    links = [("all", "全部内容", all_content, sum(counts.values()))]
     for cat in categories:
         cat_id = cat["id"]
         href = f'{issue_path(issue["date"])}?category={cat_id}' if issue else category_path(cat_id)
@@ -437,7 +438,7 @@ def static_sidebar(template, issues, categories, items, *, issue=None, category_
     active = ' is-active' if not issue else ""
     current = ' aria-current="page"' if not issue else ""
     date_links = [f'<a class="archive-item{active}" id="archive-all-dates" data-date="all" data-clear-date href="{all_dates}"{current}>'
-                  '<span>全部日期</span></a>']
+                  f'<span>全部日期</span><span>{archive_total}</span></a>']
     for row in issues:
         day = row["date"]
         if iso_date(day) < recent:

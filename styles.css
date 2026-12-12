@@ -239,7 +239,6 @@ html:lang(en) .brand-note-cn { white-space: normal; overflow-wrap: anywhere; }
 
 .filter-item span:last-child,
 .archive-item span:last-child { color: var(--muted); font-size: .78rem; font-weight: 700; }
-#archive-all-dates span { color: inherit; font-size: inherit; }
 .filter-item:hover, .archive-item:hover { background: #f5f5f5; }
 .filter-item.is-active, .archive-item.is-active { color: var(--button-ink); background: var(--button); font-weight: 760; }
 

@@ -6,10 +6,14 @@
   const $ = (selector) => document.querySelector(selector);
   const latestDate = data.issues[0].date;
   const legacyArchive = !Number.isInteger(data.articleCount);
-  const categoryCounts = data.categoryCounts ?? data.articles.reduce((counts, article) => {
-    counts[article.category] = (counts[article.category] || 0) + 1;
+  const archiveArticleCount = data.articleCount ?? data.articles.length;
+  const archiveCategoryCounts = data.categoryCounts ?? countCategories(data.articles);
+
+  function countCategories(articles) {
+    const counts = Object.create(null);
+    for (const { category } of articles) counts[category] = (counts[category] ?? 0) + 1;
     return counts;
-  }, {});
+  }
 
   const state = {
     date: null,
@@ -273,14 +277,17 @@
   }
 
   function renderCategoryList() {
+    const issue = issueCache.get(state.date);
+    const counts = state.date ? issue && countCategories(issue.articles) : archiveCategoryCounts;
     const rows = [
-      { id: "all", name: "全部内容", count: data.articleCount ?? data.articles.length },
-      ...data.categories.map((category) => ({ ...category, count: categoryCounts[category.id] || 0 }))
+      { id: "all", name: "全部内容", count: state.date ? issue?.articles.length : archiveArticleCount },
+      ...data.categories.map((category) => ({ ...category, count: counts && (counts[category.id] ?? 0) }))
     ];
     $("#category-list").innerHTML = rows.map((row) => {
       const active = !state.showFavorites && !state.source && state.category === row.id;
       const attributes = `class="filter-item ${active ? "is-active" : ""}" data-category="${row.id}"`;
-      const contents = `<span>${row.name}</span><span>${String(row.count).padStart(2, "0")}</span>`;
+      const count = row.count === undefined ? "—" : String(row.count).padStart(2, "0");
+      const contents = `<span>${row.name}</span><span>${count}</span>`;
       if (onDailySite) {
         const href = escapeHtml(pageUrl({ ...state, category: row.id, source: "", topic: "", showFavorites: false }, { explicitAll: true }));
         return `<a ${attributes} href="${href}" aria-current="${active ? "true" : "false"}">${contents}</a>`;
@@ -337,9 +344,10 @@
     }).join("");
     const allActive = !state.showFavorites && !state.date;
     const allAttributes = `id="archive-all-dates" class="archive-item${allActive ? " is-active" : ""}" data-date="all" data-clear-date aria-current="${allActive ? "true" : "false"}"`;
+    const allContents = `<span>全部日期</span><span>${archiveArticleCount}</span>`;
     const all = onDailySite
-      ? `<a ${allAttributes} href="${escapeHtml(pageUrl({ ...state, date: null, showFavorites: false }, { explicitAll: true }))}"><span>全部日期</span></a>`
-      : `<button ${allAttributes} type="button"><span>全部日期</span></button>`;
+      ? `<a ${allAttributes} href="${escapeHtml(pageUrl({ ...state, date: null, showFavorites: false }, { explicitAll: true }))}">${allContents}</a>`
+      : `<button ${allAttributes} type="button">${allContents}</button>`;
     $("#archive-list").innerHTML = all + (rows || `<p class="archive-empty">近 ${expandedIndex ? "3 个月" : "7 天"}暂无新一期</p>`);
     const toggle = $("#archive-toggle");
     toggle.textContent = expanded ? "show less" : "show more";
@@ -958,7 +966,7 @@
 
   function render({ preserveStatic = false } = {}) {
     const available = state.date ? issueCache.has(state.date) : aggregateEditions !== null;
-    renderCategoryList();
+    if (!preserveStatic || available) renderCategoryList();
     renderArchiveList();
     $(".issue-hero").hidden = state.showFavorites;
     $(".sources-section").hidden = state.showFavorites;
