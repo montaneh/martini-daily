@@ -536,8 +536,12 @@
       <div><dt>为什么值得读</dt><dd class="reading-reason">${escapeHtml(book.whyRead)}</dd></div>
       <div><dt>建议从哪里开始</dt><dd>${escapeHtml(book.startHere)}</dd></div>
     </dl>` : "";
-    const readingReason = article.whyRead && !bookGuide
-      ? `<p class="reading-reason"><strong>值得看</strong> ${escapeHtml(article.whyRead)}</p>` : "";
+    const isPractice = article.somaFlow?.kind === "practice";
+    const reflection = isPractice ? article.somaFlow.reflection : "";
+    const readingGuide = isPractice
+      ? (reflection ? `<p class="practice-reflection"><strong lang="en">Reflection</strong> ${escapeHtml(reflection)}</p>` : "")
+      : (article.whyRead && !bookGuide
+        ? `<p class="reading-reason"><strong>值得看</strong> ${escapeHtml(article.whyRead)}</p>` : "");
     const podcast = article.podcast;
     const paper = !book && !podcast && isResearchPaper(article);
     const prompt = book ? bookAnalysisPrompt(article)
@@ -545,7 +549,7 @@
       : paper ? paperAnalysisPrompt(article) : "";
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
     const primaryLabel = podcast ? "收听本集" : book ? "查看书籍"
-      : article.somaFlow?.kind === "practice" ? "查看练习依据" : "阅读原文";
+      : isPractice ? "查看练习依据" : "阅读原文";
     const primaryUrl = podcast?.listenUrl || article.url;
     const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
     const episodeLink = podcast && primaryUrl !== article.url ? `
@@ -584,7 +588,7 @@
           <h3>${titleMarkup}</h3>
           ${bookDetails ? `<p class="book-details">${bookDetails}</p>` : ""}
           ${podcast ? `<p class="podcast-details">${podcast.participants} · ${podcast.duration}</p>` : ""}
-          <p class="card-summary">${article.summary}</p>${readingReason}${bookGuide}
+          <p class="card-summary">${article.summary}</p>${readingGuide}${bookGuide}
           <div class="card-footer">
             <div class="tag-list" aria-label="关键词">${tagMarkup}</div>
             <div class="card-links">

@@ -28,6 +28,13 @@ SOMAFLOW_FOCUSES = {
     "practice": ("呼吸", "动作衔接", "身体觉察", "注意", "练习编排"),
     "market": ("订阅课", "创作者会员", "体感交互", "设备"),
 }
+PRACTICE_REFLECTIONS = {
+    "呼吸": "练完后，我在哪一刻注意到自己的自然呼吸？停下提示后，身体和呼吸各有什么感觉？",
+    "动作衔接": "跟着音乐和自己决定时机时，我分别先注意到声音、重心，还是想赶上提示？",
+    "身体觉察": "视线移开后，脚跟、前脚掌或其他接触感，哪一处最先进入我的注意？",
+    "注意": "留意肩臂与留意指尖路径时，哪一轮更容易察觉动作开始？我用什么感觉判断的？",
+    "练习编排": "拿掉提示后，我还记得哪个动作？身体先给了我什么线索？我最后选择继续、调整，还是停下？",
+}
 SCHEMA = """
 CREATE TABLE site (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -94,6 +101,17 @@ def reading_reason(article):
     return book.get("whyRead") or article.get("whyRead")
 
 
+def is_somaflow_practice(article):
+    return (article.get("somaFlow") or {}).get("kind") == "practice"
+
+
+def practice_reflection(article):
+    if not is_somaflow_practice(article):
+        return None
+    practice = article["somaFlow"]
+    return practice.get("reflection") or PRACTICE_REFLECTIONS[practice["focus"]]
+
+
 def article_row(article, position):
     issue = iso_date(string_field(article, "issueDate")).isoformat()
     for field in ("title", "summary", "source", "sourceType", "evidence", "url"):
@@ -125,6 +143,10 @@ def validate_somaflow(article):
         raise ValueError(f"{identifier}: unknown SomaFlow kind or focus.")
     if article.get("topic") != SOMAFLOW_TOPICS[kind]:
         raise ValueError(f"{identifier}: SomaFlow {kind} belongs in the {SOMAFLOW_TOPICS[kind]} topic.")
+    if kind == "practice" and "reflection" in record:
+        reflection = string_field(record, "reflection").strip()
+        if reflection in (article["title"].strip(), article["summary"].strip()):
+            raise ValueError(f"{identifier}: Reflection must add a post-practice observation.")
 
 
 def position_somaflow(day, articles):
@@ -356,6 +378,14 @@ def read_articles(db, day):
     ]
 
 
+def browser_articles(db, day):
+    articles = read_articles(db, day)
+    for article in articles:
+        if reflection := practice_reflection(article):
+            article["somaFlow"]["reflection"] = reflection
+    return articles
+
+
 def read_issue(database, day):
     day = iso_date(day).isoformat()
     with connect(database, "ro") as db:
@@ -428,7 +458,7 @@ def export_archive(database, output):
                 write_script(
                     stage / path,
                     f"MARTINI_DAILY_ISSUES[{json_text(day)}]",
-                    {"issue": issue, "articles": read_articles(db, day)},
+                    {"issue": issue, "articles": browser_articles(db, day)},
                     "window.MARTINI_DAILY_ISSUES = window.MARTINI_DAILY_ISSUES || Object.create(null);\n",
                 )
                 editions.append(path)
@@ -441,7 +471,7 @@ def export_archive(database, output):
                 "site": site,
                 "categories": categories,
                 "issues": [issue for issue in issues if issue["date"] >= seven_days],
-                "articles": read_articles(db, latest.isoformat()),
+                "articles": browser_articles(db, latest.isoformat()),
                 "categoryCounts": counts,
                 "articleCount": sum(counts.values()),
             })

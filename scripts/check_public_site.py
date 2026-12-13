@@ -750,6 +750,17 @@ def verify_aggregates(docs):
                 if kind == "practice":
                     require(practice is None and card is entries[0],
                             f"{path}: the first yoga card must be its only SomaFlow practice")
+                    reflections = []
+                    for view in (card, body):
+                        node = exactly_one(view.find("p", css="practice-reflection", visible_only=True),
+                                           f"{path}: missing SomaFlow practice Reflection")
+                        label = exactly_one(node.find("strong"), f"{path}: missing Reflection heading")
+                        require(label.text() == "Reflection" and node.text().strip() != "Reflection",
+                                f"{path}: empty or mislabeled SomaFlow practice Reflection")
+                        require(not list(view.find("p", css="reading-reason")),
+                                f"{path}: SomaFlow practice must show its Reflection only")
+                        reflections.append(node.text())
+                    require(reflections[0] == reflections[1], f"{path}: Reflection differs across views")
                     practice = card
             if category == "daily-books":
                 book = exactly_one(entries, f"{path}: expected one daily book")

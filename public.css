@@ -211,6 +211,12 @@
   font-size: clamp(1.075rem, 2vw, 1.3rem);
   line-height: 1.65;
 }
+.practice-reflection {
+  margin-block: 1rem;
+  padding-inline-start: .8rem;
+  border-inline-start: .2rem solid var(--button);
+}
+.practice-reflection strong { display: block; margin-block-end: .15rem; }
 .public-detail-header .public-byline { margin: .7rem 0 0; }
 .public-detail-page .public-source-links {
   align-items: center;

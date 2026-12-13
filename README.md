@@ -40,11 +40,11 @@ python3 scripts/archive_store.py export
 首次录入新一期时，准备期次 JSON 后运行后两条命令。`upsert-issue` 会替换该期的完整条目列表。保留已有条目的 `id`，让读者的星标继续指向原条目。
 
 - 文章记录 `issueDate`、`category`、`topic`、`publishedAt`、`source`、`sourceType`、`url`、`summary` 和关键词。活动或播出日期可用 `dateLabel` 区分。
-- 每条新稿用一句话写清为什么值得看、读或听。普通条目填写 `whyRead`，书籍沿用 `book.whyRead`。指出具体的发现、论证、作品细节或可应用之处。原文入口直达核验过的首发页面、项目页或官方单集。
+- 资讯用一句话写清为什么值得看、读或听。普通条目填写 `whyRead`，书籍沿用 `book.whyRead`。指出具体的发现、论证、作品细节或可应用之处。原文入口直达核验过的首发页面、项目页或官方单集。
 - 用 `evidence` 和 `peerReviewed` 记录证据类型。预印本明确标为「预印本」，并将 `peerReviewed` 设为 `false`。用 `supportingSource` 添加可核验的补充出处。同行评审论文及明确标注的预印本会显示论文解读入口，其他原始论文可用 `paper: true` 标记。
 - 书籍用 `book` 记录作者、版本和 ISBN，播客用 `podcast` 记录主持人与嘉宾、时长和单集收听地址。
 - 每期一个「每日书籍推荐」名额，占用当期 100 条上限中的一条。使用分类 `daily-books`，在 `book` 内填写 `workId`、`title`、`author`、`edition`、`publisher`、`genre`、`whyRead` 和 `startHere`。可填写 `isbn`、原作书名 `originalTitle` 与出版社试读 `preview`。同一作品跨译本和新版沿用 `workId`，并在选稿时查现有归档。旧期可继续按原栏目阅读既有书籍。
-- 从 2026-12-10 起，每期在 `yoga-science` 栏目首位放一条 SomaFlow 练习，采用 `topic: "练习"` 和 `somaFlow: {"kind": "practice", "focus": "动作衔接"}`。练习方向也可填「呼吸」「身体觉察」「注意」「练习编排」。原创建议的 `publishedAt` 写练习首发日，`url` 链接到可核查的练习依据。引用同一来源的不同原创练习使用各自稳定的条目 ID，出版前仍按练习问题核对全库去重。
+- 从 2026-12-10 起，每期在 `yoga-science` 栏目首位放一条 SomaFlow 练习，采用 `topic: "练习"` 和 `somaFlow: {"kind": "practice", "focus": "动作衔接"}`。练习方向也可填「呼吸」「身体觉察」「注意」「练习编排」。原创建议的 `publishedAt` 写练习首发日，`url` 链接到可核查的练习依据。引用同一来源的不同原创练习使用各自稳定的条目 ID，出版前仍按练习问题核对全库去重。新练习在 `somaFlow.reflection` 写一句练完后可以回答的观察问题，卡片及详情共用 Reflection。
 - SomaFlow 市场观察有可核实的增量再收录。沿用 `yoga-science` 的「商业」，填 `somaFlow: {"kind": "market", "focus": "订阅课"}`，方向也可填「创作者会员」「体感交互」「设备」。两类均计入每期 100 条。写法和来源标准见 [SomaFlow 编辑约束](./SOURCES.md)。
 - 配图用 `image.src`、`alt`、`credit`、`page` 和 `license` 记录原图及使用条款。同一主题的资料照在署名中注明。发布方允许嵌入时可填写 `image.embed`。图表和书封使用 `display: "contain"` 保留完整画面。配图出处、署名和许可在资讯详情中展示。
 
@@ -62,7 +62,7 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯标题可查看摘要、推荐理由、来源与配图依据。「阅读原文」或对应类型的来源按钮直达首发出处。只有能补充一个不同于摘要和推荐理由的具体编辑判断时，才在 `data/editorial-notes.json` 按资讯 ID 加一段「马天尼速读」，填写 `lead`、可核验的 `sources` 和实际修订日 `updatedAt`。历史的分节解读仍由 `sections` 渲染。同行评审论文、预印本及标为论文的研究报告仍显示完整研究笔记。`research` 对象包含 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`，早期论文可沿用 `data/research-notes.json`。归档的修改日期只在内容实际变动时写入。
 
-每日荐读将通过核验的期次 JSON 提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。新条目须有已核验的原始发布日期、HTTPS 原文、独立的推荐理由、来源类型、获准展示的媒体及署名。论文附上 `research`；确有速读内容时才在同一提交更新 `data/editorial-notes.json`。 源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。所有栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
+每日荐读将通过核验的期次 JSON 提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。新条目须有已核验的原始发布日期、HTTPS 原文、来源类型、获准展示的媒体及署名。SomaFlow 每日练习附 Reflection，其余内容附独立的推荐理由。论文附上 `research`；确有速读内容时才在同一提交更新 `data/editorial-notes.json`。 源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。所有栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
 
 发布仓库的 **Publish Martini Daily to GitHub Pages** 在北京时间上午每半小时检查一次源仓库，下午及晚上继续补查。正式站与生成清单一致时跳过部署。有变化时将 HTML、期次索引、sitemap、RSS 和 Atom 同步上线，并验收线上期次链接。也可在 Actions 手动运行。发布失败时旧版继续可访问。生成清单之外的内容由发布仓库管理，包括原有域名首页、`robots.txt` 与 Search Console 验证文件。 [查看发布记录](https://github.com/montaneh/montaneh.github.io/actions/workflows/publish-daily.yml)
 

@@ -19,7 +19,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
-from archive_store import check_integrity, connect, export_archive, iso_date, read_articles, read_index, reading_reason
+from archive_store import check_integrity, connect, export_archive, iso_date, practice_reflection, read_articles, read_index, reading_reason
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
     PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
@@ -33,7 +33,7 @@ ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261212-detail-layout"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
 THEME_STYLE = HOME + "themes.css?v=20261212-newspaper-rows"
 NEWSPAPER_FONT_ASSETS = ("fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt")
@@ -288,7 +288,9 @@ def source_name(item):
     return link(item["url"], item["source"], "source-name", new_tab=True)
 
 
-def reading_reason_markup(item):
+def reading_guide_markup(item):
+    if reflection := practice_reflection(item):
+        return f'<p class="practice-reflection"><strong lang="en">Reflection</strong> {html(reflection)}</p>'
     reason = reading_reason(item)
     if not reason or (item.get("book") or {}).get("whyRead"):
         return ""
@@ -329,7 +331,7 @@ def render_card(item, *, category=None):
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
-        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_reason_markup(item)}{reading_guide}'
+        f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide_markup(item)}{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
         f'<div class="card-links">{"".join(links)}</div></div></div>{picture}</article>'
@@ -773,7 +775,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
         f'{source} <span>{source_type} · {evidence}</span> '
         f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
     )
-    header = detail_header(title, metadata, item["summary"], byline, reason=reading_reason_markup(item), research=True)
+    header = detail_header(title, metadata, item["summary"], byline, reason=reading_guide_markup(item), research=True)
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
@@ -844,7 +846,7 @@ def story_page(item, note, category, footer, details, topics):
         f'策展与摘要：{AUTHOR} · 收录于 <a href="{issue}">{time_html(day, chinese_date(day))}日报</a>'
         f'{f" · 更新于 {time_html(changed)}" if changed != day else ""}'
     )
-    header = detail_header(title, metadata, item["summary"], byline, reason=reading_reason_markup(item))
+    header = detail_header(title, metadata, item["summary"], byline, reason=reading_guide_markup(item))
     body = []
     book = item.get("book")
     podcast = item.get("podcast")

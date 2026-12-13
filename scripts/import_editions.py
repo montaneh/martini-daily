@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlsplit
 from zoneinfo import ZoneInfo
 
-from archive_store import DATABASE, article_row, connect, iso_date, issue_date, read_articles, read_document, reading_reason, upsert_issue
+from archive_store import DATABASE, article_row, connect, is_somaflow_practice, iso_date, issue_date, read_articles, read_document, reading_reason, upsert_issue
 
 
 def url_key(value):
@@ -41,10 +41,6 @@ def validate_article(article, index, day):
     return origin
 
 
-def is_somaflow_practice(article):
-    return (article.get("somaFlow") or {}).get("kind") == "practice"
-
-
 def import_edition(database, submission, today):
     document = read_document(submission)
     issue = document["issue"]
@@ -72,10 +68,14 @@ def import_edition(database, submission, today):
         submitted_ids.add(identifier)
         if identifier in existing and existing[identifier]["issueDate"] == day:
             continue
-        reason = reading_reason(article)
-        if not isinstance(reason, str) or not reason.strip() or reason.strip() in (article["title"].strip(), article["summary"].strip()):
-            raise ValueError(f"{identifier} needs a specific reason to read (whyRead).")
         practice = is_somaflow_practice(article)
+        if practice:
+            if not article["somaFlow"].get("reflection"):
+                raise ValueError(f"{identifier} needs a post-practice Reflection (somaFlow.reflection).")
+        else:
+            reason = reading_reason(article)
+            if not isinstance(reason, str) or not reason.strip() or reason.strip() in (article["title"].strip(), article["summary"].strip()):
+                raise ValueError(f"{identifier} needs a specific reason to read (whyRead).")
         # An original practice may cite a reference already used by another article.
         if identifier in existing or (not practice and origin in used_urls):
             raise ValueError(f"{identifier} duplicates an article already in the archive.")
