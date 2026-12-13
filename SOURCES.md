@@ -101,11 +101,11 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 
 ## 持续关注的来源
 
-每天在各栏目主动寻找清单之外的专业期刊、研究机构、项目、媒体、出版社、博物馆和创作者。优先发现能持续提供可靠知识、原创观点或权威技术动态，且能补充现有覆盖的来源。
+每天单独查一轮清单之外的来源，优先补覆盖偏弱的栏目，再轮换查其他方向。找能持续提供原始研究、项目记录、专业评测或原创见解的期刊、机构、媒体、出版社、博物馆和创作者。日刊备稿记录实际查过的方向、候选来源、审核结果和入库状态。当天无合格来源时也回报检索结果。
 
 - 确认发布主体、官方入口、相关专业能力，以及可识别的作者、编辑或研究团队。优先选原创研究及数据、项目文档、署名策展和有核实过程的专业报道。
 - 打开至少两条不同选题、不同日期的代表作，核对原始链接、发布日期和关键说法的出处。标明预印本、同行评审、机构声明和独立报道，必要时核对研究局限、赞助或利益关系。
-- 日常检索用本文件作主清单。达到标准的新来源加入本文件，并在实际补充或修正时同步共享来源清单。按发布者与栏目去重，记录关注理由、代表作和核验日期。当天无合格来源时沿用清单。单篇仍需单独审核，实际收录后才会出现在网站的「本期来源」。
+- 日常检索用本文件作主清单。达到标准的新来源加入本文件，并在实际补充或修正时同步共享来源清单。按发布者与栏目去重，记录关注理由、代表作和核验日期。新增后从 GitHub main 读回复核。日刊确认前，新稿带来的来源连同当期材料暂存在私有备稿。实际收录的单篇才会出现在网站的「本期来源」。
 
 | 栏目 | 来源与官方入口 | 类型与关注理由 | 代表作与原始日期 | 核验日期 |
 | --- | --- | --- | --- | --- |
@@ -116,6 +116,8 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 音乐科技与乐器 | [CDM Create Digital Music](https://cdm.link/) | 音乐科技专业媒体，关注合成、插件试用与创作工作流。 | [Sól 混响算法的上手解析](https://cdm.link/free-supermassive-6/)，2026-12-01 | 2026-12-09 |
 | 时尚与艺术品 | [Cooper Hewitt, Smithsonian Design Museum](https://www.cooperhewitt.org/press/) | 博物馆新闻室，跟踪设计收藏、展览与策展资料。 | [Frederic Church in Jamaica 展览公告](https://www.cooperhewitt.org/2026/10/05/frederic-church-in-jamaica-to-open-this-fall-at-cooper-hewitt-as-part-of-global-celebrations-of-churchs-200th-birth-anniversary/)，2026-10-05 | 2026-12-09 |
 | 时尚与艺术品 | [Google Arts & Culture](https://artsandculture.google.com/) | 博物馆与文化机构的数字策展平台。追踪服饰工艺、艺术史与馆藏细读、线上展览和数字艺术，同时查 [The Lab](https://artsandculture.google.com/lab) 和 [Play](https://artsandculture.google.com/play) 的可体验交互项目。作品背景、原始日期及媒体许可另查实际发布方或权利方。 | [We Wear Culture](https://artsandculture.google.com/project/we-wear-culture)，2017-06-08（[上线公告](https://blog.google/company-news/outreach-and-initiatives/arts-culture/we-wear-culture-discover-why-we-wear-what-we-wear/)）；Courtauld 的 [The Art of Looking](https://artsandculture.google.com/project/courtauld)，2026-11-04（[上线公告](https://blog.google/company-news/outreach-and-initiatives/arts-culture/the-art-of-looking/)） | 2026-12-12 |
+| 音乐科技与乐器、交互产品创意 | [NIME · Paper Proceedings](https://nime.org/papers/) | 新音乐表达界面国际会议的同行评审论文档案，跟踪数字乐器、声音交互和入门者创作工具。以论文和演示核对实现，区分原型体验与更广泛的用户证据。 | [FXplorer 音效探索界面](https://nime.org/proceedings/2026/nime2026_167.html)，[2026-06-24 会议演示](https://nime2026.org/sessions/demos-1.html)；[Tubularium 非音乐专业者共创原型](https://zenodo.org/records/15699662)，2025-06-19（论文 v2） | 2026-12-13 |
+| 时尚与艺术品、交互产品创意 | [Ars Electronica Mediaservice](https://ars.electronica.art/mediaservice/en/releases/) | 展馆与创作机构官方发布，追踪具身交互、机器人展览和公共空间的科普装置。核对公告与实际开放时间，并按素材单独确认使用条件。 | [RoboArena 机器人展](https://ars.electronica.art/mediaservice/en/2026/11/30/roboarena/)，2026-11-30；[ESA 罗马交互科普项目](https://ars.electronica.art/mediaservice/en/2026/12/10/esa-rome/)，2026-12-10 | 2026-12-13 |
 | 时尚与艺术品 | [Inspiration Grid · Art](https://theinspirationgrid.com/category/art/) | 艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。 | [Eva Gamayun 的超现实主义丙烯画](https://theinspirationgrid.com/surreal-acrylic-on-canvas-paintings-by-eva-gamayun/)，2022-04-13 | 2026-12-09 |
 | 时尚与艺术品 | [SHOWstudio · Projects & Exhibitions](https://shop.showstudio.com/blogs/projects-exhibitions) | 时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。 | [Illustrating ikons](https://shop.showstudio.com/blogs/projects-exhibitions/illustrating-ikons)，2023-02-01 | 2026-12-09 |
 | AI Thinker Watch | [Yoshua Bengio · Research](https://yoshuabengio.org/en/research) | 作者研究清单，追踪 AI 安全与评估的原始论文。按论文版本标记证据。 | [Reward Optimization Favors Undetected Violations and Motivated Reasoning](https://arxiv.org/abs/2612.04113)，2026-12-02 预印本 | 2026-12-09 |
