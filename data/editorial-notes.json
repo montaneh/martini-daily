@@ -10998,7 +10998,7 @@
       },
       {
         "label": "第 10 章，辅助与替代沟通技术",
-        "url": "https://books.openbookpublishers.com/10.11647/obp.0421.10.pdf"
+        "url": "https://www.openbookpublishers.com/books/10.11647/obp.0421/chapters/10.11647/obp.0421.10"
       },
       {
         "label": "第 9 章，社交平台的注意方式",
@@ -11011,7 +11011,7 @@
         "text": "第 10 章提出三项需留意的具身维度：朝向交谈对象、丰富可表达线索，以及给不同身体的多样方式留位置。读完再看一款发声或打字辅助产品，除了准确率，也可以观察人是否容易指出自己正在对谁说话。",
         "source": {
           "label": "第 10 章 · pp. 241–266",
-          "url": "https://books.openbookpublishers.com/10.11647/obp.0421.10.pdf"
+          "url": "https://www.openbookpublishers.com/books/10.11647/obp.0421/chapters/10.11647/obp.0421.10"
         }
       },
       {
@@ -11019,7 +11019,7 @@
         "text": "第 9 章把关注他人当成一种互动能力，超出营销常说的争抢停留时长。作者特别讨论标准化的反应方式如何让多变的人看起来更一致。用这章去读消息界面时，可以问：它让哪些回应变得轻而易举，哪些缓慢、需要判断的回应变难了？",
         "source": {
           "label": "第 9 章 · pp. 215–240",
-          "url": "https://books.openbookpublishers.com/10.11647/obp.0421.09.pdf"
+          "url": "https://www.openbookpublishers.com/books/10.11647/obp.0421/chapters/10.11647/obp.0421.09"
         }
       },
       {
@@ -11027,7 +11027,7 @@
         "text": "第 7 章扩展到 AI 怎样重排注意和想象。两类技术涉及不同场景，作者的哲学判断也不等于关于任何产品的效应数据。值得从具体动作着手比较，例如哪一项判断提前交给了机器，使用者还能通过什么线索收回。",
         "source": {
           "label": "第 7 章 · pp. 165–185",
-          "url": "https://books.openbookpublishers.com/10.11647/obp.0421.07.pdf"
+          "url": "https://www.openbookpublishers.com/books/10.11647/obp.0421/chapters/10.11647/obp.0421.07"
         }
       }
     ],
@@ -11517,8 +11517,8 @@
         "url": "https://airandspace.si.edu/newsroom/press-releases/smithsonian-3-d-project-sheds-new-light-astronaut-graffiti-found-museums"
       },
       {
-        "label": "Smithsonian · 原始项目发布",
-        "url": "https://www.si.edu/newsdesk/releases/smithsonian-releases-high-resolution-3-d-model-apollo-11-command-module-explore-and-print"
+        "label": "Smithsonian 扫描项目视频",
+        "url": "https://www.youtube.com/watch?v=Xyiy2fiV_Mc"
       }
     ],
     "sections": [
@@ -11540,10 +11540,10 @@
       },
       {
         "title": "看懂工具也要看懂制约",
-        "text": "2016 年发布说明记录了定制扫描设备、多个传感器的数据拼接以及为浏览器和打印准备的模型。想复用时，可以先区分高精度网格、便于加载的展示版本，以及后续添加的导览标注。它们解决的是不同任务。",
+        "text": "从馆方扫描记录回到展厅，可以给数字模型设两种任务。想知道舱门有多大，需要比例参照和测量工具。想找舱壁上留下的记号，则需要能定位的近景和原始说明。评估线上展览时，可以分别试试这两个动作，看看哪一步还需要查馆藏档案。",
         "source": {
-          "label": "Smithsonian · 原始项目发布",
-          "url": "https://www.si.edu/newsdesk/releases/smithsonian-releases-high-resolution-3-d-model-apollo-11-command-module-explore-and-print"
+          "label": "Smithsonian 扫描项目视频",
+          "url": "https://www.youtube.com/watch?v=Xyiy2fiV_Mc"
         }
       }
     ],
@@ -11808,8 +11808,8 @@
         "title": "看见岗位里的任务",
         "text": "访谈把工作流变化和更宏观的职位变化放在同一个议题下。观察某类工作时，可以记下工具接走了哪些具体任务、节约的时间被拿去做什么，以及新人是否失去了熟悉流程的入口。",
         "source": {
-          "label": "The Atlantic 对谈逐字稿",
-          "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/"
+          "label": "The Atlantic 官方正片",
+          "url": "https://www.youtube.com/watch?v=XX3lawamE40"
         }
       },
       {
@@ -11830,10 +11830,6 @@
       }
     ],
     "sources": [
-      {
-        "label": "The Atlantic 对谈逐字稿",
-        "url": "https://www.theatlantic.com/podcasts/2026/12/david-frum-show-erik-brynjolfsson-ai-jobs-shock/689718/"
-      },
       {
         "label": "斯坦福实验室工作论文",
         "url": "https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/"
@@ -12532,5 +12528,137 @@
         }
       }
     ]
+  },
+  "zoom-neurig-nam-load-versus-capture": {
+    "lead": "音色库把选择权交给吉他手，但谁决定了被保存的那一刻？把选用一个模型与制作一个模型分开，就能看清这块踏板留给演奏者的空间。",
+    "sources": [
+      {
+        "label": "TONE3000 合作公告",
+        "url": "https://www.tone3000.com/blog/zoom-neurig"
+      },
+      {
+        "label": "ZOOM 日本产品说明",
+        "url": "https://zoomcorp.com/ja/jp/multi-effects/guitar-effects/neurig/"
+      },
+      {
+        "label": "原厂演示",
+        "url": "https://www.youtube.com/watch?v=S4psxyvWRRU"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从一段熟悉的演奏开始",
+        "text": "ZOOM 介绍了通过 SessionZ Pedal 选择社区模型并将它放进效果链的过程。可以想象同一段干琴录音经过两种模型。先固定前后的效果和输出响度，听轻拨与重拨时的变化，才容易判断想留下哪一种响应。这个比较方法是编辑建议。",
+        "source": {
+          "label": "ZOOM 日本产品说明",
+          "url": "https://zoomcorp.com/ja/jp/multi-effects/guitar-effects/neurig/"
+        }
+      },
+      {
+        "title": "谁在制作模型？",
+        "text": "下载时，选择音箱、旋钮和采集条件的人可能是另一位演奏者。想保留自己手边那台设备的状态，合作公告另列了采集服务。公告署期为十月，十二月是当时给出的时间表。仍需查对应的软件版本与服务开放地区。",
+        "source": {
+          "label": "TONE3000 合作公告",
+          "url": "https://www.tone3000.com/blog/zoom-neurig"
+        }
+      },
+      {
+        "title": "演示能回答什么？",
+        "text": "官方影片能帮助辨认设备、听示范段落。要判断自己的手感能否保留，还需要同一把琴、同一监听环境，并让演奏者在听不到切换提示时反复比较。一次录好的成品声音，无法交代演奏者改变力度后会怎么回应。",
+        "source": {
+          "label": "原厂演示",
+          "url": "https://www.youtube.com/watch?v=S4psxyvWRRU"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-14"
+  },
+  "synkopa-v0957-vocoder-carrier-transport": {
+    "lead": "同一条鼓循环既能给人打拍子，也能决定一个和弦何时像在说话。新版最值得试的是分开改动这两条线。",
+    "sources": [
+      {
+        "label": "0.9.57 发行说明",
+        "url": "https://github.com/miskibin/synkopa/releases/tag/v0.9.57"
+      },
+      {
+        "label": "对应版本项目文档",
+        "url": "https://github.com/miskibin/synkopa/tree/v0.9.57"
+      },
+      {
+        "label": "早期官方演示",
+        "url": "https://www.youtube.com/watch?v=wtuHDyIQpYk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "让哪一段声音负责咬字？",
+        "text": "开发者列出两种输入例子，人声和鼓循环。拿鼓循环来想，底鼓和踩镲起落的时间不同，能让持续的合成器和弦长出节奏。即使没有一句歌词，也可以试着听出短促的音节和停顿。",
+        "source": {
+          "label": "0.9.57 发行说明",
+          "url": "https://github.com/miskibin/synkopa/releases/tag/v0.9.57"
+        }
+      },
+      {
+        "title": "跟调与自己弹的差别",
+        "text": "内置载波会跟随歌曲调性。调性只划定了音高范围，和弦在哪一拍转位、何时留白，仍有许多可能。把自己弹的合成器送入侧链，就可以有意让和弦晚半拍进入，检查这种错开会不会让同一条节奏听起来有了问答。",
+        "source": {
+          "label": "0.9.57 发行说明",
+          "url": "https://github.com/miskibin/synkopa/releases/tag/v0.9.57"
+        }
+      },
+      {
+        "title": "手离开鼠标后",
+        "text": "新版允许把录音和循环等按钮映射到控制器，分配结果可以跨工程保存。对反复试弹的人，值得观察的细节是能否不打断手上的节奏就重新录一遍。这里依据发行说明，早期官方视频只供了解工作站界面，实际延迟和控制器兼容性仍需测试。",
+        "source": {
+          "label": "0.9.57 发行说明",
+          "url": "https://github.com/miskibin/synkopa/releases/tag/v0.9.57"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-14"
+  },
+  "ripoll-overlapping-eeg-rapid-image-retrieval": {
+    "lead": "读脑电解码结果时，先找出同一张图片被看了几遍。一次经过和反复观看，留给系统的证据量相差很大。",
+    "sources": [
+      {
+        "label": "作者模型与图 2",
+        "url": "https://arxiv.org/html/2611.39737v1#S3.F2"
+      },
+      {
+        "label": "实验设计",
+        "url": "https://arxiv.org/html/2611.39737v1#S5"
+      },
+      {
+        "label": "检索比较",
+        "url": "https://arxiv.org/html/2611.39737v1#S5.SS2"
+      }
+    ],
+    "sections": [
+      {
+        "title": "相邻图片也在留下信号",
+        "text": "图像每隔五分之一秒出现一次，作者却从每张图出现时起取一秒记录。同一段数据因此会跨过好几次切换。研究者把不同时间开始的响应放进同一个模型，尝试分别估计每个刺激贡献了什么。",
+        "source": {
+          "label": "作者模型与图 2",
+          "url": "https://arxiv.org/html/2611.39737v1#S3.F2"
+        }
+      },
+      {
+        "title": "选对一张图意味着什么",
+        "text": "系统手里有固定的两百张候选图。它按脑电与图像特征的相似程度排序，第一名正好是目标图才算命中。这样的任务容许系统事先知道所有选项，结果不能用来推断它能还原一个人自由想象的画面。",
+        "source": {
+          "label": "实验设计",
+          "url": "https://arxiv.org/html/2611.39737v1#S5"
+        }
+      },
+      {
+        "title": "哪些数字能放在一起比",
+        "text": "同为单次观看，16.8% 和 14.1% 相差 2.7 个百分点。允许重复八十次后，两种计算顺序又相差 3.2 个百分点。设计一次就要作答的交互时，更有用的是前一组比较。若愿意等多次，还需测出多等一次能减少多少错误。",
+        "source": {
+          "label": "检索比较",
+          "url": "https://arxiv.org/html/2611.39737v1#S5.SS2"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-14"
   }
 }

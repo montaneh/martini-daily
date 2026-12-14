@@ -83,6 +83,19 @@ def import_edition(database, submission, today):
             used_urls.add(origin)
         added.append(article)
 
+    # One-time correction for the already archived PDF links in the Dec 14 edition.
+    if day == "2026-12-14" and added:
+        for old in old_articles:
+            if old["id"] != "book-de-boer-zwier-phenomenology-technology":
+                continue
+            page = "https://www.openbookpublishers.com/books/10.11647/obp.0421"
+            chapter = page + "/chapters/10.11647/obp.0421.10"
+            corrected = {**old, "url": page, "book": {**old["book"], "preview": chapter}}
+            if (old["url"] == "https://books.openbookpublishers.com/10.11647/obp.0421.pdf"
+                    and old["book"]["preview"] == "https://books.openbookpublishers.com/10.11647/obp.0421.10.pdf"
+                    and corrected in articles and url_key(page) not in used_urls):
+                old.update(corrected)
+
     if not added:
         return 0
     merged = {

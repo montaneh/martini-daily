@@ -206,7 +206,7 @@
       "source": "Bas de Boer、Jochem Zwier 主编 · Open Book Publishers",
       "sourceType": "开放学术文集",
       "evidence": "书籍 · 长读",
-      "url": "https://books.openbookpublishers.com/10.11647/obp.0421.pdf",
+      "url": "https://www.openbookpublishers.com/books/10.11647/obp.0421",
       "publishedAt": "2024-10-16",
       "tags": [
         "技术哲学",
@@ -233,7 +233,7 @@
         "isbn": "9781805113812",
         "whyRead": "它把「人能完成什么」往前追一步，问界面调整了哪些身体线索、注意和回应方式。",
         "startHere": "先读第 10 章关于辅助沟通技术的三个具身维度，再读第 9 章怎样留意线上交谈的另一方。",
-        "preview": "https://books.openbookpublishers.com/10.11647/obp.0421.10.pdf"
+        "preview": "https://www.openbookpublishers.com/books/10.11647/obp.0421/chapters/10.11647/obp.0421.10"
       }
     },
     {
@@ -1338,6 +1338,91 @@
       "supportingSource": {
         "label": "Anouk Kruithof · 艺术家项目档案",
         "url": "https://anoukkruithof.com/?portfolio=universal-tongue2018-2022"
+      }
+    },
+    {
+      "id": "zoom-neurig-nam-load-versus-capture",
+      "issueDate": "2026-12-14",
+      "category": "music-tech",
+      "title": "把别人的音箱装进踏板，离留下自己的声音还有几步？",
+      "summary": "长读｜TONE3000 与 ZOOM 介绍了 NEURIG 的两条音色路径。演奏者可以从社区选取已有的 NAM 模型，放入自己的效果链。给手边设备建模还涉及采集、上传和训练，合作方在原公告中将这项服务列入 12 月计划，本次未核到交付版本。",
+      "whyRead": "如果你想保存一支乐队的现场音色，先分清下载、调节和自行采集，才知道排练时哪些环节能带走。",
+      "source": "TONE3000 × ZOOM",
+      "sourceType": "合作方技术公告",
+      "evidence": "厂商功能说明与计划，未实机测试",
+      "url": "https://www.tone3000.com/blog/zoom-neurig",
+      "publishedAt": "2026-10-26",
+      "tags": [
+        "吉他效果器",
+        "神经建模",
+        "音色设计"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/S4psxyvWRRU",
+        "page": "https://www.youtube.com/watch?v=S4psxyvWRRU",
+        "credit": "ZoomSoundLab · ZOOM 官方产品演示",
+        "alt": "ZOOM 示范 NEURIG 吉他效果器的音色与操作",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "synkopa-v0957-vocoder-carrier-transport",
+      "issueDate": "2026-12-14",
+      "category": "music-tech",
+      "title": "让鼓点开口唱和弦，Synkopa 把哪部分交给演奏者？",
+      "summary": "开源工作站 Synkopa 0.9.57 加入声码器。声音的节奏可以来自鼓循环或人声，音高材料可交给跟随歌曲调性的内置载波，也能通过侧链送入自己弹的和弦。新版还可把播放、录音和循环分配给硬件按钮，跨工程沿用。",
+      "whyRead": "试着固定同一段鼓点，只替换和弦来源，听听是节奏让声音像说话，还是和声变化让一句话有了重音。",
+      "source": "Synkopa · GitHub Releases",
+      "sourceType": "软件更新日志",
+      "evidence": "开发者版本说明，未实机试听",
+      "url": "https://github.com/miskibin/synkopa/releases/tag/v0.9.57",
+      "publishedAt": "2026-12-13",
+      "tags": [
+        "声码器",
+        "MIDI",
+        "开源工作站"
+      ],
+      "image": {
+        "embed": "https://www.youtube-nocookie.com/embed/wtuHDyIQpYk",
+        "page": "https://www.youtube.com/watch?v=wtuHDyIQpYk",
+        "credit": "synkopa 官方频道 · 11 月工作站概览，早于此次更新",
+        "alt": "Synkopa 工程演示，未展示本版新增声码器",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    },
+    {
+      "id": "ripoll-overlapping-eeg-rapid-image-retrieval",
+      "issueDate": "2026-12-14",
+      "category": "brain-cognition",
+      "title": "一秒看五张图，脑电里还留着哪一张？",
+      "summary": "预印本（未经同行评审）｜Ripoll 等把快速连续看图时的脑电拆成多张图引发的重叠响应。在 200 张候选图中，单次观看的首选命中率为 16.8%。常被并列展示的 68.3% 则需要先平均同一张图的 80 次记录。",
+      "whyRead": "同一个解码器，能不能让人只看一次就得到回应？这项实验给了一个可以追到具体等待成本的比较。",
+      "source": "Marisa Ripoll 等 · arXiv 2611.39737v1",
+      "sourceType": "预印本（未经同行评审）",
+      "evidence": "预印本／未经同行评审",
+      "url": "https://arxiv.org/abs/2611.39737",
+      "publishedAt": "2026-11-29",
+      "tags": [
+        "脑机接口",
+        "脑电",
+        "视觉解码"
+      ],
+      "image": {
+        "src": "https://arxiv.org/html/2611.39737v1/architecture.png",
+        "page": "https://arxiv.org/html/2611.39737v1#S3.F2",
+        "credit": "Marisa Ripoll 等 · 图 2 · CC BY 4.0",
+        "alt": "把一段脑电信号拆分成不同刺激贡献的解码器结构",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "display": "contain"
+      },
+      "paper": true,
+      "peerReviewed": false,
+      "research": {
+        "question": "每隔 200 毫秒闪现一张图时，怎样从一秒钟的脑电片段中区分相邻刺激的响应？",
+        "findings": "作者用 THINGS-EEG2 的 10 人、63 电极数据，在 200 张测试图中检索。单次取排名第一的命中率为 16.8%，所比较的最强基线为 14.1%。每图 80 次记录先平均再解码为 68.3%，先逐次解码再平均为 71.5%。",
+        "limitations": "测试图的概念未见于训练，但各参与者有自己的信号变换参数。单一数据集中的已知刺激时序、封闭候选和多次重复，限制了向陌生使用者和自然观看的外推。",
+        "implications": "编辑解读｜评估需要立即反馈的界面，先问单次选择能否被辨认、要采多久，再看允许重复时的上限。",
+        "updatedAt": "2026-12-14"
       }
     }
   ]
