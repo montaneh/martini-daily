@@ -3,7 +3,8 @@
   const storageKey = "martini.daily.theme";
   const choices = [
     { id: "classic", zh: "经典", en: "Classic", color: "#151515" },
-    { id: "newspaper", zh: "复古报纸", en: "Newspaper", color: "#f6efe0" }
+    { id: "newspaper", zh: "复古报纸", en: "Newspaper", color: "#f6efe0" },
+    { id: "newspaper-texture", zh: "报纸纹理", en: "Newsprint", color: "#e4e5e2" }
   ];
   const resolve = (value) => choices.find(({ id }) => id === value) ?? choices[0];
 

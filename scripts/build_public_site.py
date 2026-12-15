@@ -34,9 +34,11 @@ ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
-THEME_SCRIPT = HOME + "theme.js?v=20261210-themes"
-THEME_STYLE = HOME + "themes.css?v=20261212-newspaper-rows"
-NEWSPAPER_FONT_ASSETS = ("fonts/newspaper-serif.woff2", "fonts/OFL-Newspaper-Serif.txt")
+THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
+THEME_STYLE = HOME + "themes.css?v=20261215-newsprint-v5"
+THEME_ASSETS = ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
+                "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
+                "fonts/OFL-Zhuque-Fangsong.txt", "images/paper-surface.webp")
 BRAND = "马天尼DAILY"
 AUTHOR = "Montane"
 RESEARCH_FIELDS = ("question", "findings", "limitations", "implications")
@@ -1121,7 +1123,7 @@ def render_archive(source, database, output):
     )
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
-    theme_assets = [release / name for name in ("theme.js", "themes.css", *NEWSPAPER_FONT_ASSETS)]
+    theme_assets = [release / name for name in THEME_ASSETS]
     for path in theme_assets:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((source / path.relative_to(release)).read_bytes())

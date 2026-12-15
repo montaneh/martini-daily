@@ -90,7 +90,15 @@
   font-display: swap;
 }
 
-[data-theme="newspaper"] {
+@font-face {
+  font-family: "Montane Newsprint Fangsong";
+  src: url("./fonts/newsprint-fangsong.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+[data-theme^="newspaper"] {
   --paper: #f6efe0;
   --theme-surface: #fcf7eb;
   --theme-shade: #eee4d0;
@@ -106,73 +114,73 @@
   --theme-accent: #7a3d2a;
 }
 
-[data-theme="newspaper"] body { font-family: var(--newspaper-serif); }
-[data-theme="newspaper"] :is(.card-summary, .public-detail-summary) { line-height: 1.75; }
-[data-theme="newspaper"] :is(time, .issue-hero h1, .calendar-month, .section-count) {
+[data-theme^="newspaper"] body { font-family: var(--newspaper-serif); }
+[data-theme^="newspaper"] :is(.card-summary, .public-detail-summary) { line-height: 1.75; }
+[data-theme^="newspaper"] :is(time, .issue-hero h1, .calendar-month, .section-count) {
   font-variant-numeric: lining-nums tabular-nums;
 }
 
-[data-theme="newspaper"] :focus-visible,
-[data-theme="newspaper"] :is(.issue-nav, .calendar-header) :focus-visible {
+[data-theme^="newspaper"] :focus-visible,
+[data-theme^="newspaper"] :is(.issue-nav, .calendar-header) :focus-visible {
   outline-color: var(--button-border);
 }
-[data-theme="newspaper"] .brand-mark { background: #151515; color: #83e35d; border-color: #151515; }
-[data-theme="newspaper"] .brand-glass { background: #f5f5f5; }
+[data-theme^="newspaper"] .brand-mark { background: #151515; color: #83e35d; border-color: #151515; }
+[data-theme^="newspaper"] .brand-glass { background: #f5f5f5; }
 
-[data-theme="newspaper"] :is(.sidebar, .mobile-bar, .search-row input,
+[data-theme^="newspaper"] :is(.sidebar, .mobile-bar, .search-row input,
   .author-contact, .archive-actions .button, .favorites-entry, .favorite-toggle, .profile-trigger,
   .topic-button, .source-filter-bar, .profile-dialog, .profile-close, .profile-dialog-action,
   .calendar-step button, .calendar-views, .calendar-month, .public-detail-figure,
   .byline-bubble) { background: var(--theme-surface); }
-[data-theme="newspaper"] .byline-bubble::after { background: var(--theme-surface); }
-[data-theme="newspaper"] :is(.favorites-entry, .favorite-toggle)[aria-pressed="true"],
-[data-theme="newspaper"] .topic-button[aria-pressed="true"] { background: var(--button); }
-[data-theme="newspaper"] :is(.filter-item, .archive-item):hover:not(.is-active) { background: var(--theme-shade); }
-[data-theme="newspaper"] .search-row input { color: var(--ink); border-color: var(--line); }
-[data-theme="newspaper"] .search-row input::placeholder { color: var(--muted); }
+[data-theme^="newspaper"] .byline-bubble::after { background: var(--theme-surface); }
+[data-theme^="newspaper"] :is(.favorites-entry, .favorite-toggle)[aria-pressed="true"],
+[data-theme^="newspaper"] .topic-button[aria-pressed="true"] { background: var(--button); }
+[data-theme^="newspaper"] :is(.filter-item, .archive-item):hover:not(.is-active) { background: var(--theme-shade); }
+[data-theme^="newspaper"] .search-row input { color: var(--ink); border-color: var(--line); }
+[data-theme^="newspaper"] .search-row input::placeholder { color: var(--muted); }
 
-[data-theme="newspaper"] :is(.issue-hero, .calendar-header, .public-reading-header) {
+[data-theme^="newspaper"] :is(.issue-hero, .calendar-header, .public-reading-header) {
   color: var(--ink);
   background: var(--paper);
   border-block-end: 4px double var(--ink);
 }
-[data-theme="newspaper"] .hero-grid { display: none; }
-[data-theme="newspaper"] .hero-topline {
+[data-theme^="newspaper"] .hero-grid { display: none; }
+[data-theme^="newspaper"] .hero-topline {
   padding-block: .2rem .4rem;
   border-block: 1px solid var(--line);
   color: var(--theme-accent);
 }
-[data-theme="newspaper"] .issue-meta p,
-[data-theme="newspaper"] .calendar-header h1 { color: var(--muted); }
-[data-theme="newspaper"] :is(.issue-hero h1, .section-heading h2, .article-card h3,
+[data-theme^="newspaper"] .issue-meta p,
+[data-theme^="newspaper"] .calendar-header h1 { color: var(--muted); }
+[data-theme^="newspaper"] :is(.issue-hero h1, .section-heading h2, .article-card h3,
   .public-reading h1, .public-reading h2, .public-reading h3, .calendar-controls h2, .calendar-header h1,
   .favorites-heading, .empty-state h2) {
   font-weight: 700;
   letter-spacing: -.01em;
 }
-[data-theme="newspaper"] .issue-hero h1 {
+[data-theme^="newspaper"] .issue-hero h1 {
   font-size: clamp(1.85rem, 4.3vw, 4.1rem);
   font-weight: 800;
   line-height: 1.13;
 }
-[data-theme="newspaper"] :is(.issue-nav :disabled, .issue-nav [aria-disabled="true"]) {
+[data-theme^="newspaper"] :is(.issue-nav :disabled, .issue-nav [aria-disabled="true"]) {
   border-color: var(--line);
   background: var(--theme-shade);
   color: var(--muted);
 }
-[data-theme="newspaper"] .public-detail-return { border-color: var(--line); }
-[data-theme="newspaper"] .public-detail-return:is(:hover, :focus-visible) {
+[data-theme^="newspaper"] .public-detail-return { border-color: var(--line); }
+[data-theme^="newspaper"] .public-detail-return:is(:hover, :focus-visible) {
   border-color: var(--button-border);
   color: var(--theme-accent);
 }
-[data-theme="newspaper"] :is(.section-heading, .favorites-heading) {
+[data-theme^="newspaper"] :is(.section-heading, .favorites-heading) {
   border-block-end: 1px solid var(--ink);
   margin-block-end: .95rem;
   padding-block-end: .6rem;
 }
-[data-theme="newspaper"] .section-heading h2 { font-size: clamp(1.55rem, 2.7vw, 2.65rem); }
-[data-theme="newspaper"] .section-heading > div > span { color: var(--theme-accent); }
-[data-theme="newspaper"] .section-count {
+[data-theme^="newspaper"] .section-heading h2 { font-size: clamp(1.55rem, 2.7vw, 2.65rem); }
+[data-theme^="newspaper"] .section-heading > div > span { color: var(--theme-accent); }
+[data-theme^="newspaper"] .section-count {
   width: auto;
   height: auto;
   min-height: 1.6rem;
@@ -183,60 +191,60 @@
   background: none;
   color: var(--muted);
 }
-[data-theme="newspaper"] .article-card {
+[data-theme^="newspaper"] .article-card {
   border: 0;
   border-block-end: 1px solid var(--line);
   border-radius: 0;
   background: transparent;
 }
-[data-theme="newspaper"] .card-body { padding: .3rem 0 1.1rem; }
-[data-theme="newspaper"] .article-card h3 { line-height: 1.26; }
-[data-theme="newspaper"] :is(.card-summary, .book-reading-guide dd) { color: var(--ink); }
-[data-theme="newspaper"] .card-visual { background: var(--theme-shade); }
-[data-theme="newspaper"] .card-visual:focus-visible { outline-color: var(--button-border); }
+[data-theme^="newspaper"] .card-body { padding: .3rem 0 1.1rem; }
+[data-theme^="newspaper"] .article-card h3 { line-height: 1.26; }
+[data-theme^="newspaper"] :is(.card-summary, .book-reading-guide dd) { color: var(--ink); }
+[data-theme^="newspaper"] .card-visual { background: var(--theme-shade); }
+[data-theme^="newspaper"] .card-visual:focus-visible { outline-color: var(--button-border); }
 
-[data-theme="newspaper"] :is(.article-title-link, .public-topic a, .public-topic-links a, .footer-about-label):hover {
+[data-theme^="newspaper"] :is(.article-title-link, .public-topic a, .public-topic-links a, .footer-about-label):hover {
   color: var(--theme-accent);
 }
-[data-theme="newspaper"] :is(.evidence, .tag-list span, .card-category, .public-editorial-question) {
+[data-theme^="newspaper"] :is(.evidence, .tag-list span, .card-category, .public-editorial-question) {
   border-radius: .12rem;
   color: var(--muted);
   background: var(--theme-shade);
   border-color: var(--line);
 }
-[data-theme="newspaper"] .original-link.button {
+[data-theme^="newspaper"] .original-link.button {
   border-color: var(--ink);
   border-radius: .15rem;
   color: #fff8e9;
   background: #35291e;
 }
-[data-theme="newspaper"] .original-link.button:hover { background: #523b2a; }
-[data-theme="newspaper"] .public-editorial { border-inline-start: 1px solid var(--button-border); }
-[data-theme="newspaper"] :is(.public-detail-figure, .public-research, .public-topic section, .calendar-month) { border-radius: 0; }
+[data-theme^="newspaper"] .original-link.button:hover { background: #523b2a; }
+[data-theme^="newspaper"] .public-editorial { border-inline-start: 1px solid var(--button-border); }
+[data-theme^="newspaper"] :is(.public-detail-figure, .public-research, .public-topic section, .calendar-month) { border-radius: 0; }
 
 /* Calendar dates keep the green scale for starred items in both themes. */
-[data-theme="newspaper"] .calendar-month td > a,
-[data-theme="newspaper"] .calendar-legend::before { --button: #83e35d; --button-ink: #142713; --button-border: #4b7b34; --button-hover: #71d247; }
-[data-theme="newspaper"] .calendar-views button[aria-pressed="true"] { background: var(--button); }
-[data-theme="newspaper"] .section-stack .article-card.has-image,
-[data-theme="newspaper"] .section-stack .article-card.is-book.has-image {
+[data-theme^="newspaper"] .calendar-month td > a,
+[data-theme^="newspaper"] .calendar-legend::before { --button: #83e35d; --button-ink: #142713; --button-border: #4b7b34; --button-hover: #71d247; }
+[data-theme^="newspaper"] .calendar-views button[aria-pressed="true"] { background: var(--button); }
+[data-theme^="newspaper"] .section-stack .article-card.has-image,
+[data-theme^="newspaper"] .section-stack .article-card.is-book.has-image {
   grid-template-columns: var(--newspaper-card-columns, minmax(0, 1fr));
 }
-[data-theme="newspaper"] .section-stack .article-card .card-visual {
+[data-theme^="newspaper"] .section-stack .article-card .card-visual {
   height: auto;
   min-height: 0;
   margin-block-end: .9rem;
   aspect-ratio: 16 / 9;
 }
-[data-theme="newspaper"] .section-stack .article-card .media-embed-square { aspect-ratio: 1; }
+[data-theme^="newspaper"] .section-stack .article-card .media-embed-square { aspect-ratio: 1; }
 
 @media (min-width: 62rem) {
-  [data-theme="newspaper"] .section-stack .article-list {
+  [data-theme^="newspaper"] .section-stack .article-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(1.5rem, 3vw, 3rem);
   }
   /* The lead takes a full row, shifting the parity of the first section's unpaired card. */
-  [data-theme="newspaper"] .section-stack :is(
+  [data-theme^="newspaper"] .section-stack :is(
     .content-section:first-of-type .article-list > .article-card:is(:first-child, :nth-child(even):last-child),
     .content-section:not(:first-of-type) .article-list > .article-card:nth-child(odd):last-child
   ) {
@@ -244,22 +252,107 @@
     grid-column: 1 / -1;
     gap: clamp(1.3rem, 2.6vw, 2.5rem);
   }
-  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child {
+  [data-theme^="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child {
     padding-block: .3rem .8rem;
     border-block-end: 3px double var(--line);
   }
-  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child h3 {
+  [data-theme^="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child h3 {
     max-width: 24ch;
     font-size: clamp(2.15rem, 3.55vw, 3.55rem);
     font-weight: 800;
     line-height: 1.14;
   }
-  [data-theme="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child .card-visual {
+  [data-theme^="newspaper"] .section-stack .content-section:first-of-type .article-card:first-child .card-visual {
     align-self: start;
     margin-block: .35rem .9rem;
   }
 }
 @media (max-width: 38.75rem) {
-  [data-theme="newspaper"] .issue-hero h1 { font-size: clamp(1.3rem, 5.75vw, 1.95rem); }
-  [data-theme="newspaper"] .issue-meta p { font-size: .75rem; }
+  [data-theme^="newspaper"] .issue-hero h1 { font-size: clamp(1.3rem, 5.75vw, 1.95rem); }
+  [data-theme^="newspaper"] .issue-meta p { font-size: .75rem; }
+}
+
+[data-theme="newspaper-texture"] {
+  --paper: #e4e5e2;
+  --theme-surface: #eff0ed;
+  --theme-shade: #dfe0dc;
+  --ink: #222522;
+  --muted: #50554f;
+  --line: #aeb1ab;
+  --button: #dfe0dd;
+  --button-hover: #d2d5d0;
+  --button-border: #747a73;
+  --button-ink: #262b26;
+  --theme-accent: #4c544e;
+}
+
+[data-theme="newspaper-texture"] body {
+  font-family: "Montane Newsprint Fangsong", var(--newspaper-serif);
+}
+
+[data-theme="newspaper-texture"] :is(.article-card h3, .public-detail-header h1) {
+  font-weight: 800;
+  line-height: 1.16;
+  -webkit-text-stroke: .016em currentColor;
+}
+
+[data-theme="newspaper-texture"] .article-card h3 {
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+}
+
+[data-theme="newspaper-texture"] .public-detail-header h1 {
+  font-size: clamp(2.05rem, 4.35vw, 3.4rem);
+}
+
+@media (min-width: 62rem) {
+  [data-theme="newspaper-texture"] .section-stack .content-section:first-of-type .article-card:first-child h3 {
+    font-size: clamp(2.4rem, 4vw, 4rem);
+  }
+}
+
+[data-theme="newspaper-texture"] :is(.card-summary, .reading-reason, .book-reading-guide dd,
+  .practice-reflection, .public-detail-summary, .public-detail-body p, .public-about p) {
+  font-family: var(--newspaper-serif);
+  line-height: 1.82;
+}
+
+[data-theme="newspaper-texture"] .article-card .card-summary {
+  font-size: 1.05rem;
+}
+
+[data-theme="newspaper-texture"] :is(body, .issue-hero, .calendar-header, .public-reading-header) {
+  background-image: linear-gradient(#d1d3d06e, #d1d3d06e), url("./images/paper-surface.webp");
+  background-blend-mode: normal, luminosity;
+  background-size: auto, 52rem auto;
+}
+
+[data-theme="newspaper-texture"] :is(.issue-hero, .calendar-header, .public-reading-header) {
+  border-block-end: 1px solid var(--ink);
+}
+
+[data-theme="newspaper-texture"] .hero-topline {
+  padding-block: .3rem;
+  border-block-start: 2px solid var(--ink);
+  border-block-end: 1px solid var(--line);
+}
+
+[data-theme="newspaper-texture"] .issue-meta {
+  display: grid;
+  gap: .25rem;
+}
+
+[data-theme="newspaper-texture"] .section-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .7rem;
+}
+
+[data-theme="newspaper-texture"] .section-heading h2 { margin: 0; }
+[data-theme="newspaper-texture"] .evidence { background: transparent; }
+[data-theme="newspaper-texture"] .original-link.button { background: var(--ink); }
+[data-theme="newspaper-texture"] .original-link.button:hover { background: #414741; }
+[data-theme="newspaper-texture"] .card-visual:not(:focus-visible) {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
 }
