@@ -14912,10 +14912,10 @@
       },
       {
         "title": "何处产生感觉",
-        "text": "前臂装置用二十三个微型执行单元重现接触分布。传感端定位均方根误差为十六毫米，人体端另用区域识别任务评价，两种口径不能互换。",
+        "text": "如果参与者选中了紧挨着实际刺激位置的触点，这次回答在精确定位时算错，在允许相邻偏差时算对。读图 5a 时还要对照触点布局，编号相差很大的两个触点，在前臂上也可能挨在一起。",
         "source": {
-          "label": "Martino Singuaroli 等 · Communications Engineering",
-          "url": "https://www.nature.com/articles/s44172-026-00757-7"
+          "label": "论文图 5a · 触点定位混淆矩阵",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816945/#Fig5"
         }
       },
       {
