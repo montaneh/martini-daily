@@ -466,7 +466,7 @@
   function podcastAnalysisPrompt(article) {
     const podcast = article.podcast;
     return [
-      `请用中文解读这集播客《${article.title}》。节目：${article.source}。主持人与嘉宾：${podcast.participants}。首发：${article.publishedAt}。时长：${podcast.duration}。`,
+      `请用中文解读这集播客《${article.title}》。节目：${article.source}。主持人与嘉宾：${podcast.participants}。${article.publishedAt ? `首发：${article.publishedAt}。` : ""}时长：${podcast.duration}。`,
       `官方单集页：${article.url}`,
       ...(podcast.listenUrl && podcast.listenUrl !== article.url ? [`收听：${podcast.listenUrl}`] : []),
       ...(article.supportingSource ? [`${article.supportingSource.label}：${article.supportingSource.url}`] : []),
@@ -579,7 +579,7 @@
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
-            <time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>
+            ${article.publishedAt ? `<time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>` : ""}
             ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
             <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
             ${categoryBadge}

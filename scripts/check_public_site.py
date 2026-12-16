@@ -15,7 +15,7 @@ from unicodedata import normalize
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-from archive_store import SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
+from archive_store import connect, SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
 from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
     ORIGIN, SITE_URL, SITEMAP_NS, canonical,
@@ -456,7 +456,7 @@ def verify_english_article(main, path):
                           f"{path}: missing readable English research article")
     original_source(article, path, english=True)
     dates = [element.attrs.get("datetime") for element in main.find("time", visible_only=True) if element.text()]
-    require(len(dates) >= 2, f"{path}: missing visible publication and source dates")
+    require(dates, f"{path}: missing visible publication date")
     for value in dates:
         parse_timestamp(value)
     body = exactly_one(article.find("section", css="public-research-notes", visible_only=True),
@@ -590,7 +590,6 @@ def verify_readable(doc, path, kind):
     summary = exactly_one(research.find("p", css="public-research-summary"), f"{path}: missing research summary")
     require(bool(summary.text()), f"{path}: empty research summary")
     original_source(research, path)
-    require("原始发布日期" in research.text(), f"{path}: missing visible original publication date")
     research_notes = exactly_one(research.find("section", css="public-research-notes", visible_only=True),
                                  f"{path}: missing expanded research notes")
     label = exactly_one(research_notes.find("h2", visible_only=True), f"{path}: missing research notes heading")
@@ -660,7 +659,7 @@ def verify_detail(main, path):
     require(bool(summary.text()), f"{path}: empty detail summary")
     require("Montane" in article.text(), f"{path}: missing editorial byline")
     dates = [element.attrs.get("datetime") for element in article.find("time", visible_only=True) if element.text()]
-    require(len(dates) >= 2, f"{path}: source and issue dates must both be readable")
+    require(dates, f"{path}: missing issue date")
     for value in dates:
         parse_timestamp(value)
     issue = re.compile(rf"{BASE}issues/(\d{{4}}-\d{{2}}-\d{{2}})/")
@@ -962,7 +961,21 @@ def verify_article_seo(output, article_pages, topic_paths, manifest):
                 f"{path}: article SEO index and structured source links disagree")
 
 
+def verify_source_date(container, css, expected, path, *, english=False):
+    labels = list(container.find(css=css, visible_only=True))
+    if not labels and english and not expected:
+        return
+    meta = exactly_one(labels, f"{path}: missing or duplicate metadata")
+    label = "Original peer-reviewed study published" if english else "原始发布日期"
+    dates = [(node.attrs.get("datetime"), node.text()) for node in meta.find("time", visible_only=True)]
+    require((label in meta.text()) == bool(expected) and dates == ([(expected, expected)] if expected else []),
+            f"{path}: original publication date differs from archive")
+
+
 def check(output, source):
+    with connect(source / "storage/archive.sqlite3", "ro") as db:
+        source_dates = {row["id"]: json.loads(row["payload"]).get("publishedAt")
+                        for row in db.execute("SELECT id, payload FROM articles")}
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
     for name in ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
@@ -1014,6 +1027,8 @@ def check(output, source):
                 f"{path}: theme preference must apply before rendering")
         exactly_one((node for node in head.find("link") if urlsplit(node.attrs.get("href", "")).path == BASE + "themes.css"),
                     f"{path}: missing theme stylesheet")
+        for card in doc.find("article", css="article-card"):
+            verify_source_date(card, "card-meta", source_dates[card.attrs["data-article-id"]], path)
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             fingerprint = tuple(normalized_copy(part) for part in fingerprint)
@@ -1028,6 +1043,8 @@ def check(output, source):
         if kind in CHINESE_ARTICLES or kind == "en-article":
             layout = "public-research" if kind in {"research", "en-article"} else "public-reader-detail"
             article_element = exactly_one(doc.find("article", css=layout), f"{path}: missing article details")
+            verify_source_date(article_element, "public-detail-meta", source_dates[path.rstrip("/").split("/")[-1]],
+                               path, english=kind == "en-article")
             original = original_source(article_element, path, english=kind == "en-article")
             require(original in schema["citation"] and original in schema["isBasedOn"],
                     f"{path}: structured and visible source links disagree")

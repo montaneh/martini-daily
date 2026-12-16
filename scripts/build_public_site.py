@@ -103,6 +103,14 @@ def time_html(day, label=None):
     return f'<time datetime="{html(day)}">{html(label or day)}</time>'
 
 
+def source_date(item, *, english=False):
+    day = item.get("publishedAt")
+    if not day:
+        return ""
+    label = "Original peer-reviewed study published" if english else "原始发布日期"
+    return f'<span>{label} {time_html(day)}</span>'
+
+
 def chinese_date(day):
     value = iso_date(day)
     return f"{value.year}年{value.month}月{value.day}日"
@@ -331,7 +339,7 @@ def render_card(item, *, category=None):
     return (
         f'<article class="article-card{" has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
-        f'<div class="card-meta">{source}<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
+        f'<div class="card-meta">{source}{source_date(item)}'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
         f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide_markup(item)}{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
@@ -738,12 +746,13 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
 
 
 def detail_header(title, metadata, summary, byline, *, reason="", research=False):
+    meta_line = f'<p class="public-detail-meta">{metadata}</p>' if metadata else ""
     summary_class = "public-detail-summary"
     if research:
         summary_class += " public-research-summary"
     return (
         '<header class="public-detail-header">'
-        f'<p class="public-detail-meta">{metadata}</p>'
+        f'{meta_line}'
         f'<h1>{html(title)}</h1><p class="{summary_class}">{html(summary)}</p>'
         f'{reason}<p class="public-byline">{byline}</p></header>'
     )
@@ -775,7 +784,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     )
     metadata = (
         f'{source} <span>{source_type} · {evidence}</span> '
-        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
+        f'{source_date(item)}'
     )
     header = detail_header(title, metadata, item["summary"], byline, reason=reading_guide_markup(item), research=True)
     findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
@@ -842,7 +851,7 @@ def story_page(item, note, category, footer, details, topics):
                     topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
     metadata = (
         f'{source_name(item)} <span>{html(item["evidence"])}</span> '
-        f'<span>原始发布日期 {time_html(item["publishedAt"])}</span>'
+        f'{source_date(item)}'
     )
     byline = (
         f'策展与摘要：{AUTHOR} · 收录于 <a href="{issue}">{time_html(day, chinese_date(day))}日报</a>'
@@ -906,7 +915,8 @@ def load_topic_content(source, config, items):
             if not external(reference["url"]):
                 raise ValueError(f"Invalid public topic source: {key}")
         for reference in row.get("research", []):
-            iso_date(reference["publishedAt"])
+            if reference.get("publishedAt") is not None:
+                iso_date(reference["publishedAt"])
         row["category"] = groups[key]["category"]
     return topics
 
@@ -963,11 +973,15 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
         heading, path, _ = article_row(item)
         note = (translations[item["id"]] if english else research[item["id"]])["findings"]
         evidence = "Peer-reviewed research" if english else item["evidence"]
-        dated.append((item["publishedAt"], f'{link(path, heading)} <small>{time_html(item["publishedAt"])} · {html(evidence)}</small><p>{html(note)}</p>'))
+        day = item.get("publishedAt")
+        prefix = f"{time_html(day)} · " if day else ""
+        dated.append((day or "", f'{link(path, heading)} <small>{prefix}{html(evidence)}</small><p>{html(note)}</p>'))
     if not english:
         for row in topic.get("research", []):
-            dated.append((row["publishedAt"], f'{link(row["url"], row["title"], new_tab=True)} '
-                          f'<small>{time_html(row["publishedAt"])} · {html(row["evidence"])}</small><p>{html(row["summary"])}</p>'))
+            day = row.get("publishedAt")
+            prefix = f"{time_html(day)} · " if day else ""
+            dated.append((day or "", f'{link(row["url"], row["title"], new_tab=True)} '
+                          f'<small>{prefix}{html(row["evidence"])}</small><p>{html(row["summary"])}</p>'))
     if not dated and not books:
         raise ValueError(f"No research or benchmark references for public topic: {key}")
     history = []
@@ -1016,7 +1030,7 @@ def english_research_page(item, translation, details, footer):
     day = item["issueDate"]
     return_path = f'{issue_path(day)}#article-{item["id"]}'
     byline = f'Curated and interpreted by {AUTHOR} · Published {time_html(meta.published)}'
-    metadata = f'<span>Original peer-reviewed study published {time_html(item["publishedAt"])}</span>'
+    metadata = source_date(item, english=True)
     header = detail_header(title, metadata, translation["summary"], byline, research=True)
     content = (f'<article class="public-research">{language_link(chinese, "zh-CN")}{header}'
                f'<p class="public-source-links">{original}{references}</p>'

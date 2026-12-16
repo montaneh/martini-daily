@@ -2,7 +2,7 @@
 
 首批样本核验日期：2026-12-08（Asia/Shanghai）
 
-下表保存首批 20 条资讯、3 本书和 5 集播客的核验记录。日报页面顶部的期次日期用于策展归档。卡片日期对应原文发布、节目播出、讲座举行时间或所列版本的出版日期。
+下表保存首批 20 条资讯、3 本书和 5 集播客的核验记录。日报页面顶部的期次日期用于策展归档。卡片只显示能核实的原始发布日期。
 
 | 分类 | 标题简写 | 原始来源 | 发布日期 | 证据类型 |
 | --- | --- | --- | --- | --- |
@@ -32,7 +32,7 @@
 
 ## 编辑约束
 
-- 收录可核验的首发报道、独立调查、深度采访、行业报告、创作项目、官方发布与论文。新闻引用首发媒体与署名作者，涉及政策、产品性能或研究结论时，另查对应公告、文档、数据或研究。原始页面和发布日期须能核验。
+- 收录可核验的首发报道、独立调查、深度采访、行业报告、创作项目、官方发布与论文。新闻引用首发媒体与署名作者，涉及政策、产品性能或研究结论时，另查对应公告、文档、数据或研究。核验原始页面。所有来源无法确认原始发布日期时均省略日期，优质且未重复的内容正常入选，不推断为最新发布。
 - 预印本标注为「预印本／未经同行评审」。同行评审、官方发布、媒体报道与学术讲座使用各自的证据标签。
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
 - 医学与瑜伽内容保留样本量、对照条件、证据质量或主要不确定性，不据此提供个体医疗建议。
@@ -177,7 +177,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 时尚与艺术品 | 石材与雕塑修复 | [Immaterial · The Met](https://www.metmuseum.org/perspectives/immaterial-stone)、[收听](https://omny.fm/shows/immaterial/stone)、[馆藏原图](https://www.metmuseum.org/art/collection/search/197822) | 2024-06-04 |
 | 瑜伽 · 哲学 | 瑜伽与技术 | [The Yogic Studies Podcast #56](https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence)、[收听](https://podcast.yogicstudies.com/1046752/episodes/19459842-56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence) | 2026-07-13 |
 
-所有栏目都可选播客单集。先查节目官网、官方订阅源、文字稿或发布者频道，其他播客平台可用来补核时长及收听入口。标注节目、嘉宾、首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
+所有栏目都可选播客单集。先查节目官网、官方订阅源、文字稿或发布者频道，其他播客平台可用来补核时长及收听入口。标注节目、嘉宾、可核实的首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
 
 - **新兴科技**。[The a16z Show](https://a16z.com/podcasts/a16z-show/)。
 - **脑认知科学**。[Speaking of Psychology（APA）](https://www.apa.org/news/podcasts/speaking-of-psychology)、[The BRAIN Podcast](https://academic.oup.com/brain/pages/podcast)。

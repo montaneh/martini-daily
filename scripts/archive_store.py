@@ -120,7 +120,8 @@ def article_row(article, position):
         reason = string_field(article, "whyRead").strip()
         if reason in (article["title"].strip(), article["summary"].strip()):
             raise ValueError(f'{article["id"]}: whyRead must add a reason to read.')
-    iso_date(string_field(article, "publishedAt"))
+    if article.get("publishedAt") is not None:
+        iso_date(string_field(article, "publishedAt"))
     if not isinstance(article["tags"], list) or not all(isinstance(tag, str) for tag in article["tags"]):
         raise ValueError("Article tags must be an array of strings.")
     identifier = string_field(article, "id")

@@ -15,7 +15,7 @@
 - 在侧栏点「全部日期」可按期次从新到旧浏览当前栏目，或查看全部内容。单栏目有固定地址，例如 `/daily/brain-cognition/`。日期已选中时，点栏目只筛选该期。侧栏栏目数字统计全库，按日期分组的卡片会显示栏目标签。
 - 可按栏目、主题、搜索词或来源浏览。搜索匹配当前范围内的标题、来源、摘要和关键词等字段。点一个来源可查看相关内容，再点一次或按「清除」可取消筛选。切到缺少该来源的期次时会清除来源选择。
 - 侧栏日期归档默认显示近 7 天的已发布期次。`show more` 展开近 3 个月，`show less` 收回。展开后点 `ALL` 可按月或按年浏览完整日历，选择绿色日期打开期次。登录后，日期颜色深浅反映该期的个人收藏数量。
-- 卡片显示来源、原始发布日期及发布或证据类型。桌面版右侧展示来源配图或发布方的媒体预览，移动版媒体位于卡片底部。「阅读原文」打开出处，播客的「收听本集」直达播放器。书籍与播客可用「用 ChatGPT 解读」打开预填的中文提示词，也可以手动复制提示词。论文卡片的同名入口会复制含原文链接的完整精读提示词，并在新标签页打开 ChatGPT。
+- 卡片显示来源及发布或证据类型，原始发布日期仅在可核实时显示。桌面版右侧展示来源配图或发布方的媒体预览，移动版媒体位于卡片底部。「阅读原文」打开出处，播客的「收听本集」直达播放器。书籍与播客可用「用 ChatGPT 解读」打开预填的中文提示词，也可以手动复制提示词。论文卡片的同名入口会复制含原文链接的完整精读提示词，并在新标签页打开 ChatGPT。
 - 浏览开放。点星标时如尚未登录，日报会提示使用 GitHub 登录，授权返回后自动收藏刚才选中的条目。同一账号登录后可在不同设备查看「精选」。旧的浏览器收藏可登录后从「精选」导入。账号入口在桌面侧栏和手机页眉。
 - 同一浏览器在会话有效期内会自动恢复账号，包括关闭标签页或浏览器后再打开。手动退出会同步到其他日报标签页。服务端会话有效期为七天。
 
@@ -41,7 +41,7 @@ python3 scripts/archive_store.py export
 
 首次录入新一期时，准备期次 JSON 后运行后两条命令。`upsert-issue` 会替换该期的完整条目列表。保留已有条目的 `id`，让读者的星标继续指向原条目。
 
-- 文章记录 `issueDate`、`category`、`topic`、`publishedAt`、`source`、`sourceType`、`url`、`summary` 和关键词。活动或播出日期可用 `dateLabel` 区分。
+- 文章记录 `issueDate`、`category`、`topic`、`source`、`sourceType`、`url`、`summary` 和关键词。原始发布日期 `publishedAt` 可省略或为 null。填写时使用可核实的 YYYY-MM-DD，不用期次或采集日代替。
 - 资讯用一句话写清为什么值得看、读或听。普通条目填写 `whyRead`，书籍沿用 `book.whyRead`。指出具体的发现、论证、作品细节或可应用之处。原文入口直达核验过的首发页面、项目页或官方单集。
 - 用 `evidence` 和 `peerReviewed` 记录证据类型。预印本明确标为「预印本」，并将 `peerReviewed` 设为 `false`。用 `supportingSource` 添加可核验的补充出处。同行评审论文及明确标注的预印本会显示论文解读入口，其他原始论文可用 `paper: true` 标记。
 - 书籍用 `book` 记录作者、版本和 ISBN，播客用 `podcast` 记录主持人与嘉宾、时长和单集收听地址。
@@ -64,7 +64,7 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 生成器从一个 SQLite 快照导出 `/daily/` 的静态 HTML、浏览器数据、sitemap、RSS 和 Atom。首页和各栏目可在关闭 JavaScript 时按日期浏览，单期页保留整期摘要和原始出处。旧的 `/daily/categories/<栏目>/` 链接继续可访问，索引地址采用栏目短网址。点击资讯标题可查看摘要、推荐理由、来源与配图依据。「阅读原文」或对应类型的来源按钮直达首发出处。只有能补充一个不同于摘要和推荐理由的具体编辑判断时，才在 `data/editorial-notes.json` 按资讯 ID 加一段「马天尼速读」，填写 `lead`、可核验的 `sources` 和实际修订日 `updatedAt`。历史的分节解读仍由 `sections` 渲染。同行评审论文、预印本及标为论文的研究报告仍显示完整研究笔记。`research` 对象包含 `question`、`findings`、`limitations`、`implications` 和可核实的 `updatedAt`，早期论文可沿用 `data/research-notes.json`。归档的修改日期只在内容实际变动时写入。
 
-每日荐读将通过核验的期次 JSON 提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。新条目须有已核验的原始发布日期、HTTPS 原文、来源类型、获准展示的媒体及署名。SomaFlow 每日练习附 Reflection，其余内容附独立的推荐理由。论文附上 `research`；确有速读内容时才在同一提交更新 `data/editorial-notes.json`。 源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。所有栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
+每日荐读将通过核验的期次 JSON 提交到源仓库 `main` 的 `editions/YYYY-MM-DD.json`。优质且未重复的内容即使无法确认首发日也正常进入待确认稿。新条目须有 HTTPS 原文、来源类型、获准展示的媒体及署名。SomaFlow 每日练习附 Reflection，其余内容附独立的推荐理由。论文附上 `research`；确有速读内容时才在同一提交更新 `data/editorial-notes.json`。 源仓库的 **Import reviewed editions** 将新增条目并入 SQLite、更新浏览器数据，通过构建和站内链接检查后才提交归档。重复运行会保留已经存入数据库的条目。所有栏目合计最多 100 条。补稿时先扣除已收录条数。合并后超过 100 条时，导入会报错并保留已发布内容。编辑已发布条目时，仍使用 `archive_store.py` 维护正式归档。
 
 发布仓库的 **Publish Martini Daily to GitHub Pages** 在北京时间上午每半小时检查一次源仓库，下午及晚上继续补查。正式站与生成清单一致时跳过部署。有变化时将 HTML、期次索引、sitemap、RSS 和 Atom 同步上线，并验收线上期次链接。也可在 Actions 手动运行。发布失败时旧版继续可访问。生成清单之外的内容由发布仓库管理，包括原有域名首页、`robots.txt` 与 Search Console 验证文件。 [查看发布记录](https://github.com/montaneh/montaneh.github.io/actions/workflows/publish-daily.yml)
 

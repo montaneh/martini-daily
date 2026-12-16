@@ -26,7 +26,7 @@ def validate_article(article, index, day):
     identifier = article["id"]
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier):
         raise ValueError(f"Invalid article ID: {identifier!r}.")
-    if article["issueDate"] != day or iso_date(article["publishedAt"]) > iso_date(day):
+    if article["issueDate"] != day or (article.get("publishedAt") and iso_date(article["publishedAt"]) > iso_date(day)):
         raise ValueError(f"{identifier} has a date outside its edition.")
     origin = url_key(article["url"])
     visual = article["image"]
