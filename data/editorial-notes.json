@@ -14748,5 +14748,2497 @@
       }
     ],
     "updatedAt": "2026-12-15"
+  },
+  "somaflow-choosing-turnaround": {
+    "lead": "动作还有余地时，已经可以选择回来。",
+    "sources": [
+      {
+        "label": "Yoga With Adriene · 站姿伸展",
+        "url": "https://www.youtube.com/watch?v=LOmgwJhVDEg"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先找支撑",
+        "text": "适合能舒适坐稳或站稳的人。靠稳椅背坐好，或扶墙站立。手顺着腿侧向外滑开一点，再轻轻收回。这个很小的范围已经足够。",
+        "source": {
+          "label": "Yoga With Adriene · 站姿伸展",
+          "url": "https://www.youtube.com/watch?v=LOmgwJhVDEg"
+        }
+      },
+      {
+        "title": "把终点换一次",
+        "text": "第一次预想一个很近的位置，随时可提前回来。第二次不定位置，留意肩、手和呼吸。只要想停就停，疼痛、头晕或不安时直接结束。",
+        "source": {
+          "label": "Yoga With Adriene · 站姿伸展",
+          "url": "https://www.youtube.com/watch?v=LOmgwJhVDEg"
+        }
+      },
+      {
+        "title": "留下自己的标准",
+        "text": "Adriene 的公开课提供站立伸展的情境。两次比较是这次的原创设计，没有假定哪次更好。下次再试，记录让你决定折返的那个感觉。",
+        "source": {
+          "label": "Yoga With Adriene · 站姿伸展",
+          "url": "https://www.youtube.com/watch?v=LOmgwJhVDEg"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "kassandra-seated-standing-reclined": {
+    "lead": "一套动作的先后次序，本身就在告诉练习者什么时候可以慢下来。",
+    "sources": [
+      {
+        "label": "Yoga with Kassandra",
+        "url": "https://www.youtube.com/watch?v=OQ_9gCbET6c"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从坐着开始",
+        "text": "老师先安排较慢的坐姿。看片时可以先不跟做，留意动作开始前留出多少准备空间，以及老师怎样说明接下来要换的位置。",
+        "source": {
+          "label": "Yoga with Kassandra",
+          "url": "https://www.youtube.com/watch?v=OQ_9gCbET6c"
+        }
+      },
+      {
+        "title": "站立段的变化",
+        "text": "课程介绍把战士二式作为中段共同线索。重复出现的姿态可以成为参照，让人注意到两次进入之间发生了什么，而无需比较谁站得更低。",
+        "source": {
+          "label": "Yoga with Kassandra",
+          "url": "https://www.youtube.com/watch?v=OQ_9gCbET6c"
+        }
+      },
+      {
+        "title": "把结束也看成编排",
+        "text": "结尾安排仰卧。可从最后的休息倒推，前面哪处已经开始降低要求。此处依据教师公开说明读课，灵活性与放松属于课程目标，未核实训练成效。",
+        "source": {
+          "label": "Yoga with Kassandra",
+          "url": "https://www.youtube.com/watch?v=OQ_9gCbET6c"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "tim-core-breath-transitions": {
+    "lead": "一个动作可以完成，并不说明此刻的练习负担合适。",
+    "sources": [
+      {
+        "label": "Yoga With Tim",
+        "url": "https://www.youtube.com/watch?v=3HGLnC7KoxA"
+      }
+    ],
+    "sections": [
+      {
+        "title": "老师提出的问题",
+        "text": "Tim 在课程说明中把膈肌、深层核心和过渡联系起来，并邀请学员留意用力增加时呼吸能否保持平稳。这是一条教学提示。",
+        "source": {
+          "label": "Yoga With Tim",
+          "url": "https://www.youtube.com/watch?v=3HGLnC7KoxA"
+        }
+      },
+      {
+        "title": "过渡为什么值得看",
+        "text": "换支撑的瞬间，注意容易转去追下一个位置。可以只看示范，标出自己最容易忽略呼吸的衔接点，先决定哪里适合暂停。",
+        "source": {
+          "label": "Yoga With Tim",
+          "url": "https://www.youtube.com/watch?v=3HGLnC7KoxA"
+        }
+      },
+      {
+        "title": "怎样保留退出空间",
+        "text": "无需为了跟上节奏刻意屏息或拉长呼吸。不适时停下，允许省略动作。课程没有直接测量肌肉活动，主观感受也无法证实某块肌肉已经被正确激活。",
+        "source": {
+          "label": "Yoga With Tim",
+          "url": "https://www.youtube.com/watch?v=3HGLnC7KoxA"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "zhang-navigation-eleven-regions": {
+    "lead": "转过街角的一刻，目的地没变，眼前的世界却换了。",
+    "sources": [
+      {
+        "label": "Tianjiao Zhang 等 · Nature Neuroscience",
+        "url": "https://www.nature.com/articles/s41593-026-02528-1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "怎样拆开一次转向",
+        "text": "团队让参与者在虚拟环境主动找路，以功能磁共振追踪活动。模型把导航过程描述成三十八组特征，允许不同信息在同一区域相遇。",
+        "source": {
+          "label": "Tianjiao Zhang 等 · Nature Neuroscience",
+          "url": "https://www.nature.com/articles/s41593-026-02528-1"
+        }
+      },
+      {
+        "title": "十一处意味着什么",
+        "text": "五处前额叶、三处顶叶与三处视觉皮层区域呈现不同的特征组合。读图时可以追踪同一个特征怎样跨区变化，理解分工的连续性。",
+        "source": {
+          "label": "Tianjiao Zhang 等 · Nature Neuroscience",
+          "url": "https://www.nature.com/articles/s41593-026-02528-1"
+        }
+      },
+      {
+        "title": "地图解释不到哪里",
+        "text": "模型刻画哪些特征有助于预测信号。想知道某区是否必需，还需要干预证据。真实街道多了身体位移和交通压力，结果也要另验。",
+        "source": {
+          "label": "Tianjiao Zhang 等 · Nature Neuroscience",
+          "url": "https://www.nature.com/articles/s41593-026-02528-1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "inthis-forearm-touch": {
+    "lead": "把距离变成皮肤上的位置，首先得约定一张能学会的地图。",
+    "sources": [
+      {
+        "label": "Martino Singuaroli 等 · Communications Engineering",
+        "url": "https://www.nature.com/articles/s44172-026-00757-7"
+      }
+    ],
+    "sections": [
+      {
+        "title": "接触如何编码",
+        "text": "远端电子皮肤用二十一枚光纤布拉格光栅传感器采集变形。脉冲神经网络处理时空变化，再把刺激的位置和范围传给显示端。",
+        "source": {
+          "label": "Martino Singuaroli 等 · Communications Engineering",
+          "url": "https://www.nature.com/articles/s44172-026-00757-7"
+        }
+      },
+      {
+        "title": "何处产生感觉",
+        "text": "前臂装置用二十三个微型执行单元重现接触分布。传感端定位均方根误差为十六毫米，人体端另用区域识别任务评价，两种口径不能互换。",
+        "source": {
+          "label": "Martino Singuaroli 等 · Communications Engineering",
+          "url": "https://www.nature.com/articles/s44172-026-00757-7"
+        }
+      },
+      {
+        "title": "操作者需要什么",
+        "text": "可以给操作者同一条抓取任务，比较看画面和加触觉时的修正次数。定位实验提供了出发点，尚无法保证复杂操作更稳。",
+        "source": {
+          "label": "Martino Singuaroli 等 · Communications Engineering",
+          "url": "https://www.nature.com/articles/s44172-026-00757-7"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "wang-time-domain-fnirs-categories": {
+    "lead": "决定头盔好不好用的一个问题，是新用户愿意先看多少张标注图片。",
+    "sources": [
+      {
+        "label": "Gao Wang 等 · arXiv 2612.20661v1",
+        "url": "https://arxiv.org/abs/2612.20661"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.20661v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "任务到底有多大",
+        "text": "参与者反复观看五类照片。团队用高密度时域近红外设备记录血氧相关响应，再用线性解码器预测类别。输出空间事先已经限定。",
+        "source": {
+          "label": "Gao Wang 等 · arXiv 2612.20661v1",
+          "url": "https://arxiv.org/abs/2612.20661"
+        }
+      },
+      {
+        "title": "换人之后",
+        "text": "在个人校准条件下，最好结果达到百分之三十四。换成训练时没见过的人，最高约百分之三十。两者都应和五选一的机会水平比较。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20661v1"
+        }
+      },
+      {
+        "title": "如何给能力定价",
+        "text": "增加校准数据有收益，也占用时间。若作为交互入口，宜把练习分钟数和需要用户纠正的次数放在同一张图上。实验没有还原具体画面。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20661v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "zhang-gaze-task-depth": {
+    "lead": "一个模型的总分可能遮住了任务改变时最有意思的部分。",
+    "sources": [
+      {
+        "label": "Zihuan Zhang 等 · arXiv 2612.21046v1",
+        "url": "https://arxiv.org/abs/2612.21046"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.21046v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先固定图像",
+        "text": "研究者比较同一批图像上的自由观看与目标搜索。模型参数冻结，从四种深度分别读出信息，尽量把任务差异和换图造成的差异分开。",
+        "source": {
+          "label": "Zihuan Zhang 等 · arXiv 2612.21046v1",
+          "url": "https://arxiv.org/abs/2612.21046"
+        }
+      },
+      {
+        "title": "眼睛与皮层",
+        "text": "研究者用不同的线性读出分别预测注视和独立磁共振数据。预测力在部分视觉区域随深度共同变化，说明两种任务可以从相似的表征中获得信息。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.21046v1"
+        }
+      },
+      {
+        "title": "给界面的启发",
+        "text": "搜索界面和漫游界面值得分开评估。可用目标找到率与自主探索路径检验设计。模型表征的相关性还不能证明人脑采用了同样的算法。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.21046v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "esmaeili-jamica-precision": {
+    "lead": "节省一次计算的时间，可能会增加复查成分的时间。",
+    "sources": [
+      {
+        "label": "Sina Esmaeili 等 · arXiv 2612.19610v1",
+        "url": "https://arxiv.org/abs/2612.19610"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.19610v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "比较要带上硬件",
+        "text": "作者把双精度 GPU 拟合与四核 CPU 上的多种方法比较，报告中位提速随方法变化。只在 CPU 上运行时，jamica 反而更慢。",
+        "source": {
+          "label": "Sina Esmaeili 等 · arXiv 2612.19610v1",
+          "url": "https://arxiv.org/abs/2612.19610"
+        }
+      },
+      {
+        "title": "提前停止的代价",
+        "text": "部分代价最高的计算改用单精度后，速度的提升有一部分来自更早停止。九十六份记录中有十七份至少一个成分出现明显变化。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.19610v1"
+        }
+      },
+      {
+        "title": "复现怎样做",
+        "text": "先保留双精度参照，再对照成分与最终剔除判断。原文的成分变化值得追查，但它本身无法告诉我们后续每个实验结论是否改变。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.19610v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "masoller-spatial-delay": {
+    "lead": "两群节奏稳定的邻居也可能在全局平均里彼此抵消。",
+    "sources": [
+      {
+        "label": "Cristina Masoller 等 · arXiv 2612.20865v1",
+        "url": "https://arxiv.org/abs/2612.20865"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.20865v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先让距离有意义",
+        "text": "作者用二维 Hodgkin–Huxley 网络模拟培养物的平面几何。信号需要时间穿过空间，连接强度和传播速度因而可以分开改变。",
+        "source": {
+          "label": "Cristina Masoller 等 · arXiv 2612.20865v1",
+          "url": "https://arxiv.org/abs/2612.20865"
+        }
+      },
+      {
+        "title": "为什么多画一条曲线",
+        "text": "团队把全局序参量与按距离统计的相位相关并排看。在整体缺乏一致性时，后一种分析仍能揭示有组织的局部关系。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20865v1"
+        }
+      },
+      {
+        "title": "从模拟回到记录",
+        "text": "实际多电极记录可以保留电极坐标，先排查共同参考和采样偏差，再核对距离效应。模型中的速度分界不能直接移给人脑。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20865v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "wu-rubato-audio-threshold": {
+    "lead": "一个排序很准的模型，到了决定是否拦截的那一步，仍可能漏掉大半目标。",
+    "sources": [
+      {
+        "label": "Stanley Wu 等 · arXiv 2612.19189v1",
+        "url": "https://arxiv.org/abs/2612.19189"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.19189v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "声音从哪里来",
+        "text": "作者覆盖音乐、语音与音效，生成样本跨越两百三十余种生成器。混合测试让不同声音共享一道门槛，也让各类的差异容易被平均。",
+        "source": {
+          "label": "Stanley Wu 等 · arXiv 2612.19189v1",
+          "url": "https://arxiv.org/abs/2612.19189"
+        }
+      },
+      {
+        "title": "读曲线的一小段",
+        "text": "总体面积描述跨阈值的排序能力。实际系统若只能接受很少的误报，就要单看那段曲线。作者在这个操作点上报告的检出率低得多。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.19189v1"
+        }
+      },
+      {
+        "title": "元数据的隐患",
+        "text": "Rubato 引入编码器和采样率信息。值得把同一音频转码再做盲测，观察变化。检测结果无法单独证明创作经历或权利归属。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.19189v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "xu-listen-speech-order": {
+    "lead": "一段声音排在第一还是最后，可能改变它得到的评价。",
+    "sources": [
+      {
+        "label": "Songcheng Xu 等 · arXiv 2612.20609v1",
+        "url": "https://arxiv.org/abs/2612.20609"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.20609v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从单个分数到一组选择",
+        "text": "当合成器给出几版同一句话，真正的问题是该留哪版。论文让模型在列表里评价语音，把相对选择变成可检验的输出。",
+        "source": {
+          "label": "Songcheng Xu 等 · arXiv 2612.20609v1",
+          "url": "https://arxiv.org/abs/2612.20609"
+        }
+      },
+      {
+        "title": "把位置平均掉",
+        "text": "作者在测试时变换排列，将每条语音在各个位置得到的分数平均。这个步骤无需重新训练，却增加了推理次数，列表越长越要考虑成本。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20609v1"
+        }
+      },
+      {
+        "title": "人的偏好还在变",
+        "text": "作者报告与人工排序的一致性提高。实际选声还应分别邀请母语者和目标听众试听，把口音、清晰度和情感偏好分开记录。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20609v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "xie-replaybench-two-axes": {
+    "lead": "说话者是谁、声音怎样传过来，是两道可以分别答错的问题。",
+    "sources": [
+      {
+        "label": "Yuankun Xie 等 · arXiv 2612.20888v1",
+        "url": "https://arxiv.org/abs/2612.20888"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.20888v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一段录音的两种身份",
+        "text": "研究用分层问答区分来源、呈现和真实性。真人录音能经设备再次播放，合成音频也能被重录。只给一个二元标签会丢掉这组组合。",
+        "source": {
+          "label": "Yuankun Xie 等 · arXiv 2612.20888v1",
+          "url": "https://arxiv.org/abs/2612.20888"
+        }
+      },
+      {
+        "title": "联合判分有多严格",
+        "text": "五个音频大模型经过监督微调后，在 EchoFake Open 上的平均联合宏 F1 从 13.52% 提升至 69.33%。这里要求两个维度同时辨对。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20888v1"
+        }
+      },
+      {
+        "title": "怎样解释进步",
+        "text": "作者还测了跨语料迁移。对实际审核，更有用的是保留分项答案和不确定项，让人工能追查哪一层出错。基准结果不能给具体录音定性。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.20888v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "monaco-yoga-session-baselines": {
+    "lead": "这篇研究最值得看的数字，恰恰是每堂课开始之前的那一组。",
+    "sources": [
+      {
+        "label": "Francesco Monaco 等 · Frontiers in Psychiatry",
+        "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2001060/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一百六十八次配对",
+        "text": "研究回顾进食障碍专科机构中十四位女性的十二次团体课。每次课前后都填量表。重复测量提供了时间细节，独立参与者依然只有十四位。",
+        "source": {
+          "label": "Francesco Monaco 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2001060/full"
+        }
+      },
+      {
+        "title": "两种变化并存",
+        "text": "每节课后净情绪和痛苦自评平均向有利方向移动。跨周看，三项课前指标反而走向不利方向。这两种结果分别描述当下和后续状态。",
+        "source": {
+          "label": "Francesco Monaco 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2001060/full"
+        }
+      },
+      {
+        "title": "哪些判断要收住",
+        "text": "没有平行对照，而且存在同期治疗。无法据此判断瑜伽导致改善或恶化，也不能把这套临床安排直接移作居家干预。",
+        "source": {
+          "label": "Francesco Monaco 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2026.2001060/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "arai-elia-emotion-context": {
+    "lead": "越能感觉到身体，含义取决于你是在什么时刻感觉到它。",
+    "sources": [
+      {
+        "label": "Tomohiro Arai 等 · Frontiers in Psychology",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1757948/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先从叙述里找词",
+        "text": "作者完成四项在线研究，从自由报告生成条目，再构建三十九项量表。总体因子与情绪分组并存，让同一个人可以在不同情境下有不同回答。",
+        "source": {
+          "label": "Tomohiro Arai 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1757948/full"
+        }
+      },
+      {
+        "title": "总分会漏掉什么",
+        "text": "积极情绪分量表与较低的特质焦虑相关，焦虑和烦躁分量表的关联方向相反。自报能否留意感觉，与测得身体信号有多准也有区别。",
+        "source": {
+          "label": "Tomohiro Arai 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1757948/full"
+        }
+      },
+      {
+        "title": "下一次记录",
+        "text": "可以在练习笔记里另留一栏写当时情绪，再写感到的部位和变化。研究中的练习群体比较仍可能受自我选择影响，不能承诺训练效果。",
+        "source": {
+          "label": "Tomohiro Arai 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1757948/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "lieutaud-poebra-guided-silence": {
+    "lead": "这次比较把初学者面对的两条学习路径摆在了一起。",
+    "sources": [
+      {
+        "label": "Anne Lieutaud 与 Helene Bourhis · Frontiers in Psychology",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1833806/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两组都留了练习时间",
+        "text": "研究者将一百三十七名新手随机分配到具身引导课程或无引导静默条件。对照组也在练习，因此可以观察整套引导带来的额外差异。",
+        "source": {
+          "label": "Anne Lieutaud 与 Helene Bourhis · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1833806/full"
+        }
+      },
+      {
+        "title": "谁完成了测量",
+        "text": "引导组完成六十一人，静默组完成六十四人。两组前后使用多份自评问卷，差异涉及特质焦虑、自尊与内感受等维度。",
+        "source": {
+          "label": "Anne Lieutaud 与 Helene Bourhis · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1833806/full"
+        }
+      },
+      {
+        "title": "提示何时撤去",
+        "text": "课程里多种成分同时变化，不能单独归功于某句口令。下一步可在训练后安排一次无提示练习，观察学员能否独自启动与调整。",
+        "source": {
+          "label": "Anne Lieutaud 与 Helene Bourhis · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1833806/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "nazir-diaphragm-gait": {
+    "lead": "一次计时和几个月的生活记录，回答的不是同一个问题。",
+    "sources": [
+      {
+        "label": "Soyba Nazir 等 · PLOS ONE",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0339868"
+      }
+    ],
+    "sections": [
+      {
+        "title": "怎样分组",
+        "text": "五十四名社区老年人分到膈肌呼吸、呼吸加膈肌松动和对照三组。干预持续八周，研究又在第十周随访。它只涉及特定呼吸干预。",
+        "source": {
+          "label": "Soyba Nazir 等 · PLOS ONE",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0339868"
+        }
+      },
+      {
+        "title": "不同任务有不同结果",
+        "text": "干预组计时起立行走和步速相对基线有改善。研究同时报告多项量表和体能指标，读者应逐项核对组间与组内比较。",
+        "source": {
+          "label": "Soyba Nazir 等 · PLOS ONE",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0339868"
+        }
+      },
+      {
+        "title": "能说到哪一步",
+        "text": "更敢走、走得快和实际跌倒次数各有独立含义。短随访不足以推断长期风险，也没有比较整套瑜伽课程，不能直接推演为防跌处方。",
+        "source": {
+          "label": "Soyba Nazir 等 · PLOS ONE",
+          "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0339868"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "lyria-four-local-edits": {
+    "lead": "在完整的歌里保住已有的好主意，可能比重新生成整首更难。",
+    "sources": [
+      {
+        "label": "The Lyria Team · Google DeepMind",
+        "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+      },
+      {
+        "label": "Mathame · 米兰创作记录",
+        "url": "https://www.youtube.com/watch?v=7xRooahzm-8"
+      }
+    ],
+    "sections": [
+      {
+        "title": "编辑对象怎样出现",
+        "text": "团队描述的分析过程会标记时间位置、乐器、过渡、速度和歌词。把这些信息组织成段落计划，创作者就有了指出修改范围的共同坐标。",
+        "source": {
+          "label": "The Lyria Team · Google DeepMind",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        }
+      },
+      {
+        "title": "米兰录音室的角色",
+        "text": "官方短片把电子音乐组合、现场乐手、创意技术人员与研究工程师放进同一次尝试。看案例时，可以分别记下谁提出方向、谁演奏、谁决定保留。",
+        "source": {
+          "label": "Mathame · 米兰创作记录",
+          "url": "https://www.youtube.com/watch?v=7xRooahzm-8"
+        }
+      },
+      {
+        "title": "怎样验收一次修改",
+        "text": "保留原版，只改副歌的一件乐器，再听衔接处和其他声部有没有漂移。这是编辑建议的测试。发布材料没有给出各类曲风下的失败率。",
+        "source": {
+          "label": "The Lyria Team · Google DeepMind",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "karan-manus-air-harp": {
+    "lead": "把选音和发声分成两步，手经过一根弦时就有机会保持安静。",
+    "sources": [
+      {
+        "label": "Karan O",
+        "url": "https://www.youtube.com/watch?v=aoxOWP2Qhu0"
+      },
+      {
+        "label": "App Store · Play Along",
+        "url": "https://apps.apple.com/app/id6835828388"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先寻找位置",
+        "text": "作者给出八条光束，演奏者用手在镜头前定位。画面承担了原来能靠手指摸到的空间参照，视线也随之成为演奏的一部分。",
+        "source": {
+          "label": "Karan O",
+          "url": "https://www.youtube.com/watch?v=aoxOWP2Qhu0"
+        }
+      },
+      {
+        "title": "再决定何时发声",
+        "text": "捏合把经过和拨动区分开。商店还介绍跟随标记抵达白线时捏合的玩法，同一动作由此能用于自由演奏和节拍练习。",
+        "source": {
+          "label": "App Store · Play Along",
+          "url": "https://apps.apple.com/app/id6835828388"
+        }
+      },
+      {
+        "title": "还欠哪种反馈",
+        "text": "可以比较遮住部分画面前后的漏音、误触和纠错时间。作者称追踪在设备端运行，本次仅核对演示说明和商店入口，未测延迟。",
+        "source": {
+          "label": "Karan O",
+          "url": "https://www.youtube.com/watch?v=aoxOWP2Qhu0"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "spacekid-alias-folds": {
+    "lead": "高频成分越过边界后还能去哪里，是这个乐器的核心问题。",
+    "sources": [
+      {
+        "label": "SpaceKidLabs",
+        "url": "https://www.youtube.com/watch?v=MY4WmiHfvaM"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先认一排泛音",
+        "text": "作者从锯齿波出发，用虚拟采样率的一半定义上界。固定基音再挪动上界，比较容易把音高的变化和频谱重排分开。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=MY4WmiHfvaM"
+        }
+      },
+      {
+        "title": "折回来会怎样",
+        "text": "按项目说明，越界成分向下折返，继续降低边界还会在零频处再次折返。原本整齐的倍频关系因而可能松动，形成新的听感。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=MY4WmiHfvaM"
+        }
+      },
+      {
+        "title": "可以怎样演奏",
+        "text": "试着把边界的移动安排在长音尾部，保留起音作为参照。这里依据开发者的机制讲解，实际听感仍取决于输入和参数变化。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=MY4WmiHfvaM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "keepsake-cartridge-memory": {
+    "lead": "听众能认出上一小节，才有机会听出下一小节动了什么手脚。",
+    "sources": [
+      {
+        "label": "Keepsake",
+        "url": "https://www.youtube.com/watch?v=NmZC_nJ4lUI"
+      }
+    ],
+    "sections": [
+      {
+        "title": "四拍留下什么",
+        "text": "开发者把短记忆和四声部放在同一件工具里。前者描述时间跨度，后者描述同时可以安排的声音，两者可以各自成为作曲限制。",
+        "source": {
+          "label": "Keepsake",
+          "url": "https://www.youtube.com/watch?v=NmZC_nJ4lUI"
+        }
+      },
+      {
+        "title": "两种破坏",
+        "text": "位深缩减和环形调制会改变音色，扰动记忆则为循环引入另一类变化。建议分两次试听，以免质地改变掩盖节拍关系。",
+        "source": {
+          "label": "Keepsake",
+          "url": "https://www.youtube.com/watch?v=NmZC_nJ4lUI"
+        }
+      },
+      {
+        "title": "保留一条线索",
+        "text": "先固定底鼓，只允许其余部分变化，再与全体随机化比较。这个练习检验循环的辨识度，开发者短片没有提供长期演奏测试。",
+        "source": {
+          "label": "Keepsake",
+          "url": "https://www.youtube.com/watch?v=NmZC_nJ4lUI"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "haerviu-h707-view": {
+    "lead": "一边听一边修改，容易丢失的是刚才那段音乐在整首歌里的位置。",
+    "sources": [
+      {
+        "label": "HAERVIU",
+        "url": "https://www.youtube.com/watch?v=7gV78Oj96s0"
+      }
+    ],
+    "sections": [
+      {
+        "title": "保留全曲坐标",
+        "text": "作者把编排总览作为功能起点。对现场创作而言，知道下一段何时到来，能帮助判断当下该继续打磨还是准备切换。",
+        "source": {
+          "label": "HAERVIU",
+          "url": "https://www.youtube.com/watch?v=7gV78Oj96s0"
+        }
+      },
+      {
+        "title": "局部要看什么",
+        "text": "实时分析器给均衡调整提供频谱线索。可以先标记听见冲突的位置，再用图形找原因，避免把曲线平整当成混音目标。",
+        "source": {
+          "label": "HAERVIU",
+          "url": "https://www.youtube.com/watch?v=7gV78Oj96s0"
+        }
+      },
+      {
+        "title": "验证操作连续性",
+        "text": "给自己一次从段落切换到频段调整再返回的任务，数一数需要几次停播。官方演示能确认设计方向，尚无跨软件效率对照。",
+        "source": {
+          "label": "HAERVIU",
+          "url": "https://www.youtube.com/watch?v=7gV78Oj96s0"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "sampleson-stretchable-decay": {
+    "lead": "让一个音留在原地，会改变下一次落键的意义。",
+    "sources": [
+      {
+        "label": "Sampleson",
+        "url": "https://www.youtube.com/watch?v=ReJ-SjwTsoE"
+      },
+      {
+        "label": "Sampleson · 引擎与试听",
+        "url": "https://www.sampleson.com/stretchable.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "自然衰减给了什么",
+        "text": "钢琴起音清楚，尾音逐渐让位，后来的音容易显出自己的轮廓。厂方把这段衰减做成一个可以连续调整的对象。",
+        "source": {
+          "label": "Sampleson · 引擎与试听",
+          "url": "https://www.sampleson.com/stretchable.html"
+        }
+      },
+      {
+        "title": "怎样拆开听",
+        "text": "产品页分列干声、延续声和打击部分。可以从干声建立参照，再听共鸣与持续段怎样改变前景和背景，留意和声转换时的残留。",
+        "source": {
+          "label": "Sampleson · 引擎与试听",
+          "url": "https://www.sampleson.com/stretchable.html"
+        }
+      },
+      {
+        "title": "把推杆写进谱里",
+        "text": "同一和弦先让尾音自然离开，再慢慢拉长最后一个音，比较旋律重心。厂商示例可供试听，不能替代不同踏板和键盘的实测。",
+        "source": {
+          "label": "Sampleson",
+          "url": "https://www.youtube.com/watch?v=ReJ-SjwTsoE"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "dots-pamela-rhythm": {
+    "lead": "可即兴的节奏工具需要给演奏者一条回到原样的路。",
+    "sources": [
+      {
+        "label": "Dots",
+        "url": "https://www.youtube.com/watch?v=ebnw7MW7WR0"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先听规则",
+        "text": "从 00:15 的琶音示例开始，接着看 01:06 的连接说明。先记住原本的落点，再听新增触发怎样把空隙填起来。",
+        "source": {
+          "label": "Dots",
+          "url": "https://www.youtube.com/watch?v=ebnw7MW7WR0"
+        }
+      },
+      {
+        "title": "换一种材料",
+        "text": "02:06 转入采样重复，03:54 则换成低音。前一种容易改变片段的颗粒感，后一种直接牵动整段音乐的支点。这是可带去试听的比较。",
+        "source": {
+          "label": "Dots",
+          "url": "https://www.youtube.com/watch?v=ebnw7MW7WR0"
+        }
+      },
+      {
+        "title": "留下退路",
+        "text": "把变化量从小推大再收回，留心原有重音是否仍可辨认。章节来自作者的设备演示，无法据此比较各版本固件的稳定性。",
+        "source": {
+          "label": "Dots",
+          "url": "https://www.youtube.com/watch?v=ebnw7MW7WR0"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "ableton-kasimyn-sena-tuning": {
+    "lead": "当一个键不再对应习惯里的音高，熟悉的手势也要重新学习。",
+    "sources": [
+      {
+        "label": "Ableton",
+        "url": "https://www.youtube.com/watch?v=FyAHIejQ04o"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从一段旋律出发",
+        "text": "官方工作坊以平均律之外的调律为主题。可以先选一段熟悉的短句，保留节奏和键位，只改变调律，听原先稳定的落点是否还成立。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=FyAHIejQ04o"
+        }
+      },
+      {
+        "title": "谁定义音与音的距离",
+        "text": "讲者把不同传统与自行设计调律都纳入讨论。移用一种调律时，值得继续追问它原来依托的乐器、合奏关系和演奏习惯。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=FyAHIejQ04o"
+        }
+      },
+      {
+        "title": "界面留了多少选择",
+        "text": "开发者参与让人有机会从另一面考虑预设。一个好用的入口还应当能查看当前音高关系并恢复旧版，避免改动后无法复现。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=FyAHIejQ04o"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "ableton-clipper-peak": {
+    "lead": "削去一小截波峰，可能同时在频谱里加进新东西。",
+    "sources": [
+      {
+        "label": "Ableton",
+        "url": "https://www.youtube.com/watch?v=qYtfFCfBen4"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先问峰值从哪来",
+        "text": "鼓点的短促尖峰可能占去大量余量。官方把控制这类峰值列为工具的用途。看表时还要听鼓槌的第一下是否仍然清晰。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=qYtfFCfBen4"
+        }
+      },
+      {
+        "title": "再听音色",
+        "text": "厂方也把谐波失真当作主动选择。持续音能让新出现的质地更容易辨认，同一设置放回密集混音里则可能被遮蔽。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=qYtfFCfBen4"
+        }
+      },
+      {
+        "title": "怎样比较",
+        "text": "把处理前后的感知响度尽量对齐，再来回切换。这里是功能预告，实际表现还要结合具体版本、素材和后续处理链判断。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=qYtfFCfBen4"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "ableton-drift-rack-resample": {
+    "lead": "把旋钮动作录进波形，下一次创作就有了新的起点。",
+    "sources": [
+      {
+        "label": "Ableton",
+        "url": "https://www.youtube.com/watch?v=esKwT3BcRQg"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先留下生成方式",
+        "text": "教程从 Live 12 Suite 的乐器机架出发。保留原始机架能让制作者回头调整声音，也能记住某次有趣结果来自哪组控制。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=esKwT3BcRQg"
+        }
+      },
+      {
+        "title": "再冻结一次手势",
+        "text": "重采样记录的是某次演奏经过控制和处理后的声音。切开音频后，原本连续的扫动可以被倒置、重复或挪到新的拍点。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=esKwT3BcRQg"
+        }
+      },
+      {
+        "title": "为什么保留两版",
+        "text": "把机架和录音并列保存，分别用它们做下一小节。比较哪一版更容易产生意外，又有哪些细节只有回到原始设置才能改变。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=esKwT3BcRQg"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "arturia-yetundey-mix-vocals": {
+    "lead": "输入端的差异会一路传给后面的处理器。",
+    "sources": [
+      {
+        "label": "Arturia",
+        "url": "https://www.youtube.com/watch?v=LUScM2oXMzw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "录音先给了什么",
+        "text": "讲者从校准开始。保留原始人声，找一句包含轻声和重音的短句反复播放，能让每次调整都有相同的参照。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=LUScM2oXMzw"
+        }
+      },
+      {
+        "title": "哪一步改变了演唱",
+        "text": "音高校正与动态控制分别影响音符走向和强弱关系。建议逐段旁路，留意尾音、气声和滑音最先在哪一步改变。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=LUScM2oXMzw"
+        }
+      },
+      {
+        "title": "何时开始设计角色",
+        "text": "教程继续走向音色和创意效果。可以为同一句录音留一版清楚可懂的处理和一版夸张处理，再放回伴奏里判断叙事需要。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=LUScM2oXMzw"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "fjaak-elli-acula-minifreak": {
+    "lead": "器材相同，声音的来源仍可以非常私人。",
+    "sources": [
+      {
+        "label": "Arturia",
+        "url": "https://www.youtube.com/watch?v=zYpqcqu0ba4"
+      }
+    ],
+    "sections": [
+      {
+        "title": "限制落在哪里",
+        "text": "Arturia 的工作室记录说明，限制针对所有合成器声部。它没有说整首作品只用了两台机器，读器材清单时要保留这层范围。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=zYpqcqu0ba4"
+        }
+      },
+      {
+        "title": "人声怎样换角色",
+        "text": "Elli 从自己的声音采样提取质地。听的时候可以追踪什么时候还能辨出一个人在发音，什么时候只剩下音色和运动。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=zYpqcqu0ba4"
+        }
+      },
+      {
+        "title": "把合作做成练习",
+        "text": "两个人各给同一台设备一种材料，交换后再编一段。比较彼此保留下来的特征，比单独罗列设备参数更能说明创作分工。",
+        "source": {
+          "label": "Arturia",
+          "url": "https://www.youtube.com/watch?v=zYpqcqu0ba4"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "frahm-vertikal-piano": {
+    "lead": "把乐器装进电脑之后，原来必须走进房间才能得到的东西还剩多少？",
+    "sources": [
+      {
+        "label": "Native Instruments",
+        "url": "https://www.youtube.com/watch?v=S7Q5JIYjaZs"
+      }
+    ],
+    "sections": [
+      {
+        "title": "罕见的是尺度",
+        "text": "原型高达四米半，厂方把这台特定钢琴作为软件的来源。先明确是哪一件实物，才方便讨论数字版本究竟在保留什么。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=S7Q5JIYjaZs"
+        }
+      },
+      {
+        "title": "从作品里听",
+        "text": "访谈使用专辑 NIGHT 中的音乐。可以把注意力放在两个音之间的尾声，听空间感怎样随演奏密度变化，再回到独立音色试听。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=S7Q5JIYjaZs"
+        }
+      },
+      {
+        "title": "手感仍在哪里",
+        "text": "软件扩大了接触这种音色的机会。键盘阻力、房间里的身体位置和真实振动仍要另行比较。品牌访谈提供创作语境，未提供盲听结果。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=S7Q5JIYjaZs"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "loopop-sb01-sequencer": {
+    "lead": "一段低音循环能否继续长下去，要看演奏中可以改变哪些关系。",
+    "sources": [
+      {
+        "label": "loopop",
+        "url": "https://www.youtube.com/watch?v=rF2OfEAySbU"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先确定声音参照",
+        "text": "03:30 开始 SH 与 SB 的比较，05:10 转向滤波扫动。把两段连起来听，可以分开比较起始音色和控制变化时的响应。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=rF2OfEAySbU"
+        }
+      },
+      {
+        "title": "再跟一个乐句",
+        "text": "07:35 进入序列器，08:25 讨论串联与跳转，随后是移调和叠录。把这些操作按自己现场常用的顺序重排，检查有没有缺口。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=rF2OfEAySbU"
+        }
+      },
+      {
+        "title": "留意评测条件",
+        "text": "作者说明含购买分成链接，并披露器材可能有不同取得方式。章节适合核对操作路线，耐用性和长期可维护性需要其他证据。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=rF2OfEAySbU"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "loopop-open-mpc-plugins": {
+    "lead": "插件能跑起来之后，还有一半工作是让别人愿意装上它。",
+    "sources": [
+      {
+        "label": "loopop",
+        "url": "https://www.youtube.com/watch?v=KB8uPHdVvYA"
+      },
+      {
+        "label": "Open MPC · 安装",
+        "url": "https://open-mpc.github.io/install.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "开放的具体对象",
+        "text": "从 02:50 的开发工具和 03:10 的社区入口开始，紧接着看限制章节。能扩展部分功能，不能由此推断整台设备的代码或硬件许可。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=KB8uPHdVvYA"
+        }
+      },
+      {
+        "title": "普通人在哪里进入",
+        "text": "04:15 的安装段落和 08:35 的社区插件段落分别对应接入与发现。项目安装页可以补充步骤，实际兼容性还要对设备版本逐项确认。",
+        "source": {
+          "label": "Open MPC · 安装",
+          "url": "https://open-mpc.github.io/install.html"
+        }
+      },
+      {
+        "title": "怎样评估生态",
+        "text": "可跟踪一个作品从发布、安装、升级到卸载的全过程。作者披露了分成链接，评测展示的是一条路径，尚不能说明社区规模或长期维护。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=KB8uPHdVvYA"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "loopop-crema-engines": {
+    "lead": "多个引擎能不能组成一件乐器，关键在切换后还认不认得手里的动作。",
+    "sources": [
+      {
+        "label": "loopop",
+        "url": "https://www.youtube.com/watch?v=zPAVwrDI4cU"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从共同路径进入",
+        "text": "03:05 的信号路径与随后调制章节给出共同参照。先记住一个希望实时控制的变化，再去各引擎中寻找对应入口。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=zPAVwrDI4cU"
+        }
+      },
+      {
+        "title": "怎样对照",
+        "text": "06:25 开始弦乐引擎，09:05 转向波表，12:55 进入 FM。用同一节奏听起音和延续段，往往比快速浏览预设更容易分辨用途。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=zPAVwrDI4cU"
+        }
+      },
+      {
+        "title": "回到演奏",
+        "text": "22:30 以后再看 Flavor、琶音与序列器。可把先前比较的声音放回同一种节拍设想里。作者披露分成链接，本条依据评测章节。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=zPAVwrDI4cU"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "massive-xl-jef-gibbons": {
+    "lead": "随机性最有用的时刻，可能是它给出一个人愿意继续编辑的起点。",
+    "sources": [
+      {
+        "label": "Native Instruments",
+        "url": "https://www.youtube.com/watch?v=iRlr4w-4xmc"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从空白还是从已有声音开始",
+        "text": "课程并列介绍生成器与变异器。可以先从空白探索，再把喜欢的结果当作新的起点，观察保留多少熟悉特征才有助选择。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=iRlr4w-4xmc"
+        }
+      },
+      {
+        "title": "让变化经过时间",
+        "text": "Animator 和 Morpher 让问题转向声音如何移动。挑一段长音，分别记录开始、过渡和结束三个位置，听中间过程有没有独立价值。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=iRlr4w-4xmc"
+        }
+      },
+      {
+        "title": "回到信号路径",
+        "text": "后续关于振荡器、包络与路由的内容可以用来追查原因。保留生成前后的版本和手动修订记录，才能把偶然所得变成下一次能调用的经验。",
+        "source": {
+          "label": "Native Instruments",
+          "url": "https://www.youtube.com/watch?v=iRlr4w-4xmc"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "korg-pa5x-15-performance": {
+    "lead": "舞台上的一次修正要赶在音乐继续往前走之前完成。",
+    "sources": [
+      {
+        "label": "KORG",
+        "url": "https://www.youtube.com/watch?v=XW4rXOo12HQ"
+      }
+    ],
+    "sections": [
+      {
+        "title": "开始的时机",
+        "text": "Luciano 介绍了 Pad Sync Start。可以选一段需要双手弹奏的开头，检查同步开始能为表演者省下哪个提前准备的动作。",
+        "source": {
+          "label": "KORG",
+          "url": "https://www.youtube.com/watch?v=XW4rXOo12HQ"
+        }
+      },
+      {
+        "title": "边界怎样经过",
+        "text": "连续播放与 Smart Fill 设置都涉及段落衔接。试着标出乐句的换气点，再判断哪些声部应当跨过去、哪些需要停下。",
+        "source": {
+          "label": "KORG",
+          "url": "https://www.youtube.com/watch?v=XW4rXOo12HQ"
+        }
+      },
+      {
+        "title": "恢复的范围",
+        "text": "Song Edit Undo 的名称限定了编辑场景。不能据此推定现场所有误触都能撤销。正式演奏前还应在自己的系统版本里验证恢复步骤。",
+        "source": {
+          "label": "KORG",
+          "url": "https://www.youtube.com/watch?v=XW4rXOo12HQ"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "gac-beard-menu-archive": {
+    "lead": "这批菜单记录了厨师希望端上桌的东西，也保留着当时如何描述它们的语言。",
+    "sources": [
+      {
+        "label": "Clare Reichenbach 与 Amit Sood · Google Arts & Culture",
+        "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/james-beard-foundation/"
+      },
+      {
+        "label": "Google Arts & Culture · 档案短片",
+        "url": "https://www.youtube.com/watch?v=homOoFeZyRU"
+      },
+      {
+        "label": "菜单交互入口",
+        "url": "https://artsandculture.google.com/experiment/the-james-beard-menu-archive/6QGXLZTAmnculw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "谁的餐桌",
+        "text": "基金会晚宴累积了超过一万张数字菜单。它们保存了厨师的选择和待客语境。把样本范围限定在这些晚宴，才能读懂趋势的意义。",
+        "source": {
+          "label": "Clare Reichenbach 与 Amit Sood · Google Arts & Culture",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/james-beard-foundation/"
+        }
+      },
+      {
+        "title": "怎样追踪一味食材",
+        "text": "按项目说明，可以选择食材，查看它跨年代出现的变化。联合发布举了羽衣甘蓝与鹅肝的例子。体验页本次限流，功能依据官方说明与项目视频。",
+        "source": {
+          "label": "Clare Reichenbach 与 Amit Sood · Google Arts & Culture",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/james-beard-foundation/"
+        }
+      },
+      {
+        "title": "再回到原件",
+        "text": "同一道菜换了名字，也会影响机器统计。建议选一个出现次数明显变化的年份，回看原菜单上的搭配与措辞，再讨论口味改变的原因。",
+        "source": {
+          "label": "Clare Reichenbach 与 Amit Sood · Google Arts & Culture",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/james-beard-foundation/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "gac-feral-metaverse-spider": {
+    "lead": "合作在登录之前就发生了。",
+    "sources": [
+      {
+        "label": "Eva Langret 与 Amit Sood · Google Arts & Culture",
+        "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/frieze-london-2026/"
+      },
+      {
+        "label": "Google Arts & Culture · 艺术家短片",
+        "url": "https://www.youtube.com/watch?v=5c4TZC519Iw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "雕塑怎样发出邀请",
+        "text": "Frieze 与 Google Arts & Culture 的介绍强调远观时的压迫感和靠近后的柔软触感。观众对材料的重新判断，是进入作品的第一步。",
+        "source": {
+          "label": "Eva Langret 与 Amit Sood · Google Arts & Culture",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/frieze-london-2026/"
+        }
+      },
+      {
+        "title": "玩家何时成为群体",
+        "text": "观众彼此帮助登上蜘蛛腿，进入共享环境，合作移动并组成短暂的集体身体。实体动作与屏幕中的协作有一条连续的线索。",
+        "source": {
+          "label": "Google Arts & Culture · 艺术家短片",
+          "url": "https://www.youtube.com/watch?v=5c4TZC519Iw"
+        }
+      },
+      {
+        "title": "谁还能加入",
+        "text": "可以继续追问无法攀爬的人如何与其他人共同参与。现有介绍足以确认设计意图，未能据此核实无障碍路线、现场等待或每组参与体验。",
+        "source": {
+          "label": "Eva Langret 与 Amit Sood · Google Arts & Culture",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/frieze-london-2026/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "michael-joo-ep-flow": {
+    "lead": "气象数据可以带回一个地方的条件，却留下了理解人物的空间。",
+    "sources": [
+      {
+        "label": "Google Arts & Culture",
+        "url": "https://www.youtube.com/watch?v=JkbTfWMQAFk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从实验室借来什么",
+        "text": "艺术家母亲从事植物遗传学，熟悉凝胶电泳。作品中流动的条带让这段工作经验成为观看图像的线索。",
+        "source": {
+          "label": "Google Arts & Culture",
+          "url": "https://www.youtube.com/watch?v=JkbTfWMQAFk"
+        }
+      },
+      {
+        "title": "怎样挑选数据",
+        "text": "创作者借助 Gemini 处理与母亲经历相关的环境资料，把温度和湿度等数值转为变化的色彩。时间和地点的选择已经带有作者立场。",
+        "source": {
+          "label": "Google Arts & Culture",
+          "url": "https://www.youtube.com/watch?v=JkbTfWMQAFk"
+        }
+      },
+      {
+        "title": "颜色能证明什么",
+        "text": "观看时可以试着指出哪部分来自可追索的天气记录，哪部分来自配色与叙事。仅凭光带无法还原人物当时的情绪，作品的张力也留在这里。",
+        "source": {
+          "label": "Google Arts & Culture",
+          "url": "https://www.youtube.com/watch?v=JkbTfWMQAFk"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "mukazhanova-felt-berlin": {
+    "lead": "毡的历史留在一连串手上动作里。",
+    "sources": [
+      {
+        "label": "Tate",
+        "url": "https://www.youtube.com/watch?v=3sL-DFR2NdM"
+      }
+    ],
+    "sections": [
+      {
+        "title": "她在哪里学会",
+        "text": "艺术家最初在哈萨克斯坦阿拉木图的艺术学院接触制毡。影片同时把材料放回更长的中亚游牧文化史，个人学习和传统由此相接。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=3sL-DFR2NdM"
+        }
+      },
+      {
+        "title": "手上多了一层时间",
+        "text": "馆方将制毡形容为细致而耗费体力的工作。观看时可以留意材料怎样逐步成形，想象一件成品压缩了多少次动作判断。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=3sL-DFR2NdM"
+        }
+      },
+      {
+        "title": "今天的位置",
+        "text": "在柏林继续使用这种材料，为艺术家提供回看出身的办法。她的讲述保留个人视角，也提醒观众不要把一位作者当作整个地区的代言人。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=3sL-DFR2NdM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "tate-platinum-print-isaza": {
+    "lead": "照片的作者性一直延续到纸面。",
+    "sources": [
+      {
+        "label": "Tate",
+        "url": "https://www.youtube.com/watch?v=kjV3akYceU8"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看历史问题",
+        "text": "十九世纪八十年代起，画意摄影师努力让照片拥有与绘画、素描相当的表现空间。馆方把暗房试验放在这场关于艺术资格的争论里。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=kjV3akYceU8"
+        }
+      },
+      {
+        "title": "把注意移向制作",
+        "text": "跟着印相师的工作次序，记录每次材料和处理方式的选择。再回到画面，试着描述暗部和明部之间的过渡，避免只说有年代感。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=kjV3akYceU8"
+        }
+      },
+      {
+        "title": "和数字图像对读",
+        "text": "可以拿同一个数字文件比较两种输出，问自己更愿意把哪个版本署名保存。这个类比只用于思考制作决策，两种工艺的物理过程各异。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=kjV3akYceU8"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "tanoa-sasraku-oil-power": {
+    "lead": "在这部短片里，材料有重量，也有流通过的路径。",
+    "sources": [
+      {
+        "label": "Tate",
+        "url": "https://www.youtube.com/watch?v=8bECbvGWh0Y"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从泥土开始",
+        "text": "00:48 转到泥土和矿物颜料。把色彩与采集地点连起来，观众就能从画面向外追问材料来自哪里、由谁取得。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=8bECbvGWh0Y"
+        }
+      },
+      {
+        "title": "把地点放大",
+        "text": "01:54 进入原油、权力与冲突。影片走进储油设施，让掌中的小物件有了基础设施的尺度，个人感受与资源调配在此相遇。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=8bECbvGWh0Y"
+        }
+      },
+      {
+        "title": "再回到收藏",
+        "text": "03:45 开始谈物件和个人经历。艺术家的联想提供一条阅读路线。若要重建具体历史事件，还需要独立档案和时间线。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=8bECbvGWh0Y"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "met-leutze-washington-boat": {
+    "lead": "一幅太熟悉的画，最值得重新分配的是观看时间。",
+    "sources": [
+      {
+        "label": "The Met",
+        "url": "https://www.youtube.com/watch?v=fjh5AeSwJcc"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先记住创作年份",
+        "text": "馆方标明画作完成于一八五一年。画家回看历史的时间位置，与画中事件发生的时刻有距离。读画之前，先为这两种时间各留一个位置。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=fjh5AeSwJcc"
+        }
+      },
+      {
+        "title": "把中心让出来",
+        "text": "可以先遮住熟悉的轮廓，观察其余人物的动作、受力和视线，再恢复全画。谁承担了移动整条船的工作，会因此变得具体。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=fjh5AeSwJcc"
+        }
+      },
+      {
+        "title": "让另一艘船加入",
+        "text": "影片列出的另一件作品是 Monkman 在二〇一九年创作的 Resurgence of the People。比较两件作品中人物的安排，是进入历史图像争议的一条路径。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=fjh5AeSwJcc"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "met-tiffany-lampshade-remaking": {
+    "lead": "一条画在纸上的边界，到了灯罩上就得经得起拼合和透光。",
+    "sources": [
+      {
+        "label": "The Met",
+        "url": "https://www.youtube.com/watch?v=QEgoDNG-x-8"
+      }
+    ],
+    "sections": [
+      {
+        "title": "谁在重做",
+        "text": "影片由 Drew Anderson 和 Amanda Chau 参与，两位都是彩色玻璃修复人员。他们从今天的材料知识进入旧工艺，提供一种可以观察的重建。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=QEgoDNG-x-8"
+        }
+      },
+      {
+        "title": "带着图纸去看",
+        "text": "把图案的分区与成品的曲面联系起来，追踪相邻色块如何交界。试着分别从轮廓和光线描述同一处，就能发现两种要求可能发生冲突。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=QEgoDNG-x-8"
+        }
+      },
+      {
+        "title": "复原的边界",
+        "text": "这段演示与设计图稿展配套。它有助理解一道工序可能怎样完成，若要确认某盏原作当年具体由谁制作，仍需工作室记录。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=QEgoDNG-x-8"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "adobe-scene-sweep-continuity": {
+    "lead": "让所有镜头改变容易描述，准确指出什么必须留下更考验工具。",
+    "sources": [
+      {
+        "label": "Adobe",
+        "url": "https://www.youtube.com/watch?v=OuDGqQ-Js9U"
+      }
+    ],
+    "sections": [
+      {
+        "title": "修改由谁指定",
+        "text": "官方演示把提示词或一帧编辑作为起点。一个具体画面可以同时交代范围、视觉关系和希望出现的效果，减少逐镜头重复描述。",
+        "source": {
+          "label": "Adobe",
+          "url": "https://www.youtube.com/watch?v=OuDGqQ-Js9U"
+        }
+      },
+      {
+        "title": "连续性从哪看",
+        "text": "项目宣称跨剪切和角度保留表演及节奏。适合选一个被遮挡后重新出现的对象，逐次核对位置、动作相位和材质是否接得上。",
+        "source": {
+          "label": "Adobe",
+          "url": "https://www.youtube.com/watch?v=OuDGqQ-Js9U"
+        }
+      },
+      {
+        "title": "保留撤回能力",
+        "text": "批量传播也可能放大一次误选。编辑更需要逐镜头剔除与保留原片的能力。项目演示没有提供普遍成功率或完整产品交付承诺。",
+        "source": {
+          "label": "Adobe",
+          "url": "https://www.youtube.com/watch?v=OuDGqQ-Js9U"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "indesign-pdf-editable-recovery": {
+    "lead": "看起来一样的页面，下一次换字时可能表现迥异。",
+    "sources": [
+      {
+        "label": "Adobe Creative Cloud",
+        "url": "https://www.youtube.com/watch?v=gV-Z5lvcBhw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "找回的是哪些对象",
+        "text": "教程先从 PDF 打开已有设计，尝试恢复文本和图形对象。将整页看作若干可以单独修改的部分，才有机会延续上一位设计师的工作。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=gV-Z5lvcBhw"
+        }
+      },
+      {
+        "title": "怎样检查结构",
+        "text": "先把标题换长，再改一套共用色板，观察联动范围和换行。局部修改能够暴露静态对照很难看出的样式断裂。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=gV-Z5lvcBhw"
+        }
+      },
+      {
+        "title": "交接前还差什么",
+        "text": "教程最后涉及打包。建议另查缺失链接、字体与素材的使用权。转换成功只说明文件可以继续处理，原有授权仍需单独保留。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=gV-Z5lvcBhw"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "illustrator-concept-to-vector": {
+    "lead": "草图里的不对称，可能正是最想留下的部分。",
+    "sources": [
+      {
+        "label": "Adobe Creative Cloud",
+        "url": "https://www.youtube.com/watch?v=RxcsxlYCbIE"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先定下不能丢的细节",
+        "text": "教程演示 Illustrator 的 Concept to Vector。可以先在原稿圈出三处决定角色神态的折线或比例，再看转换如何处理。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=RxcsxlYCbIE"
+        }
+      },
+      {
+        "title": "编辑要落到哪里",
+        "text": "矢量输出意味着还有一轮人工修订的机会。试改嘴角或手势，查看邻近形状是否被牵动，能比缩略图更快判断结构是否实用。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=RxcsxlYCbIE"
+        }
+      },
+      {
+        "title": "换场景检验",
+        "text": "把角色放进不同背景，再回头检查轮廓的辨识度。官方示例给出工作顺序，尚无证据说明所有绘画风格都能保留。",
+        "source": {
+          "label": "Adobe Creative Cloud",
+          "url": "https://www.youtube.com/watch?v=RxcsxlYCbIE"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "ted-direct-air-capture-beans": {
+    "lead": "当一个很小的比例变成一次费时的寻找，分母才真正被看见。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=XWT_poqg3PM"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把比例摆上桌",
+        "text": "节目使用一万颗豆子，让孩子参与解释空气捕集。读者可以先估计自己要翻动多少颗才找到目标，形成一个可以修正的直觉。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=XWT_poqg3PM"
+        }
+      },
+      {
+        "title": "哪些困难留下了",
+        "text": "寻找活动能表现稀释条件下的分离负担。真实设备还有材料、气流和再生等要求，豆子游戏无法量出任何一种设备的实际能耗。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=XWT_poqg3PM"
+        }
+      },
+      {
+        "title": "让反馈更明确",
+        "text": "如果把它改成展项，可以同时显示找到的数量与处理的总量，再改变目标比例重试。这是延伸设计，节目介绍未报告教学效果。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=XWT_poqg3PM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "stretch-boxes-denominator": {
+    "lead": "累计数字能说明走了多远，难以独自说明哪段路最难。",
+    "sources": [
+      {
+        "label": "Boston Dynamics",
+        "url": "https://www.youtube.com/watch?v=N91GvDYCJqo"
+      }
+    ],
+    "sections": [
+      {
+        "title": "三种计量",
+        "text": "厂商同时给出五千万箱、四十八万五千吨及超过十万小时的商业服务。每个数字分别计数件数、负荷与投入时间，口径各有用处。",
+        "source": {
+          "label": "Boston Dynamics",
+          "url": "https://www.youtube.com/watch?v=N91GvDYCJqo"
+        }
+      },
+      {
+        "title": "为什么不直接相除",
+        "text": "小时数只有下界，且视频说明未给出各仓库工况、等待时间和人工接手的定义。用累计量推一台设备的稳定速度会丢掉这些条件。",
+        "source": {
+          "label": "Boston Dynamics",
+          "url": "https://www.youtube.com/watch?v=N91GvDYCJqo"
+        }
+      },
+      {
+        "title": "工人的工作怎么变",
+        "text": "更有价值的追踪是异常箱件如何处理、人在何时介入及重复搬运负担怎样变化。官方里程碑可作起点，仍需现场记录来回答。",
+        "source": {
+          "label": "Boston Dynamics",
+          "url": "https://www.youtube.com/watch?v=N91GvDYCJqo"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "janous-data-centres-local-benefit": {
+    "lead": "机房选址先决定谁在附近生活，分配条款再决定谁能受益。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=Gos4iY0LpNo"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看发言者的位置",
+        "text": "Janous 所在企业为大型数据中心寻找土地。他能接触社区的反对意见，也有推进项目的商业利益。两者都是理解这场演讲的必要背景。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=Gos4iY0LpNo"
+        }
+      },
+      {
+        "title": "谁算社区成员",
+        "text": "讲者希望把更多收益直接交给当地人。听这项主张时，可以分别问租户、业主以及邻近行政区的居民是否会被同一规则覆盖。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=Gos4iY0LpNo"
+        }
+      },
+      {
+        "title": "如何检验承诺",
+        "text": "建议跟踪承诺金额、实际到账和持续期限，再对照当地成本。现有演讲介绍的是提议，无法据此断言居民已经获得净收益。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=Gos4iY0LpNo"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "acemoglu-worker-complementarity": {
+    "lead": "节省下来的时间，未必留在原来做这份工作的人手里。",
+    "sources": [
+      {
+        "label": "Massachusetts Institute of Technology (MIT)",
+        "url": "https://www.youtube.com/watch?v=wcQPG6C1w0g"
+      }
+    ],
+    "sections": [
+      {
+        "title": "主张从何出发",
+        "text": "演讲把就业影响视为可以被技术选择改变的结果。研究团队选择解决什么任务，会改变系统希望人继续承担的角色。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=wcQPG6C1w0g"
+        }
+      },
+      {
+        "title": "怎样识别补充",
+        "text": "拿客服作为编辑举例，一种工具只给最终答复，另一种展示依据并允许改写。两者都可能加快处理，留给新人积累判断的机会却不同。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=wcQPG6C1w0g"
+        }
+      },
+      {
+        "title": "评估间隔拉长",
+        "text": "除了每小时完成量，还可以在撤去工具后考察陌生案例的解决能力。这个检验是由讲者立场引出的提议，视频简介没有提供这项实验。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=wcQPG6C1w0g"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "buterin-siddarth-ai-governance": {
+    "lead": "即使每个人都读到了同一份摘要，也可能有人从未真正被听见。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=2zplQdnphJE"
+      }
+    ],
+    "sections": [
+      {
+        "title": "技术类比的起点",
+        "text": "对谈从以太坊背后的协作理念出发，追问相近原则能否放进 AI 系统。这个问题关心多人怎样形成决定，超出了单次问答的正确性。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=2zplQdnphJE"
+        }
+      },
+      {
+        "title": "用一条异议来测试",
+        "text": "设想社区会议里有一条与多数意见冲突的记录。摘要能否追溯到它、当事人能否要求更正，比只看摘要是否顺畅更能检验参与。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=2zplQdnphJE"
+        }
+      },
+      {
+        "title": "谁能改变规则",
+        "text": "还需要知道谁设置模型、谁裁定争议、能否拒绝采用建议。演讲提出治理设想，实际制度的效果仍要依靠长期案例。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=2zplQdnphJE"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "deepmind-eckstein-stachenfeld-reward": {
+    "lead": "能复现一串选择的规则可能有很多条，实验要想办法把它们分开。",
+    "sources": [
+      {
+        "label": "Google DeepMind",
+        "url": "https://www.youtube.com/watch?v=K8rdrWQRd20"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一次奖励教会了什么",
+        "text": "节目在 10:14 进入奖励学习。可以带着一个例子听，某次意外奖励之后，是只改变眼前的动作，还是连对整个环境的估计都变了？",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=K8rdrWQRd20"
+        }
+      },
+      {
+        "title": "搜索交给机器之后",
+        "text": "27:50 起讨论模型发现。把候选规则交给算法搜索，让研究者有机会看到原本没想到的形式。选哪组行为做验证仍是实验设计的责任。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=K8rdrWQRd20"
+        }
+      },
+      {
+        "title": "换个对象再问",
+        "text": "34:50 转向跨物种比较。相似行为可能来自不同机制，因而值得寻找会让两种解释作出相反预测的任务。时间点来自节目章节，观点按对谈线索阅读。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=K8rdrWQRd20"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "woolf-mrs-dalloway-standard": {
+    "lead": "钟声把城市里的许多人放在同一刻，小说让我们听到这一刻有多不一样。",
+    "sources": [
+      {
+        "label": "Virginia Woolf · Standard Ebooks",
+        "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway"
+      },
+      {
+        "label": "小说全文",
+        "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway/text/mrs-dalloway"
+      },
+      {
+        "label": "版本说明",
+        "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway/text/colophon"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从买花开始",
+        "text": "开篇先交代露西手头还有许多准备工作，克拉丽莎决定自己去买花。一个关于分工的小决定，给了她独自走入城市的时间。",
+        "source": {
+          "label": "小说全文",
+          "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway/text/mrs-dalloway"
+        }
+      },
+      {
+        "title": "谁打开了旧日的窗",
+        "text": "早晨的空气把她带回伯顿。试着在英文原文里标出感官变化和时间切换的位置，看看叙事如何借一种相近的身体感觉跨过许多年。",
+        "source": {
+          "label": "小说全文",
+          "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway/text/mrs-dalloway"
+        }
+      },
+      {
+        "title": "给钟声做记号",
+        "text": "读到大本钟时，在页边记下刚才跟着谁、刚才在想什么。原作出版于一九二五年，这里选用二〇二一年首发的 Standard Ebooks 英文电子版，便于全文查找和往返对读。",
+        "source": {
+          "label": "版本说明",
+          "url": "https://standardebooks.org/ebooks/virginia-woolf/mrs-dalloway/text/colophon"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "ultrahapsense-hand-echo": {
+    "lead": "同一套设备一边制造触感，一边听回声，怎样避免把自己的输出认成手的移动？",
+    "sources": [
+      {
+        "label": "KAIST HCI Tech Lab · Park 等",
+        "url": "https://hcitech.org/research/2027/SenSys/UltraHapSense.pdf"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两步定位",
+        "text": "研究者先估计手腕位置，再推算关节位置。模型把触觉焦点的位置也作为输入，用来判断发射信号怎样干扰回声。训练和评估用到了光学参照，原型运行时用声音定位。",
+        "source": {
+          "label": "KAIST HCI Tech Lab · Park 等",
+          "url": "https://hcitech.org/research/2027/SenSys/UltraHapSense.pdf"
+        }
+      },
+      {
+        "title": "陌生手势",
+        "text": "作者报告，在未见过的手势上表现变差。14.73 毫米是实验条件下的平均定位误差，不能直接换算成每根手指都能独立按准虚拟琴键。",
+        "source": {
+          "label": "KAIST HCI Tech Lab · Park 等",
+          "url": "https://hcitech.org/research/2027/SenSys/UltraHapSense.pdf"
+        }
+      },
+      {
+        "title": "先试大动作",
+        "text": "如果做一件无接触乐器，可以先让人用整只手扫过一大片区域控制音色，再测试换手、转腕或握拳时反馈会不会跳变。这里是设计建议，论文没有评测乐器。",
+        "source": {
+          "label": "KAIST HCI Tech Lab · Park 等",
+          "url": "https://hcitech.org/research/2027/SenSys/UltraHapSense.pdf"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "atlas-gr3-four-fingers": {
+    "lead": "人用五根手指做的事，机器人最值得先复制哪一部分？",
+    "sources": [
+      {
+        "label": "Boston Dynamics",
+        "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
+      },
+      {
+        "label": "官方演示",
+        "url": "https://www.youtube.com/watch?v=4whgw2gLBS8"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看拇指",
+        "text": "拿起一个物件时，可以试着观察拇指怎样换位置，为另外几根手指提供对向的支点。GR3 的四指布局给了拇指更多活动空间。",
+        "source": {
+          "label": "官方演示",
+          "url": "https://www.youtube.com/watch?v=4whgw2gLBS8"
+        }
+      },
+      {
+        "title": "还要感觉接触",
+        "text": "团队看重外力经关节传回系统的能力。手指能弯到指定位置，和碰到物体后能判断受力，是两项不同的要求。",
+        "source": {
+          "label": "Boston Dynamics",
+          "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
+        }
+      },
+      {
+        "title": "还欠一次比较",
+        "text": "这是厂商的设计复盘。要判断四指方案是否更合用，还需要同等负载下的抓取成功率、能耗和故障记录。",
+        "source": {
+          "label": "Boston Dynamics",
+          "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "voyager-telemetry-1981": {
+    "lead": "远处的设备还在发声，我们到底知道它多少？",
+    "sources": [
+      {
+        "label": "NASA Science",
+        "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "分清两个信号",
+        "text": "载波能让地面知道发射仍在继续，工程遥测才包含设备的健康状况。单独一个“在线”图标会把两件事混在一起。",
+        "source": {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+        }
+      },
+      {
+        "title": "一次来回两天",
+        "text": "探测器距地球约一光日，下达命令再等回信，往返就要约两天。团队查阅两次旧故障，1981 年的记录帮上了忙。",
+        "source": {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+        }
+      },
+      {
+        "title": "恢复的边界",
+        "text": "团队重置了负责打包数据的子系统并修正配置。NASA 当时仍在调查配置出错的起因，恢复工程遥测也不能一概写成所有科学观测已恢复。",
+        "source": {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "imap-neutral-atom-map": {
+    "lead": "一台探测器留在太阳附近，怎么知道远处的边界长什么样？",
+    "sources": [
+      {
+        "label": "NASA Science · Mara Johnson-Groh",
+        "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "带回方向",
+        "text": "带电粒子的轨迹受磁场影响，获得电子成为中性原子后，有些会朝太阳方向返回。仪器把到达方向和能量汇成地图。",
+        "source": {
+          "label": "NASA Science · Mara Johnson-Groh",
+          "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
+        }
+      },
+      {
+        "title": "细丝从哪里来",
+        "text": "理论曾预言这种结构。提高分辨率后，它才从周围信号中显出来。研究者据此讨论日球层边缘可能有起伏并随时间改变。",
+        "source": {
+          "label": "NASA Science · Mara Johnson-Groh",
+          "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
+        }
+      },
+      {
+        "title": "读图的顺序",
+        "text": "先看仪器直接测到的方向分布，再看解释结构的动画。边界如何运动仍涉及物理模型，不能把动画当成一次外部拍摄。",
+        "source": {
+          "label": "NASA Science · Mara Johnson-Groh",
+          "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "nime-breathing-mirror-piano": {
+    "lead": "弹完一段音乐，再回想自己在哪一拍呼吸，记忆能精确到什么程度？",
+    "sources": [
+      {
+        "label": "NIME · Piao 等",
+        "url": "https://nime.org/proceedings/2026/nime2026_8.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把三种时间对齐",
+        "text": "研究者把琴键事件、音频和呼吸带信号同步显示。演奏者先描述身体经验，再和研究者查看曲线，有些换气发生在她完全没留意呼吸的段落。",
+        "source": {
+          "label": "NIME · Piao 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_8.html"
+        }
+      },
+      {
+        "title": "一人的四周",
+        "text": "这是一位演奏者的纵向个案。传感带记录身体起伏，不能独自判断演奏者是否紧张，也不能给某个乐句规定标准呼吸。",
+        "source": {
+          "label": "NIME · Piao 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_8.html"
+        }
+      },
+      {
+        "title": "留住第一次回答",
+        "text": "练习软件可以先请人凭记忆点出一次换气，再显示曲线。若一开始就把答案画在谱上，最有意思的那点偏差就很难留下来。",
+        "source": {
+          "label": "NIME · Piao 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_8.html"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "nime-con-moto-duet": {
+    "lead": "舞者什么时候把系统当乐器，什么时候开始把它当舞伴？",
+    "sources": [
+      {
+        "label": "NIME · Chen、Lei 与 Huang",
+        "url": "https://nime.org/proceedings/2026/nime2026_7.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两条路径",
+        "text": "动作既能影响 Transformer 下一步如何选择音符，也能经 Max/MSP 和 Ableton Live 改变生成后的声音。后一条路径能更直接地回应动作。",
+        "source": {
+          "label": "NIME · Chen、Lei 与 Huang",
+          "url": "https://nime.org/proceedings/2026/nime2026_7.html"
+        }
+      },
+      {
+        "title": "来自演出的描述",
+        "text": "在这场双人舞中，精细控制单个声部更接近演奏。对整体音乐的间接影响则让舞者感到两人之间多了一个伙伴。反馈来自表演和访谈，不能推断所有舞者都会这样体验。",
+        "source": {
+          "label": "NIME · Chen、Lei 与 Huang",
+          "url": "https://nime.org/proceedings/2026/nime2026_7.html"
+        }
+      },
+      {
+        "title": "可以怎样试",
+        "text": "只改变一个条件，让挥手先控制单声部的强弱，再影响下一乐句的走向。记录舞者什么时候开始等音乐回应，可能比单问喜不喜欢更有用。",
+        "source": {
+          "label": "NIME · Chen、Lei 与 Huang",
+          "url": "https://nime.org/proceedings/2026/nime2026_7.html"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "nime-imagined-arm-granular": {
+    "lead": "怎样让听者从一段声音里听出动作的开始、加速与结束？",
+    "sources": [
+      {
+        "label": "NIME · McShane 等",
+        "url": "https://nime.org/proceedings/2026/nime2026_98.html"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把一个动作拆成几层",
+        "text": "系统用运动速度改变颗粒密度和频谱，用随时间累积的量推动和声变化，再用静息检测分隔动作。这样，同一条轨迹能同时影响短促的细节和较长的乐句。",
+        "source": {
+          "label": "NIME · McShane 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_98.html"
+        }
+      },
+      {
+        "title": "离线轨迹的限制",
+        "text": "论文用离线建模的运动数据驱动合成。声音层可以即时响应输入，但参与者听见结果后再调整想象动作的实时闭环尚未完成，也缺少正式的闭环感知评测。",
+        "source": {
+          "label": "NIME · McShane 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_98.html"
+        }
+      },
+      {
+        "title": "下一次该测什么",
+        "text": "可以让同一位参与者尝试只听声音、只看画面和两者并用，观察能否重复做出相近的起音和收音。能否复现意图，才是把它当乐器时的关键。",
+        "source": {
+          "label": "NIME · McShane 等",
+          "url": "https://nime.org/proceedings/2026/nime2026_98.html"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "met-gould-baroque-setup": {
+    "lead": "说一把琴有三百多年历史，究竟说的是哪一部分？",
+    "sources": [
+      {
+        "label": "The Met · 乐器馆藏",
+        "url": "https://www.metmuseum.org/art/collection/search/503045"
+      }
+    ],
+    "sections": [
+      {
+        "title": "借另一把琴作证",
+        "text": "1975 年的改装参考了 1690 年 Tuscan-Medici 小提琴留下的指板和拉弦板。两把琴的资料在这里接到了一起。",
+        "source": {
+          "label": "The Met · 乐器馆藏",
+          "url": "https://www.metmuseum.org/art/collection/search/503045"
+        }
+      },
+      {
+        "title": "声音也有装配史",
+        "text": "制琴师还制作了较短的琴颈和低音梁。琴的身份延续下来，弦和琴身之间传递振动的条件却可能改变。",
+        "source": {
+          "label": "The Met · 乐器馆藏",
+          "url": "https://www.metmuseum.org/art/collection/search/503045"
+        }
+      },
+      {
+        "title": "听之前先看记录",
+        "text": "馆藏页保留听音入口。可以先听一次，再回来看改动清单。今天的录音不能让人直接听见 1693 年这把琴的原声。",
+        "source": {
+          "label": "The Met · 乐器馆藏",
+          "url": "https://www.metmuseum.org/art/collection/search/503045"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "logic-dixon-editing-groove": {
+    "lead": "不再录一个新声部，现有素材能变出多少种律动？",
+    "sources": [
+      {
+        "label": "Apple · Ellie Dixon",
+        "url": "https://www.youtube.com/watch?v=TAf-SamWKWI"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先听落点",
+        "text": "Beat Breaker 适合观察片段被切开、重排后，哪些重音移了位置。可以先把音色变化放到一边，只数拍。",
+        "source": {
+          "label": "Apple · Ellie Dixon",
+          "url": "https://www.youtube.com/watch?v=TAf-SamWKWI"
+        }
+      },
+      {
+        "title": "再听质感",
+        "text": "Step FX 让效果按步进变化。保留原来的音符，改变哪些瞬间最突出，听感上的节奏也会改变。",
+        "source": {
+          "label": "Apple · Ellie Dixon",
+          "url": "https://www.youtube.com/watch?v=TAf-SamWKWI"
+        }
+      },
+      {
+        "title": "留一版原速",
+        "text": "试 Smart Tempo 时保留未经处理的一轨，比较哪些细微的抢拍和拖拍值得留下。视频是厂商创作演示，听感判断仍要回到自己的素材。",
+        "source": {
+          "label": "Apple · Ellie Dixon",
+          "url": "https://www.youtube.com/watch?v=TAf-SamWKWI"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "assayag-music-as-prompt": {
+    "lead": "如果输入本身就是演奏，还需要用文字解释下一句吗？",
+    "sources": [
+      {
+        "label": "Sound On Sound · SOS Podcasts",
+        "url": "https://www.soundonsound.com/people/gerard-assayag-computer-science-sos-podcast"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从共创听起",
+        "text": "13:13 进入 OMax 和 Somax。听这一段时，可以追问系统对乐手刚刚演过的材料保留了哪些关系。",
+        "source": {
+          "label": "Sound On Sound · SOS Podcasts",
+          "url": "https://www.soundonsound.com/people/gerard-assayag-computer-science-sos-podcast"
+        }
+      },
+      {
+        "title": "谱面与现场",
+        "text": "23:45 谈符号乐谱，28:34 转向用音乐提示音乐。写下一段可以修改的谱，和在台上及时接住一个乐句，给人的修改时间很不一样。",
+        "source": {
+          "label": "Sound On Sound · SOS Podcasts",
+          "url": "https://www.soundonsound.com/people/gerard-assayag-computer-science-sos-podcast"
+        }
+      },
+      {
+        "title": "判断合作的一个办法",
+        "text": "可以记录乐手有没有因机器的一次回应改变下一句。访谈提供了创作思路，没有给出不同工具的统一性能比较。",
+        "source": {
+          "label": "Sound On Sound · SOS Podcasts",
+          "url": "https://www.soundonsound.com/people/gerard-assayag-computer-science-sos-podcast"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "brain-inspired-248-hiott": {
+    "lead": "为什么同一个脑区，会引出两种看起来很不一样的研究传统？",
+    "sources": [
+      {
+        "label": "The Transmitter · Brain Inspired 248",
+        "url": "https://www.thetransmitter.org/brain-inspired/is-it-time-for-neuroscience-to-shift-its-focus-from-a-computational-mind-to-a-navigating-mind/"
+      },
+      {
+        "label": "作者节目章节",
+        "url": "https://braininspired.co/podcast/248/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两种提问",
+        "text": "沿着记忆研究问，我们怎样想起过去的一件事？沿着导航研究问，我们怎样判断自己在哪里、下一步往哪走？访谈把两种提问摆在一起。",
+        "source": {
+          "label": "作者节目章节",
+          "url": "https://braininspired.co/podcast/248/"
+        }
+      },
+      {
+        "title": "把路线换成思路",
+        "text": "读一本难书时，人会退回某一段，改从另一个例子接近概念。这个例子可以帮助理解 Hiott 所说的导航。",
+        "source": {
+          "label": "The Transmitter · Brain Inspired 248",
+          "url": "https://www.thetransmitter.org/brain-inspired/is-it-time-for-neuroscience-to-shift-its-focus-from-a-computational-mind-to-a-navigating-mind/"
+        }
+      },
+      {
+        "title": "比喻的边界",
+        "text": "导航是一种理论视角。这场对谈本身没有证明抽象推理和空间移动使用完全相同的神经机制。",
+        "source": {
+          "label": "The Transmitter · Brain Inspired 248",
+          "url": "https://www.thetransmitter.org/brain-inspired/is-it-time-for-neuroscience-to-shift-its-focus-from-a-computational-mind-to-a-navigating-mind/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "brain-inspired-247-raginsky": {
+    "lead": "一个人稳稳端着杯子，他维持的是手的位置，还是水面不晃？",
+    "sources": [
+      {
+        "label": "The Transmitter · Brain Inspired 247",
+        "url": "https://www.thetransmitter.org/brain-inspired/how-does-a-control-theorist-explain-cognition/"
+      },
+      {
+        "label": "作者节目章节",
+        "url": "https://braininspired.co/podcast/247/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "同一结果的多种解释",
+        "text": "桌面静止时，保持手的位置和避免水洒出来可能看起来一样。从行为推断内部过程，困难就出现在这里。",
+        "source": {
+          "label": "作者节目章节",
+          "url": "https://braininspired.co/podcast/247/"
+        }
+      },
+      {
+        "title": "让环境动一下",
+        "text": "如果桌子突然移动，手跟着动还是留在原地，就提供了新的线索。这个杯子的例子是帮助听节目的思想实验。",
+        "source": {
+          "label": "The Transmitter · Brain Inspired 247",
+          "url": "https://www.thetransmitter.org/brain-inspired/how-does-a-control-theorist-explain-cognition/"
+        }
+      },
+      {
+        "title": "再回到智能系统",
+        "text": "1:13:26 转向人工智能与生物大脑。比较两者时，可以问它们各自在维持什么，以及反馈中断后会发生什么。",
+        "source": {
+          "label": "The Transmitter · Brain Inspired 247",
+          "url": "https://www.thetransmitter.org/brain-inspired/how-does-a-control-theorist-explain-cognition/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "gresham-music-myths": {
+    "lead": "一段音乐让人立刻感觉更好，能说明它提高了长期能力吗？",
+    "sources": [
+      {
+        "label": "Gresham College · Milton Mermikides",
+        "url": "https://www.gresham.ac.uk/watch-now/musical-myths"
+      }
+    ],
+    "sections": [
+      {
+        "title": "分开时间尺度",
+        "text": "短时间的愉快、一次任务的成绩和长期能力是三个问题。听到有关莫扎特的说法时，先辨认它声称改变了哪一个。",
+        "source": {
+          "label": "Gresham College · Milton Mermikides",
+          "url": "https://www.gresham.ac.uk/watch-now/musical-myths"
+        }
+      },
+      {
+        "title": "换一个收听场景",
+        "text": "讲座也谈到对完美音质的执着。听出差别与更喜欢某个版本可以分别记录，两个答案未必一致。",
+        "source": {
+          "label": "Gresham College · Milton Mermikides",
+          "url": "https://www.gresham.ac.uk/watch-now/musical-myths"
+        }
+      },
+      {
+        "title": "带回创作",
+        "text": "给一段练习音乐写介绍时，能描述的节奏、层次和听觉体验已经很丰富。涉及能力提升的主张还需要独立研究支持。",
+        "source": {
+          "label": "Gresham College · Milton Mermikides",
+          "url": "https://www.gresham.ac.uk/watch-now/musical-myths"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "yoga-beyond-80-exercise-cognition": {
+    "lead": "研究说有改善，课堂上究竟可以承诺什么？",
+    "sources": [
+      {
+        "label": "Yoga Research & Beyond 80",
+        "url": "https://www.julesmitchell.com/episode-80-exercise-and-cognition-research/"
+      },
+      {
+        "label": "原综述 · PubMed 40049759",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40049759/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先找测量单位",
+        "text": "原综述报告总体认知、记忆和执行功能的标准化均数差分别为 0.42、0.26 和 0.24。这些数值不能读成提高了百分之四十二、二十六和二十四。",
+        "source": {
+          "label": "原综述 · PubMed 40049759",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40049759/"
+        }
+      },
+      {
+        "title": "分清任务和生活",
+        "text": "标准化测验能让不同组比较。日常中能否更少忘事、在工作中更容易切换任务，还要看研究是否直接观察了这些结果。",
+        "source": {
+          "label": "Yoga Research & Beyond 80",
+          "url": "https://www.julesmitchell.com/episode-80-exercise-and-cognition-research/"
+        }
+      },
+      {
+        "title": "回到瑜伽课",
+        "text": "综述汇集多种运动方式。不能凭这个平均结果，推断某个体式、呼吸节奏或某一节瑜伽课能产生同样变化。",
+        "source": {
+          "label": "Yoga Research & Beyond 80",
+          "url": "https://www.julesmitchell.com/episode-80-exercise-and-cognition-research/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
+  },
+  "nguema-prism-glass-lichen": {
+    "lead": "把同一段影像从幕布移到石头上，哪些部分得重新设计？",
+    "sources": [
+      {
+        "label": "Yann Nguema · PRISM",
+        "url": "https://yannnguema.com/prism"
+      }
+    ],
+    "sections": [
+      {
+        "title": "让光停在玻璃里",
+        "text": "《Alta》先在玻璃块内用激光刻出密集的点，再把影像投上去。玻璃的透明和刻点的可见性，让画面看起来有了纵深。",
+        "source": {
+          "label": "Yann Nguema · PRISM",
+          "url": "https://yannnguema.com/prism"
+        }
+      },
+      {
+        "title": "给手一个理由",
+        "text": "另一件作品让发光地衣顺着石面扩展。观众伸手干预生长时，能把自己刚才的动作和石面发生的变化联系起来。",
+        "source": {
+          "label": "Yann Nguema · PRISM",
+          "url": "https://yannnguema.com/prism"
+        }
+      },
+      {
+        "title": "可以带走的实验",
+        "text": "先选一块纹理清楚的材料，尝试只让光沿纹理移动。等路径在静止状态下也能被看懂，再加入手势，观察动作改变的部分是否足够清楚。",
+        "source": {
+          "label": "Yann Nguema · PRISM",
+          "url": "https://yannnguema.com/prism"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-16"
   }
 }
