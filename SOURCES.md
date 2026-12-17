@@ -118,6 +118,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 
 | 栏目 | 来源与官方入口 | 类型与关注理由 | 代表作与原始日期 | 核验日期 |
 | --- | --- | --- | --- | --- |
+| 音乐科技与乐器 | [The Creative Independent](https://thecreativeindependent.com/) | 署名原创访谈，关注音乐人的合作方式、创作习惯和限制。个人经验仅代表受访者。 | [Warren Ellis 谈创作过程](https://thecreativeindependent.com/people/musician-warren-ellis-on-respecting-the-creative-process/)，2024-12-24、[Eliza Niemi 谈灵感](https://thecreativeindependent.com/people/musician-eliza-niemi-on-knowing-when-and-where-inspiration-strikes-best/)，2024-10-22 | 2026-12-17 |
 | 新兴科技、脑认知科学、瑜伽、音乐科技与乐器 | [arXiv](https://arxiv.org/search/) | 学术预印本存档，可追踪 AI、计算神经科学、瑜伽动作与呼吸测量、音频研究。引用时核对版本；有已核验的正式同行评审版本时优先引用正式版。 | [MusicGen 论文](https://arxiv.org/abs/2306.05284)，2023-06-08 首次提交 | 2026-12-09 |
 | 新兴科技、AI Thinker Watch | [a16z · Substack](https://www.a16z.news/) · [文章归档](https://www.a16z.news/archive) | 风投机构自办通讯，跟踪 AI 应用、产业趋势和创业者观点。引用时标明投资机构视角及已披露的利益关系。涉及产品表现和行业数据时回查原始数据或独立证据。 | [工业制造中的 AI](https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial)，2026-12-10；[AI 与独立游戏创作](https://www.a16z.news/p/gamings-next-origin-stories)，2026-11-12 | 2026-12-17 |
 | 新兴科技 | [Arduino Blog](https://blog.arduino.cc/) | 厂商官方博客，跟踪开放硬件、嵌入式开发与机器人平台的技术更新。 | [VENTUNO Q 的 Debian 测试版](https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/)，2026-12-02 | 2026-12-09 |
