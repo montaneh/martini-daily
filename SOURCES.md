@@ -119,6 +119,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 栏目 | 来源与官方入口 | 类型与关注理由 | 代表作与原始日期 | 核验日期 |
 | --- | --- | --- | --- | --- |
 | 新兴科技、脑认知科学、瑜伽、音乐科技与乐器 | [arXiv](https://arxiv.org/search/) | 学术预印本存档，可追踪 AI、计算神经科学、瑜伽动作与呼吸测量、音频研究。引用时核对版本；有已核验的正式同行评审版本时优先引用正式版。 | [MusicGen 论文](https://arxiv.org/abs/2306.05284)，2023-06-08 首次提交 | 2026-12-09 |
+| 新兴科技、AI Thinker Watch | [a16z · Substack](https://www.a16z.news/) · [文章归档](https://www.a16z.news/archive) | 风投机构自办通讯，跟踪 AI 应用、产业趋势和创业者观点。引用时标明投资机构视角及已披露的利益关系。涉及产品表现和行业数据时回查原始数据或独立证据。 | [工业制造中的 AI](https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial)，2026-12-10；[AI 与独立游戏创作](https://www.a16z.news/p/gamings-next-origin-stories)，2026-11-12 | 2026-12-17 |
 | 新兴科技 | [Arduino Blog](https://blog.arduino.cc/) | 厂商官方博客，跟踪开放硬件、嵌入式开发与机器人平台的技术更新。 | [VENTUNO Q 的 Debian 测试版](https://blog.arduino.cc/2026/12/02/arduino-ventuno-q-now-runs-debian-the-first-beta-is-here/)，2026-12-02 | 2026-12-09 |
 | 脑认知科学 | [The Transmitter](https://www.thetransmitter.org/) | 神经科学专业媒体，跟踪原创报道、署名专家评论与书评。 | [Karyn Frick 谈神经生物学性别差异](https://www.thetransmitter.org/sex-differences-in-the-brain/same-outcome-different-neurobiology-why-the-brains-hidden-sex-differences-matter/)，2026-11-30，专家评论 | 2026-12-09 |
 | 瑜伽 | [International Journal of Yoga Therapy](https://www.iayt.org/page/Publications_of_IAYT) | 同行评审期刊，关注瑜伽干预试验和综述，抽查样本、对照与局限。 | [调息与挺尸式随机对照试验](https://pubmed.ncbi.nlm.nih.gov/42526897/)，2026-07-28 | 2026-12-09 |
