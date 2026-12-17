@@ -1010,8 +1010,11 @@
 
   async function navigate(route, { historyMode = "push", preserveStatic = false, scroll = false } = {}) {
     const selection = ++issueSelection;
+    const pageChanged = route.date !== state.date || route.category !== state.category ||
+      route.showFavorites !== state.showFavorites;
     Object.assign(state, route);
     syncUrl(historyMode);
+    if (selection > 1 && pageChanged) window.MartiniProfile?.showPressSticker?.();
     const status = $("#issue-load-status");
     const { date } = state;
     const needsData = !state.showFavorites && (date ? !issueCache.has(date) : !aggregateEditions || aggregateFailures > 0);

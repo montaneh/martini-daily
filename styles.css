@@ -585,7 +585,90 @@ a.card-category:hover { border-color: var(--button-border); text-decoration: und
   line-height: 1;
 }
 .profile-trigger:hover { border-color: var(--button-border); background: var(--button); }
-.profile-trigger-desktop { max-width: 100%; margin-bottom: .8rem; }
+.profile-spot { position: relative; display: flex; flex: none; }
+.profile-spot-desktop { margin-bottom: .8rem; }
+.profile-trigger-desktop { max-width: 100%; }
+.press-link {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--ink);
+  font-size: .835rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.press-link svg { flex: none; }
+.press-paper { width: 2rem; height: auto; }
+.press-arrow { width: .9rem; height: auto; transition: transform .18s ease; }
+.press-link:is(:hover, :focus-visible) .press-arrow { transform: translate(1px,-2px); }
+.profile-spot .press-link {
+  --tilt: 1.5deg;
+  --tail: 1.1rem;
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + .83rem);
+  right: -.5rem;
+  width: max-content;
+  max-width: min(15.5rem, calc(100vw - 2rem));
+  padding: .36rem .65rem .36rem .46rem;
+  background: var(--button);
+  border: 1.5px solid;
+  border-radius: .85rem;
+  box-shadow: 1px 2.5px 0 currentColor;
+  transform-origin: calc(100% - var(--tail)) 0;
+  transform: rotate(var(--tilt));
+  animation: press-pop .34s cubic-bezier(.2,.9,.35,1.28);
+}
+.profile-spot .press-link::before {
+  content: "";
+  position: absolute;
+  right: var(--tail);
+  top: -.42rem;
+  width: .7rem;
+  height: .7rem;
+  background: inherit;
+  border-top: inherit;
+  border-left: inherit;
+  transform: rotate(45deg);
+}
+.profile-spot-desktop .press-link {
+  --tilt: -1.5deg;
+  left: 2.15rem;
+  right: auto;
+  max-width: calc(100% - .85rem);
+  gap: .32rem;
+  transform-origin: var(--tail) 0;
+  font-size: .8rem;
+}
+.mobile-bar .press-link {
+  --tail: 4.35rem;
+  right: -3.35rem;
+}
+:is(.mobile-bar, .calendar-account-actions) .press-link {
+  padding-block: .32rem;
+  font-size: .8rem;
+}
+:is(.mobile-bar, .calendar-account-actions) .press-paper { width: 1.7rem; }
+.calendar-account-actions .press-link { --tail: .76rem; right: -.25rem; }
+/* Keep the date and controls in place while the sticker shares the small heading row. */
+@media (max-width: 23rem) {
+  .mobile-bar:has(.press-link) + .issue-hero .hero-topline span:first-child { opacity: 0; }
+  .calendar-account-actions .press-link { font-size: .75rem; gap: .25rem; }
+}
+@media (max-width: 29rem) {
+  .calendar-header:has(.press-link) + .calendar-main .public-crumbs li + li { opacity: 0; }
+}
+.profile-spot-desktop .press-link::before { left: var(--tail); right: auto; }
+.profile-spot .press-link:is(:hover, :focus-visible) { background: var(--button-hover); }
+.profile-press { padding-top: .88rem; border-top: 1px solid var(--line); }
+.profile-press .press-link { gap: .65rem; min-height: 2.75rem; font-size: .9rem; }
+.profile-press .press-arrow { margin-left: auto; }
+.profile-press .press-link:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .25em; }
+@keyframes press-pop {
+  from { opacity: 0; transform: translateY(-.25rem) rotate(var(--tilt)) scale(.86); }
+}
 .profile-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .profile-trigger-icon {
   width: var(--mobile-control-height, 2.5rem);
@@ -731,7 +814,7 @@ a.card-category:hover { border-color: var(--button-border); text-decoration: und
   .main-content { margin-left: 0; }
   .mobile-bar { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; padding: 0 1.25rem; border-bottom: 1px solid var(--line); background: white; }
   .mobile-brand { --logo-height: var(--mobile-control-height); --logo-size: 1.404rem; }
-  .profile-trigger-desktop { display: none; }
+  .profile-spot-desktop { display: none; }
   .menu-button { display: grid; align-content: center; gap: .38rem; padding-inline: .65rem; }
   .menu-button span:not(.sr-only) { display: block; width: 1.5rem; height: 2px; background: var(--ink); }
   .site-footer { gap: .75rem; }

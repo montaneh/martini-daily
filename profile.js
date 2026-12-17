@@ -3,10 +3,51 @@
   const profileIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>`;
   const avatar = `<span class="profile-avatar" aria-hidden="true"><span class="profile-fallback">${profileIcon}</span><img width="36" height="36" alt="" referrerpolicy="no-referrer" decoding="async" hidden /></span>`;
   const triggers = [...document.querySelectorAll("[data-profile-trigger]")];
+  const pressLink = `
+    <a class="press-link" href="https://github.com/montaneh/curiosity-press" target="_blank" rel="noopener noreferrer">
+      <svg class="press-paper" viewBox="0 0 36 32" width="36" height="32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g transform="rotate(-10 17 17)">
+          <path fill="var(--theme-surface, white)" d="M5 5h21v7h5v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/>
+          <path d="M26 12v13a3 3 0 0 0 3 3M9 9h13M9 12h7m3 0h3"/>
+          <path stroke-width="2.4" d="M11 17v2m9-2v2"/>
+          <path d="M13 22q2.5 3 5 0"/>
+        </g>
+        <path d="m29 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="currentColor" stroke-width=".9"/>
+      </svg>
+      <span>一键制作自己的好奇心日刊</span>
+      <svg class="press-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 13 13 3M4 3h9v9"/>
+      </svg>
+    </a>`;
   for (const trigger of triggers) {
     trigger.innerHTML = `${avatar}<span class="profile-label">登录</span>`;
     trigger.setAttribute("aria-haspopup", "dialog");
     trigger.setAttribute("aria-controls", "profile-dialog");
+  }
+
+  let stickerTimer;
+  function dismissStickers() {
+    clearTimeout(stickerTimer);
+    document.removeEventListener("visibilitychange", showPressSticker);
+    document.querySelectorAll(".profile-spot .press-link").forEach(link => link.remove());
+  }
+
+  function showPressSticker() {
+    dismissStickers();
+    if (dialog.open) return;
+    if (document.hidden) {
+      // A page opened in a background tab gets its full five seconds when first seen.
+      document.addEventListener("visibilitychange", showPressSticker, { once: true });
+      return;
+    }
+    for (const spot of document.querySelectorAll(".profile-spot")) {
+      spot.insertAdjacentHTML("beforeend", pressLink);
+    }
+    stickerTimer = setTimeout(() => {
+      const focused = document.querySelector(".profile-spot .press-link:focus-visible");
+      if (focused) focused.addEventListener("blur", dismissStickers, { once: true });
+      else dismissStickers();
+    }, 5000);
   }
 
   const dialog = document.createElement("dialog");
@@ -36,6 +77,7 @@
       <button id="profile-action" class="button profile-dialog-action" type="button">
         <span class="profile-action-label">使用 GitHub 登录</span>
       </button>
+      <div class="profile-press">${pressLink}</div>
     </div>`;
   document.body.append(dialog);
 
@@ -110,6 +152,7 @@
   }
 
   function open(opener, reason = defaultLoginReason, favorite) {
+    dismissStickers();
     initiator = opener;
     loginReason = reason;
     pendingStar = favorite ? { id: favorite.id, issueDate: favorite.issueDate } : null;
@@ -161,7 +204,11 @@
     }
   });
 
-  window.MartiniProfile = { requestLogin: open };
+  window.MartiniProfile = { requestLogin: open, showPressSticker };
+  showPressSticker();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) showPressSticker();
+  });
   account?.subscribe(render);
   void account?.ready().then(() => {
     checkingSession = false;
