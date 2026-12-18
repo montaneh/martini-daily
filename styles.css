@@ -482,6 +482,31 @@ html:lang(en) .brand-note-cn { white-space: normal; overflow-wrap: anywhere; }
   overflow: hidden;
 }
 .article-card.has-image { grid-template-columns: minmax(0, 1fr) minmax(0, min(38%, 24rem)); }
+/* One reading column, including lead stories and the final unpaired card. */
+.article-card.is-text-only { grid-template-columns: minmax(0, 1fr); }
+.article-card.is-text-only .card-body {
+  width: min(100%, 52rem);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+.article-card.is-text-only .card-body h3 { text-wrap: balance; }
+.article-card.is-text-only :is(.card-summary, .reading-reason, .practice-reflection) {
+  max-width: none;
+  text-wrap: pretty;
+}
+.article-card.is-text-only .card-footer {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: .85rem;
+  border-block-start: 1px solid var(--line);
+}
+.article-card.is-text-only :is(.card-links,.tag-list) { min-width: 0; max-width: 100%; }
+@media (max-width: 40rem) {
+  .article-card.is-text-only .card-footer { flex-direction: column; align-items: stretch; }
+  .article-card.is-text-only .card-links { gap: .55rem; }
+  .article-card.is-text-only .original-link { min-height: 2.75rem; justify-content: center; }
+}
 .card-body { min-width: 0; padding: clamp(1rem, 2vw, 1.7rem); overflow-wrap: anywhere; }
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; color: var(--muted); font-size: .75rem; }
 .source-name { color: var(--ink); font-weight: 800; }

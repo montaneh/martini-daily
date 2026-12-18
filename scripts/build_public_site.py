@@ -339,7 +339,7 @@ def render_card(item, *, category=None):
         if reading_guide:
             links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
-        f'<article class="article-card{" has-image" if picture else ""}{" is-book" if book else ""}" '
+        f'<article class="article-card{" is-text-only" if item.get("textOnly") else " has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}{source_date(item)}'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'

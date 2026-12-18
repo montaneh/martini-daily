@@ -593,7 +593,7 @@
       : `<button class="card-category" data-category="${category.id}" type="button">${escapeHtml(category.name)}</button>`)
       : "";
     return `
-      <article class="article-card${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
+      <article class="article-card${article.textOnly ? " is-text-only" : ""}${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
@@ -924,7 +924,7 @@
     picture.addEventListener("error", () => {
       link.remove();
       credit?.remove();
-      card.classList.remove("has-image");
+      card.classList.replace("has-image", "is-text-only");
     }, { once: true });
 
     link.append(picture);

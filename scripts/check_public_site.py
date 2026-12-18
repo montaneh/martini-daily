@@ -574,6 +574,10 @@ def verify_readable(doc, path, kind):
             require(all("original-link" in link.attrs.get("class", "").split() for link in actions.find("a")),
                     f"{path}: supplemental links belong in the story detail")
             original = original_source(card, path)
+            if "is-text-only" in card.attrs.get("class", "").split():
+                require("has-image" not in card.attrs["class"].split()
+                        and not any(list(card.find(tag)) for tag in ("img", "iframe", "figure"))
+                        and not list(card.find(css="card-visual")), f"{path}: media in text-only card")
             if card.attrs.get("data-somaflow") == "practice":
                 publisher = exactly_one(card.find("span", css="source-name", visible_only=True),
                                         f"{path}: missing original practice byline")

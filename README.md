@@ -48,6 +48,7 @@ python3 scripts/archive_store.py export
 - 每期一个「每日书籍推荐」名额，占用当期 100 条上限中的一条。使用分类 `daily-books`，在 `book` 内填写 `workId`、`title`、`author`、`edition`、`publisher`、`genre`、`whyRead` 和 `startHere`。可填写 `isbn`、原作书名 `originalTitle` 与出版社试读 `preview`。同一作品跨译本和新版沿用 `workId`，并在选稿时查现有归档。旧期可继续按原栏目阅读既有书籍。
 - 从 2026-12-10 起，每期在 `yoga-science` 栏目首位放一条 SomaFlow 练习，采用 `topic: "练习"` 和 `somaFlow: {"kind": "practice", "focus": "动作衔接"}`。练习方向也可填「呼吸」「身体觉察」「注意」「练习编排」。原创建议的 `publishedAt` 写练习首发日，`url` 链接到可核查的练习依据。引用同一来源的不同原创练习使用各自稳定的条目 ID，出版前仍按练习问题核对全库去重。新练习在 `somaFlow.reflection` 写一句练完后可以回答的观察问题，卡片及详情共用 Reflection。
 - SomaFlow 市场观察有可核实的增量再收录。沿用 `yoga-science` 的「商业」，填 `somaFlow: {"kind": "market", "focus": "订阅课"}`，方向也可填「创作者会员」「体感交互」「设备」。两类均计入每期 100 条。写法和来源标准见 [SomaFlow 编辑约束](./SOURCES.md)。
+- 没有获准使用的图片或官方嵌入时，设置 `"textOnly": true` 并省略整个 `image` 字段。保留原文、来源、解读和阅读理由，不加占位图。不确定首发日期时省略 `publishedAt`。
 - 配图用 `image.src`、`alt`、`credit`、`page` 和 `license` 记录原图及使用条款。同一主题的资料照在署名中注明。发布方允许嵌入时可填写 `image.embed`。图表和书封使用 `display: "contain"` 保留完整画面。配图出处、署名和许可在资讯详情中展示。
 
 开启 JavaScript 时，日报以 `data.js` 读取近期索引和最新一期。展开近三个月时读取 `data/three-months.js`。浏览全部日期或打开完整日历时使用 `data/archive.js`；往期正文从 `data/issues/` 按需加载。

@@ -29,7 +29,13 @@ def validate_article(article, index, day):
     if article["issueDate"] != day or (article.get("publishedAt") and iso_date(article["publishedAt"]) > iso_date(day)):
         raise ValueError(f"{identifier} has a date outside its edition.")
     origin = url_key(article["url"])
-    visual = article["image"]
+    if article.get("textOnly") is True:
+        if "image" in article:
+            raise ValueError(f"{identifier} cannot include media in text-only mode.")
+        return origin
+    visual = article.get("image")
+    if not isinstance(visual, dict):
+        raise ValueError(f"{identifier} requires licensed media or explicit textOnly=true.")
     if not isinstance(visual.get("alt"), str) or not visual["alt"].strip():
         raise ValueError(f"{identifier} has no image description.")
     if not isinstance(visual.get("credit"), str) or not visual["credit"].strip():
