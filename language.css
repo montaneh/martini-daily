@@ -1,0 +1,64 @@
+.language-choice {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  min-width: 2.5rem;
+  padding: .25rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: inherit;
+  font: 700 .8rem/1.2 system-ui,sans-serif;
+  letter-spacing: .02em;
+  background: transparent;
+  cursor: pointer;
+}
+.language-choice:is(:hover,:focus-visible) {
+  color: var(--button-ink);
+  border-color: var(--button-border);
+  background: var(--button);
+}
+.profile-spot-desktop .language-choice { margin-inline-start: auto; align-self: center; }
+.profile-spot-desktop .profile-trigger { min-width: 0; max-width: calc(100% - 3rem); }
+.public-reading-header .language-choice, .calendar-header .language-choice { border-color: #888; }
+.public-reading-header .language-choice { float: right; }
+.public-detail-page .public-detail-return { margin-inline-start: auto; }
+.public-detail-page .public-reading-header .public-reading-frame { flex-wrap: wrap; }
+.translation-status {
+  color: var(--muted);
+  margin: .75rem 5% .25rem;
+  font-size: .78rem;
+  line-height: 1.4;
+}
+html:lang(en) :is(.card-body,.public-reader-detail,.section-heading h2,.filter-item,.issue-meta) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+html:lang(en) .card-body h3 { letter-spacing: -.02em; line-height: 1.16; }
+html:lang(en) .filter-item { gap: .6rem; font-size: .91rem; }
+html:lang(en) .calendar-views button { inline-size: auto; padding-inline: .5rem; }
+@media(max-width: 620px) {
+  .calendar-header .calendar-navigation { flex-wrap: wrap; }
+  .calendar-header .calendar-account-actions { margin-inline-start: auto; }
+  .mobile-bar .mobile-bar-actions { gap: .35rem; }
+  .mobile-bar .mobile-brand { --logo-size: 1.18rem; }
+  .mobile-bar .language-choice { min-width: 2rem; padding-inline: .3rem; }
+  .public-detail-page .public-reading-header .public-reading-frame { gap: .4rem; }
+  .public-detail-page .public-detail-return { font-size: .78rem; padding-inline: .45rem; }
+  html:lang(en) .issue-hero h1 { font-size: 1.35rem; }
+  html:lang(en) .issue-meta p { font-size: .72rem; }
+}
+@media(max-width: 375px) {
+  .mobile-bar .mobile-brand { --logo-size: 1rem; }
+  .site-shell .mobile-bar { padding-inline: .6rem; }
+  .public-detail-page .public-reading-header .calendar-brand { --logo-size: .95rem; }
+}
+@media(max-width: 540px) {
+  html:lang(en) .calendar-controls:not([hidden]) { gap: .34rem; }
+  html:lang(en) .calendar-controls h2 { font-size: 1rem; white-space: normal; }
+  html:lang(en) .calendar-controls .calendar-views button { padding-inline: .28rem; font-size: .8rem; }
+  html:lang(en) .calendar-controls .calendar-step button { min-inline-size: 1.9rem; }
+  html:lang(en) .calendar-controls .calendar-legend { display: none; }
+  html:lang(en) .calendar-legend + .calendar-views { margin-inline-start: auto; }
+}

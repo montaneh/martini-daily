@@ -1,4 +1,5 @@
 (function () {
+  const english = window.MontaneLanguage?.english;
   const isLocalFile = window.location.protocol === "file:";
   const params = new URLSearchParams(isLocalFile ? window.location.hash.slice(1) : window.location.search);
   const fromDaily = !isLocalFile && (/^\/daily\/archive\/?$/.test(window.location.pathname) || params.get("from") === "daily");
@@ -43,7 +44,9 @@
     issuesByMonth.get(month).add(date);
   }
 
-  const weekdayHeadings = Array.from("一二三四五六日", (day) =>
+  const weekdayHeadings = english
+    ? ["Mo","Tu","We","Th","Fr","Sa","Su"].map(day => `<th scope="col">${day}</th>`).join("")
+    : Array.from("一二三四五六日", (day) =>
     `<th scope="col" abbr="星期${day}">${day}</th>`
   ).join("");
 
@@ -58,9 +61,10 @@
     `${year}-${String(index + 1).padStart(2, "0")}`
   );
   const monthPeriods = years.flatMap((year) => monthsForYear(year).reverse());
-  const periodName = (key) => key.length === 4 ? `${Number(key)}年` :
+  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const periodName = (key) => english ? (key.length === 4 ? key : monthNames[Number(key.slice(5)) - 1] + " " + key.slice(0,4)) : key.length === 4 ? `${Number(key)}年` :
     `${Number(key.slice(0, 4))}年${Number(key.slice(5))}月`;
-  const issueLinkLabel = (date) => `阅读${periodName(date.slice(0, 7))}${Number(date.slice(8))}日的日报`;
+  const issueLinkLabel = (date) => english ? `Read the ${date} issue` : `阅读${periodName(date.slice(0, 7))}${Number(date.slice(8))}日的日报`;
 
   let view;
   let periodKeys;
@@ -109,7 +113,7 @@
   function renderYear(year) {
     const months = monthsForYear(year).map((month, index) => `
       <section class="calendar-year-month" data-month="${month}">
-        <button class="calendar-month-open" type="button" data-open-month="${month}" aria-label="打开${periodName(month)}月历">${index + 1}月</button>
+        <button class="calendar-month-open" type="button" data-open-month="${month}" aria-label="${english ? periodName(month) : "打开" + periodName(month) + "月历"}">${english ? monthNames[index].slice(0,3) : (index + 1) + "月"}</button>
         ${renderMonth(month, true)}
       </section>
     `).join("");

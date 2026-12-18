@@ -1,6 +1,9 @@
 (function () {
   const data = window.MARTINI_DAILY_DATA;
   const account = window.MartiniAccount;
+  const language = window.MontaneLanguage;
+  const english = language?.english;
+
   const favorites = window.MartiniAccountFavorites;
   const localFavorites = window.MartiniFavorites;
   const $ = (selector) => document.querySelector(selector);
@@ -266,9 +269,11 @@
       if (state.source && article.source !== state.source) return false;
       const categoryMatches = state.category === "all" || article.category === state.category;
       const topicMatches = !state.topic || article.topic === state.topic;
-      const haystack = [article.title, article.summary, article.source, article.sourceType, article.topic,
+      if (!normalizedQuery) return categoryMatches && topicMatches;
+      const fields = [article.title, article.summary, article.source, article.sourceType, article.topic,
         article.book?.title, article.book?.author, article.book?.publisher, article.book?.genre, article.book?.isbn,
-        article.podcast?.participants, ...article.tags]
+        article.podcast?.participants, ...article.tags];
+      const haystack = fields.flatMap(value => value && language ? [value, language.text(value)] : [value])
         .join(" ")
         .toLocaleLowerCase("zh-CN");
       const queryMatches = !normalizedQuery || haystack.includes(normalizedQuery);
@@ -528,6 +533,18 @@
     `;
   }
 
+  function englishPrompt(article) {
+    const book = article.book;
+    const episode = article.podcast;
+    const task = book
+      ? "Check the author, edition and publisher. Explain why this book is distinctive, the author’s life and motivation, historical context, key passages with citations, informed criticism and questions for applying its ideas. Give a Douban rating only for the verified edition, with the date checked."
+      : episode
+        ? "Identify the hosts, guests and episode. Distinguish the speakers’ claims from independent evidence. Explain the strongest arguments, counterpoints, practical implications and open questions. Use verified timestamps; tell me if you could only read the show notes."
+        : "Read this paper closely for a scientifically literate non-specialist. Identify the version, authors, publication status and DOI. State what you could access. Give a one-minute overview, context, hypotheses, design, methods, effect sizes and uncertainties, then walk through the key figures. Map claims to evidence, assumptions and alternative explanations. Assess causality, limitations and reproducibility. Distinguish the authors’ conclusions from your interpretation. End with what is supported, what remains uncertain and 3–5 locations to revisit. Quote only short, verifiable phrases with precise locations.";
+    return ["Write in English. Check primary sources and link them. Do not invent missing details.", task,
+      language.text(article.title), article.url, book?.isbn, book?.preview, episode?.listenUrl].filter(Boolean).join("\n");
+  }
+
   function articleCard(article, inFavorites = false, inAggregate = false) {
     const book = article.book;
     const bookDetails = book ? [book.author, book.edition, book.publisher, book.genre, book.isbn && `ISBN ${book.isbn}`]
@@ -544,7 +561,8 @@
         ? `<p class="reading-reason"><strong>值得看</strong> ${escapeHtml(article.whyRead)}</p>` : "");
     const podcast = article.podcast;
     const paper = !book && !podcast && isResearchPaper(article);
-    const prompt = book ? bookAnalysisPrompt(article)
+    const prompt = english && (book || podcast || paper) ? englishPrompt(article)
+      : book ? bookAnalysisPrompt(article)
       : podcast ? podcastAnalysisPrompt(article)
       : paper ? paperAnalysisPrompt(article) : "";
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
@@ -579,7 +597,7 @@
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
-            ${article.publishedAt ? `<time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${article.dateLabel}` : ""}</time>` : ""}
+            ${article.publishedAt ? `<time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${escapeHtml(english ? language.text(article.dateLabel) : article.dateLabel)}` : ""}</time>` : ""}
             ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
             <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
             ${categoryBadge}
@@ -707,6 +725,7 @@
       if (withArticles && state.showFavorites) {
         const dates = [...new Set(records.map(({ issueDate }) => issueDate))];
         await Promise.allSettled(dates.map(loadIssue));
+        if (english) await language.prepare(dates);
         if (request !== favoritesRequest || account.getProfile()?.id !== profile.id) return;
         const hydrated = records.map((record) => ({
           ...record,
@@ -965,7 +984,7 @@
       state.source ? `来源 ${state.source}` : null,
       state.query ? `“${state.query}”` : null
     ].filter(Boolean).join(" · ");
-    $("#result-label").textContent = details
+    $("#result-label").textContent = english ? `${visible.length} stories` : details
       ? `${details}，找到 ${visible.length} 条内容`
       : `显示全部 ${visible.length} 条内容`;
   }
@@ -1019,12 +1038,20 @@
     const { date } = state;
     const needsData = !state.showFavorites && (date ? !issueCache.has(date) : !aggregateEditions || aggregateFailures > 0);
     status.textContent = needsData ? (date ? `正在加载 ${formatIssueDate(date)}的日报…` : "正在加载历史期次…") : "";
+    const usePacks = !state.showFavorites && language && (english || state.query);
+    if (usePacks && (date || !needsData)) {
+      await language.prepare(date ? [date] : aggregateEditions.map(row => row.issue.date));
+      if (selection !== issueSelection) return;
+    }
     render({ preserveStatic });
     if (scroll) window.scrollTo({ top: 0, behavior: "smooth" });
     if (needsData) {
       try {
         if (date) await loadIssue(date);
-        else await loadAggregate();
+        else {
+          await loadAggregate();
+          if (usePacks) await language.prepare(aggregateEditions.map(row => row.issue.date));
+        }
       } catch {
         if (selection !== issueSelection) return;
         status.textContent = date ? `${formatIssueDate(date)}的日报暂时无法加载，请稍后重试。` : "历史期次暂时无法加载，请稍后重试。";

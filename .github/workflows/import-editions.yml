@@ -7,6 +7,8 @@ on:
       - 'editions/*.json'
       - '.github/workflows/import-editions.yml'
       - 'scripts/import_editions.py'
+      - 'scripts/translate_reading.py'
+      - 'scripts/translation/**'
   schedule:
     - cron: '7,37 0-4 * * *'
   workflow_dispatch:
@@ -21,7 +23,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,13 +32,35 @@ jobs:
         run: |
           python3 -B scripts/import_editions.py editions
           python3 -B scripts/archive_store.py export
+      - name: Check for untranslated public text
+        id: english
+        run: |
+          python3 -B scripts/build_public_site.py --output "$RUNNER_TEMP/reading-input"
+          if ! python3 -B scripts/translate_reading.py "$RUNNER_TEMP/reading-input/daily" --check; then
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.english.outputs.missing == 'true' || github.event_name == 'push'
+        with:
+          node-version: 22
+      - name: Translate missing text or verify the runner on a public sample
+        if: steps.english.outputs.missing == 'true' || github.event_name == 'push'
+        env:
+          NEED_TRANSLATION: ${{ steps.english.outputs.missing }}
+        run: |
+          if [ "$NEED_TRANSLATION" = true ]; then
+            bash scripts/translation/prepare.sh "$RUNNER_TEMP/reading-input/daily"
+          else
+            bash scripts/translation/prepare.sh "$RUNNER_TEMP/reading-input/daily" --smoke
+          fi
       - name: Validate the built archive
         run: |
           python3 -B scripts/build_public_site.py --output "${RUNNER_TEMP}/martini-pages"
+          python3 -B scripts/translate_reading.py "$RUNNER_TEMP/martini-pages/daily" --output "$RUNNER_TEMP/martini-pages/daily/data/en" --check
           python3 -B scripts/check_public_site.py --output "${RUNNER_TEMP}/martini-pages"
       - name: Save verified archive updates
         run: |
-          git add -- storage/archive.sqlite3 data.js data/archive.js data/three-months.js data/issues
+          git add -- storage/archive.sqlite3 data.js data/archive.js data/three-months.js data/issues data/en
           if git diff --cached --quiet; then
             echo "The archive is up to date."
             exit 0

@@ -1,6 +1,6 @@
 # 马天尼DAILY
 
-马天尼DAILY 是 Montane 策展的中文日报，以人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）为编辑主线。栏目涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品，以及 AI Thinker Watch。新兴科技、脑认知科学和瑜伽也推荐优质中英文书籍。
+马天尼DAILY 是 Montane 策展、支持中英双语阅读的日报，以人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）为编辑主线。栏目涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品，以及 AI Thinker Watch。新兴科技、脑认知科学和瑜伽也推荐优质中英文书籍。
 
 [阅读马天尼DAILY](https://montaneh.github.io/daily/) · [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [书籍专题](https://montaneh.github.io/daily/topics/books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
@@ -74,7 +74,23 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 专题的导读、精选和证据来源见 [专题配置](./data/seo-topics.json)。自动归类依据标题、标签和明确的主题提示，编辑也可指定关联。书籍专题自动汇集各栏目所有带 `book` 记录的条目，按收录日期展示，复用原有详情链接及收藏。书籍详情的「相关专题」链接回专题。记录实际修订日，避免每次构建刷新旧内容的时间。英文 About、专题和研究笔记只在有真实正文时发布。英文稿存于 [专题配置](./data/seo-topics.json) 和 [英文研究解读](./data/seo-english.json)，各语言页用自己的 Canonical 和双向 `hreflang`。
 
-公开页面可用浏览器或扩展翻译为英文。官方英文页面及把页面语言更新为英文的翻译工具显示 **MontaneDAILY** 字标。仅字标保留正式拼写。英文标志沿用油画酒杯和草绿色。`Montane` 与原有 `DAILY` 使用同一套 Barlow Condensed ExtraBold Italic 字形，新增拉丁字体子集沿用 [SIL Open Font License](./fonts/OFL-Barlow.txt)。
+### 中英双语阅读
+
+在侧栏、移动端顶部、归档或详情页点击 EN / 中文。默认显示中文，浏览器记住手动选择。可通过 `?lang=en` 和 `?lang=zh` 预览。已撰写的独立英文页优先，其余页面使用本地生成的英文阅读包，标明机器翻译。原文、媒体、登录与收藏 ID 不变。缺少译文时保留中文。阅读模式需要 JavaScript，不新增索引网址。进入单期只需公共词表和当期译文，跨期浏览、精选与搜索按所需日期加载。
+
+`language.js` 保存界面译文，`data/en/` 按原文精确匹配。新增或改写文章后，可在 Apple Silicon 上从已构建的公开目录增量生成，再复核专有名词、数字、语气与证据性质。模型和缓存放在仓库之外。当前生成工具使用 mlx-lm 0.32.2 和 [Hy-MT2-1.8B-4bit](https://huggingface.co/mlx-community/Hy-MT2-1.8B-4bit/tree/e5c6fe56c7b3bc77fae5ae92db31f2178f1e6912)。已校正的版本优先于模型缓存。仅核查覆盖率时无需模型。
+
+```sh
+python3 -B scripts/build_public_site.py --output /tmp/martini-daily-pages
+python3 -B scripts/translate_reading.py /tmp/martini-daily-pages/daily --model "$MODEL_DIR" --cache "$HOME/.cache/montane-en.jsonl"
+python3 -B scripts/translate_reading.py /tmp/martini-daily-pages/daily --check
+```
+
+已确认稿沿用 Import reviewed editions。导入后先按静态页面检查译文覆盖，有缺口才在 GitHub runner 补译。使用锁定版本的 node-llama-cpp 和经 SHA-256 验证的 [Hy-MT2 1.8B](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF)。模型在 runner 上处理文本，无需外部翻译 API。已校正的译文始终优先，中文原稿及 ID 保持不变。缺译、模型失败或校验失败会中止本次归档提交，下一轮沿用现有任务重试。机器检查不代替人工核对原意。
+
+英文包与中文数据同一次提交，Pages 复核后在同一份发布包中更新界面脚本和两种语言的内容。预览需用 HTTP 同时提供构建目录的 `/daily/` 和源站的 `/martini-daily/`，直接打开本地 HTML 不能加载 JSON。
+
+公开页面仍可用浏览器或扩展翻译为英文。官方英文页面及把页面语言更新为英文的翻译工具显示 **MontaneDAILY** 字标。仅字标保留正式拼写。英文标志沿用油画酒杯和草绿色。`Montane` 与原有 `DAILY` 使用同一套 Barlow Condensed ExtraBold Italic 字形，新增拉丁字体子集沿用 [SIL Open Font License](./fonts/OFL-Barlow.txt)。
 
 在 [Google Search Console](https://search.google.com/search-console) 选择 URL 前缀资源 `https://montaneh.github.io/daily/`，在「站点地图」提交 `sitemap.xml`，再用「网址检查」测试首页、专题和英文样页。索引或效果数据以 Search Console 为准。 [Google 站点地图帮助](https://support.google.com/webmasters/answer/7451001) · [Google 网址检查帮助](https://support.google.com/webmasters/answer/9012289)
 

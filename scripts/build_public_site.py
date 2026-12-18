@@ -8,6 +8,7 @@ The HTML and dynamic data export use one SQLite snapshot.
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 from dataclasses import replace as with_meta
@@ -36,6 +37,7 @@ ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
 THEME_STYLE = HOME + "themes.css?v=20261215-newsprint-v5"
+BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js")
 THEME_ASSETS = ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
                 "fonts/OFL-Zhuque-Fangsong.txt", "images/paper-surface.webp")
@@ -602,7 +604,9 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151515">
   {robots}
+  <script src="{asset_url("language.js")}?v=20261218"></script>
   <script src="{THEME_SCRIPT}"></script>
+  <link rel="stylesheet" href="{asset_url("language.css")}?v=20261218">
   <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261210-daily-books">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="stylesheet" href="{THEME_STYLE}">
@@ -1040,8 +1044,15 @@ def english_research_page(item, translation, details, footer):
     return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
 
+def output_revision(output):
+    return (output / HOME.strip("/") / "data/en/version").read_text(encoding="ascii").strip()
+
+
 def write_page(output, page, *, alias=None):
     content, meta = page
+    # These files and the text packs must come from this exact Pages release.
+    content = re.sub(r'((?:src|href)=")(?:\./|/martini-daily/)(language\.js|language\.css|app\.js|archive\.js)(?:\?[^"]*)?"',
+                     lambda match: f'{match[1]}{HOME}{match[2]}?v={output_revision(output)}"', content)
     target = output / (alias or meta.path).strip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
@@ -1137,10 +1148,23 @@ def render_archive(source, database, output):
     )
     archive = (source / "archive.html").read_text(encoding="utf-8")
     release = output / HOME.strip("/")
-    theme_assets = [release / name for name in THEME_ASSETS]
+    translation_files = [f'data/en/{key}.json' for key in
+                         ('common', 'topics', *(issue['date'] for issue in issues))]
+    # In the importer's first (private) build, a new issue may not have a pack yet.
+    theme_assets = [release / name for name in (*THEME_ASSETS, *BILINGUAL_ASSETS, *translation_files)
+                    if name not in translation_files or (source / name).is_file()]
     for path in theme_assets:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes((source / path.relative_to(release)).read_bytes())
+    version_file = release / "data/en/version"
+    version_file.parent.mkdir(parents=True, exist_ok=True)
+    stamp = sha256()
+    for file in theme_assets:
+        if file.name in BILINGUAL_ASSETS or file.parent == version_file.parent:
+            stamp.update(file.name.encode())
+            stamp.update(file.read_bytes())
+    version_file.write_text(stamp.hexdigest()[:16], encoding="ascii")
+    theme_assets.append(version_file)
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
     research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
     links_script = release / "article-links.js"
@@ -1200,6 +1224,10 @@ def render_archive(source, database, output):
         release / "data" / "archive.js", release / "data" / "three-months.js", seo_index,
         *(release / "data" / "issues" / f"{issue['date']}.js" for issue in issues),
     ]
+    # Draft previews can precede translation. Production must only serve paired releases.
+    if os.environ.get("GITHUB_REPOSITORY") == "montaneh/montaneh.github.io":
+        from translate_reading import collect, verify
+        verify(collect(release), release / 'data/en')
     entries = {}
     for item in files:
         body = item.read_bytes()
