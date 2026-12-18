@@ -36,6 +36,27 @@ class PublicText(HTMLParser):
             self.strings.add(data)
 
 
+DRAFT_START = "2026-12-19"
+
+
+def searchable(item):
+    # The reading UI also looks up individual fields for English search.
+    for name, fields in (
+        (None, "title summary source sourceType topic whyRead"),
+        ("book", "title author publisher genre edition whyRead startHere"),
+        ("podcast", "participants duration"),
+        ("research", "question findings limitations implications"),
+        ("somaFlow", "focus reflection"),
+        ("image", "credit alt"),
+    ):
+        obj = (item.get(name) or {}) if name else item
+        for key in fields.split():
+            value = obj.get(key)
+            if isinstance(value, str):
+                yield value
+    yield from item.get("tags", [])
+
+
 def collect(daily):
     packs = {}
     for path in sorted((daily / 'data/issues').glob('????-??-??.js'), reverse=True):
@@ -45,6 +66,9 @@ def collect(daily):
         for item in issue['articles']:
             parser.reading = True
             parser.handle_data(item.get('dateLabel') or '')
+            if path.stem >= DRAFT_START:
+                for text in searchable(item):
+                    parser.handle_data(text)
             parser.reading = False
             parser.feed((daily / 'articles' / item['id'] / 'index.html').read_text())
         packs[path.stem] = parser.strings
@@ -53,6 +77,11 @@ def collect(daily):
         parser.feed(path.read_text())
     packs['topics'] = parser.strings
     shared = set.intersection(*packs.values()) if packs else set()
+    # The reader always loads common.json. A new edition must not require
+    # moving previously shared labels into otherwise frozen historical packs.
+    common = daily / 'data/en/common.json'
+    if common.is_file():
+        shared = set(json.loads(common.read_text())) & set.union(*packs.values())
     packs['common'] = shared
     for key, values in packs.items():
         if key != 'common':
@@ -133,6 +162,8 @@ def main():
         except ValueError as error:
             cli.error(str(error))
         return
+    if any(day >= DRAFT_START for day in packs if day[:1].isdigit()):
+        cli.error('Use bilingual_draft.py for private preparation. Publication is check-only.')
     if args.cache is None:
         cli.error('Generation requires --cache')
     cache = {}

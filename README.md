@@ -79,15 +79,25 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 在侧栏、移动端顶部、归档或详情页点击 EN / 中文。默认显示中文，浏览器记住手动选择。可通过 `?lang=en` 和 `?lang=zh` 预览。已撰写的独立英文页优先，其余页面使用本地生成的英文阅读包，标明机器翻译。原文、媒体、登录与收藏 ID 不变。缺少译文时保留中文。阅读模式需要 JavaScript，不新增索引网址。进入单期只需公共词表和当期译文，跨期浏览、精选与搜索按所需日期加载。
 
-`language.js` 保存界面译文，`data/en/` 按原文精确匹配。新增或改写文章后，可在 Apple Silicon 上从已构建的公开目录增量生成，再复核专有名词、数字、语气与证据性质。模型和缓存放在仓库之外。当前生成工具使用 mlx-lm 0.32.2 和 [Hy-MT2-1.8B-4bit](https://huggingface.co/mlx-community/Hy-MT2-1.8B-4bit/tree/e5c6fe56c7b3bc77fae5ae92db31f2178f1e6912)。已校正的版本优先于模型缓存。仅核查覆盖率时无需模型。
+`language.js` 保存界面译文，`data/en/` 按原文精确匹配。从 2026-12-19 起，云端采编每条内容时同步翻译。待确认稿须含中英文两版及来源覆盖报告。确认后将当期和专题译文与中文、解读一起提交。导入阶段只校验，缺译或校验失败时保留上一份完整归档。
+
+在私有隔离工作副本导入中文稿和解读，并导出归档。以下命令中，`DAY` 是期次，`WORK` 是空的临时目录，`DRAFT` 是存有期次与解读的私稿目录。模型、临时词表和审校记录都留在仓库外。
 
 ```sh
-python3 -B scripts/build_public_site.py --output /tmp/martini-daily-pages
-python3 -B scripts/translate_reading.py /tmp/martini-daily-pages/daily --model "$MODEL_DIR" --cache "$HOME/.cache/montane-en.jsonl"
-python3 -B scripts/translate_reading.py /tmp/martini-daily-pages/daily --check
+python3 -B scripts/build_public_site.py --output "$WORK/pages"
+python3 -B scripts/bilingual_draft.py missing "$WORK/pages/daily" "$DAY" --out "$WORK/new.json"
+# 用已同步完成的译文填充 new.json 的每一项，补齐新增文本并复核
+python3 -B scripts/bilingual_draft.py pack "$WORK/pages/daily" "$DAY" --translations "$WORK/new.json" --out "$DRAFT"
+cp "$DRAFT/en-$DAY.json" "data/en/$DAY.json"
+cp "$DRAFT/en-topics.json" data/en/topics.json
+python3 -B scripts/build_public_site.py --output "$WORK/preview"
+python3 -B scripts/check_public_site.py --output "$WORK/preview"
+python3 -B scripts/bilingual_draft.py check "$WORK/preview/daily" "$DAY"
+# 实际核对数字和单位、专名、证据条件及中英页面后再记入审校结果
+python3 -B scripts/bilingual_draft.py review "$WORK/preview/daily" "$DAY" --out "$DRAFT" --reviewed numbers names scope pages
 ```
 
-已确认稿沿用 Import reviewed editions。导入后先按静态页面检查译文覆盖，有缺口才在 GitHub runner 补译。使用锁定版本的 node-llama-cpp 和经 SHA-256 验证的 [Hy-MT2 1.8B](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF)。模型在 runner 上处理文本，无需外部翻译 API。已校正的译文始终优先，中文原稿及 ID 保持不变。缺译、模型失败或校验失败会中止本次归档提交，下一轮沿用现有任务重试。机器检查不代替人工核对原意。
+私稿中两份译文和 `en-review.json` 与期次、解读一起冻结。只有两份译文按上面的文件名映射进入公开目录。历史译文按相同中文原文复用。检查范围包括文章页、期次页、专题、关于页、图片说明和搜索字段。数字检查仅能发现部分问题，仍须逐篇对照原文和译文确认实验条件、准确度的分母及结论边界。
 
 英文包与中文数据同一次提交，Pages 复核后在同一份发布包中更新界面脚本和两种语言的内容。预览需用 HTTP 同时提供构建目录的 `/daily/` 和源站的 `/martini-daily/`，直接打开本地 HTML 不能加载 JSON。
 
