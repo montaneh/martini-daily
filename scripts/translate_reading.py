@@ -31,6 +31,9 @@ class PublicText(HTMLParser):
 
     def handle_data(self, data):
         data = data.strip()
+        # The footer signature is identical in both languages, including historical issues.
+        if data == "By 梦婷Montane":
+            return
         if self.reading and HAN.search(data) and not re.fullmatch(
                 r'(?:\d{4}年\d+月\d+日(?:日报)?|第\s*\d+\s*期|\d{4}-\d\d-\d\d .{1,6}|星期. · .+|\d+ 条内容)', data):
             self.strings.add(data)

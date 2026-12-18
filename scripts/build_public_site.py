@@ -393,7 +393,7 @@ def public_links(categories, include_archive=True, *, topics=None):
     return '<nav class="public-links" aria-label="日报导航">' + "".join(link(url, title) for title, url in links) + "</nav>"
 
 
-def footer_disclosure(content, label=f"By {AUTHOR}"):
+def footer_disclosure(content, label="By 梦婷Montane"):
     return (f'<details class="byline-disclosure"><summary>{html(label)}</summary>'
             f'<div class="byline-bubble">{content}</div></details>')
 

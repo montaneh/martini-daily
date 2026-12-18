@@ -693,7 +693,7 @@ def verify_byline(doc, path, expected_intro):
     if kind == "archive":
         require(summary.text() == "站点导航" and not intros, f"{path}: archive footer must remain navigation-only")
     else:
-        require(summary.text() == "By Montane", f"{path}: missing By Montane entry")
+        require(summary.text() == "By 梦婷Montane", f"{path}: incorrect footer byline")
         if kind.startswith("en-"):
             require(len(intros) == 1 and english_words(intros[0].text()) >= 15,
                     f"{path}: missing English By Montane introduction")
