@@ -32,6 +32,11 @@
 
 ## 编辑约束
 
+- 逐源查看多个栏目、归档、专题、相关作品或可见订阅流。遇到有价值的线索继续翻页，记录浏览范围、候选、停止原因与未覆盖部分。不得默认只看最新一两条，也不为凑数拆分同一作品。
+- 基础研究、思想深度、审美价值、知识启发任一成立均可独立推荐。写明具体贡献和证据边界，无需证明即时应用或商业可行性。保留去重、原文核验与每期上限。
+- 路透受限时查署名转载并对照机构原始公告，分清预告和已发生的事。众筹核对项目、更新、厂商及销售页，分别记录募资、预订、交付和现货状态。未核实的价格或发货时间不推断，可单独介绍有一手依据的设计。
+- 无合法图片或可用官方嵌入时采用纯文字版，保留原文入口和完整解读。书封、播客、论文及艺术作品同样适用。
+
 - 收录可核验的首发报道、独立调查、深度采访、行业报告、创作项目、官方发布与论文。新闻引用首发媒体与署名作者，涉及政策、产品性能或研究结论时，另查对应公告、文档、数据或研究。核验原始页面。所有来源无法确认原始发布日期时均省略日期，优质且未重复的内容正常入选，不推断为最新发布。
 - 预印本标注为「预印本／未经同行评审」。同行评审、官方发布、媒体报道与学术讲座使用各自的证据标签。
 - 科技类 X、YouTube 条目注明源账号或频道。可核对的官网公告与原始社媒链接同时保留。
@@ -102,7 +107,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 
 - **首次发现入口**记录渠道、入口链接、发现时间和轮次，保留最早一次。可选补记后来发现的入口；私人任务引用仅用于内部交接。
 - **最终核验原文**记录规范原文链接、发布者、原始发布日期或版本、证据类型与核验时间。原文未核实则留空并记原因。按 DOI、保留内容标识的规范链接、节目单集、项目版本、作品或同一事件去重。公开卡片使用最终核验原文。
-- 写明本期候选数、重复数、原文无法核验数、缺配图或获准媒体数和最终入选数。逐条核对关键主张与媒体授权，向 Montane 发送拟上线期次和条数，获得当期版本确认后再发布。
+- 写明本期候选数、重复数、原文无法核验数、纯文字入选数（包含在最终入选内）和最终入选数。逐条核对关键主张与媒体授权，向 Montane 发送拟上线期次和条数，获得当期版本确认后再发布。
 
 ### 有新演奏方式的智能乐器
 
@@ -175,6 +180,8 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 新兴科技 | [Adobe Creative Cloud · 设计教程](https://www.youtube.com/@AdobeCreativeCloud/videos) | 恢复版面与矢量化两条不同路径，可用具体输入与输出核验。 | [Skip the Rebuild: Turn a PDF into an Editable File in InDesign ｜ Adobe Creative Cloud](https://www.youtube.com/watch?v=gV-Z5lvcBhw)，2026-12-15 · [Turn a Rough Sketch into Editable Vector Art Fast in Illustrator ｜ Adobe Creative Cloud](https://www.youtube.com/watch?v=RxcsxlYCbIE)，2026-12-11 | 2026-12-16 |
 
 | 音乐科技与乐器 | [Sound Connections](https://soundconnections.io/) | 关注音乐技术、制作流程与产业变化的署名访谈，部分单集提供逐字稿。核对产品方背景，把嘉宾观点与可独立验证的性能、授权和分账规则分开。 | [Jongpil Lee 谈 AI 音乐归因](https://soundconnections.io/sound-connections/175-ai-attribution-and-the-new-music-economy-jongpil-lee/)，2026-12-09 | 2026-12-12 |
+| 音乐科技与乐器 | [Music Ally](https://musically.com/) | 音乐产业专业媒体。每日浏览新闻、专题和往期，关注创作工具、数字乐器、AI 音乐、互动体验与授权。用官方 RSS 补查，产品和授权信息回查一手出处。 | [Aiode 与 Delphos 创作工具](https://musically.com/2026/12/17/aiode-and-delphos-open-up-their-ai-music-tech-to-more-creators/)，2026-12-17；[Roblox 与用户创作趋势](https://musically.com/2026/12/16/reports-explore-2026s-big-trends-with-roblox-and-ugc-gaming/)，2026-12-16 | 2026-12-18 |
+| 音乐科技与乐器 | [designboom](https://www.designboom.com/) | 跟踪声音装置、交互设计与艺术家的创作方法，区分编辑报道和作者投稿，回查作品原始记录。 | [Sonic Motion](https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/)，2015-06-30；[Yuri Suzuki 的 UTOOTO 互动声学装置](https://www.designboom.com/art/in-yuri-suzuki-utooto-sonic-interactive-installation-modular-horns-london-08-11-2025/)，2025-08-11 | 2026-12-18 |
 
 ## 书籍选题
 
@@ -186,7 +193,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 - 需要拓宽题材或了解读者反馈时，查看[豆瓣读书](https://book.douban.com/)和 [Goodreads](https://www.goodreads.com/genres) 的主题书单与读者书评。引用 Goodreads 评分时标明查询日期和统计口径，跨版汇总分按全书总评记录。
 - 以出版社、作者官方资料或权威图书馆书目核对书名、作者、出版社、版本、出版日期及可用的 ISBN。译本注明译者，分别标明原版和所荐译本的出版日期。
 - 简述书的独特之处、适读人群及一个具体启发。区分作者观点、实证研究与实务经验。豆瓣评分仅在可核验到所荐版本时附上，并注明查询日期。
-- 公开版沿用书籍卡片的 ChatGPT 解读入口。书封使用已核对展示许可且对应所荐版本的图片。
+- 公开版沿用书籍卡片的 ChatGPT 解读入口。只展示已获许可的对应版本书封，否则用纯文字。
 
 ## 播客选题
 
@@ -198,7 +205,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 时尚与艺术品 | 石材与雕塑修复 | [Immaterial · The Met](https://www.metmuseum.org/perspectives/immaterial-stone)、[收听](https://omny.fm/shows/immaterial/stone)、[馆藏原图](https://www.metmuseum.org/art/collection/search/197822) | 2024-06-04 |
 | 瑜伽 · 哲学 | 瑜伽与技术 | [The Yogic Studies Podcast #56](https://www.yogicstudies.com/blog/56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence)、[收听](https://podcast.yogicstudies.com/1046752/episodes/19459842-56-mark-singleton-yoga-machine-technology-transhumanism-and-transcendence) | 2026-07-13 |
 
-所有栏目都可选播客单集。先查节目官网、官方订阅源、文字稿或发布者频道，其他播客平台可用来补核时长及收听入口。标注节目、嘉宾、可核实的首发日期和时长，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
+所有栏目都可选播客单集。先查节目官网、官方订阅源、文字稿或发布者频道，其他播客平台可用来补核时长及收听入口。按标题、嘉宾和单集编号或 GUID 匹配官方 RSS、播放器及收听平台。标注节目、嘉宾、可核实的首发日期和对应播放版本的时长，跨平台不一致时标明版本，无法核实时不猜测，链接到官方单集页。说明值得听的理由，能核验时附时间戳或文字稿。涉及研究结论时核对原始论文，标明投资方视角、嘉宾观点及已披露的赞助。优先选有明确见解的单集，值得补听的旧节目可标为「长听」。
 
 - **新兴科技**。[The a16z Show](https://a16z.com/podcasts/a16z-show/)。
 - **脑认知科学**。[Speaking of Psychology（APA）](https://www.apa.org/news/podcasts/speaking-of-psychology)、[The BRAIN Podcast](https://academic.oup.com/brain/pages/podcast)。

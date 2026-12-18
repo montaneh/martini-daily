@@ -19036,5 +19036,3401 @@
       }
     ],
     "updatedAt": "2026-12-17"
+  },
+  "five-instruments-play-by-gesture": {
+    "lead": "两个人面对一台乐器时，能否看见对方刚改了什么，决定了下一步怎么接。五款产品中，Tembo 把时间留在桌上，另四款更擅长把动作变成此刻的演奏。以下依据厂商资料、演示说明及注明的上手评测，未做同场实测。",
+    "sources": [
+      {
+        "label": "马天尼DAILY · 五款乐器资料合辑",
+        "url": "https://bastl-instruments.com/instruments/kalimba"
+      },
+      {
+        "label": "Bastl Instruments · Kalimba 实演",
+        "url": "https://www.youtube.com/watch?v=kJ1Zq4BRD5E"
+      },
+      {
+        "label": "Musical Beings · Tembo 实演",
+        "url": "https://www.youtube.com/watch?v=sTRyt3GG5Xc"
+      },
+      {
+        "label": "Tembo 官网与候补登记",
+        "url": "https://musicalbeings.com/"
+      },
+      {
+        "label": "Tembo 众筹原页",
+        "url": "https://www.kickstarter.com/projects/musicalbeings/tembo-a-new-musical-instrument-for-playful-music-making/description"
+      },
+      {
+        "label": "Bastl 众筹更新",
+        "url": "https://www.kickstarter.com/projects/bastl-kalimba/bastl-kalimba/posts"
+      },
+      {
+        "label": "SENTIA Instruments · TILES 实演",
+        "url": "https://www.youtube.com/watch?v=tL2qUFJreRc"
+      },
+      {
+        "label": "SENTIA TILES 官网与候补",
+        "url": "https://www.sentiainstruments.com/tiles"
+      },
+      {
+        "label": "TILES 首版商品页",
+        "url": "https://www.sentiainstruments.com/shop/p/product-4-9e76d-pr6ls-ddx8r-99ddn"
+      },
+      {
+        "label": "Sonari · 创作者实演",
+        "url": "https://www.youtube.com/watch?v=fMY-l7VNwXk"
+      },
+      {
+        "label": "Sonari 官网与试用",
+        "url": "https://playsonari.com/"
+      },
+      {
+        "label": "Apple 美区商店 · Sonari",
+        "url": "https://apps.apple.com/us/app/sonari-midi-controller/id6803577489"
+      },
+      {
+        "label": "Sonari · 手势识别说明",
+        "url": "https://playsonari.com/without-touching"
+      },
+      {
+        "label": "Apple · 21 关节点与手势检测",
+        "url": "https://developer.apple.com/videos/play/wwdc2025/272/?time=0"
+      },
+      {
+        "label": "Audima Labs · Sway 实演",
+        "url": "https://www.youtube.com/watch?v=WhfRJhFyZFg"
+      },
+      {
+        "label": "Audima Labs 官网",
+        "url": "https://audima.com.au/"
+      },
+      {
+        "label": "Sway 玩法与标价",
+        "url": "https://audima.com.au/faqs/"
+      },
+      {
+        "label": "Sway 批次进度",
+        "url": "https://audima.com.au/updates/"
+      },
+      {
+        "label": "FutureMusic · Sway 上手记录",
+        "url": "https://futuremusic.com/2026/10/audima-labs-sway-midi-controller-review/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Musical Beings Tembo｜两个人改同一拍",
+        "text": "设想第一人摆几块木片做底鼓，第二人把另一排的木块挪一格，循环一转就听得出变化。8×5 磁吸网格让人看见声音何时出现，两个人能指着同一格轮流改，放回原位就能撤销。叠两块 Beats 可以在一格触发两个十六分音符。内置麦克风能把拍桌声录成采样，扬声器直接放响。初学者有机会先用耳朵找节奏，再理解步进编排。这是共玩设想，学习效果尚未测试。五轨和实体格限制了编排规模，每步能否独立编辑力度、音高仍待量产版证实。官网显示众筹售罄，下一批可登记候补，未核到新订单价格与交期。",
+        "source": {
+          "label": "Musical Beings · Tembo 实演",
+          "url": "https://www.youtube.com/watch?v=sTRyt3GG5Xc"
+        }
+      },
+      {
+        "title": "Bastl Kalimba｜拨完还可以倾斜",
+        "text": "手指拨动簧片，内置麦克风拾取力度，触摸感应让手指继续参与控制。倾斜机身时，加速度计可以激励物理建模引擎，也可以改变 FM 声部左右声道的滤波。现场一颗音还没消失，手腕就能继续塑形。自带电池和扬声器，能独立演奏。官网列出的众筹期已过，可登记候补，未核到实际发货进度。",
+        "source": {
+          "label": "Bastl Instruments · Kalimba 实演",
+          "url": "https://www.youtube.com/watch?v=kJ1Zq4BRD5E"
+        }
+      },
+      {
+        "title": "SENTIA TILES｜弯音时指下也有回声",
+        "text": "按压、滑动可以弯音、加入颤音，24 个独立驱动的触觉执行器让反馈落在相应指下。内置音源和录音功能，不接电脑也能演奏，可从耳机或线路输出监听。对现场演奏者，值得试的是不盯着屏幕能否找到上一颗音。官网首版限十台，下单页标 US$999，预计 2027 年 1 月交付。普发另设候补，厂商预计 2027 年夏季。",
+        "source": {
+          "label": "SENTIA Instruments · TILES 实演",
+          "url": "https://www.youtube.com/watch?v=tL2qUFJreRc"
+        }
+      },
+      {
+        "title": "Sonari · 包含AI",
+        "text": "AI 用在本地视觉输入：识别摄像头里的手部姿态与关节位置，应用再把用户的手势转换为演奏控制和 MIDI/MPE；音符、节奏和表达仍由用户决定。开发者介绍了二十一个关节点。Apple 的技术讲解用来理解端侧识别，并不能证明这款应用选用了哪一个具体模型。抬手可以推高音符，在 Mac 内就能发声，也能控制兼容音源。美区已上架，需 Apple 芯片及 macOS 26 或更新版本，开发者标价 US$99，提供十四天试用。",
+        "source": {
+          "label": "Sonari · 创作者实演",
+          "url": "https://www.youtube.com/watch?v=fMY-l7VNwXk"
+        }
+      },
+      {
+        "title": "Audima Labs Sway｜把手伸进一张看不见的键盘",
+        "text": "红外传感器读取手的高度和横向位置。根据 FutureMusic 的上手记录，最多可分十二个演奏区。挥过区域触发音符或和弦，升降和横移可调已映射的音色、滤波等参数。它输出 MIDI，需连接软件或硬件合成器。评测者提到映射操作不够顺畅。官网公开索引标零售价 US$830，第四批已关闭，第五批预估 2027 年 3 月预订、6 至 7 月交付。更新页直连受限，预估不代表现在可买。",
+        "source": {
+          "label": "Audima Labs · Sway 实演",
+          "url": "https://www.youtube.com/watch?v=WhfRJhFyZFg"
+        }
+      },
+      {
+        "title": "编曲和现场表演，分别该试什么",
+        "text": "编曲先试两个人能否轮流改一拍，Tembo 留下的位置最容易讨论。表演先试同一音的三次起落，Kalimba 有簧片作起点，TILES 多了指尖回馈。Sonari 可以只带电脑，Sway 则让人自行挑选外接音源。空中演奏尤其值得复测的是连续几次落在同一区域时，自己能否稳定找到拍点。下方来源分别列出五段演示和产品入口。",
+        "source": {
+          "label": "FutureMusic · Sway 上手记录",
+          "url": "https://futuremusic.com/2026/10/audima-labs-sway-midi-controller-review/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "serafini-regression-eval-workflows": {
+    "lead": "Serafini 的预测有一个很现实的前提。团队得先说清哪一次失败值得记住，以及怎样才算修好。",
+    "sources": [
+      {
+        "label": "Fabrizio Serafini 等 · a16z New Media",
+        "url": "https://www.a16z.news/p/big-ideas-2027-part-1"
+      },
+      {
+        "label": "a16z · 配套视频",
+        "url": "https://www.youtube.com/watch?v=GYrXuzZLoP4"
+      },
+      {
+        "label": "a16z · 第二部分",
+        "url": "https://www.a16z.news/p/big-ideas-2027-part-2"
+      }
+    ],
+    "sections": [
+      {
+        "title": "谁在学习",
+        "text": "原文讨论由模型、工具和评估组成的应用流程。团队可以重写检索步骤、调整工具调用次序，基础模型即使保持不变，下一次完成工作的路径也会不同。",
+        "source": {
+          "label": "Fabrizio Serafini 等 · a16z New Media",
+          "url": "https://www.a16z.news/p/big-ideas-2027-part-1"
+        }
+      },
+      {
+        "title": "把一个错误留住",
+        "text": "设想助手把两个同名客户合并。编辑会保留一份脱敏输入和正确的分开结果，再加入确实应合并的对照例。这样，简单地禁止所有合并也过不了关。这是对作者方法的举例。",
+        "source": {
+          "label": "Fabrizio Serafini 等 · a16z New Media",
+          "url": "https://www.a16z.news/p/big-ideas-2027-part-1"
+        }
+      },
+      {
+        "title": "什么时候换流程",
+        "text": "作者主张把成功做法留作可复用的方法，变更先跑仍在更新的评估集。若评估只收容易判断的错误，就会漏掉难以量化的损害。这是投资机构的前景判断，实际收益需要部署数据检验。",
+        "source": {
+          "label": "Fabrizio Serafini 等 · a16z New Media",
+          "url": "https://www.a16z.news/p/big-ideas-2027-part-1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "darwin-voyage-beagle-field-evidence": {
+    "lead": "旅行中的观察能走多远，常常取决于作者愿不愿把样本怎样到手写清楚。",
+    "sources": [
+      {
+        "label": "Charles Darwin · Standard Ebooks",
+        "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle"
+      },
+      {
+        "label": "第一章",
+        "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/chapter-1"
+      },
+      {
+        "label": "第二章",
+        "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/chapter-2"
+      },
+      {
+        "label": "版本说明",
+        "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/colophon"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先问谁收集了尘土",
+        "text": "第一章中，达尔文写到另一条船上取得的四包尘土。船所在的位置让标本有了坐标。读的时候不妨把他亲眼看见的东西和别人交到他手上的东西分两栏。",
+        "source": {
+          "label": "第一章",
+          "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/chapter-1"
+        }
+      },
+      {
+        "title": "一台显微镜改变了问题",
+        "text": "书中引入埃伦贝格的鉴别。看见微小生物之后，问题从风能把细粉吹多远，变成哪些地方可能有这样的成分。相同成分也可能来自多处，不能仅凭相似就确定唯一出发点。",
+        "source": {
+          "label": "第一章",
+          "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/chapter-1"
+        }
+      },
+      {
+        "title": "换一个感官再试",
+        "text": "第二章转入里约，留意他怎样描写蛙声。给自己一次短练习，先写声音怎样反复出现，再写自己猜测的来源。所荐版本为 Standard Ebooks 英文版，可对读版本页了解底本。",
+        "source": {
+          "label": "第二章",
+          "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle/text/chapter-2"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "somaflow-choose-when-to-look": {
+    "lead": "试着把看反馈的决定留给自己。今天只观察什么时候想确认手的位置，抬高多少由自己选。",
+    "sources": [
+      {
+        "label": "Yoga With Adriene · 活动背景",
+        "url": "https://www.youtube.com/watch?v=aA9EI3NKUS4"
+      },
+      {
+        "label": "Lim 等 · 手指轨迹研究",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41992310/"
+      },
+      {
+        "label": "期刊 DOI",
+        "url": "https://doi.org/10.1097/NPT.0000000000000553"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先用身体记一个位置",
+        "text": "适合坐姿活动上肢没有不适的成年人。双脚落稳，视线向前，在舒服的范围慢慢抬一只手再放下，照常呼吸。手到胸前就可以停。无需录像，也可请同伴在你开口时才说出高度。",
+        "source": {
+          "label": "Yoga With Adriene · 活动背景",
+          "url": "https://www.youtube.com/watch?v=aA9EI3NKUS4"
+        }
+      },
+      {
+        "title": "试着撤掉一次提示",
+        "text": "做三次，每次先说出位置，再选择要不要看本机侧面回放。随后不看再做三次。比较肩膀的用力、手停下的把握，以及想求证的冲动。可以缩小动作、换手或随时结束，出现疼痛或头晕就停。",
+        "source": {
+          "label": "Yoga With Adriene · 活动背景",
+          "url": "https://www.youtube.com/watch?v=aA9EI3NKUS4"
+        }
+      },
+      {
+        "title": "为什么让自己选",
+        "text": "Lim 等人研究的是三十二名帕金森病患者的手指轨迹任务，比较自主选择反馈与配对给反馈。它启发了这次原创设计，不能证明抬手练习的效果。所附瑜伽视频仅供活动背景参考。下次先做无提示的一组，观察顺序有何影响。",
+        "source": {
+          "label": "Lim 等 · 手指轨迹研究",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41992310/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "chen-handwriting-session-adaptation": {
+    "lead": "把每次开机需要重做的工作缩小，是这项研究最接近日常生活的部分。",
+    "sources": [
+      {
+        "label": "Yue Chen 等 · arXiv 2612.25948v1",
+        "url": "https://arxiv.org/abs/2612.25948"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.25948v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "为什么昨天的参数会失灵",
+        "text": "脑内电极记录的活动会跨日漂移。研究利用 FALCON H2 的尝试手写数据，把某次记录留到后面，模拟遇到新的一天。",
+        "source": {
+          "label": "Yue Chen 等 · arXiv 2612.25948v1",
+          "url": "https://arxiv.org/abs/2612.25948"
+        }
+      },
+      {
+        "title": "哪部分需要重学",
+        "text": "团队先训练共用解码器，再固定主干，让较小的输入对齐模块适应当天数据。配合语言模型，不使用校准标签的词错率从基线的 26.99% 降到 12.10%，再用三句校准得到 7.41%。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25948v1"
+        }
+      },
+      {
+        "title": "数字之外的负担",
+        "text": "一个人多天的记录可以考验跨日稳定性，却不能覆盖不同人的动作策略。下一项实用指标是从开机到独立写出第一句话的时间，包括失败后重试。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25948v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "cohen-neural-information-budget": {
+    "lead": "一张准确率表很难告诉人下一笔经费该花在哪里。这个模型的用途是把每一处假设都摊出来。",
+    "sources": [
+      {
+        "label": "Michael X Cohen · arXiv 2612.25541v1",
+        "url": "https://arxiv.org/abs/2612.25541"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.25541v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从什么地方开始算",
+        "text": "给定一个假设的神经编码，信号到达测量端之前已经受距离和空间混合影响。作者分别模拟头皮脑电、皮层表面与皮层内记录，测量路径各有不同。",
+        "source": {
+          "label": "Michael X Cohen · arXiv 2612.25541v1",
+          "url": "https://arxiv.org/abs/2612.25541"
+        }
+      },
+      {
+        "title": "把损失换成时间",
+        "text": "框架将可用信息同达到目标准确率所需的记录时间联系起来。只有在其余假设固定的条件下，减少某一环的噪声才有可解释的时间收益。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25541v1"
+        }
+      },
+      {
+        "title": "怎样使用上界",
+        "text": "先带入自己设备的参数，再改变最不确定的一项。如果结论跟着翻转，就优先测量这一项。模拟上限取决于输入假设，不能当成真实使用者的能力上限。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25541v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "feng-mmbear-sensory-routing": {
+    "lead": "模型可以把视听线索如何参与预测画出来。解释这些权重时，还要记得电影本身就让线索彼此关联。",
+    "sources": [
+      {
+        "label": "Pinyuan Feng 等 · arXiv 2612.25194v1",
+        "url": "https://arxiv.org/abs/2612.25194"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.25194v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "固定混合会漏掉什么",
+        "text": "把所有模态先按固定比例合并，后面的读出层便只能接收这一份组合。作者引入注意力路由，让不同区域形成各自的线索组合。",
+        "source": {
+          "label": "Pinyuan Feng 等 · arXiv 2612.25194v1",
+          "url": "https://arxiv.org/abs/2612.25194"
+        }
+      },
+      {
+        "title": "换素材后还能用吗",
+        "text": "团队用自然观影数据检验脑区和体素两个尺度的预测，另看刺激分布改变后的表现。作者报告路由模式与已有脑网络存在对应关系。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25194v1"
+        }
+      },
+      {
+        "title": "一个必要的对照",
+        "text": "说话的嘴形常和声音同步，模型可能借一条线索替另一条。编辑会进一步看静音、错配和只听对白时的预测变化，再谈特定通道的作用。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25194v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "karaliou-voice-age-perception": {
+    "lead": "给用户反馈以前，先问用户想知道哪一种答案。身份信息和某几位听众的印象需要分别解释。",
+    "sources": [
+      {
+        "label": "Mikalai Karaliou · arXiv 2612.26855v1",
+        "url": "https://arxiv.org/abs/2612.26855"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.26855v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两套标签怎样来",
+        "text": "作者分析约十七万名应用用户的录音，又请三位听者盲评三百段。前一套来自使用者自报，后一套记录听觉印象。两套资料的规模和含义相差很大。",
+        "source": {
+          "label": "Mikalai Karaliou · arXiv 2612.26855v1",
+          "url": "https://arxiv.org/abs/2612.26855"
+        }
+      },
+      {
+        "title": "一档有多大影响",
+        "text": "对照自报年龄组，作者给出的精确命中率为 59%，放宽到相邻一档以内则为 95.5%。如果界面只显示后一数值，用户很难判断分档边缘的摇摆。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.26855v1"
+        }
+      },
+      {
+        "title": "留一个不回答的出口",
+        "text": "听者人数有限，录音来自特定应用，模型和数据也未开放。声音训练可以让使用者主动选择是否看印象反馈，并让模糊样本保持未定，避免把印象写成身份判定。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.26855v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "coppin-cross-sensory-design": {
+    "lead": "一幅图最值得传递的部分，有时只是两条线在哪里相交。先找到读者要做的判断，才知道声音应当怎样变化。",
+    "sources": [
+      {
+        "label": "Peter W. Coppin 等 · Frontiers in Computer Science",
+        "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1871906/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "两种工作方法怎样碰面",
+        "text": "论文把工作室的横向探索和应用科学的分层分析并置。前者可以迅速做出几种听觉版本，后者帮助明确每个版本传递了什么。",
+        "source": {
+          "label": "Peter W. Coppin 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1871906/full"
+        }
+      },
+      {
+        "title": "怎样检验一次转换",
+        "text": "设想把两条曲线交给两个音色。读者能区分音色，只说明能辨认两条线。再让他指出两者何时交换高低，才问到了图表的关系。这个例子是编辑推演。",
+        "source": {
+          "label": "Peter W. Coppin 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1871906/full"
+        }
+      },
+      {
+        "title": "谁来决定等价",
+        "text": "作者综合多个项目提出理论。针对不同使用者，找到交点、记住趋势和比较数值是三项任务，仍需分别测试，不能靠一次顺利的演示通关。",
+        "source": {
+          "label": "Peter W. Coppin 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1871906/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "mang-bci-cognitive-motor-loop": {
+    "lead": "设备识别到了一个信号，使用者还需要把反馈同自己的意图联系起来。两件事之间的时间和含义都值得检查。",
+    "sources": [
+      {
+        "label": "Jing Mang 等 · Frontiers in Neurorobotics",
+        "url": "https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2023.1271967/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "运动开始之前",
+        "text": "作者梳理运动想象、动作感知与观察如何参与运动相关活动。手没有明显移动，也可能存在可供研究的信号。",
+        "source": {
+          "label": "Jing Mang 等 · Frontiers in Neurorobotics",
+          "url": "https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2023.1271967/full"
+        }
+      },
+      {
+        "title": "反馈怎样闭合回路",
+        "text": "系统把测量结果转成使用者能察觉的反馈。若一次尝试与返回的结果很难配对，就很难知道下次要沿用还是调整刚才的策略。",
+        "source": {
+          "label": "Jing Mang 等 · Frontiers in Neurorobotics",
+          "url": "https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2023.1271967/full"
+        }
+      },
+      {
+        "title": "谨慎读康复结论",
+        "text": "这是一篇梳理机制和技术路线的综述。设备内表现、撤去设备后的动作和日常独立性需要不同的评估，任何一项都不能包办另外两项。",
+        "source": {
+          "label": "Jing Mang 等 · Frontiers in Neurorobotics",
+          "url": "https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2023.1271967/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "hoelzemann-sensor-annotation-diary": {
+    "lead": "人记得自己去散步，未必记得走出门的那一秒。动作分类需要的是后一种精度。",
+    "sources": [
+      {
+        "label": "Alexander Hoelzemann 等 · Frontiers in Computer Science",
+        "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1379788/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "即时与回忆各漏掉什么",
+        "text": "参与者用十四天采集活动数据，研究比较当下标注与日末回忆。标签可由自己选择，贴近日常，也让不同人的词义更难对齐。",
+        "source": {
+          "label": "Alexander Hoelzemann 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1379788/full"
+        }
+      },
+      {
+        "title": "曲线怎样帮助回想",
+        "text": "作者把活动日记和可视化放在一起，参与者可以沿曲线检查哪一段漏了。研究报告标注一致性有所改善，分类表现也随之变化。",
+        "source": {
+          "label": "Alexander Hoelzemann 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1379788/full"
+        }
+      },
+      {
+        "title": "界面也会影响答案",
+        "text": "峰值可能提醒使用者，也可能诱使他把不确定的时刻贴到峰值上。编辑建议保留一个模糊区间，单独评估边界误差。",
+        "source": {
+          "label": "Alexander Hoelzemann 等 · Frontiers in Computer Science",
+          "url": "https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2024.1379788/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "maes-3mo-music-feedback": {
+    "lead": "音乐反馈有个特殊困难。声音刚反映出动作，它自己又可能改变下一步动作。",
+    "sources": [
+      {
+        "label": "Pieter-Jan Maes 等 · Frontiers in Neuroscience",
+        "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2016.00548/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先决定音乐的工作",
+        "text": "Maes 等人区分动机、监测和调整。若目的是监测，脚步变化和听觉变化之间要有稳定关系。若目的是引导，声音可以提前给出目标。",
+        "source": {
+          "label": "Pieter-Jan Maes 等 · Frontiers in Neuroscience",
+          "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2016.00548/full"
+        }
+      },
+      {
+        "title": "同一旋钮的两种方向",
+        "text": "设想让鼓点追随脚步，跑者听见自己加快。反过来让脚步跟着鼓点，控制权就转到节拍设定者手里。两种交互需要不同的说明。",
+        "source": {
+          "label": "Pieter-Jan Maes 等 · Frontiers in Neuroscience",
+          "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2016.00548/full"
+        }
+      },
+      {
+        "title": "撤去音乐再看",
+        "text": "模型来自运动与康复研究的综合。编辑会把愿意继续、当下跟得准和静音后还能否保持分开记录，避免把喜欢一段音乐解释成动作学习。",
+        "source": {
+          "label": "Pieter-Jan Maes 等 · Frontiers in Neuroscience",
+          "url": "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2016.00548/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "zhang-instrument-feedback-retention": {
+    "lead": "判断一件练习工具有没有教会人，最有信息量的一刻可能是它停止提示之后。",
+    "sources": [
+      {
+        "label": "Shengwen Zhang 等 · Frontiers in Psychology",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1956107/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "提示覆盖了哪些动作",
+        "text": "描述性综合的二十六份记录主要涉及钢琴与弓弦乐器。二十一份包含视觉反馈，十八份在演奏过程中给出反馈，两组可以重叠。",
+        "source": {
+          "label": "Shengwen Zhang 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1956107/full"
+        }
+      },
+      {
+        "title": "测试什么时候发生",
+        "text": "作者列出三份较晚场次的保留报告和两份换曲测试。测验中是否完全移除辅助也未被一致交代。这让即时改正与持久学习很难分开。",
+        "source": {
+          "label": "Shengwen Zhang 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1956107/full"
+        }
+      },
+      {
+        "title": "给下一版软件的建议",
+        "text": "保留同一乐句的无提示录音，再隔天换一个节奏相近的乐句。第一段考验记忆，第二段考验迁移。研究设计差异较大，现有材料不足以排出哪类提示最好。",
+        "source": {
+          "label": "Shengwen Zhang 等 · Frontiers in Psychology",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1956107/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "proverbio-piano-expression-eeg": {
+    "lead": "同一双手既要执行复杂动作，又要表达音乐。要把两者的神经活动区分开，远比给乐段贴标签困难。",
+    "sources": [
+      {
+        "label": "Alice Mado Proverbio 等 · Frontiers in Cognition",
+        "url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1945714/abstract"
+      },
+      {
+        "label": "期刊全文",
+        "url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1945714/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一次真实演奏留下什么",
+        "text": "研究选取巴赫、贝多芬和肖邦的作品，连续采集高密度脑电，用源重建估计活动位置，再按情绪类别比较。",
+        "source": {
+          "label": "期刊全文",
+          "url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1945714/full"
+        }
+      },
+      {
+        "title": "共同成分值得先看",
+        "text": "作者报告多个类别反复出现左侧运动执行相关模式，也描述忧郁和喜悦段落的差别。脑电源重建依赖模型，深部结构尤其需要谨慎解释。",
+        "source": {
+          "label": "期刊全文",
+          "url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1945714/full"
+        }
+      },
+      {
+        "title": "下一场怎样比较",
+        "text": "如果旋律、速度和触键同时改变，情绪很难单独归因。可以邀请多位钢琴家对同一段音乐给出不同处理，再检验哪些差异仍保留。",
+        "source": {
+          "label": "期刊全文",
+          "url": "https://www.frontiersin.org/journals/cognition/articles/10.3389/fcogn.2026.1945714/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "schmalzl-yoga-two-directions": {
+    "lead": "把瑜伽当作一个统一剂量，会遮住不同课堂之间最有意义的差异。",
+    "sources": [
+      {
+        "label": "Laura Schmalzl 等 · Frontiers in Human Neuroscience",
+        "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2015.00235/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "身体给了什么信息",
+        "text": "作者从身体活动和呼吸等成分出发，讨论由下而上的感觉输入。动作范围、呼吸节奏和支撑面都可能改变当下可以察觉的线索。",
+        "source": {
+          "label": "Laura Schmalzl 等 · Frontiers in Human Neuroscience",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2015.00235/full"
+        }
+      },
+      {
+        "title": "注意又怎样回来",
+        "text": "同一段动作可以一路数拍，也可以留意身体接触地面的感觉。两者改变了主动选择的信息。这里是用作者框架对照课堂，尚无优劣判断。",
+        "source": {
+          "label": "Laura Schmalzl 等 · Frontiers in Human Neuroscience",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2015.00235/full"
+        }
+      },
+      {
+        "title": "把解释写成可检验的问题",
+        "text": "保留动作和时长，只改变一条注意提示，然后看体验与表现是否一起变化。这篇理论文章提供研究问题，不能代替干预效果的比较。",
+        "source": {
+          "label": "Laura Schmalzl 等 · Frontiers in Human Neuroscience",
+          "url": "https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2015.00235/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "srivastava-yoga-implementation": {
+    "lead": "一门课在研究中有人带领，在社区里却可能找不到合适的教师和转介人。实施研究从这个落差开始。",
+    "sources": [
+      {
+        "label": "Vinod Srivastava 等 · Frontiers in Public Health",
+        "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1757700/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看责任怎样分配",
+        "text": "作者把实证研究、公开政策和认证材料放在一起。具体项目要分清谁判断适用性、谁带课、出现困难后由谁接手。",
+        "source": {
+          "label": "Vinod Srivastava 等 · Frontiers in Public Health",
+          "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1757700/full"
+        }
+      },
+      {
+        "title": "质量怎样留下记录",
+        "text": "可以分别记录参加、调整和退出。比如同样完成六节课，两次需要改换支撑和完全照做，反映的是不同的服务需求。此处是编辑建议。",
+        "source": {
+          "label": "Vinod Srivastava 等 · Frontiers in Public Health",
+          "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1757700/full"
+        }
+      },
+      {
+        "title": "费用问题仍需单算",
+        "text": "文章提供治理与评估框架，各地区的人力、培训和付费条件不同。它无法给出统一的成本节约数字，也无法回答商业课程的续费率。",
+        "source": {
+          "label": "Vinod Srivastava 等 · Frontiers in Public Health",
+          "url": "https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2026.1757700/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "schulze-yoga-participant-interviews": {
+    "lead": "一堂课愿意接纳不同能力的人，最终要看参与者能否实际选择动作和节奏。",
+    "sources": [
+      {
+        "label": "Theresa Schulze 等 · Frontiers in Psychiatry",
+        "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.715670/full"
+      }
+    ],
+    "sections": [
+      {
+        "title": "问题交给谁回答",
+        "text": "团队采用试过的十四问访谈提纲，收集住院参与者对团体课程的主观经验，再把材料整理成主题。",
+        "source": {
+          "label": "Theresa Schulze 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.715670/full"
+        }
+      },
+      {
+        "title": "可参与和有困难同时成立",
+        "text": "分析归纳出七个主题。有人感到课程能适应个体情况，也有人遇到身体上的限制。不同体验可以同时出现，不能拿平均满意度盖过去。",
+        "source": {
+          "label": "Theresa Schulze 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.715670/full"
+        }
+      },
+      {
+        "title": "回到课堂如何使用",
+        "text": "编辑会把替代动作提前演示，并允许观察者暂时旁观。访谈有助于改善课程可及性，不能据此判断症状改变，更不能推及所有练习者。",
+        "source": {
+          "label": "Theresa Schulze 等 · Frontiers in Psychiatry",
+          "url": "https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.715670/full"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "ginsberg-pollinator-pathmaker-garden": {
+    "lead": "先把决定什么算美的权力交出去，才看得清自己平常替谁设计。",
+    "sources": [
+      {
+        "label": "Alexandra Daisy Ginsberg · Google Arts & Culture",
+        "url": "https://artsandculture.google.com/experiment/pollinator-pathmaker/2AHmYG4pB0XX6A"
+      },
+      {
+        "label": "Google Arts & Culture · 艺术家讲解",
+        "url": "https://www.youtube.com/watch?v=VbVYm3wTW58"
+      }
+    ],
+    "sections": [
+      {
+        "title": "委托里有一个意外的观众",
+        "text": "英国伊甸园项目委托这件作品。艺术家让人负责种植和照料，把传粉者需要的植物组合放进设计目标，人的观看退到第二步。",
+        "source": {
+          "label": "Alexandra Daisy Ginsberg · Google Arts & Culture",
+          "url": "https://artsandculture.google.com/experiment/pollinator-pathmaker/2AHmYG4pB0XX6A"
+        }
+      },
+      {
+        "title": "从条件生成布局",
+        "text": "在工具箱选择场地条件，系统返回一份定制设计。数字植物绘画组成三维花园，还可以换到种植平面。这里核对了项目说明和艺术家介绍，未在真实地块试种。",
+        "source": {
+          "label": "Alexandra Daisy Ginsberg · Google Arts & Culture",
+          "url": "https://artsandculture.google.com/experiment/pollinator-pathmaker/2AHmYG4pB0XX6A"
+        }
+      },
+      {
+        "title": "两个视角怎样接力",
+        "text": "三维视图让人想象空间，平面图把决定变成可执行的步骤。模拟昆虫视角是创作手法，真正造访的物种和数量仍要在花期观察。",
+        "source": {
+          "label": "Google Arts & Culture · 艺术家讲解",
+          "url": "https://www.youtube.com/watch?v=VbVYm3wTW58"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "gac-united-parks-landscape-stories": {
+    "lead": "能把观众带到更近的地方，策展人也可以决定让观众停在哪里。",
+    "sources": [
+      {
+        "label": "National Park Service 与 Google Arts & Culture",
+        "url": "https://artsandculture.google.com/project/national-park-service"
+      },
+      {
+        "label": "Google Arts & Culture · 专题短片",
+        "url": "https://www.youtube.com/watch?v=2sUeobJ27Ec"
+      },
+      {
+        "label": "Jason Gibson 与 Amit Sood · 项目介绍",
+        "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/united-parks-of-america/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "一条由高度组织的路线",
+        "text": "开篇把高山、巨树和淹没在水下的遗迹串起来。访客先按尺度转移视线，再进入单独的故事，地理位置不再是唯一索引。",
+        "source": {
+          "label": "National Park Service 与 Google Arts & Culture",
+          "url": "https://artsandculture.google.com/project/national-park-service"
+        }
+      },
+      {
+        "title": "什么时候隐去坐标",
+        "text": "专题解释 Hyperion 的确切位置受到保护。展示树的高度和生态背景，已经能让观众理解其稀有性。精确定位可能带来的造访压力值得另算。",
+        "source": {
+          "label": "National Park Service 与 Google Arts & Culture",
+          "url": "https://artsandculture.google.com/project/national-park-service"
+        }
+      },
+      {
+        "title": "给探索者不同入口",
+        "text": "官方介绍列有虚拟游览、三维物件和费城历史叙事实验。这里核对专题和项目介绍，未逐个试用。设计者可以给每条故事保留通往馆方资料的路径，让读者随时退出模拟。",
+        "source": {
+          "label": "Jason Gibson 与 Amit Sood · 项目介绍",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/arts-culture/united-parks-of-america/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "hustvedt-krasner-blooming-grief": {
+    "lead": "这段讲述最动人的地方，是观看者把自己的处境也交代出来，让人知道一种解释从哪里生长。",
+    "sources": [
+      {
+        "label": "The Met",
+        "url": "https://www.youtube.com/watch?v=LZy8ojptLDU"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从作品清单进入",
+        "text": "馆方列出作品年代、媒介和收藏信息。先看这幅早期油画，给自己一点时间辨认反复出现的形状，再听作家怎么说。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=LZy8ojptLDU"
+        }
+      },
+      {
+        "title": "两段生命如何相遇",
+        "text": "Hustvedt 回望自己与保罗·奥斯特数十年的共同生活，也谈克拉斯纳在波洛克去世后继续工作的需要。两种经验之间的联系由讲述者建立。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=LZy8ojptLDU"
+        }
+      },
+      {
+        "title": "留一点不同意的空间",
+        "text": "知道画家的经历后，很容易把早期作品也读成后来悲痛的预告。把日期摆在画面旁边，可以检验这样的解释有没有越过时间。",
+        "source": {
+          "label": "The Met",
+          "url": "https://www.youtube.com/watch?v=LZy8ojptLDU"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "barbier-hospice-aging-icons": {
+    "lead": "一种形象可以在印刷品中反复恢复青春，身体却要经历完整的一生。",
+    "sources": [
+      {
+        "label": "VernissageTV",
+        "url": "https://www.youtube.com/watch?v=VqcaohKruaw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "年龄是怎样进入雕塑的",
+        "text": "展览记录介绍，艺术家把流行人物存在的年数与真人年龄联系起来，借写实塑造把一串年份变成身体状态。",
+        "source": {
+          "label": "VernissageTV",
+          "url": "https://www.youtube.com/watch?v=VqcaohKruaw"
+        }
+      },
+      {
+        "title": "为什么需要熟悉的造型",
+        "text": "观众认出标志之后，会带着对力量和速度的期待继续看。相同的标志出现在衰老的身体上，原本自然的期待突然变得可见。",
+        "source": {
+          "label": "VernissageTV",
+          "url": "https://www.youtube.com/watch?v=VqcaohKruaw"
+        }
+      },
+      {
+        "title": "把记录和作品分开",
+        "text": "这段影像让人回看早期装置，镜头选择了观看顺序。现场的尺度、观看距离和观众反应无法从这份记录完整恢复。",
+        "source": {
+          "label": "VernissageTV",
+          "url": "https://www.youtube.com/watch?v=VqcaohKruaw"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "deepmind-fry-2026-uncertainty": {
+    "lead": "一个解释写得很清楚，仍可能把人带向错误的决定。把这两段对谈连听，可以分清需要什么证据。",
+    "sources": [
+      {
+        "label": "Google DeepMind",
+        "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从哪里开始追问",
+        "text": "07:20 的章节回顾 Nanda 对读取思维链的看法。节目说明特别提到，这种可见性在以后的系统里可能并不稳固。可读的文字只能算一个观察入口。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0"
+        }
+      },
+      {
+        "title": "另一个问题是把握有多大",
+        "text": "10:52 转入 Ghahramani 谈不确定性。编辑会把同一类问题按模型给出的把握程度分组，再检查实际答对的比例。这需要独立的对照答案。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0"
+        }
+      },
+      {
+        "title": "谁挑选了这些片段",
+        "text": "这是机构自制的年度选编，涵盖递归改进、神经科学和水印等主题。它适合定位分歧和原访谈，不能充当机构年度技术表现的独立评测。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "cafarella-agent-data-plan-tradeoff": {
+    "lead": "每一步都调用同一模型，省去了安排工作的麻烦，也可能把最昂贵的计算分配给最简单的步骤。",
+    "sources": [
+      {
+        "label": "Massachusetts Institute of Technology (MIT)",
+        "url": "https://www.youtube.com/watch?v=ByWPpAsAOkk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把流程拆成选择",
+        "text": "这场讲演从数据系统角度讨论智能体计划。同一个目标可以有多种执行办法，比较的单位是整条计划，包括中间步骤。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=ByWPpAsAOkk"
+        }
+      },
+      {
+        "title": "读清比较对象",
+        "text": "MIT 的说明把优化方案同 GPT-4 方案比较。若基线准确度为某个数，保留其中约八成半是乘法关系，不能直接读作答对了 85% 的问题。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=ByWPpAsAOkk"
+        }
+      },
+      {
+        "title": "什么情况下愿意交换",
+        "text": "给大量文档排初筛顺序，或许可以让人复查漏项。不可逆的决定需要更严格的门槛。公开简介缺少完整任务分布，这组数字不应外推成通用报价。",
+        "source": {
+          "label": "Massachusetts Institute of Technology (MIT)",
+          "url": "https://www.youtube.com/watch?v=ByWPpAsAOkk"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "hypponen-security-automation-evidence": {
+    "lead": "一次发现能不能变成长期改进，取决于后面的验证工作。演讲提出愿景，判断愿景要换一套指标。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=AwqbYqltMbI"
+      }
+    ],
+    "sections": [
+      {
+        "title": "讲者把希望放在哪里",
+        "text": "TED 的节目说明把漏洞的来源与未来能否减少错误放在一起。研究者把自动化看作防守方也能使用的能力，强调修复空间。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=AwqbYqltMbI"
+        }
+      },
+      {
+        "title": "发现与解决怎样分开",
+        "text": "编辑会让团队分别记录有效报告、完成修复和独立复验的数量。多个工具反复指出同一处缺陷时，只能算一次已解决的问题。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=AwqbYqltMbI"
+        }
+      },
+      {
+        "title": "保留失败记录",
+        "text": "演讲没有提供跨行业的长期对照。对产品团队更有用的问题是修复有没有破坏原来的功能，以及后续更新会不会让旧错重现。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=AwqbYqltMbI"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "hayden-passive-memory-verification": {
+    "lead": "研究者提出一种可能的结构，形式化检查帮助逐步核对推导。实验室离造出这种存储器仍有距离。",
+    "sources": [
+      {
+        "label": "Google DeepMind",
+        "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
+      },
+      {
+        "label": "Google DeepMind · 研究说明",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science"
+      }
+    ],
+    "sections": [
+      {
+        "title": "为什么关心被动保护",
+        "text": "量子信息容易受扰动。被动存储希望结构本身能帮助保留信息，从而减轻持续主动纠错的负担。官方短片以这个愿望引出问题。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=gDcIGyv1BKI"
+        }
+      },
+      {
+        "title": "哪些环节有证据",
+        "text": "项目说明把已有研究、Hayden 对扰动稳定性的工作与形式化验证区分开。模型协助探索和整理推导，Lean 对形式化命题和证明进行检查。",
+        "source": {
+          "label": "Google DeepMind · 研究说明",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science"
+        }
+      },
+      {
+        "title": "下一步还缺什么",
+        "text": "数学模型允许某种结构存在，并不提供制造误差、运行条件和读写代价。此处核到团队说明，未独立重跑证明，也没有据此估算硬件上市时间。",
+        "source": {
+          "label": "Google DeepMind · 研究说明",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "li-hongyi-public-prototyping": {
+    "lead": "一个流程被谁耽误，坐在会议室里很容易猜错。短讲把注意力拉回具体岗位。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=jnPW7v75wEY"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看工作怎样发生",
+        "text": "讲者把寻找问题和做原型放进同一次现场接触。教室、病房与消防站的时间压力不同，使用者能腾出的双手和注意力也不同。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=jnPW7v75wEY"
+        }
+      },
+      {
+        "title": "只改一个交接点",
+        "text": "编辑会先追踪一条信息经过几个人，再试着减少一次重复输入。这样的原型足够小，现场人员能指出谁因此多了一道核对工作。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=jnPW7v75wEY"
+        }
+      },
+      {
+        "title": "怎样判断值得保留",
+        "text": "团队亲述能解释试验方法，无法证明所有地点都节约时间。应同时询问一线人员和服务对象，并把异常时回到原有流程的成本算进去。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=jnPW7v75wEY"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "alkhatib-mnemonic-digital-evidence": {
+    "lead": "一段影像今天能打开，只能说明链接此刻可用。档案工作的目标还包括让后来的人可以追查来历。",
+    "sources": [
+      {
+        "label": "TED",
+        "url": "https://www.youtube.com/watch?v=fAo8NndhFTU"
+      }
+    ],
+    "sections": [
+      {
+        "title": "平台承担了什么",
+        "text": "讲者指出大量现场记录由手机拍摄，上传的平台未必承担永久保存责任。删除、账户变化和链接失效都会切断回查路径。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=fAo8NndhFTU"
+        }
+      },
+      {
+        "title": "保存之后还要判断",
+        "text": "一份文件可以反复播放，拍摄地点、时间和上下文仍需另找依据。编辑会把原始记录与后续说明分开保存，避免后来补的解释覆盖最早的信息。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=fAo8NndhFTU"
+        }
+      },
+      {
+        "title": "看见谁也意味着风险",
+        "text": "档案有公共价值，画面中可识别的人也可能承担风险。保存权限与公开展示的决定应当分开。这里讨论讲者的方法，未独立鉴定具体事件。",
+        "source": {
+          "label": "TED",
+          "url": "https://www.youtube.com/watch?v=fAo8NndhFTU"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "ableton-euclidean-melody-live12": {
+    "lead": "听到一条复杂旋律时，可以先把它拆成何时触发、触发什么、最后怎样响。",
+    "sources": [
+      {
+        "label": "Ableton",
+        "url": "https://www.youtube.com/watch?v=Ns-kB-6Murs"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先留出空拍",
+        "text": "从 01:27 的 Euclidean MIDI 开始。把有限次数的触发尽量摊到一个循环里，间隔除不尽时就会形成长短交替。保留底下的和声，比较不同密度带来的重音。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=Ns-kB-6Murs"
+        }
+      },
+      {
+        "title": "在发声之前做变化",
+        "text": "04:10 进入 MIDI 效果。这一层处理的是送给乐器的事件。把它关掉再听，有助于辨认哪几个变化来自原始节奏。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=Ns-kB-6Murs"
+        }
+      },
+      {
+        "title": "最后才动声音",
+        "text": "05:13 转到音频效果。让同一组音符在不同处理下重放，观察尾音会不会填满刚才精心留下的空拍。视频提供操作次序，具体听感留给自己的音源。",
+        "source": {
+          "label": "Ableton",
+          "url": "https://www.youtube.com/watch?v=Ns-kB-6Murs"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "spacekid-odd-diode-half-wave": {
+    "lead": "一个失真旋钮通常把多项变化揉在一起。这里先决定波形两边受不受同样的处理。",
+    "sources": [
+      {
+        "label": "SpaceKidLabs",
+        "url": "https://www.youtube.com/watch?v=X4TvI-DF3nw"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从对称开始",
+        "text": "两侧先选相同器件，再只替换一侧。说明中还为每边列出独立电容控制。对比时保持鼓循环和驱动量不变，比较鼓头和余音。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=X4TvI-DF3nw"
+        }
+      },
+      {
+        "title": "偏置的作用",
+        "text": "Bias 让信号更偏向一侧，Blend 则引入对奇次谐波的调节。两种操作听起来都可能更亮，改变的参数却不同。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=X4TvI-DF3nw"
+        }
+      },
+      {
+        "title": "留一个响度对照",
+        "text": "开发者称自动增益会在转动 Drive 时维持电平。实际比较仍可降低输出、反复旁通，避免把更响直接听成更丰富。这里依据作者演示说明，未做频谱实测。",
+        "source": {
+          "label": "SpaceKidLabs",
+          "url": "https://www.youtube.com/watch?v=X4TvI-DF3nw"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "offbeat-amalgamator-pitch-rhythm": {
+    "lead": "每一层都在重复，两层相遇的位置却可以变化。这是作者给短素材增加长度的办法。",
+    "sources": [
+      {
+        "label": "Offbeat Machines",
+        "url": "https://www.youtube.com/watch?v=TGxx3MEYQVk"
+      },
+      {
+        "label": "Offbeat Machines · 产品",
+        "url": "https://offbeatmachines.com/integrated-amalgamator/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "哪两件事分开了",
+        "text": "产品页把音高和节奏各自的长度列为核心控制。插件安排事件，听到的具体音色仍取决于它所驱动的乐器。",
+        "source": {
+          "label": "Offbeat Machines · 产品",
+          "url": "https://offbeatmachines.com/integrated-amalgamator/"
+        }
+      },
+      {
+        "title": "拿两个小数试一遍",
+        "text": "假设两个序列每次同步前进一步，一个五步，一个七步，三十五步后才共同回到起点。这是解释周期的简化算例，实际插件还会受到其他设置影响。",
+        "source": {
+          "label": "Offbeat Machines",
+          "url": "https://www.youtube.com/watch?v=TGxx3MEYQVk"
+        }
+      },
+      {
+        "title": "怎样找回某个瞬间",
+        "text": "先固定音高，再改节奏长度，把喜欢的交会位置录进宿主。长周期给演奏者更多选择，也会增加现场准确重现一小节的难度。",
+        "source": {
+          "label": "Offbeat Machines",
+          "url": "https://www.youtube.com/watch?v=TGxx3MEYQVk"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "mvave-midi-community-script-transfer": {
+    "lead": "脚本让人可以分享怎样演奏一套设备。能读懂它改了哪些动作，比一键导入更重要。",
+    "sources": [
+      {
+        "label": "M-VAVE",
+        "url": "https://www.youtube.com/watch?v=tWNZEEQZQnc"
+      },
+      {
+        "label": "Synthtopia · 更新报道",
+        "url": "https://www.synthtopia.com/content/2026/12/17/m-vave-launches-midi-community-with-script-imports-and-ble-midi-updates/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "升级和导入分开看",
+        "text": "官方指南先列固件升级，再讲社区脚本。前一项改变设备能力，后一项改变演奏者怎样调用功能，两者需要各自记录版本。",
+        "source": {
+          "label": "M-VAVE",
+          "url": "https://www.youtube.com/watch?v=tWNZEEQZQnc"
+        }
+      },
+      {
+        "title": "一份映射能带走什么",
+        "text": "专业媒体的报道把脚本共享与无线连接改进放在同一次更新里。拥有相同的按钮布局，仍可能因为接收软件配置不同而得到不同声音。",
+        "source": {
+          "label": "Synthtopia · 更新报道",
+          "url": "https://www.synthtopia.com/content/2026/12/17/m-vave-launches-midi-community-with-script-imports-and-ble-midi-updates/"
+        }
+      },
+      {
+        "title": "从一个按钮验起",
+        "text": "编辑建议先留好原设置，在空工程里逐个检查发送通道与目标参数。无线性能需要在实际舞台和设备上测量，更新说明没有提供可通用的延迟结果。",
+        "source": {
+          "label": "M-VAVE",
+          "url": "https://www.youtube.com/watch?v=tWNZEEQZQnc"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "icegear-mochizuki-six-oscillators": {
+    "lead": "先听路由，再数音源。六个位置的意义在于它们怎样相互作用。",
+    "sources": [
+      {
+        "label": "iceGear Instruments",
+        "url": "https://www.youtube.com/watch?v=F67bwH-trCA"
+      },
+      {
+        "label": "Synthtopia · 版本记录",
+        "url": "https://www.synthtopia.com/content/2026/12/16/icegear-mochizuki-2-0-expands-to-six-oscillators-with-wavetable-and-rompler-engines/"
+      }
+    ],
+    "sections": [
+      {
+        "title": "每个位置能放什么",
+        "text": "作者的说明列出调幅、调频、噪声、波表、采样播放和共振器。六种类型是选择范围，不要求一个音色把它们全部用上。",
+        "source": {
+          "label": "iceGear Instruments",
+          "url": "https://www.youtube.com/watch?v=F67bwH-trCA"
+        }
+      },
+      {
+        "title": "两条路的差异",
+        "text": "并联时可以单独拉低一个分支，观察整体少了什么。串联时前级变化会影响后续处理。可以挑一个持续声和一个短促素材，交换顺序比较。",
+        "source": {
+          "label": "iceGear Instruments",
+          "url": "https://www.youtube.com/watch?v=F67bwH-trCA"
+        }
+      },
+      {
+        "title": "给旧音色留退路",
+        "text": "版本报道确认从四个位置扩为六个。编辑建议先存一份旧预设，再增加一路，保持响度接近。音色复杂程度和它在编曲里的辨识度需要分开判断。",
+        "source": {
+          "label": "Synthtopia · 版本记录",
+          "url": "https://www.synthtopia.com/content/2026/12/16/icegear-mochizuki-2-0-expands-to-six-oscillators-with-wavetable-and-rompler-engines/"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "loopop-memento-memory-as-instrument": {
+    "lead": "普通演奏往往先决定要录哪一句。声音记忆工具让选择可以发生在发声之后。",
+    "sources": [
+      {
+        "label": "loopop",
+        "url": "https://www.youtube.com/watch?v=vFakCjqVCjA"
+      },
+      {
+        "label": "Enjoy Electronics · Memento",
+        "url": "https://www.enjoy-lab.com/memento"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先找回声音",
+        "text": "在 11:00 的多读头章节，值得留意读取位置与输入时刻的关系。演奏者面对的素材来自刚才的现场，重听的位置可以继续变化。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=vFakCjqVCjA"
+        }
+      },
+      {
+        "title": "从片段到节拍",
+        "text": "14:15 进入颗粒处理，17:00 进入循环。先把一小段拆成质地，再把一段时长锁住，两种选择对节拍稳定性的要求不同。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=vFakCjqVCjA"
+        }
+      },
+      {
+        "title": "评测之外要试什么",
+        "text": "评测者披露设备与商业链接背景。编辑会在排练中测试误选片段后能否迅速退回干声，现场的恢复速度往往比效果数量更关键。",
+        "source": {
+          "label": "loopop",
+          "url": "https://www.youtube.com/watch?v=vFakCjqVCjA"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "sonicstate-five-oscillators-roles": {
+    "lead": "一块模块可以同时便宜、数字化并且支持复音。先把分类改写成问题，选型才有意义。",
+    "sources": [
+      {
+        "label": "sonicstate",
+        "url": "https://www.youtube.com/watch?v=4LgotkHKRqQ"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从两种声音路径听起",
+        "text": "节目把支持过零调频的 EN129 放在模拟一组，把提供多种算法的 Vhikk X 放在数字一组。可以留意同一个调制动作会带来怎样不同的音色跨度。",
+        "source": {
+          "label": "sonicstate",
+          "url": "https://www.youtube.com/watch?v=4LgotkHKRqQ"
+        }
+      },
+      {
+        "title": "复音还需要什么",
+        "text": "一块模块能同时发出多个音，系统还得提供和声控制和后续混音。编辑会先画出已有设备能送出哪些信号，再判断缺口。",
+        "source": {
+          "label": "sonicstate",
+          "url": "https://www.youtube.com/watch?v=4LgotkHKRqQ"
+        }
+      },
+      {
+        "title": "别忽略选品背景",
+        "text": "说明中明确列出合作零售商和购买入口。把它用作候选导听比较合适，价格和可得性依地区而变，片中选择无法代表整个市场。",
+        "source": {
+          "label": "sonicstate",
+          "url": "https://www.youtube.com/watch?v=4LgotkHKRqQ"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "musicradar-mpc-sample-first-beat": {
+    "lead": "对一台采样器，第一次听见声音和第一次能重复做出同一小节是两种不同的成功。",
+    "sources": [
+      {
+        "label": "MusicRadar Tech",
+        "url": "https://www.youtube.com/watch?v=SLoKeCTnIfY"
+      }
+    ],
+    "sections": [
+      {
+        "title": "给试用设定终点",
+        "text": "节目把任务定为做一段节拍，限制查阅说明书。这样观察的重点自然落到功能是否找得到，以及找到后有没有足够明确的反馈。",
+        "source": {
+          "label": "MusicRadar Tech",
+          "url": "https://www.youtube.com/watch?v=SLoKeCTnIfY"
+        }
+      },
+      {
+        "title": "把犹豫也当材料",
+        "text": "编辑建议把上手过程按选音、录入、回放和撤销分开。某一步卡住，可能是没有找到入口，也可能是按过以后听不出状态变化。",
+        "source": {
+          "label": "MusicRadar Tech",
+          "url": "https://www.youtube.com/watch?v=SLoKeCTnIfY"
+        }
+      },
+      {
+        "title": "再回看片尾评价",
+        "text": "12:04 进入简评。专业媒体演示者已有设备经验，限时挑战又放大了首次探索的难度。要研究初学者，还需要邀请从未用过采样器的人重复任务。",
+        "source": {
+          "label": "MusicRadar Tech",
+          "url": "https://www.youtube.com/watch?v=SLoKeCTnIfY"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "veritasium-optical-loss-glass": {
+    "lead": "把一块薄玻璃叠上足够多层，微小损失就会变成一件大事。",
+    "sources": [
+      {
+        "label": "Veritasium",
+        "url": "https://www.youtube.com/watch?v=NiCgcUTL9_Q"
+      }
+    ],
+    "sections": [
+      {
+        "title": "从距离重新理解透明",
+        "text": "节目先交代铜线电话的容量限制，再把问题换成能否让光携带信息。距离拉长之后，必须计算信号在到达接收端前还剩多少。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=NiCgcUTL9_Q"
+        }
+      },
+      {
+        "title": "光去了哪里",
+        "text": "11:29 转入散射与吸收。部分光偏离原来的传输方向，部分能量被材料吸收。区分两条路径，才知道该从结构还是材料纯度着手。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=NiCgcUTL9_Q"
+        }
+      },
+      {
+        "title": "材料会改变交互的上限",
+        "text": "实时合奏和远程交流都依赖信号可靠抵达。但链路损耗只是其中一环，应用缓冲和网络路径也会带来延迟。节目含 Saily 赞助。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=NiCgcUTL9_Q"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "veritasium-optical-clock-mountain": {
+    "lead": "在纸上写出高度与走时之间的关系，只是实验的开端。时钟到了山上，还得让人相信变化来自高度。",
+    "sources": [
+      {
+        "label": "Veritasium",
+        "url": "https://www.youtube.com/watch?v=eyZEqSPeMwg"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先要稳定的刻度",
+        "text": "节目从原子跃迁提供的频率参照讲起。比较两台钟时，研究者关心的是单位时间内周期数的相对差别，单看屏幕上的时分秒远远不够。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=eyZEqSPeMwg"
+        }
+      },
+      {
+        "title": "为什么要冷却",
+        "text": "08:51 进入激光冷却。降低原子运动造成的干扰，有助于把极细小的频率偏移同环境影响分开。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=eyZEqSPeMwg"
+        }
+      },
+      {
+        "title": "把实验室搬走",
+        "text": "山路运输让振动和温度也进入测量问题。编辑建议看完后列出必须在移动前后重复的校验。这是科普导读，未独立核算实验精度。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=eyZEqSPeMwg"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "veritasium-draupner-wave-evidence": {
+    "lead": "注意三种仪器各自回答的问题，就不容易把一次成功复现误读成一次准确预报。",
+    "sources": [
+      {
+        "label": "Veritasium",
+        "url": "https://www.youtube.com/watch?v=WbM7GP7QoEM"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看发生过什么",
+        "text": "片头从具体海上记录转到 00:52 的卫星调查。固定地点给出时间上的细节，扫描更大海域则扩大了寻找极端事件的范围。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=WbM7GP7QoEM"
+        }
+      },
+      {
+        "title": "再看波怎样叠加",
+        "text": "06:46 从波的叠加讨论局部水面为何能突然变高。到 16:48，实验室造浪让研究者在可控制的条件下追踪形成过程。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=WbM7GP7QoEM"
+        }
+      },
+      {
+        "title": "还有哪一步没走完",
+        "text": "水槽能重现一种条件，并不意味着现场只有一种成因。要做预报，还得及时获得海况和误差范围。节目披露 KiwiCo 赞助。",
+        "source": {
+          "label": "Veritasium",
+          "url": "https://www.youtube.com/watch?v=WbM7GP7QoEM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "dear-upstairs-neighbor-production": {
+    "lead": "制作名单可以确认哪些专业的人到了现场。每一处创作决定由谁作出，还要看过程留下多少证据。",
+    "sources": [
+      {
+        "label": "Google DeepMind",
+        "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先看参与者",
+        "text": "发布方介绍了曾在皮克斯和梦工厂工作的创作者、获奖者与研究人员。这样的组合让表演、镜头和工具开发进入同一条生产流程。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
+        }
+      },
+      {
+        "title": "怎样看工作过程",
+        "text": "建议挑一个角色动作，分别找动作意图的说明、中间版本和成片。只有当这些材料能对上，才容易看清工具保留了什么，创作者又改了什么。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
+        }
+      },
+      {
+        "title": "仍然缺哪一页",
+        "text": "机构的幕后介绍没有给出足够数据来比较总工时、返工率或授权安排。它值得用来提出分工问题，尚不足以断言制作效率提高。",
+        "source": {
+          "label": "Google DeepMind",
+          "url": "https://www.youtube.com/watch?v=PG61RxSb-Sk"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "tate-mendieta-siluetas-absence": {
+    "lead": "先想象把相机拿走。作品仍会发生，后来的人却只能凭别的记录接近它。",
+    "sources": [
+      {
+        "label": "Tate",
+        "url": "https://www.youtube.com/watch?v=aa6WW4r99bk"
+      }
+    ],
+    "sections": [
+      {
+        "title": "为什么是轮廓",
+        "text": "馆方把身体的在场与缺席放在一起。观众看到的是能指向身体的形状。这个形状需要多少细节才会被认出来，正好可以在不同材料之间比较。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=aa6WW4r99bk"
+        }
+      },
+      {
+        "title": "材料也负责计时",
+        "text": "火改变表面，水会流动，花会衰败。它们让时间直接参与造型。这里是从馆方所列材料出发的观看建议，具体作品的制作过程要看影片中的逐件说明。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=aa6WW4r99bk"
+        }
+      },
+      {
+        "title": "记录改变了什么",
+        "text": "照片留下一个时刻，影片能保留先后。艺术家家属与策展人又带来不同的叙述位置。把三份信息分开，有助于判断后来对作品的理解依赖哪一种记录。",
+        "source": {
+          "label": "Tate",
+          "url": "https://www.youtube.com/watch?v=aa6WW4r99bk"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "jia-eeg-contrast-recovery": {
+    "lead": "大多数实验最终关心两组刺激带来的反应差异。修复信号以后，应该重新检查这个差异。",
+    "sources": [
+      {
+        "label": "Xiao Jia · arXiv 2612.25230v1",
+        "url": "https://arxiv.org/abs/2612.25230"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.25230v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "把看得到的部分固定住",
+        "text": "研究用预训练模型估算缺失位置需要的校正，同时保留实际观测值及其幅度尺度。已有测量因此仍能约束补全结果。",
+        "source": {
+          "label": "Xiao Jia · arXiv 2612.25230v1",
+          "url": "https://arxiv.org/abs/2612.25230"
+        }
+      },
+      {
+        "title": "用完整记录模拟缺口",
+        "text": "作者在情绪图片与面部情绪记录中人为制造空缺，用完整试次估计偏差。十人评估中，相对同样经过校准的强对照，对比波形均方根误差减少 6.57%。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25230v1"
+        }
+      },
+      {
+        "title": "两个数字不能直接平均",
+        "text": "另一组二十三人的实验报告预期平方误差下降约 7%。两者采用的误差尺度不同，真实运动伪迹也未必像人工缺口。仍需检查恰好在特定反应发生时丢失信号的情形。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.25230v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "jo-speech-planning-intent-eeg": {
+    "lead": "这项工作试图把准备说什么和如何把它说出来区分开来。早期窗口提供了一个可检验的切口。",
+    "sources": [
+      {
+        "label": "Ha-Na Jo 等 · arXiv 2612.21563v1",
+        "url": "https://arxiv.org/abs/2612.21563"
+      },
+      {
+        "label": "预印本全文与图表",
+        "url": "https://arxiv.org/html/2612.21563v1"
+      }
+    ],
+    "sections": [
+      {
+        "title": "实验怎样安排",
+        "text": "二十名健康韩语母语者参加研究。团队用提示对齐脑电，比较只用想象言语训练和合并出声与想象言语训练，并考察未参与训练的噪声言语条件。",
+        "source": {
+          "label": "Ha-Na Jo 等 · arXiv 2612.21563v1",
+          "url": "https://arxiv.org/abs/2612.21563"
+        }
+      },
+      {
+        "title": "时间窗为何重要",
+        "text": "五种架构都从联合训练中获益，限制在早期窗口后进一步改善。时间消融显示越到后面的窗口表现越弱，提示早期活动有跨条件共享的信息。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.21563v1"
+        }
+      },
+      {
+        "title": "别把窗口当成读心术",
+        "text": "任务有明确提示，早期信号可能同时包含注意和提示加工。日常对话中系统不知道使用者何时准备开口，怎样找到起点本身就是问题。",
+        "source": {
+          "label": "预印本全文与图表",
+          "url": "https://arxiv.org/html/2612.21563v1"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "challinor-bespoke-synth-patch": {
+    "lead": "从一条正在发声的路径开始，更容易看懂一块新模块到底改变了什么。",
+    "sources": [
+      {
+        "label": "Ryan Challinor · Bespoke Synth",
+        "url": "https://www.bespokesynth.com/"
+      },
+      {
+        "label": "Ryan Challinor · 操作入门",
+        "url": "https://www.youtube.com/watch?v=SYBc8X2IxqM"
+      },
+      {
+        "label": "Bespoke Synth · 源码与构建",
+        "url": "https://github.com/BespokeSynth/BespokeSynth"
+      }
+    ],
+    "sections": [
+      {
+        "title": "先让一个音走通",
+        "text": "项目说明把自由连接模块列为核心操作。先只放音源与输出，再在中间加一个处理节点。每次只改变一条连线，听感和动作更容易对应。",
+        "source": {
+          "label": "Ryan Challinor · Bespoke Synth",
+          "url": "https://www.bespokesynth.com/"
+        }
+      },
+      {
+        "title": "把布线当创作材料",
+        "text": "同一个声音可以沿不同路径得到不同处理。编辑建议把要常碰的节点放近，把偶尔才改的连接移远。界面布局也会改变手下一次最容易做出的选择。",
+        "source": {
+          "label": "Ryan Challinor · Bespoke Synth",
+          "url": "https://www.bespokesynth.com/"
+        }
+      },
+      {
+        "title": "看老教程要留心版本",
+        "text": "作者在 2020 年录制了基础操作导览，当前项目另有持续构建的版本。先用导览理解导航和接线，再到仓库核对现行下载说明。本次未安装软件或验证插件兼容性。",
+        "source": {
+          "label": "Ryan Challinor · 操作入门",
+          "url": "https://www.youtube.com/watch?v=SYBc8X2IxqM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "matu-midistomp-performance": {
+    "lead": "编音色时愿意翻菜单，台上踩下的一瞬间却需要确定的结果。这个项目把两种需求放进同一块已有硬件。",
+    "sources": [
+      {
+        "label": "matujuice · MIDISTOMP",
+        "url": "https://github.com/matujuice/zoom-ms-midistomp"
+      },
+      {
+        "label": "ToMatu · 旧版演示",
+        "url": "https://www.youtube.com/watch?v=YFTa55yCxsM"
+      }
+    ],
+    "sections": [
+      {
+        "title": "支持范围先看清",
+        "text": "仓库列出原款 MS-50G、MS-60B 和 MS-70CDR，并明确排除相近的新系列。这里介绍第三方项目，不能按品牌相同推断兼容。",
+        "source": {
+          "label": "matujuice · MIDISTOMP",
+          "url": "https://github.com/matujuice/zoom-ms-midistomp"
+        }
+      },
+      {
+        "title": "留给脚的决定",
+        "text": "项目把效果链路由、循环与 Perform 模式分开介绍。一个可借鉴的做法是把演前安排路径和演出时触发变化分开，减少台上逐项调参。",
+        "source": {
+          "label": "matujuice · MIDISTOMP",
+          "url": "https://github.com/matujuice/zoom-ms-midistomp"
+        }
+      },
+      {
+        "title": "演示是哪一版",
+        "text": "仓库链接的 ToMatu 影片标题标为较早的 1.0 系列。它可以帮助理解项目方向，2.0 的功能以当前文档为准。本次未刷写设备，可靠性与恢复能力未作实机验证。",
+        "source": {
+          "label": "ToMatu · 旧版演示",
+          "url": "https://www.youtube.com/watch?v=YFTa55yCxsM"
+        }
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "neuroplato-cross-species-visual-retrieval": {
+    "lead": "先把候选图片和允许重复观看的次数写在准确率旁边，才知道这项实验离日常视觉识别还有多远。",
+    "sections": [
+      {
+        "title": "五种记录如何共用一把尺子",
+        "text": "人类的脑电、脑磁和功能磁共振，与猕猴的多单元活动和局部场电位，测到的物理量和时间尺度相差很大。团队用各次记录对应的视觉刺激作桥梁，把不同神经信号映射到可与图像特征比较的空间。约 440 万次试验的联合预训练，提供了一种检验跨物种视觉信息能否迁移的办法。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.24909",
+          "label": "Dongyang Li、Fan Ye、Liyuan Wang、Xiaoxuan Jia · arXiv 2612.24909v1"
+        }
+      },
+      {
+        "title": "读图 2b 要先看分母",
+        "text": "THINGS-EEG2 有十名参与者，训练集包含 16,540 张图片。测试集的 200 张图片每张重复呈现 80 次。若在候选中均匀猜一张，首选命中的机会为 0.5%。单次试验取一个表示，多次条件则先把同图表示平均再排序。平均有机会抵消不稳定的成分，同时要求实验者知道哪些记录来自同一张图。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.24909",
+          "label": "Dongyang Li、Fan Ye、Liyuan Wang、Xiaoxuan Jia · arXiv 2612.24909v1"
+        }
+      },
+      {
+        "title": "相似到哪一步",
+        "text": "模型能利用不同记录里的共同结构，并不能证明两种动物拥有相同的视觉体验。研究复核可以从代码里的测试集划分入手，再固定候选图，比较打乱图像配对或拿掉某类记录会损失多少。对真实交流，候选如何产生、遇到候选外目标能否拒答，都比重复条件的高分更关键。",
+        "source": {
+          "url": "https://github.com/NeuroPlato/NeuroPlato",
+          "label": "NeuroPlato · 代码"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.24909",
+        "label": "Dongyang Li、Fan Ye、Liyuan Wang、Xiaoxuan Jia · arXiv 2612.24909v1"
+      },
+      {
+        "url": "https://github.com/NeuroPlato/NeuroPlato",
+        "label": "NeuroPlato · 代码"
+      },
+      {
+        "url": "https://huggingface.co/NeuroPlato/neuroplato-base",
+        "label": "neuroplato-base · 模型"
+      },
+      {
+        "url": "https://neuroplato.github.io/",
+        "label": "NeuroPlato · 项目主页"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "seeing-sound-reed-spectrogram": {
+    "lead": "这件作品里，频谱同时充当画布与乐谱。一次视觉选择的后果，最终要由耳朵来判断。",
+    "sections": [
+      {
+        "title": "一句歌词怎样变成场景",
+        "text": "同一句歌词能指向不同地点。选择录下哪一种日常动作，就已给这句歌词安排了视角。生成图像接手时，音乐人的取舍早已开始。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25253",
+          "label": "Ranam Hamoud、Yuning Yao、Derya Soydaner · arXiv 2612.25253v1"
+        }
+      },
+      {
+        "title": "画面写在哪里",
+        "text": "时间与频带构成了谱图的两条轴。改变图形也在改变声音的能量分布。这使图像成为一次可听的编辑，听者可以反过来寻找原来那段录音。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25253",
+          "label": "Ranam Hamoud、Yuning Yao、Derya Soydaner · arXiv 2612.25253v1"
+        }
+      },
+      {
+        "title": "谁在解释歌曲",
+        "text": "把同一段环境声配上两种截然不同的图像，比较哪些声音线索依旧清楚，是理解作者工作的一个入口。观众能讲出多个故事，也可能来自他们本就熟悉这首歌。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25253",
+          "label": "Ranam Hamoud、Yuning Yao、Derya Soydaner · arXiv 2612.25253v1"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.25253",
+        "label": "Ranam Hamoud、Yuning Yao、Derya Soydaner · arXiv 2612.25253v1"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "acousticcompass-paired-gain": {
+    "lead": "内部特征里藏着可用的线索，问答系统却未必能把它变成可靠的听觉判断。",
+    "sections": [
+      {
+        "title": "变化需要参照",
+        "text": "一段音频的绝对强度同时受说话者、话筒和录音距离影响。研究把原录音和改变增益后的版本配成一对，问的是相对变化的方向。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26262",
+          "label": "Jiaming Li、Zilu Zong、Xin Deng · arXiv 2612.26262v1"
+        }
+      },
+      {
+        "title": "谁给出了答案",
+        "text": "探针是另一个读取内部表示的分类器。让它同时看到对应状态，等于提供了明确参照。模型自带的问答路径需要自行选择信息，再把比较结果转成答案。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26262",
+          "label": "Jiaming Li、Zilu Zong、Xin Deng · arXiv 2612.26262v1"
+        }
+      },
+      {
+        "title": "换一组试听材料",
+        "text": "编辑建议下一步用不同音色和压缩方式的录音复测。增益数值改变与人耳感到变响之间还有距离，尤其在混音里。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26262",
+          "label": "Jiaming Li、Zilu Zong、Xin Deng · arXiv 2612.26262v1"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.26262",
+        "label": "Jiaming Li、Zilu Zong、Xin Deng · arXiv 2612.26262v1"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "hawthorne-margins-modern-yoga": {
+    "lead": "谁被当作课堂的默认学员，常常在第一句动作口令之前就已决定。",
+    "sections": [
+      {
+        "title": "大纲把镜头转向谁",
+        "text": "现代瑜伽经常以健康而灵活的身体示人。课程把镜头转向难以符合这种理想的人，追问理想本身如何形成。",
+        "source": {
+          "url": "https://yso.soas.ac.uk/product/the-margins-of-modern-yoga/",
+          "label": "Siân Hawthorne · SOAS YogaStudies Online"
+        }
+      },
+      {
+        "title": "一个词也能排序",
+        "text": "把使用辅具的版本放在最后才说明，可能暗示前面的动作更高级。这是从课程提出的问题延伸出的课堂观察，不能代替参与者的实际经验。",
+        "source": {
+          "url": "https://yso.soas.ac.uk/product/the-margins-of-modern-yoga/",
+          "label": "Siân Hawthorne · SOAS YogaStudies Online"
+        }
+      },
+      {
+        "title": "怎样对读",
+        "text": "比较同一动作的两套口令，记录教师什么时候介绍选择，什么时候解释理由。课程页列出十二小时自定进度学习，公开范围只涵盖说明与大纲。",
+        "source": {
+          "url": "https://yso.soas.ac.uk/product/the-margins-of-modern-yoga/",
+          "label": "Siân Hawthorne · SOAS YogaStudies Online"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://yso.soas.ac.uk/product/the-margins-of-modern-yoga/",
+        "label": "Siân Hawthorne · SOAS YogaStudies Online"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "fxplorer-map-presets": {
+    "lead": "探索音色时最难的一步，往往是还没有足够准确的词来描述心里的声音。",
+    "sections": [
+      {
+        "title": "从哪里开始找",
+        "text": "按模块分组的界面要求使用者先选择混响、延迟或滤波。地图允许先从相近的声音出发，再逐渐给差别命名。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_167.html",
+          "label": "Annie Chu、Jason Smith、Bryan Pardo · NIME 2026"
+        }
+      },
+      {
+        "title": "走到两点中间",
+        "text": "作者支持在预设之间插值。两个端点的中间位置由此也成为候选音色，演奏者可以边听边决定在哪一段停下。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_167.html",
+          "label": "Annie Chu、Jason Smith、Bryan Pardo · NIME 2026"
+        }
+      },
+      {
+        "title": "怎样判断地图画得好不好",
+        "text": "可以让不同熟练度的创作者先找一种声音，再隔天尝试找回。探索流畅与精确复现可能需要不同的标记和撤销方式。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_167.html",
+          "label": "Annie Chu、Jason Smith、Bryan Pardo · NIME 2026"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://nime.org/proceedings/2026/nime2026_167.html",
+        "label": "Annie Chu、Jason Smith、Bryan Pardo · NIME 2026"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "eliade-yoga-immortality-freedom": {
+    "lead": "用一部经典理解传统时，作者如何认识那个传统，也属于需要阅读的历史。",
+    "sections": [
+      {
+        "title": "第一步先看导言",
+        "text": "White 把作者在印度的经历和思想养成放回传记。读者由此可以分辨哪些判断来自文本整理，哪些与宗教学家的个人问题密切相关。",
+        "source": {
+          "url": "https://press.princeton.edu/books/paperback/9780691279374/yoga",
+          "label": "Mircea Eliade · Princeton University Press"
+        }
+      },
+      {
+        "title": "标题里的两个目标",
+        "text": "不朽和自由分别暗示何种人对自身处境的理解？带着这个问题对照今天谈的灵活性和舒适度，可以看到同一种练习被赋予多么不同的意义。",
+        "source": {
+          "url": "https://press.princeton.edu/books/paperback/9780691279374/yoga",
+          "label": "Mircea Eliade · Princeton University Press"
+        }
+      },
+      {
+        "title": "给经典留一处批注",
+        "text": "跨越这么长的时期，连续性需要逐段证明。每碰到一个被概括为瑜伽的例子，都值得记下它来自哪个时代。这里依据出版社书介与版本信息导读。",
+        "source": {
+          "url": "https://press.princeton.edu/books/paperback/9780691279374/yoga",
+          "label": "Mircea Eliade · Princeton University Press"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://press.princeton.edu/books/paperback/9780691279374/yoga",
+        "label": "Mircea Eliade · Princeton University Press"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "tape-notes-192-sivan-levi": {
+    "lead": "把发行版和早期版本放在一起听，可以沿着人声的变化寻找制作决定。",
+    "sections": [
+      {
+        "title": "把歌声单拿出来听",
+        "text": "演唱者自己制作人声时，写旋律、选取哪一遍演唱、决定哪些呼吸留下，都可能发生在同一轮回放里。节目简介特别提到 Sivan 讲述自己处理人声的过程。",
+        "source": {
+          "url": "https://tapenotes.co.uk/project/tn192-troye-sivan-tyde-levi",
+          "label": "Tape Notes · TN:192 Troye Sivan & Tyde Levi"
+        }
+      },
+      {
+        "title": "合作者改变了什么",
+        "text": "介绍页列出三首歌以及早期版本。可以分别听演唱和伴奏，记录第一次明显感到歌曲方向改变的地方，再对照两人的分工描述。",
+        "source": {
+          "url": "https://tapenotes.co.uk/project/tn192-troye-sivan-tyde-levi",
+          "label": "Tape Notes · TN:192 Troye Sivan & Tyde Levi"
+        }
+      },
+      {
+        "title": "一段采样的来历",
+        "text": "节目还追溯 Madonna 采样。它提供了一个听音乐史怎样进入新歌的切口。这里依据节目说明和单集元数据，未把采样的出现推演成具体清权条件。",
+        "source": {
+          "url": "https://podcasts.apple.com/cl/podcast/tn-192-troye-sivan-tyde-levi/id1249834293?i=1000797343682",
+          "label": "Apple Podcasts · TN:192"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://tapenotes.co.uk/project/tn192-troye-sivan-tyde-levi",
+        "label": "Tape Notes · TN:192 Troye Sivan & Tyde Levi"
+      },
+      {
+        "url": "https://podcasts.apple.com/cl/podcast/tn-192-troye-sivan-tyde-levi/id1249834293?i=1000797343682",
+        "label": "Apple Podcasts · TN:192"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "openrouter-agent-input-cache": {
+    "lead": "同一段上下文可能在一次任务里出现很多回。判断智能体的花费，得先看这些重复劳动怎样计价。",
+    "sections": [
+      {
+        "title": "分母是输入量",
+        "text": "平台把 API 密钥按使用行为分组。一次任务可能多次调用模型，前面用过的上下文也会再次出现。统计的是输入 token 中缓存读取的份额，无法据此推出命中缓存的请求数。",
+        "source": {
+          "url": "https://openrouter.ai/state-of-ai/2026",
+          "label": "OpenRouter · State of AI 2026"
+        }
+      },
+      {
+        "title": "两个版本怎样读",
+        "text": "原报告比较 2025 年 12 月首周和次年 11 月 9 日当周。智能体组从 55% 到 91%，人类组从 20% 到 27%。a16z 写约 93% 和 28%，没有给出能复算到同一周的分母，本文主数字采用平台原表。",
+        "source": {
+          "url": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache",
+          "label": "Moses Sternstein · a16z New Media"
+        }
+      },
+      {
+        "title": "节约要看账单",
+        "text": "编辑判断是先挑一项重复任务，固定完成质量，再逐项统计新输入、缓存读取和输出的价格与数量。平台用户结构也在变，不能把一个平台的密钥比例换成所有企业的成本降幅。",
+        "source": {
+          "url": "https://openrouter.ai/state-of-ai/2026",
+          "label": "OpenRouter · State of AI 2026"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache",
+        "label": "Moses Sternstein · a16z New Media"
+      },
+      {
+        "url": "https://openrouter.ai/state-of-ai/2026",
+        "label": "OpenRouter · State of AI 2026"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "continuous-process-human-diagnosis": {
+    "lead": "有能力提出异常解释的系统，需要向负责调节设备的人展示可供反驳的证据。",
+    "sections": [
+      {
+        "title": "控制系统已经做了什么",
+        "text": "炼化厂里的传感器和阀门一直在工作。即使局部回路能跟踪设定值，几处变化为什么同时出现，仍要追查上下游和现场条件。",
+        "source": {
+          "url": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial",
+          "label": "David Haber、Fabrizio Serafini、Julian Marx · a16z"
+        }
+      },
+      {
+        "title": "一条建议该带什么",
+        "text": "如果模型把波动归因于某个上游环节，操作员需要看到对应的趋势、时间关系和反例。把能推翻诊断的读数列出来，是本文从这一场景引出的设计建议。",
+        "source": {
+          "url": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial",
+          "label": "David Haber、Fabrizio Serafini、Julian Marx · a16z"
+        }
+      },
+      {
+        "title": "投资论点还需要现场证据",
+        "text": "作者在寻找产业机会。判断诊断工具是否值得采用，还要看误报由谁处理，班组是否能复盘被拒绝的建议，以及异常发生时能否保持原有操作权限。",
+        "source": {
+          "url": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial",
+          "label": "David Haber、Fabrizio Serafini、Julian Marx · a16z"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial",
+        "label": "David Haber、Fabrizio Serafini、Julian Marx · a16z"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "mei-movement-quality-feedback": {
+    "lead": "技术验证把动作变成数据，练习者还要知道这个数值与自己想改善的能力有什么关系。",
+    "sections": [
+      {
+        "title": "先分清测量对象",
+        "text": "综述纳入的设备包括惯性传感器、视觉系统和压力传感器。镜头记录到的关节位置和脚底受力各回答不同的问题，选择设备就已决定哪些变化可见。",
+        "source": {
+          "url": "https://www.mdpi.com/2227-9032/14/16/2450",
+          "label": "T. Mei 等 · Healthcare 14(16), 2450"
+        }
+      },
+      {
+        "title": "提醒给谁看",
+        "text": "有的系统给练习者振动提示，有的把记录传给治疗师。两者在决定谁来解释异常、多久以后才能调整上有很大差别。",
+        "source": {
+          "url": "https://www.mdpi.com/2227-9032/14/16/2450",
+          "label": "T. Mei 等 · Healthcare 14(16), 2450"
+        }
+      },
+      {
+        "title": "回到居家练习",
+        "text": "范围综述描绘了技术分布。要比较不同提示能否帮助独立完成，还需观察撤掉提示之后的保持情况。康复样本也不能直接代表普通瑜伽练习者。",
+        "source": {
+          "url": "https://www.mdpi.com/2227-9032/14/16/2450",
+          "label": "T. Mei 等 · Healthcare 14(16), 2450"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.mdpi.com/2227-9032/14/16/2450",
+        "label": "T. Mei 等 · Healthcare 14(16), 2450"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.3390/healthcare14162450&format=json&resultType=core",
+        "label": "Europe PMC · 论文记录"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "zhu-guang-shanghai-digital-muse": {
+    "lead": "把伴奏简化成一次触发，与把更多音色交给吹奏者，改变的是两种不同的演奏负担。",
+    "sections": [
+      {
+        "title": "和弦先准备好",
+        "text": "报道中的演示者左手选键，右手触发预先编排的和弦。按弦的门槛降低了，伴奏何时进入、何时留白仍需决定。",
+        "source": {
+          "url": "https://paper.xinmin.cn/html/xmwb/2026-03-12/11/233656.html",
+          "label": "朱光 · 新民晚报"
+        }
+      },
+      {
+        "title": "乐器的外形与声音可以分开",
+        "text": "一支外形接近黑管的电子吹管发出琵琶式的声音，听者既能凭动作预期起音，又会被陌生音色打断。这种错位本身也可成为表演内容。",
+        "source": {
+          "url": "https://paper.xinmin.cn/html/xmwb/2026-03-12/11/233656.html",
+          "label": "朱光 · 新民晚报"
+        }
+      },
+      {
+        "title": "舞台之后怎样比较",
+        "text": "这里有现场观察，没有对初学者的长期跟踪。想判断表达空间，可以听两人用同一预设怎样演奏同一句，而不只计时多久弹完第一首歌。",
+        "source": {
+          "url": "https://paper.xinmin.cn/html/xmwb/2026-03-12/11/233656.html",
+          "label": "朱光 · 新民晚报"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://paper.xinmin.cn/html/xmwb/2026-03-12/11/233656.html",
+        "label": "朱光 · 新民晚报"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "ray-ban-meta-audio-choices": {
+    "lead": "把音频型号单列后，购物清单里的第一问变成了哪些任务只需要耳朵、麦克风与语音。",
+    "sections": [
+      {
+        "title": "先厘清报道的时点",
+        "text": "路透记者 Aditya Soni 的署名报道讨论了发布前预期。可确认的发布事实来自随后可读的厂商公告，两者承担的证据角色不同。",
+        "source": {
+          "url": "https://www.gmanetwork.com/news/scitech/technology/1003449/meta-expected-to-unveil-smart-glasses-without-camera-as-privacy-concerns-grow/story/",
+          "label": "GMA · Aditya Soni 署名路透稿"
+        }
+      },
+      {
+        "title": "戴在耳边的界面",
+        "text": "听播客、接电话和调用助手共享一个佩戴位置。开放式听音让环境声仍有机会进入，嘈杂街道的可懂度以及附近能否听见回复则需要现场检验。",
+        "source": {
+          "url": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+          "label": "Meta · Connect"
+        }
+      },
+      {
+        "title": "看清不同型号",
+        "text": "同一公告还介绍了有影像拍摄能力的其他型号。比较眼镜时应逐项核对型号、麦克风和记录提示，不能把系列里其他款的摄像规格套在 Audio 上。",
+        "source": {
+          "url": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+          "label": "Meta · Connect"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+        "label": "Meta · Connect"
+      },
+      {
+        "url": "https://www.gmanetwork.com/news/scitech/technology/1003449/meta-expected-to-unveil-smart-glasses-without-camera-as-privacy-concerns-grow/story/",
+        "label": "GMA · Aditya Soni 署名路透稿"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "katyal-fleming-postdecision": {
+    "lead": "一个人怎样回到刚才那个决定，可能比最初答对多少次更能揭示其纠错方式。",
+    "sections": [
+      {
+        "title": "按键之后的心理活动",
+        "text": "人可以先做出选择，随后才发现有信息没用上。论文把这一阶段的监测和调节归入元认知，解释为什么相同的正确率背后可能有不同的纠错能力。",
+        "source": {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0755498226000370",
+          "label": "Sucharit Katyal、Stephen M. Fleming · La Presse Médicale"
+        }
+      },
+      {
+        "title": "信心与修正分开看",
+        "text": "知道自己拿不准，和知道应该改成哪个答案，是两种不同的信息。复盘时可以问，改口前究竟多看到了什么。",
+        "source": {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0755498226000370",
+          "label": "Sucharit Katyal、Stephen M. Fleming · La Presse Médicale"
+        }
+      },
+      {
+        "title": "临床讨论的限度",
+        "text": "这是一篇综述。把这些机制引入工作流程之前，还得比较复议的成本与纠错收益。仅仅增加确认步骤，可能只会增加重复操作。",
+        "source": {
+          "url": "https://www.sciencedirect.com/science/article/pii/S0755498226000370",
+          "label": "Sucharit Katyal、Stephen M. Fleming · La Presse Médicale"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0755498226000370",
+        "label": "Sucharit Katyal、Stephen M. Fleming · La Presse Médicale"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "va-design-archive-process": {
+    "lead": "档案把视线从完成品移向选择发生的时刻，也让读者知道哪些人的工作没有留下同样多的记录。",
+    "sections": [
+      {
+        "title": "换一个检索单位",
+        "text": "先查设计者或公司的名字，再查成品。馆方按档案形成主体保存的材料，有机会让读者看见作品诞生时的其他选项。",
+        "source": {
+          "url": "https://www.vam.ac.uk/info/archive-of-art-and-design",
+          "label": "V&A · Archive of Art and Design"
+        }
+      },
+      {
+        "title": "两本指南交叉读",
+        "text": "时装与纺织指南可以围绕同一件衣服提出两类问题。前者关心轮廓与穿着，后者可以追问材料的来源与织造。",
+        "source": {
+          "url": "https://www.vam.ac.uk/info/archive-of-art-and-design",
+          "label": "V&A · Archive of Art and Design"
+        }
+      },
+      {
+        "title": "还缺谁的记录",
+        "text": "某一方留下完整档案，并不代表它决定了一切。用指南设计一次检索时，值得单独写下尚未找到的制作人、使用者和流通环节。",
+        "source": {
+          "url": "https://www.vam.ac.uk/info/archive-of-art-and-design",
+          "label": "V&A · Archive of Art and Design"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.vam.ac.uk/info/archive-of-art-and-design",
+        "label": "V&A · Archive of Art and Design"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "meta-fair-paired-prompts": {
+    "lead": "成对提问的力量来自事先写清差别。测试者需要为这组差别为什么公平给出理由。",
+    "sections": [
+      {
+        "title": "改变输入之前先约定关系",
+        "text": "蜕变测试不要求给每道题写出唯一正确答案。研究者规定输入怎样变化，再检查两次输出是否仍满足预期关系。",
+        "source": {
+          "url": "https://arxiv.org/abs/2507.02533",
+          "label": "Miguel Romero-Arjona 等 · arXiv 2507.02533v2"
+        }
+      },
+      {
+        "title": "出题和判卷都能出错",
+        "text": "语言模型既参与生成，也参与评价。生成的两个情境可能并不等价，评价者还可能忽略语气差别。最高 F1 衡量特定判别任务，不能解释为系统的公平程度。",
+        "source": {
+          "url": "https://arxiv.org/abs/2507.02533",
+          "label": "Miguel Romero-Arjona 等 · arXiv 2507.02533v2"
+        }
+      },
+      {
+        "title": "挑争议例子复读",
+        "text": "读 v2 时可以先选一对响应，遮住模型判分再独立判断。若读者无法同意应保持什么，优先修订规则更有价值。",
+        "source": {
+          "url": "https://arxiv.org/abs/2507.02533",
+          "label": "Miguel Romero-Arjona 等 · arXiv 2507.02533v2"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2507.02533",
+        "label": "Miguel Romero-Arjona 等 · arXiv 2507.02533v2"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "liu-cost-of-verification": {
+    "lead": "机器接手执行后，把含混的愿望译成可靠的验收规则，可能才是最费力的环节。",
+    "sections": [
+      {
+        "title": "为什么换书难评",
+        "text": "一笔交易可以顺利完成，拿到的书仍可能不合心意。作者借智能体协商换书的案例指出，评估规则往往比实际偏好简单得多。",
+        "source": {
+          "url": "https://leoii22.com/blog/2026/frontier-ai-2026/",
+          "label": "Tianyang Liu · The Cost of Verification"
+        }
+      },
+      {
+        "title": "验收器也在做选择",
+        "text": "当系统反复追求能被检查的指标，难以表达的偏好可能被降低权重。这是作者论证带来的警示，不能只看最终得分判断它是否发生。",
+        "source": {
+          "url": "https://leoii22.com/blog/2026/frontier-ai-2026/",
+          "label": "Tianyang Liu · The Cost of Verification"
+        }
+      },
+      {
+        "title": "怎样验证这笔账",
+        "text": "同一个任务可以分别记录直接完成与委托时花在说明、等待和返工上的时间，再问哪些选择仍想自己保留。这一比较是编辑建议，文章没有给出统一的成本比例。",
+        "source": {
+          "url": "https://leoii22.com/blog/2026/frontier-ai-2026/",
+          "label": "Tianyang Liu · The Cost of Verification"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://leoii22.com/blog/2026/frontier-ai-2026/",
+        "label": "Tianyang Liu · The Cost of Verification"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "wei-scientific-cognition-representation": {
+    "lead": "一个模型能否帮助理解，取决于使用者借它看见了什么关系，又打算据此做什么判断。",
+    "sections": [
+      {
+        "title": "同一个系统可以怎样描述",
+        "text": "第十六章把经典力学表征的不同形式与不变性并列。读时可以追问，换一种表示以后，哪些关系更明显，哪些信息不再容易看见。",
+        "source": {
+          "url": "https://www.ecsponline.com/goods.php?id=224585",
+          "label": "魏屹东 · 科学出版社"
+        }
+      },
+      {
+        "title": "把表征放回任务里",
+        "text": "第二十一章从任务分析谈到认知地图和以决策为中心的设计。画地图的人需要先知道读者打算作什么决定，才知道该突出哪一种关系。",
+        "source": {
+          "url": "https://www.ecsponline.com/goods.php?id=224585",
+          "label": "魏屹东 · 科学出版社"
+        }
+      },
+      {
+        "title": "一种读法的限度",
+        "text": "以上路径依据科学出版社目录。这些章节之间的联系是编辑建议，不能从目录推断不同科学领域已用同一种实验验证了作者的哲学框架。",
+        "source": {
+          "url": "https://www.ecsponline.com/goods.php?id=224585",
+          "label": "魏屹东 · 科学出版社"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ecsponline.com/goods.php?id=224585",
+        "label": "魏屹东 · 科学出版社"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "namm-2026-retail-estimation": {
+    "lead": "同一张市场表，沿着脚注往回读，能看见真实出货与推计金额之间的转换过程。",
+    "sections": [
+      {
+        "title": "从批发端到零售端",
+        "text": "Music USA 部分的方法说明将批发出货和按品类估计的加价幅度结合。报告给出了可比较的金额估计，读者仍需知道它与收银台实际逐笔交易之间的距离。",
+        "source": {
+          "url": "https://www.namm.org/sites/default/files/2026-09/NAMM_GlobalReport-2026.pdf",
+          "label": "NAMM · 2026 Global Report"
+        }
+      },
+      {
+        "title": "两行之间的差异",
+        "text": "把数字钢琴和键盘合成器的同比变化放在一起读，比单独看美国市场的总额更能提示产品组合在变。但金额同时受价格和数量影响。",
+        "source": {
+          "url": "https://www.namm.org/sites/default/files/2026-09/NAMM_GlobalReport-2026.pdf",
+          "label": "NAMM · 2026 Global Report"
+        }
+      },
+      {
+        "title": "下一张表应该找什么",
+        "text": "判断入门者是否变多，还需要按价位的台数、新购与替换之比。缺少这些资料时，年报适合提出问题，无法辨认新增演奏者。",
+        "source": {
+          "url": "https://www.namm.org/sites/default/files/2026-09/NAMM_GlobalReport-2026.pdf",
+          "label": "NAMM · 2026 Global Report"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.namm.org/sites/default/files/2026-09/NAMM_GlobalReport-2026.pdf",
+        "label": "NAMM · 2026 Global Report"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "cave-of-sounds-circle": {
+    "lead": "在这件作品里，空间布置承担了部分指挥的工作。参与者既要听自己，也要察觉别人。",
+    "sections": [
+      {
+        "title": "先给动作一个回声",
+        "text": "现场可以听到打击、持续音与近似长笛的声音。不同声部的音色差异给了观众辨认自己贡献的机会。",
+        "source": {
+          "url": "https://caveofsounds.com/",
+          "label": "Tim Murray-Browne 与 Cave of Sounds 创作团队"
+        }
+      },
+      {
+        "title": "圆形改变了视线",
+        "text": "发光的辐条把边缘接到中心。观众可以同时留意自己面前的物件和共同的灯光，抬头还能看见其他人的动作。",
+        "source": {
+          "url": "https://caveofsounds.com/",
+          "label": "Tim Murray-Browne 与 Cave of Sounds 创作团队"
+        }
+      },
+      {
+        "title": "合奏怎样成立",
+        "text": "如果把中央反馈关掉，人们还会不会主动给别人留空拍？这是从布置引出的设计问题。核对范围为创作团队说明与文字描述，没有进行现场观察。",
+        "source": {
+          "url": "https://caveofsounds.com/",
+          "label": "Tim Murray-Browne 与 Cave of Sounds 创作团队"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://caveofsounds.com/",
+        "label": "Tim Murray-Browne 与 Cave of Sounds 创作团队"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "tribe-chelsea-studio-offers": {
+    "lead": "两种价格对应两段关系。一种邀请人到场尝试，另一种押注他们会反复回来。",
+    "sections": [
+      {
+        "title": "先分清谁在说话",
+        "text": "这是品牌公布的新租约和方案。空间计划容纳瑜伽、普拉提和把杆等课程，限量会员面对的可能是需要多种训练的人。",
+        "source": {
+          "url": "https://insider.fitt.co/press-release/new-chapter-for-landmark-chelsea-yoga-studio-as-tribe-takes-over/",
+          "label": "Tribe · Fitt Insider"
+        }
+      },
+      {
+        "title": "两个价格买到什么",
+        "text": "一项把试用成本限定在六次课，一项把持续到场的次数交给会员决定。两种方案的有效期限和适用条件还要以实际条款为准。",
+        "source": {
+          "url": "https://insider.fitt.co/press-release/new-chapter-for-landmark-chelsea-yoga-studio-as-tribe-takes-over/",
+          "label": "Tribe · Fitt Insider"
+        }
+      },
+      {
+        "title": "复购仍是空白",
+        "text": "这一家伦敦门店尚不能说明线上课程的定价。要看试课能否变成习惯，需跟踪六次课用完后的自愿回访、真实转付费和续订。公告没有披露这些数据。",
+        "source": {
+          "url": "https://insider.fitt.co/press-release/new-chapter-for-landmark-chelsea-yoga-studio-as-tribe-takes-over/",
+          "label": "Tribe · Fitt Insider"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://insider.fitt.co/press-release/new-chapter-for-landmark-chelsea-yoga-studio-as-tribe-takes-over/",
+        "label": "Tribe · Fitt Insider"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "meta-muse-charm-device": {
+    "lead": "一个实体按钮能缩短表达意图的路径，如何把执行过程交还给人检查则是另一道题。",
+    "sections": [
+      {
+        "title": "把入口搬出手机",
+        "text": "在不想打开应用的时候，实体按键给了委托一个明确的起点。说话和展示对应不同输入方式，使用者仍得判断周围有什么信息会一起进入。",
+        "source": {
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+          "label": "Meta · Muse Charm"
+        }
+      },
+      {
+        "title": "用两次公告判断状态",
+        "text": "较早报道描述的是设备亮相。厂商后来明确提到门店和首批供应，足以区分展示和有限开售，无法确认各地现在有货。",
+        "source": {
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+          "label": "Meta · Muse Charm"
+        }
+      },
+      {
+        "title": "怎样评价委托",
+        "text": "拿一次预约作例子，值得检查的环节还有确认对象、显示执行记录和取消操作。品牌列出的任务场景不能替代成功率或长期使用数据。",
+        "source": {
+          "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+          "label": "Meta · Muse Charm"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+        "label": "Meta · Muse Charm"
+      },
+      {
+        "url": "https://www.theverge.com/tech/999750/muse-charm-meta-ai-hardware",
+        "label": "The Verge · 初次报道"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "sonic-motion-bamboo": {
+    "lead": "声音把攀爬时只属于自己的动作，变成了周围人也能察觉的空间事件。",
+    "sections": [
+      {
+        "title": "材料先给出动作提示",
+        "text": "在这件 RCA 学生合作项目里，竹竿与绳子本身就提示了穿过、跨越和停留的可能。电子系统开始响应以前，材料已经参与编排。",
+        "source": {
+          "url": "https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/",
+          "label": "Clea Jentsch 等 · designboom"
+        }
+      },
+      {
+        "title": "让活动被听见",
+        "text": "作者说明记录活动和声音反馈同时发生。一个动作结束之后，周围的人也能听见它留下的声响，从而察觉彼此的位置。",
+        "source": {
+          "url": "https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/",
+          "label": "Clea Jentsch 等 · designboom"
+        }
+      },
+      {
+        "title": "留意没有写出的细节",
+        "text": "页面支持动作与配乐之间有联系，未给出每个传感器的精确映射。作品的价值可从空间如何引导参与去读，不必假设系统能辨认具体姿势。",
+        "source": {
+          "url": "https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/",
+          "label": "Clea Jentsch 等 · designboom"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/",
+        "label": "Clea Jentsch 等 · designboom"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "suzuki-utooto-modular-sound": {
+    "lead": "每个人都能改变下一位参与者的听音条件，作品因此始终处在搭建之中。",
+    "sections": [
+      {
+        "title": "一个人只加一小段",
+        "text": "艺术家把参与单位缩小到一个部件。后来者可以在别人留下的结构上继续生长，也可以重新安排邻接关系。",
+        "source": {
+          "url": "https://www.yurisuzuki.com/projects/utooto",
+          "label": "Yuri Suzuki · UTOOTO"
+        }
+      },
+      {
+        "title": "高低和朝向都是参数",
+        "text": "展览记录里的喇叭口有的向上，有的侧转，连接件容许多条分支。空间里哪里适合说、哪里适合听，因而成为可改变的选择。",
+        "source": {
+          "url": "https://www.designboom.com/art/in-yuri-suzuki-utooto-sonic-interactive-installation-modular-horns-london-08-11-2025/",
+          "label": "Matthew Burgos · designboom 展览报道"
+        }
+      },
+      {
+        "title": "协作也会产生阻力",
+        "text": "试想两个人希望同一根管子朝向不同方向，他们得先协商哪一端要接给谁。这种相互依赖是作品值得观察的地方，公开资料没有量化其社会效果。",
+        "source": {
+          "url": "https://www.yurisuzuki.com/projects/utooto",
+          "label": "Yuri Suzuki · UTOOTO"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.yurisuzuki.com/projects/utooto",
+        "label": "Yuri Suzuki · UTOOTO"
+      },
+      {
+        "url": "https://www.designboom.com/art/in-yuri-suzuki-utooto-sonic-interactive-installation-modular-horns-london-08-11-2025/",
+        "label": "Matthew Burgos · designboom 展览报道"
+      },
+      {
+        "url": "https://www.designboom.com/art/how-yuri-suzuki-builds-social-architecture-sound-sculptures-playful-interaction/",
+        "label": "designboom · Yuri Suzuki 的声音雕塑"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "ishin-den-shin-body-audio": {
+    "lead": "把听众的位置限定在触碰发生的地方，一句悄悄话就获得了一条看得见的传播路径。",
+    "sections": [
+      {
+        "title": "话语先被留下",
+        "text": "这里先有一次录音，再有一次决定把录音传向谁的动作。把两个时刻分开，让声音具备了可以交接的物件感。",
+        "source": {
+          "url": "https://www.yurisuzuki.com/projects/ishin-den-shin",
+          "label": "Yuri Suzuki 与 Disney Research"
+        }
+      },
+      {
+        "title": "谁构成通路",
+        "text": "创作者描述了信号从手持麦克风经身体接触一路传播的过程。观看官方演示时，可以留意声音何时出现，以及哪一个人能听见。",
+        "source": {
+          "url": "https://www.youtube.com/watch?v=Iw1FhmY1sIU",
+          "label": "DisneyResearchHub · 官方演示"
+        }
+      },
+      {
+        "title": "把同意放进设计",
+        "text": "在展览空间中，观众可能愿意听而不愿意接触别人。编辑由此提出一个问题，能否让拒绝触碰的人也有同样完整的参与方式？",
+        "source": {
+          "url": "https://www.yurisuzuki.com/projects/ishin-den-shin",
+          "label": "Yuri Suzuki 与 Disney Research"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.yurisuzuki.com/projects/ishin-den-shin",
+        "label": "Yuri Suzuki 与 Disney Research"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=Iw1FhmY1sIU",
+        "label": "DisneyResearchHub · 官方演示"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "ecal-gaudin-unbubble": {
+    "lead": "机器人做出的动作很难忽略，平时后台发生的行为分析却很少获得同等注意。",
+    "sections": [
+      {
+        "title": "交出手机的一刻",
+        "text": "院校说明把一种日常的信息关系变成了公开动作。参与者能看见设备被接管，也更容易意识到自己有权拒绝。",
+        "source": {
+          "url": "https://ecal.ch/en/school/network/people/laura-perrenoud/",
+          "label": "Thomas Gaudin · ECAL"
+        }
+      },
+      {
+        "title": "碎片如何代表一个人",
+        "text": "系统看到的互动只是特定时刻的选择。一条被反复看的内容可能令人反感，也可能引起好奇，单靠行为难以区分。",
+        "source": {
+          "url": "https://ecal.ch/en/school/network/people/laura-perrenoud/",
+          "label": "Thomas Gaudin · ECAL"
+        }
+      },
+      {
+        "title": "一件作品能说明什么",
+        "text": "它提供了一种感受推荐系统的方式。这里核到学校作品说明，没有关于平台内部排序权重或用户态度改变的实验数据。",
+        "source": {
+          "url": "https://ecal.ch/en/school/network/people/laura-perrenoud/",
+          "label": "Thomas Gaudin · ECAL"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ecal.ch/en/school/network/people/laura-perrenoud/",
+        "label": "Thomas Gaudin · ECAL"
+      },
+      {
+        "url": "https://ecal.ch/en/feed/projects/8263/unbubble/",
+        "label": "ECAL · UnBubble 项目档案"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "brain-arcade-joystick": {
+    "lead": "把信号缩成一个摇杆值便于做游戏，同时也会让开发者忘记检查这个值来自哪里。",
+    "sections": [
+      {
+        "title": "先让游戏跑起来",
+        "text": "开发者把游戏规则和数据处理分层。只使用摇杆接口也能把一个连续量映射到角色的速度，不必先编写信号处理算法。",
+        "source": {
+          "url": "https://github.com/itayinbarr/brain-arcade",
+          "label": "itayinbarr · Brain Arcade"
+        }
+      },
+      {
+        "title": "回放的价值",
+        "text": "在同一段记录上改变阈值和响应曲线，可以观察控制难度怎样变化。这里的输入来自预录，不能用来判断此刻的玩家是否学会了控制。",
+        "source": {
+          "url": "https://github.com/itayinbarr/brain-arcade",
+          "label": "itayinbarr · Brain Arcade"
+        }
+      },
+      {
+        "title": "怎样验证主动性",
+        "text": "项目说明支持设备接入与游戏原型。要证明主动调节，还应比较本人实时数据、错位回放与随机输入下的表现，并检查肌肉动作干扰。",
+        "source": {
+          "url": "https://github.com/itayinbarr/brain-arcade",
+          "label": "itayinbarr · Brain Arcade"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/itayinbarr/brain-arcade",
+        "label": "itayinbarr · Brain Arcade"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "brainimation-live-sketch": {
+    "lead": "亲手改过可视化的人，更容易发现同一段记录可以产生多么不同的画面。",
+    "sections": [
+      {
+        "title": "从模拟输入开始",
+        "text": "项目提供的入口允许从示例库选择草图，再实时编辑。先用模拟信号，可以把代码中的变化和佩戴设备时出现的变化分开。",
+        "source": {
+          "url": "https://kylemath.github.io/Brainimation/",
+          "label": "Kyle Mathewson · BrainImation"
+        }
+      },
+      {
+        "title": "一幅动画能有几种解释",
+        "text": "同样的信号既可控制线条粗细，也可控制移动速度。画面看起来更加剧烈，有可能只是放大系数改了。",
+        "source": {
+          "url": "https://kylemath.github.io/Brainimation/",
+          "label": "Kyle Mathewson · BrainImation"
+        }
+      },
+      {
+        "title": "带回真实信号",
+        "text": "编辑建议一次只改一个映射，并保留原始曲线作参照。本文核对项目说明和入口，没有连接头带，也无法据此评估状态分类准确率。",
+        "source": {
+          "url": "https://kylemath.github.io/Brainimation/",
+          "label": "Kyle Mathewson · BrainImation"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://kylemath.github.io/Brainimation/",
+        "label": "Kyle Mathewson · BrainImation"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "chord-eeg-channel-coupling": {
+    "lead": "处理更长的记录有代价。CHORD 试图在节省计算的同时留下通道间的信息。",
+    "sections": [
+      {
+        "title": "展开成一条序列的代价",
+        "text": "电极同时从不同位置采集信号。把它们依次拼成长串，可能把人为规定的顺序交给模型当作邻近关系。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26484",
+          "label": "Ah-Yeong Jeong、Heung-Il Suk · arXiv 2612.26484v1"
+        }
+      },
+      {
+        "title": "把两类关系分开处理",
+        "text": "状态空间模型负责长序列，低秩结构让不同通道交换信息。值得追问压缩后哪些局部变化最容易丢失。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26484",
+          "label": "Ah-Yeong Jeong、Heung-Il Suk · arXiv 2612.26484v1"
+        }
+      },
+      {
+        "title": "部署前再换一副电极",
+        "text": "公开任务的成绩提供横向参照。实际使用还涉及导联缺失、重新佩戴和人群差异，适合分开报告迁移表现。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.26484",
+          "label": "Ah-Yeong Jeong、Heung-Il Suk · arXiv 2612.26484v1"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.26484",
+        "label": "Ah-Yeong Jeong、Heung-Il Suk · arXiv 2612.26484v1"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "shalev-ultrasound-registration": {
+    "lead": "同一个人第二次参加试验时，研究者首先要找回的是空间位置。",
+    "sections": [
+      {
+        "title": "薄切面的歧义",
+        "text": "成像平面只有几毫米厚，单张头骨回声可能与 CT 中多处相似。即使算法找到了一个高分位置，也不容易知道是否找对。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25261",
+          "label": "Omer Shalev 等 · arXiv 2612.25261v1"
+        }
+      },
+      {
+        "title": "让探头按已知步长移动",
+        "text": "滑架允许探头沿固定步长平移与转动。一个候选位置要同时解释多幅扫描，研究者还用未参与拟合的扫描检查预测。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25261",
+          "label": "Omer Shalev 等 · arXiv 2612.25261v1"
+        }
+      },
+      {
+        "title": "稳定不等于准确",
+        "text": "多个起点得到相同答案支持重复性。作者没有独立位置真值，也未记录功能活动，因而不能说明已能跨天读取同一神经信号。",
+        "source": {
+          "url": "https://arxiv.org/abs/2612.25261",
+          "label": "Omer Shalev 等 · arXiv 2612.25261v1"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.25261",
+        "label": "Omer Shalev 等 · arXiv 2612.25261v1"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "evan-king-engram-sampler": {
+    "lead": "向机器描述一种音色和故意把它扭曲，是两种同样有价值的创作动作。",
+    "sections": [
+      {
+        "title": "说出目标",
+        "text": "语音适合描述一个大致的声音类别。采样则提供一段具体素材。两者让音乐人从不同的起点进入音色设计。",
+        "source": {
+          "url": "https://evanking.io/posts/engram/",
+          "label": "Evan King · Engram"
+        }
+      },
+      {
+        "title": "有意让模型走偏",
+        "text": "作者称之为 model bending。创作目标从逼近描述转向寻找意外质感，接下来值得听的是这种变化能否重复和保存。",
+        "source": {
+          "url": "https://evanking.io/posts/engram/",
+          "label": "Evan King · Engram"
+        }
+      },
+      {
+        "title": "募资结束之后",
+        "text": "Kickstarter 显示 25 位支持者认缴 17,800 美元，目标为 10,600 美元，活动于 10 月 27 日结束。更新和档位入口未给出本轮可核的交付凭据，不能据此承诺现货。",
+        "source": {
+          "url": "https://www.kickstarter.com/projects/evmaki/engram-generative-audio-sampler-and-groovebox",
+          "label": "Kickstarter · 募资记录"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://evanking.io/posts/engram/",
+        "label": "Evan King · Engram"
+      },
+      {
+        "url": "https://www.kickstarter.com/projects/evmaki/engram-generative-audio-sampler-and-groovebox",
+        "label": "Kickstarter · 募资记录"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "creality-mbox-image-model": {
+    "lead": "最适合停下来看的环节，在照片已经变成立体模型、打印还没开始的那一刻。",
+    "sections": [
+      {
+        "title": "哪一步被缩短",
+        "text": "厂商把从照片建立模型和启动打印串在一起。对于第一次接触建模的人，这可能缩短从选物体到看到实体的路径。",
+        "source": {
+          "url": "https://store.creality.com/products/creality-mbox-ai-3d-printer-for-kids",
+          "label": "Creality · mBox"
+        }
+      },
+      {
+        "title": "照片没有提供什么",
+        "text": "一个视角看不到背面和遮挡处。编辑建议在打印之前先旋转观察，把想象中的结构与系统补出的位置分开讨论。",
+        "source": {
+          "url": "https://store.creality.com/products/creality-mbox-ai-3d-printer-for-kids",
+          "label": "Creality · mBox"
+        }
+      },
+      {
+        "title": "商品页的边界",
+        "text": "核对的是美国店铺的功能与报价。未做精度、儿童使用安全或监督条件的独立测试，库存和实际交付也没有据此推断。",
+        "source": {
+          "url": "https://store.creality.com/products/creality-mbox-ai-3d-printer-for-kids",
+          "label": "Creality · mBox"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://store.creality.com/products/creality-mbox-ai-3d-printer-for-kids",
+        "label": "Creality · mBox"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "spradlin-cherries-computation": {
+    "lead": "测试厨房里有两种记录，一种留在仪器的读数上，另一种要由吃下食物的人讲出来。",
+    "sections": [
+      {
+        "title": "把一口味道变成数据",
+        "text": "原型烤箱旁摆着水分分析仪，研究者反复烹调不同肉类。它给出可以稳定比较的量，但怎样的口感才算合适，仍需有人品尝。",
+        "source": {
+          "url": "https://aeon.co/essays/if-computers-count-all-the-petals-who-tastes-the-cherries",
+          "label": "Liam Spradlin · Aeon"
+        }
+      },
+      {
+        "title": "指标为什么容易接管目标",
+        "text": "能够被记录的维度更容易进入表格，表格又会影响下一轮优化。文章担忧的是，这个过程可能逐渐遮住那些不容易转写的感受。",
+        "source": {
+          "url": "https://aeon.co/essays/if-computers-count-all-the-petals-who-tastes-the-cherries",
+          "label": "Liam Spradlin · Aeon"
+        }
+      },
+      {
+        "title": "替量化留一个反例",
+        "text": "稳定测量也能帮助厨师找回偶然成功的火候。关键是发现数字相近却味道不同时，还有没有人能决定修改原来的评价标准。",
+        "source": {
+          "url": "https://aeon.co/essays/if-computers-count-all-the-petals-who-tastes-the-cherries",
+          "label": "Liam Spradlin · Aeon"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://aeon.co/essays/if-computers-count-all-the-petals-who-tastes-the-cherries",
+        "label": "Liam Spradlin · Aeon"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "csound-brain-sample-hold": {
+    "lead": "给声音设定变化的节奏，也是在分配演奏者与传感器各自拥有的控制权。",
+    "sections": [
+      {
+        "title": "信号总在动",
+        "text": "若每次细微波动都改变音高，演奏者可能很难维持乐句。作者把这种生理抖动当作控制问题处理。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_169.html",
+          "label": "Shiying Chen、Richard Boulanger · NIME 2026"
+        }
+      },
+      {
+        "title": "给和声留出时间",
+        "text": "采样保持让系统取一个值后维持一段时间。四声部结构进一步限定了变化可以落在哪里，听者于是有时间辨认前后关系。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_169.html",
+          "label": "Shiying Chen、Richard Boulanger · NIME 2026"
+        }
+      },
+      {
+        "title": "谁在决定走向",
+        "text": "可以比较同一段脑电在不同保持时长下的乐句。作品展示了映射办法，不能据此认定演奏者能靠意念逐音控制。",
+        "source": {
+          "url": "https://nime.org/proceedings/2026/nime2026_169.html",
+          "label": "Shiying Chen、Richard Boulanger · NIME 2026"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://nime.org/proceedings/2026/nime2026_169.html",
+        "label": "Shiying Chen、Richard Boulanger · NIME 2026"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "aiode-stem-takes": {
+    "lead": "能否只替换不满意的一小段，常常决定了音乐人愿不愿意把已有工程交给生成工具。",
+    "sections": [
+      {
+        "title": "工程先给出共同节拍",
+        "text": "示例用每分钟 120 拍和四四拍定义上下文。把这些条件放在工程里，允许多个声部共享节拍参照。",
+        "source": {
+          "url": "https://www.aiode.com/",
+          "label": "Aiode · Open Platform"
+        }
+      },
+      {
+        "title": "一次修改有地址",
+        "text": "轨道和 take 各有标识，还列出开始与结束位置。编辑可以据此设想一种界面，让人先圈定哪一部分可变，再要求生成备选。",
+        "source": {
+          "url": "https://www.aiode.com/",
+          "label": "Aiode · Open Platform"
+        }
+      },
+      {
+        "title": "接口不保证听感",
+        "text": "Music Ally 的报道提供了选题入口，具体字段以开发者页面为准。未实际调用服务，无法证明接缝自然、素材授权完整或所有账号都能访问。",
+        "source": {
+          "url": "https://www.aiode.com/",
+          "label": "Aiode · Open Platform"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aiode.com/",
+        "label": "Aiode · Open Platform"
+      },
+      {
+        "url": "https://musically.com/2026/12/17/aiode-and-delphos-open-up-their-ai-music-tech-to-more-creators/",
+        "label": "Stuart Dredge · Music Ally 报道入口"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "textiles-toronto-cloth-code": {
+    "lead": "数码作品在这里拥有一个可供对照的原件。观众由此能追问艺术家选择继承了什么。",
+    "sections": [
+      {
+        "title": "一件藏品的两种时间",
+        "text": "馆方借五十周年回看藏品、展览与旧有记录。由当代创作者回应，让观众既能看到已经保存下来的东西，又能观察今天的人如何决定什么值得继续说。",
+        "source": {
+          "url": "https://textilemuseum.ca/event/from-cloth-to-code-new-media-responses/",
+          "label": "Textile Museum of Canada"
+        }
+      },
+      {
+        "title": "保留哪种关系",
+        "text": "把纹样转写成图像只是一个选择。编织的重复节奏、材料的触感以及制作中的协作，也可能成为创作起点。这里给出的是观看线索。",
+        "source": {
+          "url": "https://textilemuseum.ca/event/from-cloth-to-code-new-media-responses/",
+          "label": "Textile Museum of Canada"
+        }
+      },
+      {
+        "title": "让原件留在视野里",
+        "text": "看完新作品再回到旧物，试着找一个在转译时消失的细节。馆方策展说明与导览页支持项目背景，这里没有把远程阅读写成现场体验。",
+        "source": {
+          "url": "https://textilemuseum.ca/event/curator-tour-from-cloth-to-code/",
+          "label": "馆方 · 策展导览"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://textilemuseum.ca/event/from-cloth-to-code-new-media-responses/",
+        "label": "Textile Museum of Canada"
+      },
+      {
+        "url": "https://textilemuseum.ca/event/curator-tour-from-cloth-to-code/",
+        "label": "馆方 · 策展导览"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "openai-active-users-output-gap": {
+    "lead": "用量差异是一条值得追查的线索，解释它之前得先认清企业和员工分别怎样进入统计。",
+    "sections": [
+      {
+        "title": "先辨认比较对象",
+        "text": "报告把前十分之一与中位附近企业对照。这里比较的是平台上的使用强度，无法覆盖所有工具，也不代表所有企业都走同一路径。",
+        "source": {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "label": "OpenAI · Enterprise AI"
+        }
+      },
+      {
+        "title": "输出可能花在哪里",
+        "text": "智能体执行多步任务会反复产生中间结果。相同的最终交付可能需要很不同的输出量，尤其当流程里有重试和复核。",
+        "source": {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "label": "OpenAI · Enterprise AI"
+        }
+      },
+      {
+        "title": "还需并排记录什么",
+        "text": "企业若要判断差距是否值得追赶，可以同时比较被接纳的结果数、人工复核时长和错误返工。平台披露本身无法把用量差异换算成生产率。",
+        "source": {
+          "url": "https://openai.com/index/enterprise-ai-in-2027/",
+          "label": "OpenAI · Enterprise AI"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://openai.com/index/enterprise-ai-in-2027/",
+        "label": "OpenAI · Enterprise AI"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "mistral-five-active-parameters": {
+    "lead": "一个模型有多少参数，以及生成一个词时会调用多少参数，关系到两项不同的资源预算。",
+    "sections": [
+      {
+        "title": "两个数字回答不同问题",
+        "text": "模型可以在每一步只使用全部权重的一部分。激活规模有助理解计算量，部署却还要处理其余权重的存放与调度。",
+        "source": {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "label": "Mistral AI · Mistral 5"
+        }
+      },
+      {
+        "title": "一张卡包含哪些条件",
+        "text": "厂商描述了可用硬件。要复现实用速度，还需要知道精度、输入长度和并发数，尤其要把首个输出的等待与持续生成速度分开。",
+        "source": {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "label": "Mistral AI · Mistral 5"
+        }
+      },
+      {
+        "title": "把选择放回任务",
+        "text": "比较两种模型，可以固定一批真实输入和质量底线，记录失败重试后的总时延。本轮核对发布说明，未独立跑分。",
+        "source": {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "label": "Mistral AI · Mistral 5"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mistral.ai/news/mistral-5/",
+        "label": "Mistral AI · Mistral 5"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "inkling-interaction-parallel-output": {
+    "lead": "实时合作最难的一刻，可能是人在改变主意，而上一个请求还在执行。",
+    "sections": [
+      {
+        "title": "先看沉默",
+        "text": "团队把等待、主动补充和预判都放入交互目标。说话的人停顿一下，可能在找词，也可能在等回答。系统若总在最短延迟后开口，反而可能打断思考。",
+        "source": {
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "label": "Thinking Machines Lab"
+        }
+      },
+      {
+        "title": "再看两条时间线",
+        "text": "一条保持对话，另一条执行搜索或构建。把结果带回对话时，需要辨认它对应的是哪一版要求。",
+        "source": {
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "label": "Thinking Machines Lab"
+        }
+      },
+      {
+        "title": "怎样体验",
+        "text": "发布页给出 Playground 试用入口，API 另列候补。本文核对技术说明和演示入口，未实测并发时延、取消机制或多语言表现。",
+        "source": {
+          "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+          "label": "Thinking Machines Lab"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+        "label": "Thinking Machines Lab"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "claude-quick-write-intention": {
+    "lead": "一段口语进入文档之前，工具得分清哪些字属于成稿，哪些字只是给工具的要求。",
+    "sections": [
+      {
+        "title": "输入从位置开始",
+        "text": "说明列出 Mac、Windows 和 Linux。用户先将光标落到目标应用里的输入位置，再按快捷键发言，省去复制粘贴的往返。",
+        "source": {
+          "url": "https://claude.com/resources/articles/talk-instead-of-type",
+          "label": "Anthropic · Claude"
+        }
+      },
+      {
+        "title": "一句话有两种身份",
+        "text": "“请把时间改到周五”可能是要写进邮件的话，也可能是给编辑器的命令。产品若要保留使用者的表达，需要让这种区别容易辨认。",
+        "source": {
+          "url": "https://claude.com/resources/articles/talk-instead-of-type",
+          "label": "Anthropic · Claude"
+        }
+      },
+      {
+        "title": "看哪些词被改变",
+        "text": "可以用包含姓名、数字和保留意见的一句话比较转录与润色结果。公告只证实功能与测试状态，这里没有测量识别率。",
+        "source": {
+          "url": "https://claude.com/resources/articles/talk-instead-of-type",
+          "label": "Anthropic · Claude"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://claude.com/resources/articles/talk-instead-of-type",
+        "label": "Anthropic · Claude"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "embeddinggemma-biomedical-retrieval": {
+    "lead": "搜索能缩小阅读范围，不能替人决定排在一起的材料是否支持同一个解释。",
+    "sections": [
+      {
+        "title": "搜索对象变了",
+        "text": "过去以关键词找文字的习惯，依赖不同记录使用相近的术语。向量检索提供另一种组织线索的方式，让不同形式的材料也能进入同一候选列表。",
+        "source": {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "label": "Pranav Palleti、Shanfeng Zhang · Google DeepMind"
+        }
+      },
+      {
+        "title": "本地运行意味着什么",
+        "text": "发布方把本地应用作为设计场景。真正的数据流还取决于承载软件如何同步、保存和记录查询，不能单凭模型大小判断。",
+        "source": {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "label": "Pranav Palleti、Shanfeng Zhang · Google DeepMind"
+        }
+      },
+      {
+        "title": "读者保留的判断",
+        "text": "相似度排序只提供查看顺序。资料出处、制作条件和语境仍需分别检查，发布说明不能证明临床判断因此更准确。",
+        "source": {
+          "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+          "label": "Pranav Palleti、Shanfeng Zhang · Google DeepMind"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "label": "Pranav Palleti、Shanfeng Zhang · Google DeepMind"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "claude-conjectures-evidence-boundary": {
+    "lead": "猜想越容易生成，公开保留验证失败的记录就越有价值。",
+    "sections": [
+      {
+        "title": "目录提供了什么",
+        "text": "项目把候选解释集中展示，供外部研究者挑选。目录本身记录的是一批尚待判断的命题。条目数量和筛选后展示的数量也要分开看。",
+        "source": {
+          "url": "https://www.anthropic.com/conjectures",
+          "label": "Anthropic · Claude Conjectures"
+        }
+      },
+      {
+        "title": "资助与证据",
+        "text": "机构愿意为验证投入资源，说明后续核查仍有成本。公开的支持上限不能解释为全部已经发放，更不能换算为得到确认的发现数量。",
+        "source": {
+          "url": "https://www.anthropic.com/conjectures",
+          "label": "Anthropic · Claude Conjectures"
+        }
+      },
+      {
+        "title": "值得追踪的分母",
+        "text": "如果后续只有成功案例被传播，很难判断最初筛选有多有效。编辑更希望看到哪些命题接受了独立检验，哪些被修正、否定或暂时没有结论。",
+        "source": {
+          "url": "https://www.anthropic.com/conjectures",
+          "label": "Anthropic · Claude Conjectures"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.anthropic.com/conjectures",
+        "label": "Anthropic · Claude Conjectures"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "tonebenders-390-whalefall": {
+    "lead": "这期声音对谈有一个特别好的听音角度。角色看不到的部分，观众要靠什么来判断？",
+    "sections": [
+      {
+        "title": "让耳朵补出空间",
+        "text": "当摄影机只能展示局部，远近、方位和回响都能提示画面边缘之外有什么。节目以鲸体内的狭小视点与庞大声场之间的反差切入。",
+        "source": {
+          "url": "https://tonebenderspodcast.com/390-whalefall-live-from-soundday-la/",
+          "label": "Tonebenders · 390 Whalefall (Live From SoundDay LA)"
+        }
+      },
+      {
+        "title": "听不同工种的取舍",
+        "text": "现场包括同期录音、声音设计、声音剪辑和终混人员。建议沿着同一声鲸鸣去听，哪些问题属于声音素材本身，哪些属于它相对对白的位置。",
+        "source": {
+          "url": "https://tonebenderspodcast.com/390-whalefall-live-from-soundday-la/",
+          "label": "Tonebenders · 390 Whalefall (Live From SoundDay LA)"
+        }
+      },
+      {
+        "title": "哪些细节值得回听",
+        "text": "如果观众看不见发声者，声音还要不要听起来像真实动物？这是编辑的听前问题。已核节目说明和播放器元数据，未把具体合成技法归给嘉宾。现场赞助包括 Sound Ideas、Hush 与 Sound Radix。",
+        "source": {
+          "url": "https://podcasts.apple.com/us/podcast/390-whalefall-live-from-soundday-la/id599310888?i=1000808117438",
+          "label": "Apple Podcasts · Tonebenders 390"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://tonebenderspodcast.com/390-whalefall-live-from-soundday-la/",
+        "label": "Tonebenders · 390 Whalefall (Live From SoundDay LA)"
+      },
+      {
+        "url": "https://podcasts.apple.com/us/podcast/390-whalefall-live-from-soundday-la/id599310888?i=1000808117438",
+        "label": "Apple Podcasts · Tonebenders 390"
+      },
+      {
+        "url": "https://soundcloud.com/tonebenders-podcast/390-whalefall-live-from",
+        "label": "Tonebenders · SoundCloud"
+      }
+    ],
+    "updatedAt": "2026-12-18"
+  },
+  "grand-palais-cezanne-pop-still-life": {
+    "lead": "把三幅画里的东西逐个叫出名字很容易。更值得试的是跟着一枚苹果，看看画家怎样安排空间，又怎样改变观众对日常生活的想象。",
+    "sections": [
+      {
+        "title": "盘子快滑下来了吗？",
+        "text": "看塞尚约作于 1899 年的《苹果与橙子》，可以把注意力从水果表面移到盛放它们的器皿上。馆方提醒读者留意歪斜的盘子和不甚安稳的桌子。试着在心里把盘沿扶平，想想哪一块白布会突然变得抢眼。",
+        "source": {
+          "url": "https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings",
+          "label": "Grand Palais · Magazine"
+        }
+      },
+      {
+        "title": "让另一幅画回答",
+        "text": "馆方接着引入马蒂斯 1916 年的《常春藤静物》。两幅画都画日常物件，读者可以自己比较，移开一样东西之后，眼睛还会沿着原来的路径走吗？这有助于理解策展文字为什么把色彩和排列放在一起谈。",
+        "source": {
+          "url": "https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings",
+          "label": "Grand Palais · Magazine"
+        }
+      },
+      {
+        "title": "前景里的一枚苹果",
+        "text": "韦塞尔曼 1963 年的《静物第 29 号》把油彩和印刷纸拼贴放进一幅大型双联画。馆方把前景中的苹果看作对静物传统的呼应。由此可以继续问，印刷物进入画布后，哪些东西像刚从商店拿回来？这是观看的线索，单凭一个相似母题还无法证明画家直接引用了哪幅塞尚。",
+        "source": {
+          "url": "https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings",
+          "label": "Grand Palais · Magazine"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.grandpalais.fr/en/magazine/cezannes-apples-pop-art-when-objects-become-paintings",
+        "label": "Grand Palais · Magazine"
+      }
+    ],
+    "updatedAt": "2026-12-18"
   }
 }
