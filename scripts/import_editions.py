@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import parse_qsl, urlsplit
 from zoneinfo import ZoneInfo
 
-from archive_store import DATABASE, article_row, connect, is_somaflow_practice, iso_date, issue_date, read_articles, read_document, reading_reason, upsert_issue
+from archive_store import DATABASE, article_row, connect, is_somaflow_practice, iso_date, issue_date, json_text, read_articles, read_document, reading_reason, upsert_issue
 
 
 def url_key(value):
@@ -45,6 +45,36 @@ def validate_article(article, index, day):
     for key in ("license", "page", "src" if visual.get("src") else "embed"):
         url_key(visual[key])
     return origin
+
+
+def import_reviewed_media(database, submission, day, articles):
+    """Apply separately reviewed visuals without replacing a published edition."""
+    path = submission.parent / "media" / submission.name
+    if not path.is_file():
+        return
+    images = read_document(path)
+    originals = {article["id"]: article for article in articles}
+    if not images or images.keys() - originals.keys():
+        raise ValueError(f"Unknown or empty media selection for {day}.")
+    with connect(database) as db, db:
+        db.execute("BEGIN IMMEDIATE")
+        archived = {a["id"]: a for a in read_articles(db, day)}
+        for identifier, image in images.items():
+            original = originals[identifier]
+            if original.get("textOnly") is not True or "image" in original:
+                raise ValueError(f"{identifier} was not submitted as text only.")
+            if not isinstance(image, dict) or image.keys() - {"alt", "credit", "page", "license", "display", "src", "embed"}:
+                raise ValueError(f"Unexpected media fields for {identifier}.")
+            updated = dict(original, image=image)
+            del updated["textOnly"]
+            validate_article(updated, 0, day)
+            current = archived.get(identifier)
+            if current == updated:
+                continue
+            if current != original:
+                raise ValueError(f"Archive differs from the reviewed source for {identifier}.")
+            db.execute("UPDATE articles SET payload = ? WHERE issue_date = ? AND id = ?",
+                       (json_text(updated), day, identifier))
 
 
 def import_edition(database, submission, today):
@@ -90,6 +120,7 @@ def import_edition(database, submission, today):
         added.append(article)
 
     if not added:
+        import_reviewed_media(database, submission, day, articles)
         return 0
     merged = {
         "issue": json.loads(before[0]) if before else issue,

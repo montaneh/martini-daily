@@ -1,0 +1,188 @@
+{
+ "abbott-flatland-slice": {
+  "alt": "《平面国》Standard Ebooks 版封面，黑白几何线条交错构成画面。",
+  "credit": "《平面国》· Standard Ebooks 版本制作 CC0 1.0 · 封面底画 Edward Wadsworth《Rotterdam》（1914），美国公版",
+  "display": "contain",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "page": "https://standardebooks.org/ebooks/edwin-a-abbott/flatland",
+  "src": "https://montaneh.github.io/martini-daily/images/flatland-standard-ebooks.jpg"
+ },
+ "agent-oversight-choices": {
+  "alt": "研究者回顾 Codex 所做决定的界面演示",
+  "credit": "OpenAI · Agent-driven decisions",
+  "embed": "https://player.vimeo.com/video/1255643107?h=48b6281586&autopause=0&player_id=0&app_id=58479",
+  "license": "https://openai.com/index/human-oversight-of-ai-research",
+  "page": "https://openai.com/index/human-oversight-of-ai-research"
+ },
+ "aisoma-phrase": {
+  "alt": "Wayne McGregor 的 AISOMA 舞蹈互动演示",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/ZOes5qnV238",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=ZOes5qnV238"
+ },
+ "body-movies-shadow": {
+  "alt": "Rafael Lozano-Hemmer 的《Body Movies》互动投影",
+  "credit": "V2_ Lab for the Unstable Media",
+  "embed": "https://www.youtube-nocookie.com/embed/ENyOj26hmH0",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=ENyOj26hmH0"
+ },
+ "ecog-fmri-sound-pairs": {
+  "alt": "165 种声音在两组脑活动数据中的相似性分布，上方为散点图，下方为差异矩阵。",
+  "credit": "Omer Shalev & Yuval Tamir · arXiv:2612.28496v1 · Fig. 2 · CC BY 4.0 · 从 PDF 无损转存为 PNG",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/pdf/2612.28496v1#page=3",
+  "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.28496v1-fig2.png"
+ },
+ "gpt-live-video-turns": {
+  "alt": "OpenAI 介绍 GPT-Live 1.2",
+  "credit": "OpenAI",
+  "embed": "https://www.youtube-nocookie.com/embed/gTyzGrtjL8Y",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=gTyzGrtjL8Y"
+ },
+ "gresham-demick": {
+  "alt": "Barbara Demick 在格雷沙姆学院的讲座，真实故事如何让人产生关切",
+  "credit": "Gresham College · 同集视频版（约 51:26）",
+  "embed": "https://www.youtube-nocookie.com/embed/GFulI_vCJmc",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=GFulI_vCJmc"
+ },
+ "harmony-hands-air-lines": {
+  "alt": "Harmony Hands 双手空中演奏演示",
+  "credit": "Mohamed Mosa",
+  "embed": "https://www.youtube-nocookie.com/embed/plSaKgJ4UPc",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.harmony-holland.com/"
+ },
+ "ime-sound-garden": {
+  "alt": "印度音乐体验博物馆声音花园的鸣石演示",
+  "credit": "Indian Music Experience Museum",
+  "embed": "https://www.youtube-nocookie.com/embed/RbQeLuBrj7I",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=RbQeLuBrj7I"
+ },
+ "learning-light-studio": {
+  "alt": "Learning Light 灯光互动演示",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/XnzZfKiGmRc",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=XnzZfKiGmRc"
+ },
+ "matisse-wild-palette": {
+  "alt": "旧金山现代艺术博物馆与 Google Arts & Culture 介绍马蒂斯的色彩",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/j6qEURTDUwA",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=j6qEURTDUwA"
+ },
+ "midi-emotion-classes": {
+  "alt": "LightGBM 在 11 类音乐情绪标签上的召回率，从 Quiet 的 26% 到 Lazy 的 57%。",
+  "credit": "Abiola Mayokun Aderoju, Great Linus Etim, Adekunle Oyewumi & Mba Obasi Odim · arXiv:2612.28653v1 · Fig. 2 · CC BY 4.0 · 从 PDF 提取原始 JPEG",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/pdf/2612.28653v1#page=7",
+  "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.28653v1-fig2.jpg"
+ },
+ "pulse-queue-art": {
+  "alt": "High Museum of Art 展示 Rafael Lozano-Hemmer 的《Pulse Room》",
+  "credit": "High Museum of Art",
+  "embed": "https://www.youtube-nocookie.com/embed/h1i7l1wnNCE",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=h1i7l1wnNCE"
+ },
+ "rainforest-listeners": {
+  "alt": "Forest Listeners 雨林声音辨识演示",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/I9PDFvAkNCc",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=I9PDFvAkNCc"
+ },
+ "rasa-sanskrit-lens": {
+  "alt": "用动作探索印度美学中的 Rasa",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/mKdLaE6Gg1c",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=mKdLaE6Gg1c"
+ },
+ "sos-flash": {
+  "alt": "Grandmaster Flash 谈打碟技术的访谈视频",
+  "credit": "Sound On Sound magazine · 同集视频版（约 34:41）",
+  "embed": "https://www.youtube-nocookie.com/embed/6TJwyyBjij8",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=6TJwyyBjij8"
+ },
+ "sos-leadley": {
+  "alt": "Marcus Leadley 谈田野录音的访谈视频",
+  "credit": "Sound On Sound magazine · 同集视频版（约 41:42）",
+  "embed": "https://www.youtube-nocookie.com/embed/sCvpGgTPY48",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=sCvpGgTPY48"
+ },
+ "story-diversity-personas": {
+  "alt": "三种情节提示条件下，故事余弦相似度的频数分布。",
+  "credit": "Yun Wan & Yoram M. Kalman · arXiv:2504.13868v2 · Fig. 2 · CC BY 4.0 · 从 PDF 提取原始 JPEG",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/pdf/2504.13868v2#page=14",
+  "src": "https://montaneh.github.io/martini-daily/images/arxiv-2504.13868v2-fig2.jpg"
+ },
+ "suno-spin-recipe": {
+  "alt": "Suno Spin 边听边创作的操作演示",
+  "credit": "Suno Music",
+  "embed": "https://www.youtube-nocookie.com/embed/aufScl-0K9U",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=aufScl-0K9U"
+ },
+ "tn-191-angel": {
+  "alt": "第 191 集官方选段，Lizzy McAlpine 拆解《Two Elevens》的人声与和声",
+  "credit": "Tape Notes Podcast · 第 191 集官方选段《Two Elevens》（约 10 分钟）",
+  "embed": "https://www.youtube-nocookie.com/embed/BjgNAkLG3rg",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=BjgNAkLG3rg"
+ },
+ "voice-tunnel-park": {
+  "alt": "纽约夏日街道活动中的《Voice Tunnel》声光装置",
+  "credit": "NYC DOT",
+  "embed": "https://www.youtube-nocookie.com/embed/0-KltVVXKlE",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=0-KltVVXKlE"
+ },
+ "wind-study-kallat": {
+  "alt": "Jitish Kallat 的 Wind Study 互动绘画演示",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/kJVbi9ncWHg",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=kJVbi9ncWHg"
+ },
+ "woolaroo-camera": {
+  "alt": "用 Woolaroo 对准物品学习当地语言",
+  "credit": "Google Arts & Culture",
+  "embed": "https://www.youtube-nocookie.com/embed/YXqXEeX3uCg",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=YXqXEeX3uCg"
+ },
+ "yoga-seniors-78": {
+  "alt": "Jules Mitchell 频道关于老年瑜伽教学策略的对谈",
+  "credit": "Jules Mitchell Yoga · 同集视频版（21:02）",
+  "embed": "https://www.youtube-nocookie.com/embed/EtQkirr6lt0",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=EtQkirr6lt0"
+ },
+ "ys-deccan": {
+  "alt": "Yogic Studies 第 57 集，George Michell 谈德干的宗教建筑",
+  "credit": "Yogic Studies · 同集视频版（1:05:08）",
+  "embed": "https://www.youtube-nocookie.com/embed/NR1Ai3LYG0Q",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=NR1Ai3LYG0Q"
+ },
+ "ys-rao": {
+  "alt": "Yogic Studies 第 55 集，Anjali Rao 谈以瑜伽实践表达抵抗",
+  "credit": "Yogic Studies · 同集视频版（1:06:17）",
+  "embed": "https://www.youtube-nocookie.com/embed/QB3iFGGXw0Y",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=QB3iFGGXw0Y"
+ }
+}
