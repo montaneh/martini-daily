@@ -20,6 +20,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+from audio_players import prepare_audio
 from archive_store import check_integrity, connect, export_archive, iso_date, practice_reflection, read_articles, read_index, reading_reason
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
@@ -36,7 +37,7 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
-THEME_STYLE = HOME + "themes.css?v=20261215-newsprint-v5"
+THEME_STYLE = HOME + "themes.css?v=20261220-audio"
 BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js")
 THEME_ASSETS = ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
@@ -315,6 +316,7 @@ def render_card(item, *, category=None):
     title = link(detail, item["title"], "public-card-title article-title-link")
     source = source_name(item)
     picture = picture_markup(item)
+    audio = item.get("_audio", "")
     issue = item["issueDate"]
     context = time_html(issue)
     category_label = ""
@@ -339,14 +341,14 @@ def render_card(item, *, category=None):
         if reading_guide:
             links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
-        f'<article class="article-card{" is-text-only" if item.get("textOnly") else " has-image" if picture else ""}{" is-book" if book else ""}" '
+        f'<article class="article-card{" is-text-only" if item.get("textOnly") and not audio else " has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}{source_date(item)}'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
         f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide_markup(item)}{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
-        f'<div class="card-links">{"".join(links)}</div></div></div>{picture}</article>'
+        f'<div class="card-links">{"".join(links)}</div></div></div>{audio}{picture}</article>'
     )
 
 
@@ -802,7 +804,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
     localized = language_link(english_article_path(item["id"]), "en") if translation else ""
     content = (f'<article class="public-research">{localized}{header}'
-               f'<p class="public-source-links">{links}</p>{story_figure(item)}'
+               f'<p class="public-source-links">{links}</p>{item.get("_audio", "")}{story_figure(item)}'
                f'<div class="public-detail-body">{render_editorial(editorial)}'
                '<section class="public-research-notes" aria-labelledby="research-notes-heading">'
                f'<h2 id="research-notes-heading">研究笔记</h2>{sections}</section>'
@@ -873,9 +875,10 @@ def story_page(item, note, category, footer, details, topics):
             actions[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
         if external(book.get("preview")):
             actions.append(link(book["preview"], "打开出版社试读", "supporting-link", new_tab=True))
+    audio = item.get("_audio", "")
     if podcast:
         body.append(f'<p class="podcast-details">{html(podcast["participants"])} · {html(podcast["duration"])}</p>')
-        if external(podcast.get("listenUrl")):
+        if external(podcast.get("listenUrl")) and (not audio or podcast["listenUrl"] != item["url"]):
             actions.append(link(podcast["listenUrl"], "收听本集", "supporting-link", new_tab=True))
     support = item.get("supportingSource") or {}
     if external(support.get("url")):
@@ -885,7 +888,7 @@ def story_page(item, note, category, footer, details, topics):
         f'<article class="public-reader-detail{" public-detail-editorial" if note else ""}" '
         f'data-article-id="{item_id}"{somaflow_attribute(item)}>'
         f'{header}<div class="tag-list" aria-label="关键词">{tags}</div>'
-        f'<p class="public-source-links">{"".join(actions)}</p>{story_figure(item)}'
+        f'<p class="public-source-links">{"".join(actions)}</p>{audio}{story_figure(item)}'
         f'<div class="public-detail-body">{"".join(body)}{render_editorial(note)}'
         f'{article_topics(details, topics)}</div></article>'
     )
@@ -1167,9 +1170,11 @@ def render_archive(source, database, output):
     theme_assets.append(version_file)
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
     research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
+    players = json.dumps(prepare_audio(source, items), ensure_ascii=False, separators=(",", ":"))
     links_script = release / "article-links.js"
     links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n"
-                            f"window.MARTINI_RESEARCH_ARTICLE_IDS = {research_catalog};\n", encoding="utf-8")
+                            f"window.MARTINI_RESEARCH_ARTICLE_IDS = {research_catalog};\n"
+                            f"window.MARTINI_AUDIO_PLAYERS = {players};\n", encoding="utf-8")
     fingerprint = sha256()
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())

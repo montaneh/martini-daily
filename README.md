@@ -81,6 +81,10 @@ python3 scripts/check_public_site.py --output /tmp/martini-daily-pages
 
 `language.js` 保存界面译文，`data/en/` 按原文精确匹配。从 2026-12-19 起，云端采编每条内容时同步翻译。待确认稿须含中英文两版及来源覆盖报告。确认后将当期和专题译文与中文、解读一起提交。导入阶段只校验，缺译或校验失败时保留上一份完整归档。
 
+原站提供音频时，备稿阶段核对节目名称、集号、嘉宾、版本和时长。保留原始落地页 `url` 和音频入口 `podcast.listenUrl`。优先将允许嵌入的官方单集播放器 HTTPS 地址写入 `podcast.audioEmbed`。仅当原站明确提供可公开播放的音频直链时，改填 `podcast.audioUrl`。非播客音频也可在条目顶层使用这两个字段，二选一。不要写入完整 iframe、临时签名、登录链接、视频、试听剪辑或节目列表。不要转存音频。未确认的保留原文入口。
+
+音频与图、视频分开，音频独立显示在列表及详情页。若无图片和视频，沿用 `textOnly: true` 记录视觉部分。中英文均检查原站入口、可播放性和时长，标明视频版本差异。官方播放器支持范围见 `scripts/audio_players.py`。历史内容可按文章 ID 和原文地址在 `data/audio-players.json` 登记核实后的音频，不改交稿文件。运行 `python3 -B scripts/test_audio_players.py` 验证渲染。
+
 在私有隔离工作副本导入中文稿和解读，并导出归档。以下命令中，`DAY` 是期次，`WORK` 是空的临时目录，`DRAFT` 是存有期次与解读的私稿目录。模型、临时词表和审校记录都留在仓库外。
 
 ```sh

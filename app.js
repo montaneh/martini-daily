@@ -77,6 +77,7 @@
   }
   const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
     Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
+  const audioPlayers = new Map(Object.entries(window.MARTINI_AUDIO_PLAYERS ?? {}));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
   const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
   const archiveRevision = onDailySite && new URL(
@@ -566,11 +567,14 @@
       : podcast ? podcastAnalysisPrompt(article)
       : paper ? paperAnalysisPrompt(article) : "";
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
-    const primaryLabel = podcast ? "收听本集" : book ? "查看书籍"
+    const audioPlayer = audioPlayers.get(article.id) || "";
+    const primaryLabel = podcast && !audioPlayer ? "收听本集" : book ? "查看书籍"
       : isPractice ? "查看练习依据" : "阅读原文";
-    const primaryUrl = podcast?.listenUrl || article.url;
+    const primaryUrl = audioPlayer ? article.url : podcast?.listenUrl || article.url;
     const detailHref = publicArticles.has(article.id) ? `${dailyHome}articles/${encodeURIComponent(article.id)}/` : "";
-    const episodeLink = podcast && primaryUrl !== article.url ? `
+    const episodeLink = audioPlayer && podcast?.listenUrl && podcast.listenUrl !== article.url
+      ? `<a class="supporting-link" href="${escapeHtml(podcast.listenUrl)}" target="_blank" rel="noopener noreferrer">${english ? "External player" : "站外播放"} ↗</a>`
+      : podcast && primaryUrl !== article.url ? `
       <a class="supporting-link" href="${article.url}" target="_blank" rel="noopener noreferrer">单集详情</a>
     ` : "";
     const tagMarkup = article.tags.map((tag) => `<span>${tag}</span>`).join("");
@@ -593,7 +597,7 @@
       : `<button class="card-category" data-category="${category.id}" type="button">${escapeHtml(category.name)}</button>`)
       : "";
     return `
-      <article class="article-card${article.textOnly ? " is-text-only" : ""}${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
+      <article class="article-card${article.textOnly && !audioPlayer ? " is-text-only" : ""}${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
@@ -619,6 +623,7 @@
             ${analysis?.disclosure || ""}
           </div>
         </div>
+        ${audioPlayer}
       </article>
     `;
   }

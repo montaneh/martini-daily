@@ -356,3 +356,46 @@
   outline: 1px solid var(--line);
   outline-offset: -1px;
 }
+
+/* Hosts keep control of playback. Reserve space before a lazy frame loads. */
+.episode-audio { margin-block: 1rem; min-width: 0; max-width: 100%; }
+.episode-audio-label {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: .5rem;
+}
+.episode-audio-label::after { content: ""; flex: 1; border-block-start: 1px solid var(--line); }
+.episode-audio :is(iframe, audio) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  border-radius: .5rem;
+}
+[data-theme^="newspaper"] .episode-audio iframe { border-radius: 0; }
+@media print { .episode-audio { display: none; } }
+.article-card > .episode-audio {
+  grid-column: 1 / -1;
+  margin: 0 clamp(1rem, 2vw, 1.7rem) clamp(1rem, 2vw, 1.7rem);
+}
+[data-theme^="newspaper"] .article-card > .episode-audio { margin-inline: 0; }
+@media (min-width: 621px) {
+  html:not([data-theme^="newspaper"]) .article-card > .episode-audio + .card-visual {
+    grid-column: 2;
+    grid-row: 1;
+    margin: clamp(1rem, 2vw, 1.7rem) clamp(1rem, 2vw, 1.7rem) clamp(1rem, 2vw, 1.7rem) 0;
+    border-radius: .45rem;
+    overflow: hidden;
+  }
+  html:not([data-theme^="newspaper"]) .article-card > .episode-audio + .media-embed {
+    align-self: center;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+.episode-audio-time { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
