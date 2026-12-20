@@ -3,8 +3,9 @@
   const profileIcon = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.2"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>`;
   const avatar = `<span class="profile-avatar" aria-hidden="true"><span class="profile-fallback">${profileIcon}</span><img width="36" height="36" alt="" referrerpolicy="no-referrer" decoding="async" hidden /></span>`;
   const triggers = [...document.querySelectorAll("[data-profile-trigger]")];
+  const pressLanguage = document.documentElement.lang.startsWith("en") ? "en" : "zh";
   const pressLink = `
-    <a class="press-link" href="https://github.com/montaneh/curiosity-press" target="_blank" rel="noopener noreferrer">
+    <a class="press-link" href="https://montaneh.github.io/curiosity-press/${pressLanguage}/" target="_blank" rel="noopener noreferrer">
       <svg class="press-paper" viewBox="0 0 36 32" width="36" height="32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <g transform="rotate(-10 17 17)">
           <path fill="var(--theme-surface, white)" d="M5 5h21v7h5v13a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/>
