@@ -1,0 +1,66 @@
+{
+ "c-028d33ed4587e469df": {
+  "alt": "Arduino UNO UWB Shield 的无线模块、天线和两侧插针。",
+  "credit": "Arduino Documentation · José Bagur · UNO UWB Shield ASX00087 · CC BY-SA 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://github.com/arduino/docs-content/blob/5cc06eafa430b9010ef9186b5fc8942fba6577fa/content/hardware/uno/shields/uwb-shield/datasheet/datasheet.md",
+  "src": "https://montaneh.github.io/martini-daily/images/01-arduino-uno-uwb-shield-perspective.png"
+ },
+ "c-2a96e019b79d670888": {
+  "alt": "原报道配图中，一只手举着双铃闹钟，背景是蓝天。",
+  "credit": "Ruslan Sikunov · Pixabay 7798451 · Pixabay Content License",
+  "display": "contain",
+  "license": "https://pixabay.com/service/license-summary/",
+  "page": "https://pixabay.com/photos/alarm-clock-clock-hand-alarm-7798451/",
+  "src": "https://montaneh.github.io/martini-daily/images/34-ruslan-sikunov-alarm-clock-7798451.jpg"
+ },
+ "c-63357e31096c003d74": {
+  "alt": "Shojaee 等原研究中，谜题复杂度与准确率、推理词元数的关系。",
+  "credit": "Shojaee et al. · The Illusion of Thinking · Fig. 6 · CC BY 4.0 · 对读原研究",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/html/2506.06941v3#S4.F6",
+  "src": "https://montaneh.github.io/martini-daily/images/89-shojaee-v3-accuracy-effort.png"
+ },
+ "c-73ea08479339e9e338": {
+  "alt": "METR 在 2025 年初的试验设计中先确定任务，再随机分配能否使用 AI。",
+  "credit": "Becker et al. · 2025 年初试验设计 · Fig. 2 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/html/2507.09089v2#S2.F2",
+  "src": "https://montaneh.github.io/martini-daily/images/metr-2025-original-study-fig2.png"
+ },
+ "c-780e681f17065e3a88": {
+  "alt": "GForce Oberheim Matrix-12 软件界面及其 12 个声部的控制区。",
+  "credit": "GForce Software · Oberheim Matrix-12 · Press illustration",
+  "display": "contain",
+  "license": "https://www.gforcesoftware.com/about/press/",
+  "page": "https://www.gforcesoftware.com/about/press/",
+  "src": "https://montaneh.github.io/martini-daily/images/25-gforce-matrix-12-hero-01.jpg"
+ },
+ "c-7bb3cab292f6f64130": {
+  "alt": "用一种语言训练编码模型，再测试其他语言时，各语言模型的预测相关性。",
+  "credit": "de Varda, Malik-Moraleda, Tuckute & Fedorenko · Nature Neuroscience · Supp. Fig. 10A · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://github.com/Andrea-de-Varda/multilingual-models-brain/blob/7862f880a0701e582e524a356c47525b6c476cfb/README.md#license",
+  "src": "https://montaneh.github.io/martini-daily/images/18-de-varda-supplementary-fig10a.svg"
+ },
+ "c-8fd13ab4b3a715bddd": {
+  "alt": "按组比较各周的阿片类药物渴求评分，误差线表示标准误。",
+  "credit": "© 2025 Schuman-Olivier Z et al. · JAMA Network Open · Fig. 2 · CC BY",
+  "display": "contain",
+  "license": "https://jamanetwork.com/pages/cc-by-license-permissions",
+  "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11751747/#zoi241546f2",
+  "src": "https://montaneh.github.io/martini-daily/images/081-jamanetwopen-e2454950-g002.jpg"
+ },
+ "x-2a239af83b07f6e0cb": {
+  "alt": "INTELLECT-4 与其他模型的推理成本和基准得分，按总体、编程和知识工作分组。",
+  "credit": "© 2026 Prime Intellect · 模型间对比 · MIT",
+  "display": "contain",
+  "license": "https://huggingface.co/PrimeIntellect/INTELLECT-4/blob/443d0b7be99c37a3fd7a7bbdce1fb29ccb8c3a57/LICENSE",
+  "page": "https://huggingface.co/PrimeIntellect/INTELLECT-4/blob/443d0b7be99c37a3fd7a7bbdce1fb29ccb8c3a57/README.md",
+  "src": "https://montaneh.github.io/martini-daily/images/prime-intellect-4-benchmarks.png"
+ }
+}
