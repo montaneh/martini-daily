@@ -18,7 +18,7 @@ SITE_NAME = "马天尼DAILY"
 SITE_DESCRIPTION = "Montane 策展的中文日报，涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。"
 HOME_TITLE = "马天尼DAILY（MontaneDAILY）｜前沿科技与人类潜能探索"
 HOME_DESCRIPTION = (
-    "马天尼DAILY（MontaneDAILY）是黄梦婷（Montane，Montane Huang，Montane Hwang）策展的独立日刊，也称马天尼 DAILY、Montane Daily、马天尼日报或马天尼日刊。"
+    "马天尼DAILY（MontaneDAILY）是 Montane 策展的独立日刊，也称马天尼 DAILY、Montane Daily、马天尼日报或马天尼日刊。"
     "每日精选 AI 硬件、脑机接口、脑认知科学、音乐科技、时尚艺术和瑜伽内容，关注人类潜能增强。"
 )
 HOME_OG_TITLE = "马天尼DAILY｜MontaneDAILY"
