@@ -1,8 +1,7 @@
 name: Check public Daily pages
 
 on:
-  push:
-    branches: [main]
+  # Import reviewed editions already validates main after merging media.
   pull_request:
   workflow_dispatch:
 
@@ -15,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build public snapshot
-        run: python3 scripts/build_public_site.py --output "$RUNNER_TEMP/martini-pages"
+        run: |
+          python3 -B scripts/import_editions.py editions
+          python3 -B scripts/archive_store.py export
+          python3 -B scripts/build_public_site.py --output "$RUNNER_TEMP/martini-pages"
       - name: Check HTML, links, sitemap and subscriptions
         run: python3 scripts/check_public_site.py --output "$RUNNER_TEMP/martini-pages"

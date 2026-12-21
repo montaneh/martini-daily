@@ -69,6 +69,11 @@ def import_reviewed_media(database, submission, day, articles):
             del updated["textOnly"]
             validate_article(updated, 0, day)
             current = archived.get(identifier)
+            # Backdated imports can acquire a revision date during upsert.
+            # Preserve it without allowing any editorial or media mismatch.
+            if current and "modifiedAt" in current and "modifiedAt" not in original:
+                original = dict(original, modifiedAt=current["modifiedAt"])
+                updated["modifiedAt"] = current["modifiedAt"]
             if current == updated:
                 continue
             if current != original:
@@ -119,17 +124,16 @@ def import_edition(database, submission, today):
             used_urls.add(origin)
         added.append(article)
 
-    if not added:
-        import_reviewed_media(database, submission, day, articles)
-        return 0
-    merged = {
-        "issue": json.loads(before[0]) if before else issue,
-        "articles": [*old_articles, *added],
-    }
-    with TemporaryDirectory() as temp:
-        path = Path(temp) / submission.name
-        path.write_text(json.dumps(merged, ensure_ascii=False, allow_nan=False), encoding="utf-8")
-        upsert_issue(database, path)
+    if added:
+        merged = {
+            "issue": json.loads(before[0]) if before else issue,
+            "articles": [*old_articles, *added],
+        }
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / submission.name
+            path.write_text(json.dumps(merged, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+            upsert_issue(database, path)
+    import_reviewed_media(database, submission, day, articles)
     return len(added)
 
 

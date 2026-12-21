@@ -1,15 +1,9 @@
 name: Import reviewed editions
 
 on:
+  # One main-branch run handles both editions and media, including mixed pushes.
   push:
     branches: [main]
-    paths:
-      - 'editions/*.json'
-      - '.github/workflows/import-editions.yml'
-      - 'scripts/import_editions.py'
-      - 'scripts/translate_reading.py'
-      - 'scripts/bilingual_draft.py'
-      - 'scripts/translation/**'
   schedule:
     - cron: '7,37 0-4 * * *'
   workflow_dispatch:
@@ -33,7 +27,7 @@ jobs:
         run: |
           python3 -B scripts/translation/test_quality.py
           python3 -B scripts/test_bilingual_draft.py
-      - name: Merge approved submissions
+      - name: Import reviewed editions and media
         run: |
           python3 -B scripts/import_editions.py editions
           python3 -B scripts/archive_store.py export
