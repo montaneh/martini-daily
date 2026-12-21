@@ -654,6 +654,13 @@ def verify_editorial(article, path, *, english=False, required=True):
     return tuple(notes)
 
 
+def verify_story_embed(article, expected, path):
+    players = [node.attrs.get("src") for node in
+               article.find("iframe", css="public-detail-player", visible_only=True)]
+    require(players == ([expected] if expected else []),
+            f"{path}: detail player missing, duplicated or different from the archive")
+
+
 def verify_detail(main, path):
     article = exactly_one(main.find("article", css="public-reader-detail", visible_only=True),
                           f"{path}: missing readable article detail")
@@ -978,8 +985,11 @@ def verify_source_date(container, css, expected, path, *, english=False):
 
 def check(output, source):
     with connect(source / "storage/archive.sqlite3", "ro") as db:
-        source_dates = {row["id"]: json.loads(row["payload"]).get("publishedAt")
-                        for row in db.execute("SELECT id, payload FROM articles")}
+        source_dates, source_embeds = {}, {}
+        for row in db.execute("SELECT id, payload FROM articles"):
+            item = json.loads(row["payload"])
+            source_dates[row["id"]] = item.get("publishedAt")
+            source_embeds[row["id"]] = (item.get("image") or {}).get("embed")
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
     for name in ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
@@ -1063,6 +1073,7 @@ def check(output, source):
                     require(reference.attrs["href"] in schema["citation"], f"{path}: missing editorial source in structured data")
             if kind in CHINESE_ARTICLES:
                 article_id = path.removeprefix(ARTICLE_PATH).rstrip("/")
+                verify_story_embed(article_element, source_embeds[article_id], path)
                 article_pages[article_id] = (path, title, description, schema, original)
         graph[path] = verify_links(doc, path, docs, ids, output, source, assets)
 

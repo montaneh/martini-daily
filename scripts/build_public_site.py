@@ -820,7 +820,8 @@ def story_figure(item):
         parsed = urlsplit(embed)
         paths = {"www.youtube-nocookie.com": "/embed/", "player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}
         prefix = paths.get(parsed.netloc)
-        if parsed.scheme == "https" and prefix and parsed.path.startswith(prefix):
+        youtube = re.fullmatch(r"https://www\.youtube\.com/embed/[A-Za-z0-9_-]{11}", embed)
+        if youtube or (parsed.scheme == "https" and prefix and parsed.path.startswith(prefix)):
             modifier = ' public-detail-player-square' if image.get("display") == "square" else ''
             media = (f'<iframe class="public-detail-player{modifier}" src="{html(embed)}" '
                      f'title="{html(image.get("alt") or item["title"])}" loading="lazy" '
