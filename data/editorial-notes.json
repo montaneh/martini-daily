@@ -27808,5 +27808,1614 @@
       }
     ],
     "updatedAt": "2026-12-20"
+  },
+  "c-1c0932b612b3b023d2": {
+    "lead": "拍到一面墙和知道这面墙在房间里的位置，需要两种信息。这个原型让人可以分开看它们。",
+    "sections": [
+      {
+        "source": {
+          "label": "板卡与浏览器工具",
+          "url": "https://github.com/RemiFM/USB-LiDAR-VL53L9"
+        },
+        "text": "板上的 VL53L9CX 通过光往返的时间测距，每帧最多分成 54 × 42 个区。项目的浏览器工具可切换深度图、俯视图与点云，也能录制和回放。开发者在板卡测试中报告约 35 帧每秒，手机应用另报每秒 15 帧。",
+        "title": "先看单帧"
+      },
+      {
+        "source": {
+          "label": "手机扫描演示",
+          "url": "https://www.youtube.com/watch?v=47Pw5VhnqPw"
+        },
+        "text": "在 iPhone 演示中，ARKit 提供手机的空间位置和朝向。应用据此安放每一帧，再用相机画面着色。按作者标记，片中 0:06 可看实时网格，0:19 可对照卧室点云。",
+        "title": "把移动也记下来"
+      },
+      {
+        "source": {
+          "label": "原型与对照条件",
+          "url": "https://labs.laan.com/projects/usb-c-lidar"
+        },
+        "text": "团队用同一房间的 iPhone 内置雷达网格作参照，报告中位差约 9 毫米。两套结果接近，仍不能据此给所有房间标上绝对精度。手机原型页只接受意向登记，本次未实测硬件。",
+        "title": "九毫米和什么比？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "板卡与浏览器工具",
+        "url": "https://github.com/RemiFM/USB-LiDAR-VL53L9"
+      },
+      {
+        "label": "手机扫描演示",
+        "url": "https://www.youtube.com/watch?v=47Pw5VhnqPw"
+      },
+      {
+        "label": "原型与对照条件",
+        "url": "https://labs.laan.com/projects/usb-c-lidar"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-30bc467cf00aa22895": {
+    "lead": "这组结果最有用的地方，是把同一块硬件上的几种成绩并列出来。换一个比较对象，数字的意义就变了。",
+    "sections": [
+      {
+        "source": {
+          "label": "OpenAI 与 Etched 的内核测试",
+          "url": "https://openai.com/index/faster-inference-with-etched"
+        },
+        "text": "测试针对 Kimi-K3 的 Gated MLA 内核。团队根据芯片的计算能力和内存带宽估算这项工作的性能上限，再把实现的速度与它相比。由此推不出整台服务器提速了 97%，也看不出一次对话要花几秒。",
+        "title": "97% 的分母"
+      },
+      {
+        "source": {
+          "label": "输入处理的基线与增幅",
+          "url": "https://openai.com/index/faster-inference-with-etched"
+        },
+        "text": "在另一项测试中，起点是工程师和智能体都优化过的 Kimi-K3 实现。团队报告，经过 30 小时，处理输入时每片芯片的吞吐量再升 14.2%。这是相对既有实现的增幅，可以用来追问再花一轮优化成本是否值得。",
+        "title": "换成已经调过的程序"
+      },
+      {
+        "source": {
+          "label": "不同并发数下的解码表现",
+          "url": "https://openai.com/index/faster-inference-with-etched"
+        },
+        "text": "换到 DeepSeek-V3.1 的解码测试，并发数为 1 时提升 27%，为 256 时提升 116%。若要评估一个人正在用的实时工具，我会先看低并发，再要求提供端到端延迟分布。这里的数字来自合作方披露，尚缺独立复测。",
+        "title": "为什么要问同时有多少请求？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI 与 Etched 的内核测试",
+        "url": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
+        "label": "输入处理的基线与增幅",
+        "url": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
+        "label": "不同并发数下的解码表现",
+        "url": "https://openai.com/index/faster-inference-with-etched"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-4354094b35062e9b31": {
+    "lead": "从部件开始看，我们会问驱动器动了多少。从佩戴者开始看，问题变成了他能否知道刚才是哪一种提示。",
+    "sections": [
+      {
+        "source": {
+          "label": "The Soft Turn in Haptic Stimulation",
+          "url": "https://doi.org/10.1109/TOH.2026.3760667"
+        },
+        "text": "两位作者从高压换能器的研究出发，讨论柔性静电驱动器的潜力。他们在摘要里特别指出，驱动器与皮肤之间的介质同样关键。即使驱动器的输出相同，传递到皮肤的刺激仍值得单独检查。",
+        "title": "一个容易漏掉的变量"
+      },
+      {
+        "source": {
+          "label": "The Soft Turn in Haptic Stimulation",
+          "url": "https://doi.org/10.1109/TOH.2026.3760667"
+        },
+        "text": "设想一只腕带，分别用短促和绵长的提示表示开始和结束。试戴者先学会两种提示，再在不看屏幕的情况下辨认顺序。换掉接触层后，记录误认发生在哪个方向。这是编辑设计的比较方法，文中摘要没有报告这项实验。",
+        "title": "给原型加一道辨认题"
+      },
+      {
+        "source": {
+          "label": "The Soft Turn in Haptic Stimulation",
+          "url": "https://doi.org/10.1109/TOH.2026.3760667"
+        },
+        "text": "作者把降成本和寻找合适应用都列为未完成的工作。本次读到的是这封期刊短文的作者摘要，能核准设计主张，无法据此给不同材料排出性能名次，也无法预测佩戴者长期使用时的舒适程度。",
+        "title": "什么时候再问成本？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "The Soft Turn in Haptic Stimulation",
+        "url": "https://doi.org/10.1109/TOH.2026.3760667"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-453e471514bd2c93ae": {
+    "lead": "作者从厨房水槽下翻出两台旧掌机。他遇到的第一个设计问题是，谁来负责等下一条数据？",
+    "sections": [
+      {
+        "source": {
+          "label": "作者制作记录",
+          "url": "https://blog.nico.ninja/introducing-megaboy/"
+        },
+        "text": "这套发动机控制器要收到请求才返回读数。如果掌机既要轮询、等待、换算，又要画图，任何一次迟到的回复都可能挤占绘制时间。作者让外接板处理通信，把显示与等待分开。",
+        "title": "等数据也有成本"
+      },
+      {
+        "source": {
+          "label": "绘制过程",
+          "url": "https://blog.nico.ninja/introducing-megaboy/"
+        },
+        "text": "掌机处理器没有除法指令，连把数值排成十进制字符也要花时间。作者用减去十的幂来逐位取数，屏幕只重画有变化的图块。这里省下的工作量取决于画面上有多少东西真的在变。",
+        "title": "少画几笔"
+      },
+      {
+        "source": {
+          "label": "项目与测试范围",
+          "url": "https://github.com/reynico/megaboy"
+        },
+        "text": "作者的性能记录来自 MS1 台架、Pico 接口板和运行在 PyBoy 模拟器里的程序。换成另一版控制器，通信条件也会变。这个案例适合研究任务分配，台架数据无法证明实车可靠性。",
+        "title": "读懂演示条件"
+      }
+    ],
+    "sources": [
+      {
+        "label": "作者制作记录",
+        "url": "https://blog.nico.ninja/introducing-megaboy/"
+      },
+      {
+        "label": "绘制过程",
+        "url": "https://blog.nico.ninja/introducing-megaboy/"
+      },
+      {
+        "label": "项目与测试范围",
+        "url": "https://github.com/reynico/megaboy"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-62f3be1cf1319430a8": {
+    "lead": "想象沿途的磁场强度画成一条近乎水平的线。只看这条线，很难猜出自己已经走到了哪里。林肯实验室的方案还记录磁场朝向。",
+    "sections": [
+      {
+        "source": {
+          "label": "林肯实验室的磁导航报道",
+          "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218"
+        },
+        "text": "即使两处的磁场强度相近，方向仍可能不同。测到方向，就多了一条与地图比对的线索。它能否排除错误位置，取决于沿途差别是否足够明显，测量能否长期保持稳定。",
+        "title": "地图里还藏着哪些差别？"
+      },
+      {
+        "source": {
+          "label": "实验室官方视频与传感器原理",
+          "url": "https://www.youtube.com/watch?v=BWYsmuaW41s"
+        },
+        "text": "团队在金刚石里利用一种叫氮空位中心的缺陷进行感测。报道说，2022 年的飞行测试覆盖磁场强度变化很小的区域，2025 年和 2026 年又做了飞测。报道没有列出所有航段的绝对误差，不能据此给出任意航线上的定位精度。",
+        "title": "从实验台到飞行测试"
+      },
+      {
+        "source": {
+          "label": "技术转移和后续计划",
+          "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218"
+        },
+        "text": "实验室在 2025 年把传感器技术转给 Frequency Electronics，下一步还要减小体积、重量和功耗。芯片级集成是项目负责人提出的长期目标。判断离日常设备还有多远，可以继续追踪这些工程指标和独立环境测试。",
+        "title": "什么时候能装进小设备？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "林肯实验室的磁导航报道",
+        "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218"
+      },
+      {
+        "label": "实验室官方视频与传感器原理",
+        "url": "https://www.youtube.com/watch?v=BWYsmuaW41s"
+      },
+      {
+        "label": "技术转移和后续计划",
+        "url": "https://news.mit.edu/2026/quantum-magnetic-sensor-enables-navigation-in-gps-denied-environments-1218"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-c4330b0f69d5d014b4": {
+    "lead": "这次决定让一个界面细节进入监管视野。上一条结束时，继续观看和退出需要付出多少不同的努力？",
+    "sections": [
+      {
+        "source": {
+          "label": "欧委会二月初步意见",
+          "url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/312&language=en"
+        },
+        "text": "欧委会在 2024 年 2 月启动正式程序。2026 年 2 月 6 日，就成瘾性设计公布的是初步意见。12 月 17 日的公告才宣布了这笔罚款，不能把两个阶段当成两次处罚。",
+        "title": "先区分程序阶段"
+      },
+      {
+        "source": {
+          "label": "十二月决定公告",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+        },
+        "text": "按欧委会的判断，现有时长限制没有有效帮助用户管理时间。它要求改变服务设计，并列举停用无限滚动和设置有效休息间隔。这里讨论的是平台层面的风险，无法据此推断某位用户的健康状况。",
+        "title": "提醒之后还有什么"
+      },
+      {
+        "source": {
+          "label": "后续程序与时间表",
+          "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+        },
+        "text": "公告要求 TikTok 在 2027 年 5 月底前提交行动计划，并说明完整决定和证据仍待保密审查后公布。评估整改效果时，值得把弹出过多少次提醒和多少人如愿结束使用分开记录。",
+        "title": "接下来查什么"
+      }
+    ],
+    "sources": [
+      {
+        "label": "欧委会二月初步意见",
+        "url": "https://ec.europa.eu/commission/presscorner/api/documents?reference=IP/26/312&language=en"
+      },
+      {
+        "label": "十二月决定公告",
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2854"
+      },
+      {
+        "label": "后续程序与时间表",
+        "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_26_2854/IP_26_2854_EN.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-cafa28babd98a68fd2": {
+    "lead": "一条审查意见出现在屏幕上，到有人愿意处理它，中间还隔着判断和验证。Qodo 的案例适合拿来设计团队自己的评估表。",
+    "sections": [
+      {
+        "source": {
+          "label": "Qodo 基准测试说明",
+          "url": "https://openai.com/business/customer-stories/qodo"
+        },
+        "text": "据联合创始人 Itamar Friedman 介绍，GPT-5.6 对比 GPT-5.5，每次审查使用的词元约减半，速度达到原来的 1.5 倍。基准里有已核实的缺陷和规则违规项，评估还要看模型能否指出问题出现的位置。",
+        "title": "第一张表记运行成本"
+      },
+      {
+        "source": {
+          "label": "Dedy Kredo 对模型更换的说明",
+          "url": "https://openai.com/business/customer-stories/qodo"
+        },
+        "text": "另一位联合创始人 Dedy Kredo 谈的是从 GPT-5.6 Sol 换到 GPT-6 Sol。分母是缺陷提示，分子是有人采取行动的提示。约 20% 指相对增幅，原文没有给出换版前的比例，无法换算成增加了几个百分点。",
+        "title": "第二张表记人怎样回应"
+      },
+      {
+        "source": {
+          "label": "OpenAI 发布的客户案例全文",
+          "url": "https://openai.com/business/customer-stories/qodo"
+        },
+        "text": "假如团队只收到最容易修的提示，行动率也可能提高。可以抽查同一批代码里遗漏的严重问题，另记核查误报所花的时间。这是我们建议补做的比较。厂商案例本身还无法说明上线后的严重故障是否减少。",
+        "title": "还缺一张表"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Qodo 基准测试说明",
+        "url": "https://openai.com/business/customer-stories/qodo"
+      },
+      {
+        "label": "Dedy Kredo 对模型更换的说明",
+        "url": "https://openai.com/business/customer-stories/qodo"
+      },
+      {
+        "label": "OpenAI 发布的客户案例全文",
+        "url": "https://openai.com/business/customer-stories/qodo"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-004a00a0eea6cd39b0": {
+    "lead": "把一段旋律搬到屏幕另一端，手指之间的关系还能保留多少？Glinster 把这个问题交给拇指。",
+    "question": "弹完三个音，把手挪到屏幕另一边。再弹一遍时，你先找拇指的位置，还是直接重复刚才的指法？",
+    "sections": [
+      {
+        "source": {
+          "label": "Uwyn 的演奏说明",
+          "url": "https://uwyn.com/glinster/"
+        },
+        "text": "在触屏版中，四指自然落下时对应音阶的前四个音，向上伸展就能弹后四个音。拇指落在哪里，音符就排在旁边。切到 iPad 的双手模式，两只手都能弹，每只手的拇指上下滑动，单独调节这一侧的音量。",
+        "title": "拇指放下，音阶才有了起点"
+      },
+      {
+        "source": {
+          "label": "Geert Bevin 的 iPad 演示",
+          "url": "https://www.youtube.com/watch?v=kJZiEliDnf8"
+        },
+        "text": "按住一个音，再落下另一根手指。打开 Mono，音高会滑到下一个音，省掉第二次起音。关闭它，两指可以各自弯音，纵向滑动还能分别改变明亮度。用内置音色就能试这些动作，想换音源时可以接支持 MPE 的合成器。",
+        "title": "换一根手指，声音怎样接上"
+      },
+      {
+        "source": {
+          "label": "App Store 版本记录",
+          "url": "https://apps.apple.com/app/id6800377951"
+        },
+        "text": "版本记录显示，1.0.0 于 11 月 2 日推出，11 月 22 日的 1.1.0 加入 iPad 双手模式。在 Vision Pro 上，拇指碰到指尖才发声，松开就停。抬高手会变响，向前推会变亮。这里依据开发者文档和商店记录，未实测追踪延迟，也无法判断哪种方式更容易学。",
+        "title": "隔空演奏用的是另一套动作"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Uwyn 的演奏说明",
+        "url": "https://uwyn.com/glinster/"
+      },
+      {
+        "label": "App Store 版本记录",
+        "url": "https://apps.apple.com/app/id6800377951"
+      },
+      {
+        "label": "Geert Bevin 的 iPad 演示",
+        "url": "https://www.youtube.com/watch?v=kJZiEliDnf8"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-1251c719c61f68e6ab": {
+    "lead": "按下一个和弦，想让其中一个音慢慢亮起来，手指可以继续往下走。能否听出这段动作，取决于合成器如何接收和解释每个键的位置。",
+    "sections": [
+      {
+        "source": {
+          "label": "模块结构图",
+          "url": "https://www.azoteq.com/images/stories/pdf/azoteq_key_position_sensor_module_overview.pdf"
+        },
+        "text": "厂商的结构图把开关方案与单个电感式传感器并排展示。模块通过 SPI 输出位置随时间的变化，还能算出起音和释音的速度。它负责采集动作，发声要靠连接的乐器。",
+        "title": "从两个触点到一条轨迹"
+      },
+      {
+        "source": {
+          "label": "Azoteq 参赛说明",
+          "url": "https://midi.org/innovation-award/azoteq-full-motion-key-position-sensor-module-proof-of-concept-demonstrator"
+        },
+        "text": "Azoteq 在参赛说明里举了一个例子，键程中段控制亮度，后段在设定深度启动复音触后。这里的控制量来自位移。只凭这项说明，不能断言系统直接测出了指尖施加的力。",
+        "title": "触后从哪里开始"
+      },
+      {
+        "source": {
+          "label": "厂商技术说明",
+          "url": "https://www.azoteq.com/product/azoteq-key-position-sensor-module"
+        },
+        "text": "技术说明允许调节滤波，在分辨率和响应速度之间取舍。值得实测的是，在同一和弦上轻微反复移动一个键时，演奏者能否让音色平稳变化，又能及时停住。此次只核对了原型说明，未独立测量延迟，也未确认零售供货。",
+        "title": "怎样判断它是否好弹"
+      }
+    ],
+    "sources": [
+      {
+        "label": "模块结构图",
+        "url": "https://www.azoteq.com/images/stories/pdf/azoteq_key_position_sensor_module_overview.pdf"
+      },
+      {
+        "label": "Azoteq 参赛说明",
+        "url": "https://midi.org/innovation-award/azoteq-full-motion-key-position-sensor-module-proof-of-concept-demonstrator"
+      },
+      {
+        "label": "厂商技术说明",
+        "url": "https://www.azoteq.com/product/azoteq-key-position-sensor-module"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-26a994de0d74ca99df": {
+    "lead": "在手指落下之前，采样器已经替人做了一次筛选。值得听的恰好是被筛掉的部分。",
+    "sections": [
+      {
+        "source": {
+          "label": "开发者的七种切法",
+          "url": "https://microwavesampler.github.io/microwave-sampler/"
+        },
+        "text": "按开发者的说明，Chop Transients 寻找明显的起音，Ghost Chop 偏向较轻的细节。拿一小段自己录的桌面敲击声做对照，可以听听第二种切法有没有留下指尖擦过桌面的声音。",
+        "title": "让尾音有机会出现"
+      },
+      {
+        "source": {
+          "label": "工作区与信号顺序",
+          "url": "https://microwavesampler.github.io/microwave-sampler/"
+        },
+        "text": "在 Scene 里敲出一段节奏，再去 Project 排列场景和打击垫。试着保持小节和网格不变，只换一版切片，这样更容易听出节奏感有多少来自声音本身。",
+        "title": "从垫子走到时间线"
+      },
+      {
+        "source": {
+          "label": "应用商店版本记录",
+          "url": "https://apps.apple.com/app/id6838171458"
+        },
+        "text": "商店更新记录说明，.mws 可以连同采样、切点、时间线和效果一起分享。合作伙伴能回到切点另作选择。这里核对的是版本说明，未测试跨设备导入的还原程度。",
+        "title": "把选择交给下一个人"
+      }
+    ],
+    "sources": [
+      {
+        "label": "开发者的七种切法",
+        "url": "https://microwavesampler.github.io/microwave-sampler/"
+      },
+      {
+        "label": "工作区与信号顺序",
+        "url": "https://microwavesampler.github.io/microwave-sampler/"
+      },
+      {
+        "label": "应用商店版本记录",
+        "url": "https://apps.apple.com/app/id6838171458"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-2b09beebedb63517a8": {
+    "lead": "同一位创作者可能在写副歌时需要意外，到编配时又希望每个重音都留在原处。选模型前，先写下这次不能改的部分。",
+    "sections": [
+      {
+        "source": {
+          "label": "版本公告",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+        },
+        "text": "团队在更新说明里把 MIDI 条件和方括号里的制作指令分开讲。一个提供要跟随的音乐材料，另一个提示在哪里换人声或改变段落。若两者一起改，就很难听出是哪条指令起了作用。",
+        "title": "从一个乐句开始"
+      },
+      {
+        "source": {
+          "label": "模型对照页",
+          "url": "https://suno.com/v6.1"
+        },
+        "text": "可以固定速度、提示词和自己的 MIDI，给两个版本各做几次。先听第一拍和句尾是否仍落在原位，再听中间的音程有没有改写。最后才比较音色，避免把更喜欢的声音误听成更忠实的旋律。",
+        "title": "怎样比较两次生成"
+      },
+      {
+        "source": {
+          "label": "开发团队说明",
+          "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+        },
+        "text": "Suno 把 wild 的变化范围当成卖点。公告没有给出逐音匹配率，本次也没有试听对照。若目标是寻找下一句，不妨记下哪一次偏离让你愿意亲手把它接下去。",
+        "title": "偏离也可能有用"
+      }
+    ],
+    "sources": [
+      {
+        "label": "版本公告",
+        "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+      },
+      {
+        "label": "模型对照页",
+        "url": "https://suno.com/v6.1"
+      },
+      {
+        "label": "开发团队说明",
+        "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-2db80575506d420424": {
+    "lead": "共同编辑时，很容易把屏幕上看得见的变化当作两个人听见同样声音的证据。SameSet 的功能清单给了我们一张排查差异的清单。",
+    "sections": [
+      {
+        "source": {
+          "label": "开发者操作说明与常见问题",
+          "url": "https://sameset.app"
+        },
+        "text": "房主先分享并保存工程，另一人输入房间码，在自己的 Live 中打开副本。软件会提示缺失的插件和音色包。合作编辑时，各自的 Live 在本机发声。假如两边都收到音符而只有一边装了目标合成器，就需要先解决音源差异。",
+        "title": "声音在哪里生成"
+      },
+      {
+        "source": {
+          "label": "MusicTech 工作流报道",
+          "url": "https://musictech.com/news/gear/sameset-ableton-live/"
+        },
+        "text": "移动片段和转动旋钮可随操作传送。VST3 或 AU 预设以及编曲自动化要等保存，分组和轨道顺序还涉及重新打开工程。可以把这个差别变成排练约定，在挑音色之后和评价编曲之前，先停下来保存并核对双方的版本。",
+        "title": "一次保存能改变什么"
+      },
+      {
+        "source": {
+          "label": "SameSet 服务条款",
+          "url": "https://sameset.app/terms"
+        },
+        "text": "可以从一段有权分享的自制采样开始，分别测试改音符、切换预设和撤销。服务条款详文称，房主结束会话后文件约在 3 小时内删除，闲置房间则在最后活动 24 小时后清理，公测期间另留最多 14 天的技术日志。本次仅核对文档与报道，未实测跨城延迟或文件清理。",
+        "title": "先拿什么工程试"
+      }
+    ],
+    "sources": [
+      {
+        "label": "开发者操作说明与常见问题",
+        "url": "https://sameset.app"
+      },
+      {
+        "label": "MusicTech 工作流报道",
+        "url": "https://musictech.com/news/gear/sameset-ableton-live/"
+      },
+      {
+        "label": "SameSet 服务条款",
+        "url": "https://sameset.app/terms"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-37cc8b4172cfc72229": {
+    "lead": "气象数据在这里有两份工作。它参与安排画面的光和水，也影响和弦与调律。",
+    "sections": [
+      {
+        "source": {
+          "label": "原作与数据说明",
+          "url": "https://hautlle.com/plains-signal/"
+        },
+        "text": "作者把湿地录音与改装相机拍摄的影像列为灵感。页面注明天气来自 Open-Meteo 的模型，并参考劳伦斯附近机场的观测。云的形状与暮光由程序生成，所以看到一片薄云时，无法据此判断湿地上空此刻的精确景象。",
+        "title": "哪一部分来自现场"
+      },
+      {
+        "source": {
+          "label": "原作与数据说明",
+          "url": "https://hautlle.com/plains-signal/"
+        },
+        "text": "先固定环境声，把音乐从轻推到响，再反过来。一个值得留意的瞬间是，原本像背景的声音突然开始给和弦划分时间。这个试法来自编辑对界面说明的解读，未实测听感。",
+        "title": "两条滑杆能做的实验"
+      },
+      {
+        "source": {
+          "label": "原作与数据说明",
+          "url": "https://hautlle.com/plains-signal/"
+        },
+        "text": "页面把近期的 eBird 目击记录和 2021 至 2024 年的季节性资料分开列出。听众可以借此追问，眼前的变化来自最近一次更新，还是来自往年这个季节的常态？作品没有提供逐只鸟的实时追踪。",
+        "title": "鸟出现时，时间有多长"
+      }
+    ],
+    "sources": [
+      {
+        "label": "原作与数据说明",
+        "url": "https://hautlle.com/plains-signal/"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-4de9fb8b32d8bb2b1c": {
+    "lead": "一段鼓里有两种时间。工程文件规定每拍多长，鼓手决定哪一下突出。PHASER 把两者做成了可以切换的控制方式。",
+    "sections": [
+      {
+        "source": {
+          "label": "PHASER 操作手册",
+          "url": "https://spacekidlabs.com/tools/phaser/manual"
+        },
+        "text": "按手册，四级全通滤波会形成两个凹口，八级有四个，十二级有六个。可以先固定八级和混合比例，只换运动模式，免得把频谱疏密的变化听成节奏变化。",
+        "title": "先听凹口怎样移动"
+      },
+      {
+        "source": {
+          "label": "PHASER 操作手册",
+          "url": "https://spacekidlabs.com/tools/phaser/manual"
+        },
+        "text": "Sync 让一次往返占据选定的小节长度，宿主停播时仍按其速度运行。Hits 则看输入电平，强音让扫频在 6 毫秒内升起，回落可设为 30 毫秒至 2 秒。两次击打靠得很近时，可以观察第二下到来前，屏幕上的轨迹有没有落回原位。",
+        "title": "关掉节拍器，谁还在计时？"
+      },
+      {
+        "source": {
+          "label": "PHASER 下载与格式要求",
+          "url": "https://spacekidlabs.com/tools/phaser"
+        },
+        "text": "复制鼓轨，只改其中一次击打的音量，两轨轮流送入同一效果器。若已经每击都推满，先调灵敏度再比较。这是依据控制参数设计的听辨方法，尚未实测插件的听感或延迟。插件需要支持相应格式的宿主。",
+        "title": "一条值得保留的对照轨"
+      }
+    ],
+    "sources": [
+      {
+        "label": "PHASER 操作手册",
+        "url": "https://spacekidlabs.com/tools/phaser/manual"
+      },
+      {
+        "label": "PHASER 下载与格式要求",
+        "url": "https://spacekidlabs.com/tools/phaser"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-55d6ace139f94d0873": {
+    "lead": "同一个准确的击打，可能来自听觉预期，也可能来自对距离的判断。把这两条线索拆开，游戏就多了一种听法。",
+    "sections": [
+      {
+        "source": {
+          "label": "Blob Beats",
+          "url": "https://artsandculture.google.com/experiment/ZgF_e3-CO-iRPw"
+        },
+        "text": "下落的音符给出了准备时间。你可以先观察一个音符离击打位置还有多远，再听音乐中哪个声音恰好和到达的时刻重合。这样就能把一个视觉目标同一处具体的声音联系起来。",
+        "title": "音符落下之前"
+      },
+      {
+        "source": {
+          "label": "Blob Beats · Beethoven",
+          "url": "https://www.youtube.com/shorts/VhXShq3wp70"
+        },
+        "text": "官方短片选用贝多芬的音乐。可以先跟着画面轻敲，再重播同一段，把目光移开，听一听自己靠什么保持节拍。尤其留意旋律停顿的地方，伴奏能否给出足够的提示？",
+        "title": "换一个目标再听"
+      },
+      {
+        "source": {
+          "label": "Blob Beats",
+          "url": "https://artsandculture.google.com/experiment/ZgF_e3-CO-iRPw"
+        },
+        "text": "项目把积分、难度进阶和作曲家小知识放在同一次游玩里。得分能反馈当前规则下的表现。要判断玩家是否学会听出重音，还需换一段没见过轨道的音乐另测。这里仅核对了项目说明与官方短片资料。",
+        "title": "分数说得清什么？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Blob Beats",
+        "url": "https://artsandculture.google.com/experiment/ZgF_e3-CO-iRPw"
+      },
+      {
+        "label": "Blob Beats · Beethoven",
+        "url": "https://www.youtube.com/shorts/VhXShq3wp70"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-670a1c6838ee85f0f1": {
+    "lead": "这件作品为第一次接触电子乐器的人安排了两个起点。先摆好乐器，或者先听一段系统生成的排列。",
+    "sections": [
+      {
+        "source": {
+          "label": "项目与体验入口",
+          "url": "https://artsandculture.google.com/experiment/ar-synth/tQElSBFi9DQXGw?hl=en"
+        },
+        "text": "在支持增强现实的手机上，先扫描周围环境，再拖放乐器。普通电脑也有虚拟场地，可以平移、缩放和转动视角。两条路径都保留了安排音符的操作。对学校而言，这意味着介绍步进编曲时可以先用现有电脑。",
+        "title": "没有增强现实也能排练"
+      },
+      {
+        "source": {
+          "label": "实验档案",
+          "url": "https://experiments.withgoogle.com/ar-synth"
+        },
+        "text": "每台乐器有自己的十六步音序器。可以从自动排列开始，听熟一圈，再把一个音往后移一格。下一圈会在同一位置听到这次修改，于是可以专心比较它和另一件乐器何时相遇。",
+        "title": "先让时间重复"
+      },
+      {
+        "source": {
+          "label": "项目与体验入口",
+          "url": "https://artsandculture.google.com/experiment/ar-synth/tQElSBFi9DQXGw?hl=en"
+        },
+        "text": "驻留艺术家 Christine Sugrue 和 Jonathan Tanant 把实体旋钮、推子和开关的操作浓缩到调音控件里。官方称这些设计受原机启发。这里依据项目说明核对操作，未实测声音，也没有依据把它当成五台原机的精确仿真。",
+        "title": "旋钮保留了什么"
+      }
+    ],
+    "sources": [
+      {
+        "label": "项目与体验入口",
+        "url": "https://artsandculture.google.com/experiment/ar-synth/tQElSBFi9DQXGw?hl=en"
+      },
+      {
+        "label": "实验档案",
+        "url": "https://experiments.withgoogle.com/ar-synth"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-71815a861e41d84ffb": {
+    "lead": "录音里少了一小段，听起来却可能很顺。这个版本给制作人留下了一个值得追问的问题，补出来的声音能否保住原来的起音？",
+    "sections": [
+      {
+        "source": {
+          "label": "ACE Music V1 Flash 0.3.2",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.3.2"
+        },
+        "text": "发布说明把处理范围限定在播放和 WAV、FLAC、MP3 导出。每个声道分别计算长度。对于一记鼓点，即便缺口很短，碰上鼓槌接触鼓面的瞬间，也可能比落在尾音里更值得细听。",
+        "title": "先看损坏发生在哪里"
+      },
+      {
+        "source": {
+          "label": "ACE Music V1 Flash 0.3.2",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.3.2"
+        },
+        "text": "同一版还修复了钢琴卷帘窗里改动一个音时，升降记号牵连后续音高的问题。现在可以把导出的输入参数文件拖回页面复用设置。复查时可以固定设置，只改一个音，再听后面那个本来不该变的音。",
+        "title": "怎样复查一次编辑？"
+      },
+      {
+        "source": {
+          "label": "ACE Music V1 Flash 0.3.2",
+          "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.3.2"
+        },
+        "text": "桌面端允许服务在传输开始前用最多 30 分钟准备文件。这个数字描述的是等待上限，不能用它推断可生成的曲长。上述行为来自版本说明，本次没有实测不同素材的修复听感或导出速度。",
+        "title": "导出等待多久？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ACE Music V1 Flash 0.3.2",
+        "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.3.2"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-95af77d5566e4c1ad1": {
+    "lead": "同一段演奏可以担当两个角色，既是反复出现的伴奏，也是下一次取样的声源。关键在输入怎么接。",
+    "sections": [
+      {
+        "source": {
+          "label": "手册中的路由设置",
+          "url": "https://drolofx.com/manuals/kanopi/"
+        },
+        "text": "手册允许为每台录音器分别选输入和输出。选另一台作为输入时，两路声音会一起送过来。可以先录一段持续和弦，把另一轨留给稍后才想到的变化。",
+        "title": "先决定录谁"
+      },
+      {
+        "source": {
+          "label": "切片与速度说明",
+          "url": "https://drolofx.com/pedals/kanopi/"
+        },
+        "text": "Length 缩短反复播放的窗口，Start 移动起点。保持窗口长度不变，缓慢把起点从和弦的起音移到尾音，听同一个重复周期怎样从敲击感变成一片持续的声音。",
+        "title": "用两个旋钮找节奏"
+      },
+      {
+        "source": {
+          "label": "同步控制与供货状态",
+          "url": "https://drolofx.com/pedals/kanopi/"
+        },
+        "text": "开启同步后，踏板可以等待循环回到起点再执行操作。想让第二句贴齐第一句时很方便，想故意早半拍切断声音时就要留意设置。核查时官网显示售罄，本次依据手册分析，未实测踏板。",
+        "title": "同步也会改变动作"
+      }
+    ],
+    "sources": [
+      {
+        "label": "手册中的路由设置",
+        "url": "https://drolofx.com/manuals/kanopi/"
+      },
+      {
+        "label": "切片与速度说明",
+        "url": "https://drolofx.com/pedals/kanopi/"
+      },
+      {
+        "label": "同步控制与供货状态",
+        "url": "https://drolofx.com/pedals/kanopi/"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-af1f053ab934e8a025": {
+    "lead": "角色还叫 OLIVER，新版本却请了新的声音提供者。对保存旧工程的音乐人来说，最先要核对的是工程当年调用的声库和引擎。",
+    "sections": [
+      {
+        "source": {
+          "label": "AUDIOLOGIE 新声库公告",
+          "url": "https://audiologie.us/blogs/news/the-legendary-oliver-arrives-on-synthesizer-v-studio-2"
+        },
+        "text": "原版于 2011 年 12 月 21 日在 VOCALOID3 上推出。AUDIOLOGIE 的公告把 Altair 介绍为专为 Synthesizer V Studio 2 新制的声库，强调英国英语口音。没有依据据此保证旧工程能原样重放。",
+        "title": "同一个名字，两套素材"
+      },
+      {
+        "source": {
+          "label": "数字版预订页与系统要求",
+          "url": "https://audiologie.us/products/oliver-altair-voice-database-english-synthesizer-v-studio-2-digital-download"
+        },
+        "text": "产品页列出 13 种声音模式，还列出音素时长和开口度调节。可以先固定旋律，单独改变辅音进入的时刻，再试元音的开口度，比较字头的节奏和重音。这里说的是根据功能表设计的试听方法，尚未拿到正式版实测。",
+        "title": "同一句歌词怎样试？"
+      },
+      {
+        "source": {
+          "label": "VocaTone 角色权利转让通知",
+          "url": "https://www.vocatone.studio/blog/oliver-notice"
+        },
+        "text": "按 VocaTone 的通知，旧产品的支持仍找原团队，涉及角色商业使用则要查 AUDIOLOGIE 的现行指引。公告里关于角色转移的文字也不足以判断其他众筹项目的退款或交付进度。",
+        "title": "两封不同的询问信"
+      }
+    ],
+    "sources": [
+      {
+        "label": "AUDIOLOGIE 新声库公告",
+        "url": "https://audiologie.us/blogs/news/the-legendary-oliver-arrives-on-synthesizer-v-studio-2"
+      },
+      {
+        "label": "数字版预订页与系统要求",
+        "url": "https://audiologie.us/products/oliver-altair-voice-database-english-synthesizer-v-studio-2-digital-download"
+      },
+      {
+        "label": "VocaTone 角色权利转让通知",
+        "url": "https://www.vocatone.studio/blog/oliver-notice"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-b5fd04dee81045c0a2": {
+    "lead": "分配公告记录的是钱在什么时候流向权利人。要看音乐在什么时候被使用，还需要另一份记录。",
+    "sections": [
+      {
+        "source": {
+          "label": "PPL 十二月分配明细",
+          "url": "https://www.ppluk.com/about-us/news/ppl-distributes-49-4-million-to-155000-performers-and-recording-rightsholders-bringing-payments-in-2026-to-257-7-million/"
+        },
+        "text": "PPL 在 12 月 17 日披露，分配中含约 120 万英镑的历史预扣税退款，涉及 2019 至 2024 年从波兰集体管理组织 STOART 收到的款项。即使播放量不变，清算旧账也能改变当期收入。",
+        "title": "一笔迟到的款项"
+      },
+      {
+        "source": {
+          "label": "PRS 的业务范围",
+          "url": "https://www.prsformusic.com/what-we-do"
+        },
+        "text": "PPL 这里统计的是表演者与录音权利人，既有直接会员，也有经其他机构收款的人。对照 PRS 面向词曲作者和出版商的业务，就容易理解为什么参与同一首歌的人可能收到不同的结算单。",
+        "title": "先对准权利人"
+      },
+      {
+        "source": {
+          "label": "PRS 十二月分配计划",
+          "url": "https://www.prsformusic.com/news-and-insights/press/december-2026-distribution-update"
+        },
+        "text": "PRS 在 12 月 3 日公布的计划合计 2.949 亿英镑，同比增长 7%，分在 15 日和 22 日支付。到本期核查时第二个日期还没到。这个增幅也不能用来估算单个作者的收入变化。",
+        "title": "日程表也要读"
+      }
+    ],
+    "sources": [
+      {
+        "label": "PPL 十二月分配明细",
+        "url": "https://www.ppluk.com/about-us/news/ppl-distributes-49-4-million-to-155000-performers-and-recording-rightsholders-bringing-payments-in-2026-to-257-7-million/"
+      },
+      {
+        "label": "PRS 的业务范围",
+        "url": "https://www.prsformusic.com/what-we-do"
+      },
+      {
+        "label": "PRS 十二月分配计划",
+        "url": "https://www.prsformusic.com/news-and-insights/press/december-2026-distribution-update"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-bbfb88dedd8e1eaade": {
+    "lead": "两款模块都给抽象参数找了一个能看懂的动作。更有意思的是，把动作里不同的量拆出来，分别接到乐器上。",
+    "sections": [
+      {
+        "source": {
+          "label": "模块控制与输出说明",
+          "url": "https://github.com/SpacekidLabs/spacekidlabs-vcv"
+        },
+        "text": "MARBLE 的 BOUNCE 决定下一段间隔是上一段的多少倍，范围为 0.45 到 0.95。可以先只接触发输出，让鼓声越来越密，再把力度输出接到音量控制上。第二遍会多出一条逐渐衰减的轮廓。",
+        "title": "把间隔和力度分开听"
+      },
+      {
+        "source": {
+          "label": "SpaceKidLabs 模块页",
+          "url": "https://spacekidlabs.com/tools/vcv-rack"
+        },
+        "text": "FAX 把音频送过模拟的传真或电话线路。屏幕跟着播放进度打印，噪声、掉线和纸张进给都可以用控制电压改变。试着只改走纸速度，观察图上的倾斜和声音的变化有没有同步。",
+        "title": "把一行声音印出来"
+      },
+      {
+        "source": {
+          "label": "MARBLE 与 FAX 官方联合演示",
+          "url": "https://www.youtube.com/watch?v=AEGulu7mrQE"
+        },
+        "text": "看联合演示时，可以先根据轨迹猜下一次触发的时间。按作者文档，弹跳还没结束时再触发，弹珠会被提起重新落下。这给演奏者留了一个打断自动节奏的入口。以上依据文档与演示说明，未在本地接线试听。",
+        "title": "停在下一次落地之前"
+      }
+    ],
+    "sources": [
+      {
+        "label": "模块控制与输出说明",
+        "url": "https://github.com/SpacekidLabs/spacekidlabs-vcv"
+      },
+      {
+        "label": "SpaceKidLabs 模块页",
+        "url": "https://spacekidlabs.com/tools/vcv-rack"
+      },
+      {
+        "label": "MARBLE 与 FAX 官方联合演示",
+        "url": "https://www.youtube.com/watch?v=AEGulu7mrQE"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-c1a00c418b3c64ddcc": {
+    "lead": "画笔同时留下看得见的线和听得见的音符。这让初次接触作曲的人有了一个可以指认、也可以再试一次的动作。",
+    "sections": [
+      {
+        "source": {
+          "label": "作品与作者",
+          "url": "https://artsandculture.google.com/experiment/paint-with-music/YAGuJyDB-XbbWg?hl=en"
+        },
+        "text": "谷歌艺术与文化实验室驻留艺术家 Simon Doury 和 Caroline Buttet 把选乐器的决定留给画画的人。项目说明提到使用 Magenta 的可微数字信号处理库，但没有给出笔速与音高的对应表。仅凭这段介绍，无法断言画得越快音就越高。",
+        "title": "谁在演奏？"
+      },
+      {
+        "source": {
+          "label": "实验档案",
+          "url": "https://experiments.withgoogle.com/paint-with-music"
+        },
+        "text": "项目档案把特殊音效归到不同画布。可以先选定一种乐器，在天空和海洋里各画一条尽量相似的弧线。再留在同一片海里，把一条长弧拆成三笔。前后两次比较，分别把注意力放在场景和落笔上。",
+        "title": "把背景也当成一个旋钮"
+      },
+      {
+        "source": {
+          "label": "作品体验入口",
+          "url": "https://artsandculture.google.com/experiment/paint-with-music/YAGuJyDB-XbbWg?hl=en"
+        },
+        "text": "一个值得试的设计问题是，听到喜欢的乐句后，使用者能否根据线条找到刚才的动作。官方列出桌面端和安卓设备。本次仅核对文档，实际延迟、重画的稳定性和当前设备兼容性仍待实测。",
+        "title": "能否再画出刚才那一句？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "作品与作者",
+        "url": "https://artsandculture.google.com/experiment/paint-with-music/YAGuJyDB-XbbWg?hl=en"
+      },
+      {
+        "label": "实验档案",
+        "url": "https://experiments.withgoogle.com/paint-with-music"
+      },
+      {
+        "label": "作品体验入口",
+        "url": "https://artsandculture.google.com/experiment/paint-with-music/YAGuJyDB-XbbWg?hl=en"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-c842587d9530e2b990": {
+    "lead": "带着旧文件上路能省下大量准备时间，也会把已经失效的假设带进下一次演出。",
+    "sections": [
+      {
+        "source": {
+          "label": "La Cerra 的现场记录",
+          "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+        },
+        "text": "在 Yamaha RIVAGE PM5 上，文件读进去了，主输出却没有声音。系统技术员 Spencer 先看到了两条总线的分配。逐个把通道从 B 改送 A，问题随即解决。",
+        "title": "一次成功的读取"
+      },
+      {
+        "source": {
+          "label": "作者列出的几种可能",
+          "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+        },
+        "text": "作者列了上个场地的特殊路由、固件差异和操作失误几种可能。重新分配能恢复声音，只能定位这次中断的环节，无法从中断定是哪一步写入了错误设置。",
+        "title": "故障点和起因分开记"
+      },
+      {
+        "source": {
+          "label": "模板取舍与 DM7 实例",
+          "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+        },
+        "text": "他还举了另一台 DM7 的例子，自定义键让人不用切层就能开关通道。可以试着把这类习惯留在模板里，另列一张每场都要重查的输出清单。这是从案例延伸出的做法。",
+        "title": "哪些记忆值得保留"
+      }
+    ],
+    "sources": [
+      {
+        "label": "La Cerra 的现场记录",
+        "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+      },
+      {
+        "label": "作者列出的几种可能",
+        "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+      },
+      {
+        "label": "模板取舍与 DM7 实例",
+        "url": "https://www.mixonline.com/blog/mix-live-blog-rookie-mistake"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-cbd37e0a417151a1ba": {
+    "lead": "有时一段旋律只剩下几次敲击之间的间隔。Simon Doury 让这点残存的记忆也有了用处。",
+    "sections": [
+      {
+        "source": {
+          "label": "项目与体验入口",
+          "url": "https://artsandculture.google.com/experiment/beethoven-beats/PgH1UvTSVIvCrQ?hl=en"
+        },
+        "text": "项目方说，算法分析了贝多芬钢琴奏鸣曲中超过 35 万个音符。这里数的是音符。它没有告诉我们多少节奏只有一种匹配，也没有给出辨认曲目的准确率。",
+        "title": "检索库有多大"
+      },
+      {
+        "source": {
+          "label": "实验档案",
+          "url": "https://experiments.withgoogle.com/beethoven-beats"
+        },
+        "text": "可以先把相邻两下敲得很近，再把第二下稍稍推迟。对照两次返回的片段，听听哪一个更像自己心里记住的重音。这个比较是编辑建议，项目说明没有公布匹配权重。",
+        "title": "同一串敲击可以有几种读法"
+      },
+      {
+        "source": {
+          "label": "项目与体验入口",
+          "url": "https://artsandculture.google.com/experiment/beethoven-beats/PgH1UvTSVIvCrQ?hl=en"
+        },
+        "text": "德意志留声机参与了项目，听到的是巴伦博伊姆的演绎。可以跟着录音再敲一次，分辨自己最初省去了哪些停顿。本文核对了项目文档和演示归属，未实测匹配结果。",
+        "title": "从敲击回到演奏"
+      }
+    ],
+    "sources": [
+      {
+        "label": "项目与体验入口",
+        "url": "https://artsandculture.google.com/experiment/beethoven-beats/PgH1UvTSVIvCrQ?hl=en"
+      },
+      {
+        "label": "实验档案",
+        "url": "https://experiments.withgoogle.com/beethoven-beats"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-ced76b72e17c360b16": {
+    "lead": "这种控制器给键盘演奏者增加了一种分工方式。双手可以继续维持声部，嘴部动作则有机会改变正在持续的声音。",
+    "sections": [
+      {
+        "source": {
+          "label": "MBC-10 参赛原文",
+          "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+        },
+        "text": "参赛说明列出蓝牙 MIDI、USB MIDI 和 TRS MIDI 三种连接。这里传输的是控制信息，演奏者还需要能接收并响应这些消息的音源。仅把控制器连上键盘，无法保证每个动作都有声音反馈。",
+        "title": "信号要送到哪里"
+      },
+      {
+        "source": {
+          "label": "项目页产品海报",
+          "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+        },
+        "text": "项目海报展示了响应曲线和控制消息选项。一个可以尝试的编排是让呼吸控制音量起伏，再让咬合改变滤波器的截止频率。这样，同一个和弦可以先变响再变亮。这是编辑提出的映射示例，具体设置仍要看接收设备。",
+        "title": "先分清动作和参数"
+      },
+      {
+        "source": {
+          "label": "应用与发售计划",
+          "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+        },
+        "text": "试奏时值得观察，转头看谱会不会同时改变声音。可以先关闭姿态映射，再打开它重弹同一段，比较哪些变化是有意做出的。说明里提到九月发售计划，此次未核实到货情况，也未独立测试动作间的串扰或无线延迟。",
+        "title": "怎样发现意外联动"
+      }
+    ],
+    "sources": [
+      {
+        "label": "MBC-10 参赛原文",
+        "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+      },
+      {
+        "label": "项目页产品海报",
+        "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+      },
+      {
+        "label": "应用与发售计划",
+        "url": "https://midi.org/innovation-award/midi-breath-controller-mbc-10"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-d1077bc5ce1046a5c3": {
+    "lead": "这个早期实验把两种选择分开了。一种决定拿到什么声音，另一种决定这段声音怎样在时间里展开。",
+    "sections": [
+      {
+        "source": {
+          "label": "驻留项目与体验入口",
+          "url": "https://artsandculture.google.com/experiment/instrument-playground/8QFo2oQr2uT3pg?hl=en"
+        },
+        "text": "项目页列出一百多种乐器，可以从维纳琴开始，再加一个情绪词。系统生成一段受该乐器启发的二十秒音频。要了解真实维纳琴的音色和奏法，还得另听演奏家的录音。",
+        "title": "先给一个方向"
+      },
+      {
+        "source": {
+          "label": "三种模式与音序器",
+          "url": "https://artsandculture.google.com/experiment/instrument-playground/8QFo2oQr2uT3pg"
+        },
+        "text": "页面提供 Ambient、Beat 和 Pitch 三种模式。可以先在同一段声音上换模式，再进入高级音序器，最多叠加四种乐器。先留出一处空拍，再让第二个声部进入，听它会不会改变第一句的重音。",
+        "title": "把片段当成材料"
+      },
+      {
+        "source": {
+          "label": "早期实验目录",
+          "url": "https://experiments.withgoogle.com/instrument-playground"
+        },
+        "text": "2023 年 11 月的实验目录提到 MusicLM，标注同年 12 月 1 日的艺术与文化页面目前写的是 Lyria。两页都没有交代切换时间。本次只核对文档和入口，未试听生成结果。",
+        "title": "留意两份说明的年代"
+      }
+    ],
+    "sources": [
+      {
+        "label": "驻留项目与体验入口",
+        "url": "https://artsandculture.google.com/experiment/instrument-playground/8QFo2oQr2uT3pg?hl=en"
+      },
+      {
+        "label": "三种模式与音序器",
+        "url": "https://artsandculture.google.com/experiment/instrument-playground/8QFo2oQr2uT3pg"
+      },
+      {
+        "label": "早期实验目录",
+        "url": "https://experiments.withgoogle.com/instrument-playground"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-dc0b512a8185580a41": {
+    "lead": "听这次改编，可以先放下音色像不像大提琴的问题，选一个长音，跟着它从起音听到消失。",
+    "sections": [
+      {
+        "source": {
+          "label": "福雷《悲歌》演奏页",
+          "url": "https://www.linusakesson.net/qweremin/elegy.php"
+        },
+        "text": "作者保留原作中的钢琴，把大提琴声部交给以 Commodore 64 为基础的乐器。原作页附演奏和音频入口。重听时可以比较钢琴落键的一刻，另一条旋律是在增长、收束，还是已经给它让出位置。",
+        "title": "钢琴留在原位"
+      },
+      {
+        "source": {
+          "label": "Qweremin 设计说明",
+          "url": "https://www.linusakesson.net/qweremin/index.php"
+        },
+        "text": "传统特雷门琴让演奏者连续控制音高和音量。Åkesson 把音高安排在按键上，方便大跳和和弦，同时保留空中控制音量的动作。按下一个键后，乐句还有很大的变化余地。",
+        "title": "让两只手分工"
+      },
+      {
+        "source": {
+          "label": "音量天线的设计取舍",
+          "url": "https://www.linusakesson.net/qweremin/index.php"
+        },
+        "text": "作者回忆，早期原型平滑了音量台阶，却跟不上突然的动作。直接用芯片的四位音量控制，又会在弱音处听出台阶。他后来加上外置数模转换器。这段取舍来自制作者的记录，没给出延迟实测值。",
+        "title": "弱音揭示响应的代价"
+      }
+    ],
+    "sources": [
+      {
+        "label": "福雷《悲歌》演奏页",
+        "url": "https://www.linusakesson.net/qweremin/elegy.php"
+      },
+      {
+        "label": "Qweremin 设计说明",
+        "url": "https://www.linusakesson.net/qweremin/index.php"
+      },
+      {
+        "label": "音量天线的设计取舍",
+        "url": "https://www.linusakesson.net/qweremin/index.php"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-dc7a9b561a64f337c4": {
+    "lead": "要把一件合奏乐器移到另一座城市，哪些东西值得保留？这组作者既保留了人们围着乐器一起敲的空间，也给合奏增加了一个能改变音高的角色。",
+    "sections": [
+      {
+        "source": {
+          "label": "论文与作者信息",
+          "url": "https://nime.org/proceedings/2026/nime2026_4.html"
+        },
+        "text": "乌干达的 embaire 是多人演奏的木琴，琴板下方的地坑参与共鸣。S. M. Astrid Bin、Sam Karugu 和 Basile Huguenin-Virchaux 在肯尼亚内罗毕取用旧滑板，把一份 1948 年田野笔记中的八个实测频率交给合成器。传统乐器之间的调音本来就有差异，这八个数只对应一次记录。",
+        "title": "从一份旧记录里选音"
+      },
+      {
+        "source": {
+          "label": "论文第 4 节与图 5",
+          "url": "https://nime.org/proceedings/2026/nime2026_4.pdf"
+        },
+        "text": "每块板背面都有一组压电传感器。Bela Mini 分通道调节增益，检测到敲击后在 5 毫秒内找峰值，再把力度和板号经 USB MIDI 送出。若用最初的读数决定音量，沿板传播的振动还没达到峰值，一次重击就可能听起来过轻。",
+        "title": "为什么要等峰值"
+      },
+      {
+        "source": {
+          "label": "合奏与现场观察",
+          "url": "https://nime.org/proceedings/2026/nime2026_4.pdf"
+        },
+        "text": "Pure Data 把敲击消息送到 Vital 合成器。现场演奏时，第三个人可以改变另外两人敲出的音高。若再做一次设计测试，我会让三人轮换这个位置，听听他们怎样预判下一次变音，以及能否在没有口头提示时共同结束一句。",
+        "title": "谁能改变另一个人的声音"
+      }
+    ],
+    "sources": [
+      {
+        "label": "论文与作者信息",
+        "url": "https://nime.org/proceedings/2026/nime2026_4.html"
+      },
+      {
+        "label": "论文第 4 节与图 5",
+        "url": "https://nime.org/proceedings/2026/nime2026_4.pdf"
+      },
+      {
+        "label": "合奏与现场观察",
+        "url": "https://nime.org/proceedings/2026/nime2026_4.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-f8dcf8912eb7d4e7df": {
+    "lead": "即使已经有人写好了旋律，演奏者仍可以决定一个音怎样开始，又怎样结束。这件作品提供了一个探究这种自由的入口。",
+    "sections": [
+      {
+        "source": {
+          "label": "Viola the Bird",
+          "url": "https://artsandculture.google.com/experiment/viola-the-bird/nAEJVwNkp-FnrQ?hl=en"
+        },
+        "text": "项目页列出了参与创作的大提琴手、小提琴手和编曲者。David Li 与他们合作，训练神经网络理解两类弦乐作品，再把它用于实时声音合成。这里的音乐知识，部分来自演奏者与编曲者在制作阶段的参与。",
+        "title": "弦乐家参与了哪一步？"
+      },
+      {
+        "source": {
+          "label": "Experiments with Google",
+          "url": "https://experiments.withgoogle.com/viola-the-bird"
+        },
+        "text": "可以从实验入口选一小段反复尝试。第一次让动作早一点停，下一次延长动作，留心声音是在同一个位置收住，还是随手势延续。一次只变一个条件，更容易分清乐句原有的起伏和自己的影响。",
+        "title": "从哪儿听出自己的动作？"
+      },
+      {
+        "source": {
+          "label": "Viola the Bird",
+          "url": "https://artsandculture.google.com/experiment/viola-the-bird/nAEJVwNkp-FnrQ?hl=en"
+        },
+        "text": "这里核对了项目文档，未实测演奏。作者说明声音随输入生成，但没有给出每种手势与弓速、力度的对应关系。若把它用于教学，还得另看离开动画后，学习者能否在真琴上重现自己听到的差异。",
+        "title": "界面还没告诉我们什么？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Viola the Bird",
+        "url": "https://artsandculture.google.com/experiment/viola-the-bird/nAEJVwNkp-FnrQ?hl=en"
+      },
+      {
+        "label": "Experiments with Google",
+        "url": "https://experiments.withgoogle.com/viola-the-bird"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-6ed7820603880e8136": {
+    "lead": "Carsten Nicolai 以 Alva Noto 的名字发行这张唱片。要理解它，可以把两件展品看成方向相反的两次翻译。",
+    "sections": [
+      {
+        "source": {
+          "label": "NOTON 发行资料与曲目",
+          "url": "https://noton.info/product/n-073/"
+        },
+        "text": "按厂牌对 2025 年合作展的说明，《Wave Weave》把织机运行的影像和电子声对齐。听第一曲时，可以挑一个反复出现的声音，试着想象哪种机械动作会和它合拍。这里嵌入的是发行音轨，无法据此判断现场影像的同步精度。",
+        "title": "从梭子的运动开始"
+      },
+      {
+        "source": {
+          "label": "Neural 的作品评论",
+          "url": "https://neural.it/2026/12/alva-noto-wave-weave-sono-obi/"
+        },
+        "text": "《Sono Obi Landscape》从另一端出发，把电子音乐的声谱图当成织纹的依据。在布面上，先后响起的声音可以成为相邻的纹理。观者能沿着它往回走，也能在同一处停留。至于具体怎样把频率和强弱分配给丝线，发行页没有给出完整规则。",
+        "title": "时间换成了距离"
+      },
+      {
+        "source": {
+          "label": "Apple Music 数字版本",
+          "url": "https://music.apple.com/album/wave-weave-soni-obi-ep/6778354292"
+        },
+        "text": "厂牌把编号 N-073 的发行日列为 2026 年 5 月 29 日，Apple Music 和嵌入音轨的发行说明列 6 月 19 日。这里沿用厂牌目录日期。12 月的新评论提供了重听的理由，唱片本身早已发行。",
+        "title": "两个日期对应什么？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NOTON 发行资料与曲目",
+        "url": "https://noton.info/product/n-073/"
+      },
+      {
+        "label": "Neural 的作品评论",
+        "url": "https://neural.it/2026/12/alva-noto-wave-weave-sono-obi/"
+      },
+      {
+        "label": "Apple Music 数字版本",
+        "url": "https://music.apple.com/album/wave-weave-soni-obi-ep/6778354292"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-7acf51fd7f80dd7d7d": {
+    "lead": "画面里最短暂的一笔，恰好记录了一次相遇。",
+    "sections": [
+      {
+        "source": {
+          "label": "teamLab 作品说明",
+          "url": "https://www.teamlab.art/zh-hans/w/koi_and_people/"
+        },
+        "text": "《锦鲤与人共舞所描绘之水面图──无限》从 2016 年延续至今。按工作室说明，鱼的游动同时受到水中观众和其他鱼的影响。即使一个人停下来，其他人的脚步还会改变周围的路线。",
+        "title": "鱼游向哪里"
+      },
+      {
+        "source": {
+          "label": "teamLab 作品说明",
+          "url": "https://www.teamlab.art/zh-hans/w/koi_and_people/"
+        },
+        "text": "碰撞让鱼散成花，这是一瞬间的反馈。至于开出什么花，要看当地这个月的花期。作品把一个身体动作接到了比参观时间长得多的季节变化上。",
+        "title": "两种时间在一处相遇"
+      },
+      {
+        "source": {
+          "label": "工作室演示",
+          "url": "https://www.youtube.com/watch?v=qAebQICA-fE"
+        },
+        "text": "高桥英明负责声音。看官方短片时可以选一个人跟随，再留意画面边缘的变化。工作室说明现场由程序实时生成，短片只记录了其中一次，无法让下一批观众重复同一条路径。这里未作现场体验。",
+        "title": "录像能留下什么"
+      }
+    ],
+    "sources": [
+      {
+        "label": "teamLab 作品说明",
+        "url": "https://www.teamlab.art/zh-hans/w/koi_and_people/"
+      },
+      {
+        "label": "工作室演示",
+        "url": "https://www.youtube.com/watch?v=qAebQICA-fE"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-c2bbff0fb5a413f060": {
+    "lead": "这座花园最有意思的地方，是人走到哪里，空白才出现在哪里。",
+    "sections": [
+      {
+        "source": {
+          "label": "teamLab 作品说明",
+          "url": "https://www.teamlab.art/zh-hans/w/ffgarden/"
+        },
+        "text": "工作室把始于 2015 年的作品描述为一整团立体的花。观众走进去，所在位置的花向上升。通常我们沿着小径看两旁的花，在这里，人的位置决定了哪一处暂时成为小径。",
+        "title": "先有花，再有路"
+      },
+      {
+        "source": {
+          "label": "工作室演示",
+          "url": "https://www.youtube.com/watch?v=atWwHZHGkLE"
+        },
+        "text": "可以在短片里观察两个人相遇前后，花团怎样划分他们身边的空隙。个人的动作反馈很容易辨认。更细微的是，两个人都不用下指令，他们的相对位置已经成了共同的输入。",
+        "title": "留意两个空隙的边缘"
+      },
+      {
+        "source": {
+          "label": "teamLab 作品说明",
+          "url": "https://www.teamlab.art/zh-hans/w/ffgarden/"
+        },
+        "text": "工作室借“南泉一株花”的故事谈人与花互相观看。把这层比喻带回装置，可以问自己，刚才为花让路的动作有没有改变看花的角度？这是根据作品说明提出的观看方法，未现场测试。",
+        "title": "谁在看谁"
+      }
+    ],
+    "sources": [
+      {
+        "label": "teamLab 作品说明",
+        "url": "https://www.teamlab.art/zh-hans/w/ffgarden/"
+      },
+      {
+        "label": "工作室演示",
+        "url": "https://www.youtube.com/watch?v=atWwHZHGkLE"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-edd506822cf96ab8ae": {
+    "lead": "读这个系列，可以追着一种图案走，看看承载它的材料怎样改变了它。",
+    "sections": [
+      {
+        "source": {
+          "label": "系列评论与设计师访谈片段",
+          "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino"
+        },
+        "text": "据评论，设计师从求学时置身的威尼斯取材。穆拉诺玻璃的拼花纹样既印在垂坠的套装和雨衣上，也绣在薄纱上。前者让颜色随褶皱转折，后者还让人留意绣线之间透出的底色。",
+        "title": "玻璃走到薄纱上"
+      },
+      {
+        "source": {
+          "label": "四十套造型图录",
+          "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino/slideshow/collection"
+        },
+        "text": "水洗、褪色和拼接给牛仔布留下的痕迹，被移到别的织物上。可以对着图录看下摆，想象中硬挺的布面在这里怎样垂落？照片能提示轮廓，克重与手感仍要靠实物确认。",
+        "title": "看似牛仔的轻薄表面"
+      },
+      {
+        "source": {
+          "label": "工艺与材料细读",
+          "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino"
+        },
+        "text": "评论中特别值得回看的细节是一条缎面吊带裙。绳结编织逐渐过渡到瓦朗谢讷蕾丝。沿着这条变化去看，比认出两种工艺的名字更有意思的是找到它们的交界在哪里开始变得模糊。",
+        "title": "一条裙子里的过渡"
+      }
+    ],
+    "sources": [
+      {
+        "label": "系列评论与设计师访谈片段",
+        "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino"
+      },
+      {
+        "label": "四十套造型图录",
+        "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino/slideshow/collection"
+      },
+      {
+        "label": "工艺与材料细读",
+        "url": "https://www.vogue.com/fashion-shows/resort-2027/ermanno-scervino"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-fecc54308e0a7395ad": {
+    "lead": "读这组服装，可以给自己一个限制。每次只看衣服的一条边，判断它在哪里坚持线条，在哪里允许线条散开。",
+    "sections": [
+      {
+        "source": {
+          "label": "原评中的大衣结构",
+          "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger"
+        },
+        "text": "双排扣大衣的衣身像帐篷一样张开，袖子却收得很窄，背后还有开衩。沿肩线看到手腕，再沿背部看到下摆，两个方向给出的宽松程度并不一样。",
+        "title": "外轮廓的例外"
+      },
+      {
+        "source": {
+          "label": "面料与剪裁细节",
+          "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger"
+        },
+        "text": "卡其色套装用了柔软的圈圈纱织物，短裤脚和夹克毛边让整齐的配套关系松动。再看粗花呢开衫式外套，边缘放长成流苏，同样的处理有了更明显的动感。",
+        "title": "套装的边缘"
+      },
+      {
+        "source": {
+          "label": "二十一套造型图录",
+          "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger/slideshow/collection"
+        },
+        "text": "再去图录找那件黑色贴身筒形礼服。评论者把象牙白翻折领口读成对晚礼服套装的转述。试着遮住这一道浅色，看看这种联想还能剩下多少。",
+        "title": "只保留一处提示"
+      }
+    ],
+    "sources": [
+      {
+        "label": "原评中的大衣结构",
+        "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger"
+      },
+      {
+        "label": "面料与剪裁细节",
+        "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger"
+      },
+      {
+        "label": "二十一套造型图录",
+        "url": "https://www.vogue.com/fashion-shows/pre-fall-2027/by-malene-birger/slideshow/collection"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-1e02e55a455db34205": {
+    "lead": "有时手指碰到一道木纹，就觉得自己回到了原处。今天把触感、判断和实际落点分开记。",
+    "sections": [
+      {
+        "source": {
+          "label": "动作判断研究摘要，练习由编辑设计",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40359665&format=json&resultType=core"
+        },
+        "text": "适合能舒适坐稳、前臂能轻松放在桌面的人。在纸上标出中指的起点，向前轻滑到舒服的位置，在指尖旁画一条短线。手回到起点。眼睛看向前方，再滑一次，觉得到了就停。可以全程看手、缩短距离或随时退出。不舒服就停。",
+        "title": "留下参照"
+      },
+      {
+        "source": {
+          "label": "动作判断研究摘要，练习由编辑设计",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40359665&format=json&resultType=core"
+        },
+        "text": "手留在原处。你感觉到的是手掌摩擦变了，还是肩膀开始往前送？选一个最清楚的感觉，再说一句“有把握”或“说不准”。低头看指尖在线前、线上还是已经越过。不必追求压准那条线。",
+        "title": "先留下自己的答案"
+      },
+      {
+        "source": {
+          "label": "Oancea et al. · Consciousness and Cognition",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40359665&format=json&resultType=core"
+        },
+        "text": "Oancea 等人在 2025 年发表的研究让 50 人从两条轨迹中辨认自己的伸手路径。总体上，信心随准确度变化。在准确度相同的条件下，轨迹中段发生偏移时，平均信心更高。这里只核对到摘要。桌面练习改成复现落点，效果尚未验证。下次可以只换桌面材质，看看你依据的感觉有没有变。",
+        "title": "把握和准确能分开吗"
+      }
+    ],
+    "sources": [
+      {
+        "label": "动作判断研究摘要，练习由编辑设计",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40359665&format=json&resultType=core"
+      },
+      {
+        "label": "Oancea et al. · Consciousness and Cognition",
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:40359665&format=json&resultType=core"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-6cca9118be0c4ecd99": {
+    "lead": "两人都承认，一种节省算力的方法可以迅速扩散。争论在于，限制公开模型提供帮助，能多争取多少测试时间，又会让多少独立检查失去条件。",
+    "sections": [
+      {
+        "source": {
+          "label": "Sam McCandlish，2026 年 12 月 18 日｜Expanding our safeguards on AI research",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        "text": "Sam McCandlish 在 2026 年 12 月 18 日说明，内部发现可以暂缓使用、先做测试，外部团队获得同样的发现后，公司就失去了这项选择。宣布的拦截从下一款 Opus 开始，针对大语言模型预训练研究。作者承认可能误拦，称届时用户能看见拦截并可退回较早模型。",
+        "title": "支持限制的最强理由"
+      },
+      {
+        "source": {
+          "label": "Nathan Lambert，2026 年 12 月 19 日｜Anthropic’s guardrails against open science will rapidly increase AI risk",
+          "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+        },
+        "text": "Nathan Lambert 在 12 月 19 日回应，同一笔算力能完成更多实验，也能扩大安全研究的规模。若开放团队越来越难验证训练过程，把检查工作集中给少数获准进入的评估者，就会缩小能自行提出问题、检验假设的人群。这是他对研究生态的判断，尚无政策实施后的净风险测量。",
+        "title": "反方担心谁会先失去能力"
+      },
+      {
+        "source": {
+          "label": "Anthropic 对内部使用和外部评估的说明",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        "text": "McCandlish 也提到给外部评估者接近员工的访问权。值得追问的是，谁能决定检查什么，结果能否独立发表？若限制确实延长了测试窗口，独立复核的数量和范围也没有下降，支持限制的理由就更强。反过来，若公开发现照常扩散，复核却频繁中断，就该重新评估代价。",
+        "title": "什么会改变判断？"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Sam McCandlish，2026 年 12 月 18 日｜Expanding our safeguards on AI research",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      },
+      {
+        "label": "Nathan Lambert，2026 年 12 月 19 日｜Anthropic’s guardrails against open science will rapidly increase AI risk",
+        "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+      },
+      {
+        "label": "Anthropic 对内部使用和外部评估的说明",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-ee6e7ca7080e76e3fe": {
+    "lead": "Diyi Yang、Michael Ryan 和 John Yang 的智能体工程课把一个容易含混的问题拆开了。系统能跑是一件事，学生能解释为什么这样搭、什么情况下会失效，还需要另外取证。",
+    "sections": [
+      {
+        "source": {
+          "label": "第二次作业原始说明",
+          "url": "https://github.com/cs329z/assignment2-harness"
+        },
+        "text": "第一次作业要求搭建智能体的运行框架。到了第二次，学生要设计评估任务。试着把同一个检索工具交给这两个角色，搭建者要让工具能返回结果，出题者还要想出怎样的错误结果看起来也像成功。后者是我们建议带着读作业的问题。",
+        "title": "第二次作业换了角色"
+      },
+      {
+        "source": {
+          "label": "项目提交与披露要求",
+          "url": "https://cs329z.stanford.edu/project.html"
+        },
+        "text": "课程鼓励用工具解释概念、调试和质疑设计。项目报告可以借助 AI 讨论思路、获取写作反馈，正文要自己写。从提案到期中和最终报告，每一阶段都要交代 AI 参与了什么，即使用得很少或完全没用也要说明。",
+        "title": "能用到哪一步？"
+      },
+      {
+        "source": {
+          "label": "课程规则与成绩构成",
+          "url": "https://cs329z.stanford.edu/logistics.html"
+        },
+        "text": "把一个刚通过测试的例子改掉一个条件，先写下你预计哪一步会出错，再运行看差别。能不能在看到答案前做出预测，值得单独观察。这是从评分设计延伸出来的自测方法，课程页面没有给出它能提高学习成绩的实验证据。",
+        "title": "给自己出一道追问"
+      }
+    ],
+    "sources": [
+      {
+        "label": "第二次作业原始说明",
+        "url": "https://github.com/cs329z/assignment2-harness"
+      },
+      {
+        "label": "项目提交与披露要求",
+        "url": "https://cs329z.stanford.edu/project.html"
+      },
+      {
+        "label": "课程规则与成绩构成",
+        "url": "https://cs329z.stanford.edu/logistics.html"
+      }
+    ],
+    "updatedAt": "2026-12-21"
+  },
+  "c-801ebfeb9d45c7180b": {
+    "lead": "第三讲里最有意思的细节，是打断齐读的念头来自一双眼睛。",
+    "sections": [
+      {
+        "source": {
+          "label": "第三讲原文",
+          "url": "https://standardebooks.org/ebooks/arthur-quiller-couch/on-the-art-of-reading/text/chapter-3"
+        },
+        "text": "奎勒-库奇觉得女孩的神情像是在问他是否真信眼前这一套。那句话是他替女孩想的。能从叙述里确定的是，他叫停了齐读，换了一种听法。那所学校的高年级学生中，只有这个女孩能把几句简单的话读得像样。",
+        "title": "第三排的目光"
+      },
+      {
+        "source": {
+          "label": "第三讲原文",
+          "url": "https://standardebooks.org/ebooks/arthur-quiller-couch/on-the-art-of-reading/text/chapter-3"
+        },
+        "text": "他仍然看重单独朗读。读错一个难词，老师可以听见，也有机会在当下解释。女孩平时在家自己阅读，这件事让他谈到另一种能力，即离开领读的人以后，仍能独自跟住故事。一次访校的见闻无法证明哪种教法普遍有效。",
+        "title": "朗读能让老师听见什么"
+      },
+      {
+        "source": {
+          "label": "第三讲原文",
+          "url": "https://standardebooks.org/ebooks/arthur-quiller-couch/on-the-art-of-reading/text/chapter-3"
+        },
+        "text": "这场讲座讲于 1917 年 1 月 24 日。今天的读书会也可以试一个小改动。先各自默读一页，在最想停留的地方做记号，再听主持人解读。等讨论结束，回到原来的记号，看最初的问题是否还在。",
+        "title": "留一点没人领读的时间"
+      }
+    ],
+    "sources": [
+      {
+        "label": "第三讲原文",
+        "url": "https://standardebooks.org/ebooks/arthur-quiller-couch/on-the-art-of-reading/text/chapter-3"
+      }
+    ],
+    "updatedAt": "2026-12-21"
   }
 }
