@@ -13,8 +13,9 @@
   const canonicalEdition = /^\/daily\/issues\/\d{4}-\d{2}-\d{2}(?:\/index\.html|\/)?$/.test(pathname);
   const categorySlug = /^\/daily\/(?:categories\/)?([a-z][a-z0-9-]*)(?:\/index\.html|\/)?$/.exec(pathname)?.[1];
   const isCategory = Object.hasOwn(modules, categorySlug);
+  const visitPage = publicPaths.has(pathname) || canonicalEdition || isCategory;
   if (window.location.origin !== origin ||
-      (!publicPaths.has(pathname) && !canonicalEdition && !isCategory) ||
+      (!visitPage && categorySlug !== "daily-books") ||
       navigator.webdriver === true || /\b(?:headless\w*|crawler|spider|[a-z]*bot)\b/i.test(navigator.userAgent ?? "") ||
       !window.crypto?.randomUUID) return;
 
@@ -86,6 +87,10 @@
     seen.add(module);
     const payload = { event_id: window.crypto.randomUUID(), visitor_id: visitorId, module, measurement: "browser" };
     if (issueDate) payload.issue_date = issueDate;
+    post(payload);
+  }
+
+  function post(payload) {
     window.fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=UTF-8" },
@@ -96,6 +101,22 @@
       keepalive: true
     }).catch(() => {});
   }
+
+  // Count activations, not impressions. Never attach a reader ID to outbound clicks.
+  function trackPress(event) {
+    if (!event.isTrusted || event.defaultPrevented ||
+        event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+    const link = event.target.closest?.("a.press-link");
+    if (!link || !canReport()) return;
+    const entry = link.closest("#profile-dialog") ? "dialog" : link.closest(".profile-spot") ? "bubble" : null;
+    const language = document.documentElement.lang.startsWith("en") ? "en" : "zh";
+    if (!entry || link.href !== `${origin}/curiosity-press/${language}/`) return;
+    post({ event_id: window.crypto.randomUUID(), measurement: "press_click", language, entry });
+  }
+
+  document.addEventListener("click", trackPress, { passive: true });
+  document.addEventListener("auxclick", trackPress, { passive: true });
+  if (!visitPage) return;
 
   function reportView() {
     if (!currentView) return;
