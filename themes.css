@@ -399,3 +399,24 @@
   }
 }
 .episode-audio-time { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* The publisher retains control of segmented narration and original figures. */
+.original-media-links { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; }
+.episode-audio :is(audio, iframe) + .original-media-links { margin-top: .65rem; }
+.original-media-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .36rem;
+  max-width: 100%;
+  min-height: 2rem;
+  padding-block: .34rem;
+  font-size: .875rem;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--ink);
+  text-underline-offset: .24em;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+}
+.original-media-links a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.original-media-links a > span:first-child { overflow-wrap: anywhere; }

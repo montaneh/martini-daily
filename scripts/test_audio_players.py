@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from unittest import TestCase, main
 
-from audio_players import episode_player, prepare_audio
+from audio_players import episode_player, prepare_audio, source_media_links
 from build_public_site import render_card, story_figure
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +72,37 @@ class AudioTests(TestCase):
         self.item["podcast"]["audioUrl"] = "https://studio.example/12.mp3"
         with self.assertRaises(ValueError):
             episode_player(self.item, {})
+
+    def test_segmented_audio_keeps_the_original_link_only(self):
+        record = dict(source=self.item["url"], listen="03:03",
+                      links=[dict(label="Chart & source", url="https://studio.example/12#chart")])
+        output = source_media_links(self.item, record)
+        self.assertIn("Chart &amp; source", output)
+        self.assertIn("原站听全文", output)
+        self.assertIn("03:03", output)
+        self.assertIn(self.item["url"], output)
+        self.assertNotIn("<audio", output)
+        self.assertNotIn("iframe", output)
+        for invalid in [dict(record, listen="03:75"), dict(record, source="https://wrong.example/"),
+                        dict(record, links=record["links"] * 2)]:
+            with self.assertRaises(ValueError):
+                source_media_links(self.item, invalid)
+        for url in ["javascript:alert(1)", "https://user@host.example/a", "https://example.com/a?sig=abcd"]:
+            with self.assertRaises(ValueError):
+                source_media_links(self.item, dict(record, links=[dict(label="Link", url=url)]))
+
+    def test_public_episode_identifiers_only(self):
+        url = "https://dl.type3.audio/episode/b7cc8906-1d0d-4da6-a41d-16ac8159b452"
+        def render(address, kind="reading"):
+            return episode_player(self.item, {"test": dict(source=self.item["url"], kind=kind,
+                                                          duration="11:03", audioUrl=address)})
+        self.assertIn("原文朗读", render(url))
+        self.assertIn('preload="none"', render(url))
+        for address in [url + "?ref=3", url[:-1], url.replace("dl.type3.audio", "example.com")]:
+            with self.assertRaises(ValueError):
+                render(address)
+        with self.assertRaises(ValueError):
+            render(url, "unsupported")
 
     def test_catalog_matches_verified_sources(self):
         sources = json.loads((ROOT/"data/audio-players.json").read_text())

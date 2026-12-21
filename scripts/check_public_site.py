@@ -15,6 +15,7 @@ from unicodedata import normalize
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
+from build_public_site import supplemental_videos
 from archive_store import connect, SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
 from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
@@ -654,11 +655,27 @@ def verify_editorial(article, path, *, english=False, required=True):
     return tuple(notes)
 
 
-def verify_story_embed(article, expected, path):
-    players = [node.attrs.get("src") for node in
-               article.find("iframe", css="public-detail-player", visible_only=True)]
-    require(players == ([expected] if expected else []),
+def verify_story_embed(article, expected, path, supplemental=None):
+    players = list(article.find("iframe", css="public-detail-player", visible_only=True))
+    sources = [expected] if expected else []
+    if supplemental:
+        sources.append(supplemental["embed"])
+    require([node.attrs.get("src") for node in players] == sources
+            and len(list(article.find("iframe", css="public-detail-player"))) == len(sources),
             f"{path}: detail player missing, duplicated or different from the archive")
+    if supplemental:
+        require(expected and len(set(sources)) == 2, f"{path}: supplemental video needs a distinct primary")
+        figure = exactly_one((fig for fig in article.find("figure", css="public-detail-figure", visible_only=True)
+                              if players[1] in list(fig.find("iframe", visible_only=True))),
+                             f"{path}: supplemental player is missing its figure")
+        credit = exactly_one(figure.find("a", css="image-credit", visible_only=True),
+                             f"{path}: missing supplemental credit")
+        license_link = exactly_one(figure.find("a", css="image-license", visible_only=True),
+                                   f"{path}: missing supplemental license")
+        require(players[1].attrs.get("title") == supplemental["alt"]
+                and credit.text() == supplemental["credit"] and credit.attrs.get("href") == supplemental["page"]
+                and license_link.attrs.get("href") == supplemental["license"],
+                f"{path}: incorrect supplemental video attribution")
 
 
 def verify_detail(main, path):
@@ -985,11 +1002,13 @@ def verify_source_date(container, css, expected, path, *, english=False):
 
 def check(output, source):
     with connect(source / "storage/archive.sqlite3", "ro") as db:
-        source_dates, source_embeds = {}, {}
+        source_dates, source_embeds, items = {}, {}, []
         for row in db.execute("SELECT id, payload FROM articles"):
             item = json.loads(row["payload"])
+            items.append(item)
             source_dates[row["id"]] = item.get("publishedAt")
             source_embeds[row["id"]] = (item.get("image") or {}).get("embed")
+    supplemental = supplemental_videos(source, items)
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
     for name in ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
@@ -1042,7 +1061,12 @@ def check(output, source):
         exactly_one((node for node in head.find("link") if urlsplit(node.attrs.get("href", "")).path == BASE + "themes.css"),
                     f"{path}: missing theme stylesheet")
         for card in doc.find("article", css="article-card"):
-            verify_source_date(card, "card-meta", source_dates[card.attrs["data-article-id"]], path)
+            card_id = card.attrs["data-article-id"]
+            verify_source_date(card, "card-meta", source_dates[card_id], path)
+            expected = source_embeds[card_id]
+            actual = list(card.find("iframe", css="public-card-player", visible_only=True))
+            require([frame.attrs.get("src") for frame in actual] == ([expected] if expected else []),
+                    f"{path}: missing, wrong or duplicate video on card {card_id}")
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             fingerprint = tuple(normalized_copy(part) for part in fingerprint)
@@ -1073,7 +1097,7 @@ def check(output, source):
                     require(reference.attrs["href"] in schema["citation"], f"{path}: missing editorial source in structured data")
             if kind in CHINESE_ARTICLES:
                 article_id = path.removeprefix(ARTICLE_PATH).rstrip("/")
-                verify_story_embed(article_element, source_embeds[article_id], path)
+                verify_story_embed(article_element, source_embeds[article_id], path, supplemental.get(article_id))
                 article_pages[article_id] = (path, title, description, schema, original)
         graph[path] = verify_links(doc, path, docs, ids, output, source, assets)
 

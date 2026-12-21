@@ -315,7 +315,7 @@ def render_card(item, *, category=None):
     detail = article_path(item_id)
     title = link(detail, item["title"], "public-card-title article-title-link")
     source = source_name(item)
-    picture = picture_markup(item)
+    picture = primary_player(item) or picture_markup(item)
     audio = item.get("_audio", "")
     issue = item["issueDate"]
     context = time_html(issue)
@@ -812,20 +812,76 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
     return reader_page(meta, title, nav, content, footer, article(meta), return_path=return_path), meta
 
 
+YOUTUBE_PLAYER = re.compile(r"(https://www\.youtube(?:-nocookie)?\.com/embed/)([A-Za-z0-9_-]{11})")
+
+
+def supplemental_videos(source, items):
+    """Bind reviewed video IDs to the original source and primary player, without changing the archive."""
+    path = source / "data" / "supplemental-videos.json"
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(entries, list):
+        raise ValueError("Expected a list of supplemental videos")
+    articles = {item["id"]: item for item in items}
+    primary = {}
+    for key, item in articles.items():
+        player = (item.get("image") or {}).get("embed")
+        if player and (match := YOUTUBE_PLAYER.fullmatch(player)):
+            primary[key] = match.groups()
+    used = {video for _, video in primary.values()}
+    extra = {}
+    for entry in entries:
+        if (not isinstance(entry, dict) or set(entry) != {"id", "source", "primary", "video", "alt", "credit"}
+                or any(not isinstance(value, str) or not value.strip() for value in entry.values())):
+            raise ValueError("Invalid supplemental video metadata")
+        key, video = entry["id"], entry["video"]
+        if (key not in primary or articles[key]["url"] != entry["source"]
+                or articles[key]["image"]["embed"] != entry["primary"]):
+            raise ValueError(f"Supplemental video does not match article {key}")
+        if key in extra or video in used or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video):
+            raise ValueError(f"Duplicate or invalid supplemental video for {key}")
+        used.add(video)
+        extra[key] = {
+            "embed": primary[key][0] + video, "alt": entry["alt"], "credit": entry["credit"],
+            "page": "https://www.youtube.com/watch?v=" + video,
+            "license": "https://www.youtube.com/static?template=terms",
+        }
+    return extra
+
+
 def story_figure(item):
+    markup = detail_figure(item)
+    if item.get("_supplemental"):
+        markup += detail_figure({**item, "image": item["_supplemental"]})
+    return markup
+
+
+def primary_player(item, *, detail=False):
     image = item.get("image") or {}
     embed = image.get("embed")
-    media = picture_markup(item, detail=True)
-    if external(embed):
-        parsed = urlsplit(embed)
-        paths = {"www.youtube-nocookie.com": "/embed/", "player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}
-        prefix = paths.get(parsed.netloc)
-        youtube = re.fullmatch(r"https://www\.youtube\.com/embed/[A-Za-z0-9_-]{11}", embed)
-        if youtube or (parsed.scheme == "https" and prefix and parsed.path.startswith(prefix)):
-            modifier = ' public-detail-player-square' if image.get("display") == "square" else ''
-            media = (f'<iframe class="public-detail-player{modifier}" src="{html(embed)}" '
-                     f'title="{html(image.get("alt") or item["title"])}" loading="lazy" '
-                     'referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+    if not external(embed):
+        return ""
+    parsed = urlsplit(embed)
+    prefix = {"player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}.get(parsed.netloc)
+    if not (YOUTUBE_PLAYER.fullmatch(embed) or
+            (parsed.scheme == "https" and prefix and parsed.path.startswith(prefix))):
+        return ""
+    square = image.get("display") == "square"
+    css = "public-detail-player" if detail else "public-card-player"
+    if detail and square:
+        css += " public-detail-player-square"
+    frame = (f'<iframe class="{css}" src="{html(embed)}" '
+             f'title="{html(image.get("alt") or item["title"])}" loading="lazy" '
+             'referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+    if detail:
+        return frame
+    modifier = " media-embed-square" if square else ""
+    return f'<div class="card-visual media-embed{modifier}">{frame}</div>'
+
+
+def detail_figure(item):
+    image = item.get("image") or {}
+    embed = image.get("embed")
+    media = primary_player(item, detail=True) or picture_markup(item, detail=True)
     if not media:
         return ""
     credit = image.get("credit")
@@ -1171,6 +1227,9 @@ def render_archive(source, database, output):
     theme_assets.append(version_file)
     catalog = json.dumps(sorted(item["id"] for item in items), ensure_ascii=True, separators=(",", ":"))
     research_catalog = json.dumps(sorted(research), ensure_ascii=True, separators=(",", ":"))
+    supplemental = supplemental_videos(source, items)
+    for item in items:
+        item["_supplemental"] = supplemental.get(item["id"])
     players = json.dumps(prepare_audio(source, items), ensure_ascii=False, separators=(",", ":"))
     links_script = release / "article-links.js"
     links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n"

@@ -1,0 +1,93 @@
+{
+ "acousticcompass-paired-gain": {
+  "alt": "AcousticCompass 对比两段录音的响度变化及模型的回答",
+  "credit": "Jiaming Li, Zilu Zong & Xin Deng · AcousticCompass · Fig. 1 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/pdf/2612.26262v1#page=2",
+  "src": "https://montaneh.github.io/martini-daily/images/acousticcompass-2612-26262-fig1.png"
+ },
+ "brain-arcade-joystick": {
+  "alt": "Brain Arcade 摇杆可视化中的像素大脑面向多块显示屏",
+  "credit": "itayinbarr · Brain Arcade · Joystick Visualizer · CC BY-SA 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "page": "https://github.com/itayinbarr/brain-arcade/tree/main/src/games/joystick-visualizer/assets",
+  "src": "https://montaneh.github.io/martini-daily/images/brain-arcade-command-center.png"
+ },
+ "cave-of-sounds-circle": {
+  "alt": "《The Cave of Sounds》环形乐器装置演示",
+  "credit": "Tim Murray-Browne · The Cave of Sounds",
+  "embed": "https://player.vimeo.com/video/76453883?color=ffffff&title=0&byline=0&portrait=0&dnt=1",
+  "license": "https://caveofsounds.com/",
+  "page": "https://vimeo.com/76453883"
+ },
+ "csound-brain-sample-hold": {
+  "alt": "Shiying Chen 和 Richard Boulanger 在排练中佩戴脑电头带",
+  "credit": "Shiying (Amy) Chen & Richard Boulanger · Csound’s Brain · NIME 2026 · Fig. 6 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://nime.org/proceedings/2026/nime2026_169.pdf#page=6",
+  "src": "https://montaneh.github.io/martini-daily/images/csound-brain-nime-2026-169-fig6.png"
+ },
+ "ecal-gaudin-unbubble": {
+  "alt": "Thomas Gaudin 的 UnBubble 机器人操作手机",
+  "credit": "ECAL / Thomas Gaudin · UnBubble",
+  "embed": "https://player.vimeo.com/video/1113837782?dnt=1",
+  "license": "https://ecal.ch/en/feed/projects/8263/unbubble/",
+  "page": "https://vimeo.com/1113837782"
+ },
+ "fxplorer-map-presets": {
+  "alt": "FXplorer 的探索界面把音效预设排在二维地图上",
+  "credit": "Annie Chu, Jason Brent Smith & Bryan Pardo · FXplorer · NIME 2026 · Fig. 1 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://nime.org/proceedings/2026/nime2026_167.pdf#page=1",
+  "src": "https://montaneh.github.io/martini-daily/images/fxplorer-nime-2026-167-fig1.png"
+ },
+ "inkling-interaction-parallel-output": {
+  "alt": "Thinking Machines Lab 演示 Inkling 的并行交互",
+  "credit": "Thinking Machines Lab · Inkling Interaction",
+  "embed": "https://www.youtube-nocookie.com/embed/fB_W1gU6L-4",
+  "license": "https://support.google.com/youtube/answer/171780",
+  "page": "https://www.youtube.com/watch?v=fB_W1gU6L-4"
+ },
+ "katyal-fleming-postdecision": {
+  "alt": "两条曲线分别显示作出决定后支持与反驳该决定的证据如何累积",
+  "credit": "Sucharit Katyal & Stephen M. Fleming · La Presse Médicale · Fig. 1 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://doi.org/10.1016/j.lpm.2026.104369",
+  "src": "https://montaneh.github.io/martini-daily/images/lpm-katyal-fleming-2026-fig1.jpg"
+ },
+ "mei-movement-quality-feedback": {
+  "alt": "从传感器数据和动作建模到康复训练反馈的概念框架",
+  "credit": "Tao Mei, Yulong Wang, Wenze Xu, Xueke Liu & Liang Li · Healthcare · Fig. 4 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://mdpi-res.com/d_attachment/healthcare/healthcare-14-02450/article_deploy/healthcare-14-02450.pdf#page=15",
+  "src": "https://montaneh.github.io/martini-daily/images/healthcare-14-02450-fig4.png"
+ },
+ "seeing-sound-reed-spectrogram": {
+  "alt": "《Seeing Sound》将图像写入录音频谱并重新合成声音的流程",
+  "credit": "Ranam Hamoud, Yuning Yao & Derya Soydaner · Seeing Sound · Fig. 3 · CC BY 4.0",
+  "display": "contain",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "page": "https://arxiv.org/html/2612.25253v1#S3.F3",
+  "src": "https://montaneh.github.io/martini-daily/images/seeing-sound-2612-25253-fig3.jpg"
+ },
+ "sonic-motion-bamboo": {
+  "alt": "《Sonic Motion》竹制声音装置演示",
+  "credit": "Clea Jentsch · Sonic Motion",
+  "embed": "https://player.vimeo.com/video/118131110?dnt=1",
+  "license": "https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/",
+  "page": "https://vimeo.com/118131110"
+ },
+ "suzuki-utooto-modular-sound": {
+  "alt": "Yuri Suzuki 团队的 UTOOTO 模块化声音装置演示",
+  "credit": "Yuri Suzuki · UTOOTO",
+  "embed": "https://player.vimeo.com/video/1118850393?dnt=1",
+  "license": "https://www.yurisuzuki.com/projects/utooto",
+  "page": "https://vimeo.com/1118850393"
+ }
+}

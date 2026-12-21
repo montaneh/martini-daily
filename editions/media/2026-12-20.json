@@ -15,6 +15,13 @@
   "page": "https://pixabay.com/photos/alarm-clock-clock-hand-alarm-7798451/",
   "src": "https://montaneh.github.io/martini-daily/images/34-ruslan-sikunov-alarm-clock-7798451.jpg"
  },
+ "c-56192e03bea07351c6": {
+  "alt": "布朗大学研究中，受试者观看的抓手动画呈现不同程度的手部特征。",
+  "credit": "布朗大学 · 研究使用的抓手动画",
+  "embed": "https://www.youtube-nocookie.com/embed/SxIDbXwUaR8",
+  "license": "https://www.youtube.com/static?template=terms",
+  "page": "https://www.youtube.com/watch?v=SxIDbXwUaR8"
+ },
  "c-63357e31096c003d74": {
   "alt": "Shojaee 等原研究中，谜题复杂度与准确率、推理词元数的关系。",
   "credit": "Shojaee et al. · The Illusion of Thinking · Fig. 6 · CC BY 4.0 · 对读原研究",
@@ -47,6 +54,13 @@
   "page": "https://github.com/Andrea-de-Varda/multilingual-models-brain/blob/7862f880a0701e582e524a356c47525b6c476cfb/README.md#license",
   "src": "https://montaneh.github.io/martini-daily/images/18-de-varda-supplementary-fig10a.svg"
  },
+ "c-8edfe29f3953cb2891": {
+  "alt": "Neuralink 参与者 Audrey 展示如何用脑机接口创作。",
+  "credit": "Neuralink · Audrey 的创作经历（早期参与者个案，非 LINK 试验结果）",
+  "embed": "https://www.youtube-nocookie.com/embed/R03-DWvWmAY",
+  "license": "https://www.youtube.com/static?template=terms",
+  "page": "https://www.youtube.com/watch?v=R03-DWvWmAY"
+ },
  "c-8fd13ab4b3a715bddd": {
   "alt": "按组比较各周的阿片类药物渴求评分，误差线表示标准误。",
   "credit": "© 2025 Schuman-Olivier Z et al. · JAMA Network Open · Fig. 2 · CC BY",
@@ -54,6 +68,13 @@
   "license": "https://jamanetwork.com/pages/cc-by-license-permissions",
   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11751747/#zoi241546f2",
   "src": "https://montaneh.github.io/martini-daily/images/081-jamanetwopen-e2454950-g002.jpg"
+ },
+ "late-a2587b7991279774": {
+  "alt": "Subtle 联合创始人 Tyler Chen 在嘈杂环境中低声演示 Voicebuds。",
+  "credit": "AP Archive · 2026 年 1 月，拉斯维加斯产品演示",
+  "embed": "https://www.youtube-nocookie.com/embed/KytesvwSAlc",
+  "license": "https://www.youtube.com/static?template=terms",
+  "page": "https://www.youtube.com/watch?v=KytesvwSAlc"
  },
  "x-2a239af83b07f6e0cb": {
   "alt": "INTELLECT-4 与其他模型的推理成本和基准得分，按总体、编程和知识工作分组。",

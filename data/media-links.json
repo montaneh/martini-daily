@@ -1,0 +1,175 @@
+{
+  "agent-oversight-choices": {
+    "listen": "11:48",
+    "source": "https://openai.com/index/human-oversight-of-ai-research"
+  },
+  "c-0789da25736cc6c399": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://arxiv.org/html/2612.20216v1/Images/fig1.png"
+      }
+    ],
+    "source": "https://arxiv.org/abs/2612.20216v1"
+  },
+  "c-12dc1f3a71ec9ef623": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876591/#F1"
+      }
+    ],
+    "source": "https://doi.org/10.1126/sciadv.aej1304"
+  },
+  "c-2e6cc9c398f7223d93": {
+    "links": [
+      {
+        "label": "查看项目原图",
+        "url": "https://midi.org/wp-content/uploads/2026/03/20260208_163832smaller-1024x711.jpg"
+      }
+    ],
+    "source": "https://midi.org/innovation-award/bitchboy"
+  },
+  "c-30bc467cf00aa22895": {
+    "links": [
+      {
+        "label": "查看 97% 性能上限原图",
+        "url": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-mla"
+      },
+      {
+        "label": "查看预填充吞吐量图",
+        "url": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-prefill"
+      }
+    ],
+    "listen": "03:03",
+    "source": "https://openai.com/index/faster-inference-with-etched"
+  },
+  "c-3d072e692eb16ab863": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://arxiv.org/html/2612.28599v1/figure2_counterfactual_protocol.svg"
+      }
+    ],
+    "source": "https://arxiv.org/abs/2612.28599v1"
+  },
+  "c-453e471514bd2c93ae": {
+    "links": [
+      {
+        "label": "原站看电路板照片",
+        "url": "https://blog.nico.ninja/introducing-megaboy/#the-parts"
+      },
+      {
+        "label": "原站看实车照片",
+        "url": "https://blog.nico.ninja/introducing-megaboy/#moving-to-the-ms2"
+      }
+    ],
+    "source": "https://blog.nico.ninja/introducing-megaboy/"
+  },
+  "c-4f9b42b1de99960201": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://arxiv.org/html/2601.20245v3/main_study.svg"
+      }
+    ],
+    "source": "https://www.anthropic.com/research/AI-assistance-coding-skills"
+  },
+  "c-84a14eba6a3683f819": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://arxiv.org/html/2612.19118v1/images/sbs.png"
+      }
+    ],
+    "source": "https://arxiv.org/abs/2612.19118v1"
+  },
+  "c-cafa28babd98a68fd2": {
+    "listen": "06:35",
+    "source": "https://openai.com/business/customer-stories/qodo"
+  },
+  "claude-conjectures-evidence-boundary": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://assets.claude.com/bd2a75836a9e9a06b51d3211b7e1274263f6725e.mp4"
+      }
+    ],
+    "source": "https://www.anthropic.com/conjectures"
+  },
+  "embeddinggemma-biomedical-retrieval": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/embeddinggemma_for_biomedicine_none_all2all_neutral_black_d1_4k_1.mp4"
+      }
+    ],
+    "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+  },
+  "evan-king-engram-sampler": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://evanking.io/images/mirage/overview.mp4"
+      }
+    ],
+    "source": "https://evanking.io/posts/engram/"
+  },
+  "gpt-live-video-turns": {
+    "listen": "08:30",
+    "source": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  "intelligent-ui-state": {
+    "listen": "15:35",
+    "source": "https://openai.com/index/how-we-built-intelligent-ui"
+  },
+  "meta-muse-charm-device": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Charm_Header-1.mp4"
+      }
+    ],
+    "source": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+  },
+  "neuron-order-complexity": {
+    "links": [
+      {
+        "label": "查看论文原图",
+        "url": "https://arxiv.org/pdf/2612.27438v1#page=8"
+      }
+    ],
+    "source": "https://arxiv.org/abs/2612.27438"
+  },
+  "openai-active-users-output-gap": {
+    "listen": "08:17",
+    "source": "https://openai.com/index/enterprise-ai-in-2027/"
+  },
+  "ray-ban-meta-audio-choices": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://about.fb.com/wp-content/uploads/2026/09/01_expansion_inline_audio.mp4"
+      }
+    ],
+    "source": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/"
+  },
+  "seeing-sound-reed-spectrogram": {
+    "links": [
+      {
+        "label": "原站看视频",
+        "url": "https://perfectday.blog/1/video.mp4"
+      }
+    ],
+    "source": "https://arxiv.org/abs/2612.25253"
+  },
+  "x-63df16ac38b3f0ff2f": {
+    "links": [
+      {
+        "label": "查看项目原图",
+        "url": "https://raw.githubusercontent.com/jlcjak/sonic_camera/main/docs/renders/soniccam_assembled_front_real.jpg"
+      }
+    ],
+    "source": "https://github.com/jlcjak/sonic_camera"
+  }
+}

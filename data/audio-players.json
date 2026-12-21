@@ -59,6 +59,42 @@
     "embed": "https://playlist.megaphone.fm/?e=ATL3283650804",
     "source": "https://www.youtube.com/watch?v=XX3lawamE40"
   },
+  "c-408df24bd76f4750cb": {
+    "audioUrl": "https://archive.org/download/practice_and_science_of_drawing_1805_librivox/practicescienceofdrawing_09_speed_64kb.mp3",
+    "duration": "37:17",
+    "kind": "chapter9",
+    "source": "https://www.gutenberg.org/ebooks/14264"
+  },
+  "c-6cca9118be0c4ecd99": {
+    "audioUrl": "https://substack-video.s3.amazonaws.com/video_upload/post/230026282/tts/1e8893d1-a396-43e3-8fb4-6dcb5c80d294/en-US-OnyxTurboMultilingualNeural.mp3",
+    "duration": "15:29",
+    "kind": "synthetic",
+    "source": "https://www.interconnects.ai/p/anthropics-guardrails-against-open"
+  },
+  "c-73ea08479339e9e338": {
+    "audioUrl": "https://dl.type3.audio/episode/b7cc8906-1d0d-4da6-a41d-16ac8159b452",
+    "duration": "11:03",
+    "kind": "reading",
+    "source": "https://metr.org/blog/2026-02-24-uplift-update/"
+  },
+  "c-dc0b512a8185580a41": {
+    "audioUrl": "https://hd0.linusakesson.net/files/Linus%20Akesson%20-%20Gabriel%20Faur%C3%A9%20-%20%C3%89l%C3%A9gie.mp3",
+    "duration": "06:35",
+    "kind": "music",
+    "source": "https://www.linusakesson.net/qweremin/elegy.php"
+  },
+  "continuous-process-human-diagnosis": {
+    "audioUrl": "https://substack-video.s3.amazonaws.com/video_upload/post/228597342/tts/a00de6fe-1ead-43a5-bdc3-576990a496ff/en-US-OnyxTurboMultilingualNeural.mp3",
+    "duration": "15:58",
+    "kind": "synthetic",
+    "source": "https://www.a16z.news/p/uncovering-hidden-giants-in-the-industrial"
+  },
+  "coven-cauldron": {
+    "audioUrl": "https://redmirroraudio.com/coven/media/demo-first.mp3",
+    "duration": "03:11",
+    "kind": "track",
+    "source": "https://redmirroraudio.com/coven"
+  },
   "deepmind-eckstein-stachenfeld-reward": {
     "duration": "43:10",
     "embed": "https://player.simplecast.com/bb45070c-d56a-4e27-8bac-a7b07985c504",
@@ -67,6 +103,12 @@
   "fli-hinton-ai-safety-incentives-oversight": {
     "embed": "https://share.transistor.fm/e/cca61213/?color=444444&background=ffffff",
     "source": "https://podcast.futureoflife.org/racing-to-superintelligence-is-nuclear-madness-geoffrey-hinton/"
+  },
+  "gac-united-parks-landscape-stories": {
+    "audioUrl": "https://culturalinstitute-audio-serving.storage.googleapis.com/17807164/xwG4QWgWdNKOIw/1780934245102.mp3",
+    "duration": "00:22",
+    "kind": "pima",
+    "source": "https://artsandculture.google.com/project/national-park-service"
   },
   "galaxy-brain-hank-green-uncertainty": {
     "duration": "45:12",
@@ -115,6 +157,12 @@
     "embed": "https://player.simplecast.com/b01e1ee9-6741-4651-bdb1-5d1351c6ae0a",
     "source": "https://www.youtube.com/watch?v=XIuZWuY_MB0"
   },
+  "jamesos-fm1": {
+    "audioUrl": "https://gjelly.com/jamesos/clips/iron-bloom.m4a?v=2",
+    "duration": "00:53",
+    "kind": "iron",
+    "source": "https://gjelly.com/JamesOS"
+  },
   "katzenberg-pixar-moment-creative-rights": {
     "embed": "https://player.simplecast.com/65c31d12-4c73-4ae4-a90a-e1ddd5eca777?dark=false&color=F0ECE3",
     "source": "https://a16z.com/podcast/ai-is-hollywoods-next-pixar-moment-jeffrey-katzenberg/"
@@ -131,10 +179,34 @@
     "embed": "https://omny.fm/shows/immaterial/stone/embed?style=Cover&media=Audio&size=Wide",
     "source": "https://www.metmuseum.org/perspectives/immaterial-stone"
   },
+  "meta-muse-charm-device": {
+    "audioUrl": "https://about.fb.com/wp-content/uploads/2026/12/elevenlabs-51156-1796307735.mp3",
+    "duration": "03:51",
+    "kind": "synthetic",
+    "source": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
+  },
+  "openrouter-agent-input-cache": {
+    "audioUrl": "https://substack-video.s3.amazonaws.com/video_upload/post/228727634/tts/3c10348e-24b1-4394-85e8-022cc36f3d30/en-US-OnyxTurboMultilingualNeural.mp3",
+    "duration": "19:19",
+    "kind": "synthetic",
+    "source": "https://www.a16z.news/p/charts-of-the-week-agents-take-cache"
+  },
+  "ray-ban-meta-audio-choices": {
+    "audioUrl": "https://about.fb.com/wp-content/uploads/2026/09/elevenlabs-50267-1790209656.mp3",
+    "duration": "07:30",
+    "kind": "synthetic",
+    "source": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/"
+  },
   "rudess-school-of-music-learning": {
     "audioUrl": "https://pdcn.co/e/robsschoolofmusic.podomatic.com/enclosure/2026-12-16T02_00_00-08_00.mp3?_=1797415227.17959679",
     "duration": "55:59",
     "source": "https://www.youtube.com/watch?v=whENhy9WfSY"
+  },
+  "serafini-regression-eval-workflows": {
+    "audioUrl": "https://substack-video.s3.amazonaws.com/video_upload/post/229501557/tts/d480fead-b910-4b35-b725-c9f160895d11/en-US-OnyxTurboMultilingualNeural.mp3",
+    "duration": "40:10",
+    "kind": "collection",
+    "source": "https://www.a16z.news/p/big-ideas-2027-part-1"
   },
   "song-exploder-cunningham-full-name-piano-voice": {
     "embed": "https://play.prx.org/e?ge=prx_93_bd9245c3-a279-4232-9491-0714cb6e8507&uf=http%3A%2F%2Ffeed.songexploder.net%2FSongExploder",
@@ -158,6 +230,12 @@
   "sound-on-sound-wavetable-podcast": {
     "embed": "https://share.transistor.fm/e/abe3463b",
     "source": "https://www.soundonsound.com/techniques/wavetable-synthesis-sos-podcast"
+  },
+  "spradlin-cherries-computation": {
+    "audioUrl": "https://media.transistor.fm/d4454254/a2ba6ae3.mp3",
+    "duration": "19:27",
+    "kind": "reading",
+    "source": "https://aeon.co/essays/if-computers-count-all-the-petals-who-tastes-the-cherries"
   },
   "tacit-labs-nicole-fitzgerald-experiment-loop": {
     "duration": "49:49",
