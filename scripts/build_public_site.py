@@ -21,6 +21,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 from audio_players import prepare_audio
+from inline_media import prepare_visuals
 from book_highlights import collect_highlights
 from archive_store import check_integrity, connect, export_archive, iso_date, practice_reflection, read_articles, read_index, reading_reason
 from public_seo import (
@@ -38,9 +39,10 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
-THEME_STYLE = HOME + "themes.css?v=20261221-read"
+THEME_STYLE = HOME + "themes.css?v=20261221-inline"
+MEDIA_SCRIPT = HOME + "inline-media.js?v=20261221-1"
 BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js", "montane-read.js")
-THEME_ASSETS = ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
+THEME_ASSETS = ("inline-media.js", "theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
                 "fonts/OFL-Zhuque-Fangsong.txt", "images/paper-surface.webp")
 BRAND = "马天尼DAILY"
@@ -261,6 +263,8 @@ def render_editorial(note, *, english=False):
 def resolve_visual(item):
     value = item.get("image") or {}
     source = value.get("src", "")
+    if urlsplit(source).path.lower().endswith((".mp4", ".webm", ".m4v")):
+        return None
     if source.startswith("./images/"):
         source = asset_url(source)
     elif not external(source):
@@ -316,7 +320,7 @@ def render_card(item, *, category=None):
     detail = article_path(item_id)
     title = link(detail, item["title"], "public-card-title article-title-link")
     source = source_name(item)
-    picture = primary_player(item) or picture_markup(item)
+    picture = item.get("_visual") or primary_player(item) or picture_markup(item)
     audio = item.get("_audio", "")
     issue = item["issueDate"]
     context = time_html(issue)
@@ -342,7 +346,7 @@ def render_card(item, *, category=None):
         if reading_guide:
             links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
-        f'<article class="article-card{" is-text-only" if item.get("textOnly") and not audio else " has-image" if picture else ""}{" is-book" if book else ""}" '
+        f'<article class="article-card{" is-text-only" if item.get("textOnly") and not audio and not picture else " has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}{source_date(item)}'
         f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
@@ -425,6 +429,7 @@ def get_head(template, meta, *schemas):
         clean, "</head>",
         f'    <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">\n'
         f'    <link rel="stylesheet" href="{THEME_STYLE}">\n'
+        f'    <script defer src="{MEDIA_SCRIPT}"></script>\n'
         f'{render_head(meta, *schemas)}\n  </head>'
     )
 
@@ -615,6 +620,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <link rel="stylesheet" href="{THEME_STYLE}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
   <script defer src="{asset_url("byline.js")}"></script>
+  <script defer src="{MEDIA_SCRIPT}"></script>
   {render_head(meta, *schemas, breadcrumbs(nav), person())}
 </head>
 <body class="public-reading{compact}">
@@ -853,7 +859,7 @@ def story_figure(item):
     markup = detail_figure(item)
     if item.get("_supplemental"):
         markup += detail_figure({**item, "image": item["_supplemental"]})
-    return markup
+    return markup + item.get("_visual", "")
 
 
 def primary_player(item, *, detail=False):
@@ -1234,11 +1240,13 @@ def render_archive(source, database, output):
     supplemental = supplemental_videos(source, items)
     for item in items:
         item["_supplemental"] = supplemental.get(item["id"])
+    visuals = json.dumps(prepare_visuals(source, items), ensure_ascii=False, separators=(",", ":"))
     players = json.dumps(prepare_audio(source, items), ensure_ascii=False, separators=(",", ":"))
     links_script = release / "article-links.js"
     links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n"
                             f"window.MARTINI_RESEARCH_ARTICLE_IDS = {research_catalog};\n"
-                            f"window.MARTINI_AUDIO_PLAYERS = {players};\n", encoding="utf-8")
+                            f"window.MARTINI_AUDIO_PLAYERS = {players};\n"
+                            f"window.MARTINI_VISUALS = {visuals};\n", encoding="utf-8")
     fingerprint = sha256()
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())

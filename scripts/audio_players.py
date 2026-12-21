@@ -44,12 +44,20 @@ AUDIO_LABELS = {
 }
 
 
-def episode_player(item, sources, *, outbound=''):
+def episode_player(item, sources):
     """New editions may supply podcast.audioEmbed or podcast.audioUrl with the original link."""
     episode = item.get("podcast") or item
     saved = sources.get(item["id"])
-    if saved and (saved["source"] != item["url"] or set(saved) - {"source", "audioUrl", "embed", "duration", "kind"}):
+    if episode.get("audioSegments"):
+        if saved:
+            raise ValueError("Multiple narration sources")
+        saved = dict(source=item["url"], duration=episode["audioDuration"], segments=episode["audioSegments"])
+    if saved and (saved["source"] != item["url"] or set(saved) - {"source", "audioUrl", "embed", "duration", "kind", "segments"}):
         raise ValueError(f'Audio source mismatch for {item["id"]}')
+    if saved and "segments" in saved:
+        if saved.get("embed") or saved.get("audioUrl") or episode.get("audioEmbed") or episode.get("audioUrl"):
+            raise ValueError("Multiple narrations")
+        return narrated_article(item, saved)
     embed = episode.get("audioEmbed") or (saved or {}).get("embed")
     direct = episode.get("audioUrl") or (saved or {}).get("audioUrl")
     if (embed and direct) or (saved and (episode.get("audioEmbed") or episode.get("audioUrl"))):
@@ -99,56 +107,46 @@ def episode_player(item, sources, *, outbound=''):
             'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M3 15v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h2v9H5a2 2 0 0 1-2-2z'
             'M21 14a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></svg>'
-            f'<span>{AUDIO_LABELS[kind]}</span>{timing}</div>{player}{outbound}</div>')
+            f'<span>{AUDIO_LABELS[kind]}</span>{timing}</div>{player}</div>')
 
 
-def source_media_links(item, record):
-    """Ordinary outbound links only. No previews, redirects or automatic media requests."""
-    if record is None:
-        return ""
-    if (not isinstance(record, dict) or set(record) - {"source", "listen", "links"}
-            or record.get("source") != item["url"]):
-        raise ValueError(f'Media links do not match {item["id"]}')
-    links = []
-    duration = record.get("listen")
-    if duration:
-        if not re.fullmatch(r"(?:[0-9]+:)?[0-5]\d:[0-5]\d", duration):
-            raise ValueError("Invalid narration duration")
-        links.append(("原站听全文", item["url"], duration))
-    for entry in record.get("links", []):
-        if set(entry) != {"label", "url"} or not entry["label"].strip():
-            raise ValueError("Missing original media label or URL")
-        links.append((entry["label"], entry["url"], ""))
-    if not links or len({url for _, url, _ in links}) != len(links):
-        raise ValueError("Empty or duplicate source links")
-    anchors = []
-    for label, address, length in links:
-        url = urlsplit(address)
-        if (url.scheme != "https" or url.query or not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", url.netloc)
-                or url.netloc.endswith((".local", ".internal", ".localhost", ".lan", ".home.arpa"))
-                or re.search(r'[\s\\<>"\x00-\x1f]', address)):
-            raise ValueError("Unsafe original media link")
-        time = f'<span class="episode-audio-time">{length}</span>' if length else ""
-        anchors.append(f'<a href="{escape(address, quote=True)}" target="_blank" rel="noopener noreferrer">'
-                       f'<span>{escape(label)}</span>{time}<span aria-hidden="true">↗</span></a>')
-    return '<div class="original-media-links">' + "".join(anchors) + '</div>'
+def narrated_article(item, record):
+    """Play the original files in order. Durations are the publisher's spoken intervals."""
+    from inline_media import safe_url
+    segments = record["segments"]
+    parts = []
+    for part in segments:
+        seconds, address = part["duration"], part["url"]
+        if type(seconds) not in (float, int) or not 0 < seconds < 86400:
+            raise ValueError("Invalid narration interval")
+        safe_url(address, (".mp3", ".m4a", ".ogg"))
+        parts.append([seconds, address])
+    total = int(sum(part[0] for part in parts))
+    duration = f"{total//60:02}:{total%60:02}"
+    if len(parts) < 2 or total == 0 or record["duration"] != duration:
+        raise ValueError("Incomplete narration")
+    data = escape(json.dumps(parts, separators=(",", ":")), quote=True)
+    title = escape(item["title"], quote=True)
+    label = AUDIO_LABELS[record.get("kind", "reading")]
+    return (f'<div class="episode-audio"><div class="episode-audio-label"><span>{label}</span></div>'
+            f'<daily-narration data-parts="{data}" aria-label="{title}" role="group">'
+            '<audio preload="none"></audio>'
+            '<button type="button" class="narration-toggle" aria-label="播放" disabled>'
+            '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">'
+            '<path class="play-symbol" d="M6 3L21 12L6 21Z"/><path class="pause-symbol" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>'
+            f'<input type="range" min="0" max="{total}" step="0.1" value="0" aria-label="播放进度">'
+            f'<span class="narration-time"><span>00:00</span> / {duration}</span>'
+            '<button type="button" class="narration-rate" aria-label="播放速度">1×</button>'
+            '<span role="status" class="narration-status"></span></daily-narration></div>')
 
 
 def prepare_audio(source, items):
     path = source / "data" / "audio-players.json"
     sources = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    links_path = source / "data" / "media-links.json"
-    links = json.loads(links_path.read_text(encoding="utf-8")) if links_path.is_file() else {}
     players = {}
     for item in items:
         item.pop("_audio", None)
-        record = links.get(item["id"])
-        outbound = source_media_links(item, record)
-        markup = episode_player(item, sources, outbound=outbound)
-        if markup and record and record.get("listen"):
-            raise ValueError("Duplicate original audio")
-        if outbound and not markup:
-            markup = '<div class="episode-audio source-media">' + outbound + '</div>'
+        markup = episode_player(item, sources)
         if markup:
             # Only the in-memory presentation model is annotated. Static and JS views
             # use the same escaped markup. No player URLs are fetched during builds.

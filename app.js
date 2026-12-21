@@ -77,6 +77,7 @@
   }
   const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
     Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
+  const sourceVisuals = new Map(Object.entries(window.MARTINI_VISUALS ?? {}));
   const audioPlayers = new Map(Object.entries(window.MARTINI_AUDIO_PLAYERS ?? {}));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
   const isNavigationClick = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
@@ -568,6 +569,7 @@
       : paper ? paperAnalysisPrompt(article) : "";
     const analysis = prompt ? analysisActions(article, prompt, { copyOnOpen: paper }) : null;
     const audioPlayer = audioPlayers.get(article.id) || "";
+    const visual = sourceVisuals.get(article.id) || "";
     const primaryLabel = podcast && !audioPlayer ? "收听本集" : book ? "查看书籍"
       : isPractice ? "查看练习依据" : "阅读原文";
     const primaryUrl = audioPlayer ? article.url : podcast?.listenUrl || article.url;
@@ -597,7 +599,7 @@
       : `<button class="card-category" data-category="${category.id}" type="button">${escapeHtml(category.name)}</button>`)
       : "";
     return `
-      <article class="article-card${article.textOnly && !audioPlayer ? " is-text-only" : ""}${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
+      <article class="article-card${visual ? " has-image" : article.textOnly && !audioPlayer ? " is-text-only" : ""}${book ? " is-book" : ""}" data-article-id="${articleId}"${somaFlow}${inFavorites ? "" : ` id="article-${articleId}"`}>
         <div class="card-body">
           <div class="card-meta">
             <span class="source-name">${article.source}</span>
@@ -623,7 +625,7 @@
             ${analysis?.disclosure || ""}
           </div>
         </div>
-        ${audioPlayer}
+        ${audioPlayer}${visual}
       </article>
     `;
   }
@@ -881,6 +883,7 @@
   }
 
   function addSourceVisual(card, article) {
+    if (sourceVisuals.has(article.id)) return;
     const image = article.image;
     if (!image) return;
 

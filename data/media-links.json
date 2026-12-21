@@ -1,175 +1,289 @@
 {
-  "agent-oversight-choices": {
-    "listen": "11:48",
-    "source": "https://openai.com/index/human-oversight-of-ai-research"
-  },
-  "c-0789da25736cc6c399": {
-    "links": [
-      {
-        "label": "查看论文原图",
-        "url": "https://arxiv.org/html/2612.20216v1/Images/fig1.png"
-      }
-    ],
-    "source": "https://arxiv.org/abs/2612.20216v1"
-  },
   "c-12dc1f3a71ec9ef623": {
-    "links": [
+    "source": "https://doi.org/10.1126/sciadv.aej1304",
+    "visuals": [
       {
-        "label": "查看论文原图",
-        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876591/#F1"
+        "alt": "贴肤温压阵列的结构、手部实物、冷热变化和按压形变。",
+        "credit": "Kede Liu et al. · Science Advances · Fig. 1 · © 2026 The Authors · CC BY-NC 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876591/#F1",
+        "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2ffb/13876591/1ac0e42f2149/sciadv.aej1304-f1.webp"
       }
-    ],
-    "source": "https://doi.org/10.1126/sciadv.aej1304"
+    ]
   },
   "c-2e6cc9c398f7223d93": {
-    "links": [
+    "source": "https://midi.org/innovation-award/bitchboy",
+    "visuals": [
       {
-        "label": "查看项目原图",
-        "url": "https://midi.org/wp-content/uploads/2026/03/20260208_163832smaller-1024x711.jpg"
+        "alt": "BitchBoy 现场视觉表演控制器的原型。",
+        "credit": "Christos Constantinou · BLOCK SYSTEM · MIDI Innovation Awards",
+        "license": "https://midi.org/terms-of-use",
+        "page": "https://midi.org/innovation-award/bitchboy",
+        "src": "https://midi.org/wp-content/uploads/2026/03/20260208_163832smaller-768x533.jpg"
       }
-    ],
-    "source": "https://midi.org/innovation-award/bitchboy"
+    ]
   },
   "c-30bc467cf00aa22895": {
-    "links": [
+    "source": "https://openai.com/index/faster-inference-with-etched",
+    "visuals": [
       {
-        "label": "查看 97% 性能上限原图",
-        "url": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-mla"
+        "alt": "Kimi K3 的 MLA 内核在第 28 小时达到估算性能上限的 97%。",
+        "chart": {
+          "axis": [
+            30,
+            1
+          ],
+          "delta": false,
+          "points": [
+            [
+              1.4,
+              0
+            ],
+            [
+              1.6,
+              0
+            ],
+            [
+              3.5,
+              0.11
+            ],
+            [
+              5.6,
+              0.25
+            ],
+            [
+              6.6,
+              0.31
+            ],
+            [
+              8.9,
+              0.38
+            ],
+            [
+              8.9,
+              0.49
+            ],
+            [
+              10,
+              0.55
+            ],
+            [
+              11.9,
+              0.57
+            ],
+            [
+              14.3,
+              0.63
+            ],
+            [
+              16.1,
+              0.7
+            ],
+            [
+              18.5,
+              0.74
+            ],
+            [
+              20.3,
+              0.8
+            ],
+            [
+              22.2,
+              0.86
+            ],
+            [
+              25.3,
+              0.89
+            ],
+            [
+              28,
+              0.97
+            ]
+          ],
+          "title": "MLA 性能占估算上限的比例"
+        },
+        "credit": "OpenAI / Etched · 依原始数据重绘",
+        "page": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-mla"
       },
       {
-        "label": "查看预填充吞吐量图",
-        "url": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-prefill"
+        "alt": "Kimi K3 的单芯片预填充吞吐量在第 30 小时提升 14.21%。",
+        "chart": {
+          "axis": [
+            32,
+            0.16
+          ],
+          "delta": true,
+          "points": [
+            [
+              1.3,
+              0
+            ],
+            [
+              1.3,
+              0.004
+            ],
+            [
+              2.1,
+              0.016
+            ],
+            [
+              2.7,
+              0.021
+            ],
+            [
+              2.9,
+              0.032
+            ],
+            [
+              3.5,
+              0.034
+            ],
+            [
+              3.6,
+              0.042
+            ],
+            [
+              3.7,
+              0.06
+            ],
+            [
+              4.7,
+              0.078
+            ],
+            [
+              7.2,
+              0.078
+            ],
+            [
+              7.6,
+              0.082
+            ],
+            [
+              7.9,
+              0.083
+            ],
+            [
+              8.1,
+              0.086
+            ],
+            [
+              9.2,
+              0.09
+            ],
+            [
+              11.5,
+              0.1
+            ],
+            [
+              14.9,
+              0.114
+            ],
+            [
+              16.2,
+              0.118
+            ],
+            [
+              18.6,
+              0.122
+            ],
+            [
+              20,
+              0.123
+            ],
+            [
+              20.2,
+              0.131
+            ],
+            [
+              30,
+              0.1421
+            ]
+          ],
+          "title": "单芯片预填充吞吐量提升"
+        },
+        "credit": "OpenAI / Etched · 依原始数据重绘",
+        "page": "https://openai.com/index/faster-inference-with-etched/#etched-kimi-k3-prefill"
       }
-    ],
-    "listen": "03:03",
-    "source": "https://openai.com/index/faster-inference-with-etched"
-  },
-  "c-3d072e692eb16ab863": {
-    "links": [
-      {
-        "label": "查看论文原图",
-        "url": "https://arxiv.org/html/2612.28599v1/figure2_counterfactual_protocol.svg"
-      }
-    ],
-    "source": "https://arxiv.org/abs/2612.28599v1"
-  },
-  "c-453e471514bd2c93ae": {
-    "links": [
-      {
-        "label": "原站看电路板照片",
-        "url": "https://blog.nico.ninja/introducing-megaboy/#the-parts"
-      },
-      {
-        "label": "原站看实车照片",
-        "url": "https://blog.nico.ninja/introducing-megaboy/#moving-to-the-ms2"
-      }
-    ],
-    "source": "https://blog.nico.ninja/introducing-megaboy/"
+    ]
   },
   "c-4f9b42b1de99960201": {
-    "links": [
+    "source": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+    "visuals": [
       {
-        "label": "查看论文原图",
-        "url": "https://arxiv.org/html/2601.20245v3/main_study.svg"
+        "alt": "52 人主实验中，使用 AI 助手与未使用 AI 的两组完成任务所用时间和测验分数的差异。",
+        "credit": "Judy Hanwen Shen & Alex Tamkin · Fig. 6 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "page": "https://arxiv.org/html/2601.20245v3#S5.F6",
+        "src": "https://arxiv.org/html/2601.20245v3/main_study.svg"
       }
-    ],
-    "source": "https://www.anthropic.com/research/AI-assistance-coding-skills"
-  },
-  "c-84a14eba6a3683f819": {
-    "links": [
-      {
-        "label": "查看论文原图",
-        "url": "https://arxiv.org/html/2612.19118v1/images/sbs.png"
-      }
-    ],
-    "source": "https://arxiv.org/abs/2612.19118v1"
-  },
-  "c-cafa28babd98a68fd2": {
-    "listen": "06:35",
-    "source": "https://openai.com/business/customer-stories/qodo"
+    ]
   },
   "claude-conjectures-evidence-boundary": {
-    "links": [
+    "source": "https://www.anthropic.com/conjectures",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://assets.claude.com/bd2a75836a9e9a06b51d3211b7e1274263f6725e.mp4"
+        "alt": "Claude 如何从 DNA 序列里找出有待验证的模式",
+        "credit": "Anthropic · Claude Conjectures",
+        "page": "https://www.anthropic.com/conjectures",
+        "poster": "https://assets.claude.com/aacf9f6622eaace511246bdbe028296ab8f0eedf.jpg?w=1920&q=70&fm=webp&fit=max",
+        "video": "https://assets.claude.com/bd2a75836a9e9a06b51d3211b7e1274263f6725e.mp4"
       }
-    ],
-    "source": "https://www.anthropic.com/conjectures"
+    ]
   },
   "embeddinggemma-biomedical-retrieval": {
-    "links": [
+    "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/embeddinggemma_for_biomedicine_none_all2all_neutral_black_d1_4k_1.mp4"
+        "alt": "EmbeddingGemma 如何在同一个空间里对照不同类型的生物医学资料",
+        "credit": "Google DeepMind · EmbeddingGemma for Biomedicine",
+        "page": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+        "video": "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_videos/embeddinggemma_for_biomedicine_none_all2all_neutral_black_d1_4k_1.mp4"
       }
-    ],
-    "source": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+    ]
   },
   "evan-king-engram-sampler": {
-    "links": [
+    "source": "https://evanking.io/posts/engram/",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://evanking.io/images/mirage/overview.mp4"
+        "alt": "Evan King 演示 Engram 硬件采样器",
+        "credit": "Evan King · Engram",
+        "page": "https://evanking.io/posts/engram/",
+        "video": "https://evanking.io/images/mirage/overview.mp4"
       }
-    ],
-    "source": "https://evanking.io/posts/engram/"
-  },
-  "gpt-live-video-turns": {
-    "listen": "08:30",
-    "source": "https://openai.com/index/introducing-gpt-live-1-2"
-  },
-  "intelligent-ui-state": {
-    "listen": "15:35",
-    "source": "https://openai.com/index/how-we-built-intelligent-ui"
+    ]
   },
   "meta-muse-charm-device": {
-    "links": [
+    "source": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Charm_Header-1.mp4"
+        "alt": "Meta 展示 Muse Charm 随身设备",
+        "credit": "Meta · Muse Charm",
+        "page": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/",
+        "video": "https://about.fb.com/wp-content/uploads/2026/12/Muse-Charm_Header-1.mp4"
       }
-    ],
-    "source": "https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/"
-  },
-  "neuron-order-complexity": {
-    "links": [
-      {
-        "label": "查看论文原图",
-        "url": "https://arxiv.org/pdf/2612.27438v1#page=8"
-      }
-    ],
-    "source": "https://arxiv.org/abs/2612.27438"
-  },
-  "openai-active-users-output-gap": {
-    "listen": "08:17",
-    "source": "https://openai.com/index/enterprise-ai-in-2027/"
+    ]
   },
   "ray-ban-meta-audio-choices": {
-    "links": [
+    "source": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://about.fb.com/wp-content/uploads/2026/09/01_expansion_inline_audio.mp4"
+        "alt": "Ray-Ban Meta Audio 音频眼镜的产品演示",
+        "credit": "Meta · Ray-Ban Meta Audio",
+        "page": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+        "poster": "https://about.fb.com/wp-content/uploads/2026/09/01_expansion_inline_audio_cover.jpg",
+        "video": "https://about.fb.com/wp-content/uploads/2026/09/01_expansion_inline_audio.mp4"
       }
-    ],
-    "source": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/"
+    ]
   },
   "seeing-sound-reed-spectrogram": {
-    "links": [
+    "source": "https://arxiv.org/abs/2612.25253",
+    "visuals": [
       {
-        "label": "原站看视频",
-        "url": "https://perfectday.blog/1/video.mp4"
+        "alt": "《Seeing Sound》第一幕的频谱动画与公园环境声",
+        "credit": "Ranam Hamoud, Yuning Yao & Derya Soydaner · Seeing Sound · I",
+        "page": "https://perfectday.blog/album",
+        "video": "https://perfectday.blog/1/video.mp4"
       }
-    ],
-    "source": "https://arxiv.org/abs/2612.25253"
-  },
-  "x-63df16ac38b3f0ff2f": {
-    "links": [
-      {
-        "label": "查看项目原图",
-        "url": "https://raw.githubusercontent.com/jlcjak/sonic_camera/main/docs/renders/soniccam_assembled_front_real.jpg"
-      }
-    ],
-    "source": "https://github.com/jlcjak/sonic_camera"
+    ]
   }
 }

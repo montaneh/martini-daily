@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from unittest import TestCase, main
 
-from audio_players import episode_player, prepare_audio, source_media_links
+from audio_players import episode_player, prepare_audio
 from build_public_site import render_card, story_figure
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,23 +73,42 @@ class AudioTests(TestCase):
         with self.assertRaises(ValueError):
             episode_player(self.item, {})
 
-    def test_segmented_audio_keeps_the_original_link_only(self):
-        record = dict(source=self.item["url"], listen="03:03",
-                      links=[dict(label="Chart & source", url="https://studio.example/12#chart")])
-        output = source_media_links(self.item, record)
-        self.assertIn("Chart &amp; source", output)
-        self.assertIn("原站听全文", output)
-        self.assertIn("03:03", output)
-        self.assertIn(self.item["url"], output)
-        self.assertNotIn("<audio", output)
-        self.assertNotIn("iframe", output)
-        for invalid in [dict(record, listen="03:75"), dict(record, source="https://wrong.example/"),
-                        dict(record, links=record["links"] * 2)]:
+    def test_full_narration_is_one_player(self):
+        segments = [dict(url=f"https://studio.example/{n}.mp3", duration=6.2) for n in range(3)]
+        record = dict(source=self.item["url"], duration="00:18", segments=segments)
+        render = lambda data: episode_player(self.item, {"test":data})
+        output = render(record)
+        self.assertEqual(output.count("<audio "), 1)
+        self.assertIn('type="range"', output)
+        self.assertNotIn('href=', output)
+        for part in segments:
+            self.assertIn(part["url"], output)
+        for invalid in [dict(record, duration="00:20"), dict(record, segments=segments[:1]),
+                        dict(record, source="https://wrong.example/"), dict(record, audioUrl=segments[0]["url"])]:
             with self.assertRaises(ValueError):
-                source_media_links(self.item, invalid)
-        for url in ["javascript:alert(1)", "https://user@host.example/a", "https://example.com/a?sig=abcd"]:
+                render(invalid)
+        for url in ["javascript:alert(1)", "https://user@host.example/a.mp3", "https://example.com/a.mp3?sig=x"]:
             with self.assertRaises(ValueError):
-                source_media_links(self.item, dict(record, links=[dict(label="Link", url=url)]))
+                render(dict(record, segments=[dict(segments[0], url=url), *segments[1:]]))
+
+    def test_new_edition_direct_video_and_full_audio(self):
+        from inline_media import prepare_visuals
+        media = dict(src="https://studio.example/demo.mp4", credit="Studio", alt="Demo",
+                     page=self.item["url"], license="https://studio.example/license")
+        segments = [dict(url=f"https://studio.example/{n}.mp3", duration=6) for n in range(2)]
+        item = dict(self.item, image=media, audioSegments=segments, audioDuration="00:12")
+        item.pop("podcast")
+        item.pop("textOnly")
+        prepare_visuals(ROOT, [item])
+        prepare_audio(ROOT, [item])
+        for output in (render_card(item), story_figure(item)):
+            self.assertEqual(output.count("<video "), 1)
+            self.assertNotIn("<img", output)
+            self.assertIn("Studio", output)
+        self.assertIn("<daily-narration", render_card(item))
+        self.assertNotIn("original-media-links", render_card(item))
+        with self.assertRaises(ValueError):
+            prepare_visuals(ROOT, [dict(item, image=dict(media, src="https://other:pw@studio.example/x.mp4"))])
 
     def test_public_episode_identifiers_only(self):
         url = "https://dl.type3.audio/episode/b7cc8906-1d0d-4da6-a41d-16ac8159b452"
