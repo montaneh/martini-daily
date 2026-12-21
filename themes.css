@@ -99,6 +99,9 @@
 }
 
 [data-theme^="newspaper"] {
+  --read-radius: 4px;
+  --read-tint: #f0f1d9;
+  --read-marker: #c4dc8a;
   --paper: #f6efe0;
   --theme-surface: #fcf7eb;
   --theme-shade: #eee4d0;
@@ -273,6 +276,8 @@
 }
 
 [data-theme="newspaper-texture"] {
+  --read-tint: #e3eadc;
+  --read-marker: #bad7a3;
   --paper: #e4e5e2;
   --theme-surface: #eff0ed;
   --theme-shade: #dfe0dc;

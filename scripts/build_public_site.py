@@ -21,6 +21,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
 from audio_players import prepare_audio
+from book_highlights import collect_highlights
 from archive_store import check_integrity, connect, export_archive, iso_date, practice_reflection, read_articles, read_index, reading_reason
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
@@ -37,8 +38,8 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
-THEME_STYLE = HOME + "themes.css?v=20261220-audio"
-BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js")
+THEME_STYLE = HOME + "themes.css?v=20261221-read"
+BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js", "montane-read.js")
 THEME_ASSETS = ("theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
                 "fonts/OFL-Zhuque-Fangsong.txt", "images/paper-surface.webp")
@@ -1111,7 +1112,7 @@ def output_revision(output):
 def write_page(output, page, *, alias=None):
     content, meta = page
     # These files and the text packs must come from this exact Pages release.
-    content = re.sub(r'((?:src|href)=")(?:\./|/martini-daily/)(language\.js|language\.css|app\.js|archive\.js)(?:\?[^"]*)?"',
+    content = re.sub(r'((?:src|href)=")(?:\./|/martini-daily/)(language\.js|language\.css|app\.js|archive\.js|montane-read\.js)(?:\?[^"]*)?"',
                      lambda match: f'{match[1]}{HOME}{match[2]}?v={output_revision(output)}"', content)
     target = output / (alias or meta.path).strip("/") / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -1127,7 +1128,10 @@ def build(source, database, output):
         # Empty draft rows must not leak into the navigation or dynamic data.
         with connect(snapshot) as db, db:
             db.execute("DELETE FROM issues WHERE date NOT IN (SELECT issue_date FROM articles)")
-        export_archive(snapshot, output / HOME.strip("/"))
+            highlights = collect_highlights(source / "editions", {
+                row[0] for row in db.execute("SELECT DISTINCT issue_date FROM articles WHERE category = 'daily-books'")
+            })
+        export_archive(snapshot, output / HOME.strip("/"), book_supplements=highlights)
         return render_archive(source, snapshot, output)
 
 

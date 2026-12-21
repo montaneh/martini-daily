@@ -431,7 +431,7 @@ def write_script(path, key, payload, preamble=""):
     )
 
 
-def export_archive(database, output):
+def export_archive(database, output, *, book_supplements=None):
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temporary:
         stage = Path(temporary)
@@ -452,14 +452,19 @@ def export_archive(database, output):
             seven_days = (latest - timedelta(days=6)).isoformat()
             three_months = earlier_month(latest, 3).isoformat()
 
+            latest_extra = {}
             editions = []
             for issue in issues:
                 day = issue["date"]
                 path = Path("data", "issues", f"{day}.js")
+                articles = browser_articles(db, day)
+                extra = (book_supplements or {}).get(day, {})
+                if day == latest.isoformat():
+                    latest_extra = extra
                 write_script(
                     stage / path,
                     f"MARTINI_DAILY_ISSUES[{json_text(day)}]",
-                    {"issue": issue, "articles": browser_articles(db, day)},
+                    {"issue": issue, "articles": articles, **extra},
                     "window.MARTINI_DAILY_ISSUES = window.MARTINI_DAILY_ISSUES || Object.create(null);\n",
                 )
                 editions.append(path)
@@ -473,6 +478,7 @@ def export_archive(database, output):
                 "categories": categories,
                 "issues": [issue for issue in issues if issue["date"] >= seven_days],
                 "articles": browser_articles(db, latest.isoformat()),
+                **latest_extra,
                 "categoryCounts": counts,
                 "articleCount": sum(counts.values()),
             })

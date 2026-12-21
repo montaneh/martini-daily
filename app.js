@@ -29,7 +29,7 @@
   };
 
   const categoryById = Object.fromEntries(data.categories.map((item) => [item.id, item]));
-  const issueCache = new Map([[latestDate, { issue: data.issues[0], articles: data.articles }]]);
+  const issueCache = new Map([[latestDate, { issue: data.issues[0], articles: data.articles, montaneRead: data.montaneRead }]]);
   if (legacyArchive) {
     // The formerly bundled editions remain usable if the data file is still in cache.
     data.issues.forEach((issue, index) => {
@@ -980,6 +980,17 @@
       }).join("");
     }
     addCardVisuals(stack, visible);
+    // One dated supplement, regardless of how many book cards match the filter.
+    const shown = new Set();
+    for (const { category, issueDate, id } of visible) {
+      if (category !== "daily-books" || shown.has(issueDate)) continue;
+      const entries = issueCache.get(issueDate)?.montaneRead;
+      const card = stack.querySelector("#article-" + CSS.escape(id));
+      if (!entries?.length || !card) continue;
+      shown.add(issueDate);
+      const anchor = state.date || state.category === "daily-books" ? card.parentElement : card;
+      window.mountMontaneRead?.(anchor, entries, english);
+    }
 
     $("#empty-state").hidden = visible.length > 0;
     $("#empty-state p").textContent = state.date ? "换一个关键词，或查看本期的全部内容。" : "换一个关键词，或查看全部内容。";
