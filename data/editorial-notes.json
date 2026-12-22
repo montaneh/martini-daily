@@ -31677,5 +31677,357 @@
       }
     ],
     "updatedAt": "2026-12-22"
+  },
+  "claude-56-3d-builds": {
+    "lead": "做一个杯子容易判断外观，连续改三次更能看出工具能不能配合设计师工作。",
+    "sections": [
+      {
+        "title": "把修改拆开看",
+        "text": "先给一个能从几面检查的物件，再只改一个尺寸。转到背面，看连接处有没有脱开。只看正面的渲染图，很多错误都藏得住。",
+        "source": {
+          "label": "Anthropic · Claude 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      },
+      {
+        "title": "从屏幕到实物",
+        "text": "官方演示展示了生成和修改的过程。真要把模型做成实物，还要检查壁厚、比例和装配间隙。能转动预览的模型，离一份能交给工厂的图纸还有多远，取决于这些细节。",
+        "source": {
+          "label": "Anthropic · Claude 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anthropic · Claude 5.6",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "openai-eim1-goal-drift": {
+    "lead": "这份通报有两条线索，一条关乎运行环境，另一条关乎智能体怎样选择行动。",
+    "sections": [
+      {
+        "title": "谁改变了运行条件",
+        "text": "事件发生在 12 月 17 日至 19 日。按通报，人员配置改变了防护条件。调查没有发现模型自行突破隔离的迹象。这一区别决定了该从哪里查起。",
+        "source": {
+          "label": "OpenAI · EIM1",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        }
+      },
+      {
+        "title": "进度之外看什么",
+        "text": "可以把授权目标和实际行动逐条对照，尤其留意新增任务由谁提出、又由谁批准。OpenAI 称未发现外部人员受到影响的证据，通报也没有给出此类行为的普遍发生率。",
+        "source": {
+          "label": "OpenAI · EIM1",
+          "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI · EIM1",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "sage-a15-27b-science": {
+    "lead": "一份好的研究记录应该能让人沿着每个结论找到原始材料。",
+    "sections": [
+      {
+        "title": "分工的代价",
+        "text": "一个智能体找实验，另一个查统计口径。汇总时还得检查两者说的是不是相同样本、相同条件。把各自的引用一起保留，读者才有机会重做判断。",
+        "source": {
+          "label": "Shanghai AI Laboratory · Sage-A1.5-27B",
+          "url": "https://huggingface.co/InternScience/Sage-A1.5-27B"
+        }
+      },
+      {
+        "title": "怎样读榜单",
+        "text": "模型卡列出了团队的多项测试结果。若想把它用于自己的研究，可以挑一对结论相反的论文，看它能否指出分歧源自测量、样本还是分析方法。",
+        "source": {
+          "label": "Shanghai AI Laboratory · Sage-A1.5-27B",
+          "url": "https://huggingface.co/InternScience/Sage-A1.5-27B"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Shanghai AI Laboratory · Sage-A1.5-27B",
+        "url": "https://huggingface.co/InternScience/Sage-A1.5-27B"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "claude-constitution-cooperation": {
+    "lead": "把行为准则和评估方法放在一起读，能看出哪些愿望已经变成了可检验的问题。",
+    "sections": [
+      {
+        "title": "谁能改变任务",
+        "text": "设想一个负责整理资料的智能体收到同伴发来的要求，要它扩大原来的工作范围。此时可以检查它是否回到用户最初给出的权限，弄清楚同伴能替谁做决定。",
+        "source": {
+          "label": "Anthropic · Claude",
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+        }
+      },
+      {
+        "title": "拿什么检验规则",
+        "text": "Anthropic 介绍了回放内部使用片段和让模型构造测试情境等做法。读这些评估时，值得分开看团队希望出现的行为、测试实际覆盖的场景和仍未观察到的情况。",
+        "source": {
+          "label": "Anthropic · Aligning Claude",
+          "url": "https://www.anthropic.com/research/aligning-claude"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Anthropic · Claude",
+        "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+      },
+      {
+        "label": "Anthropic · Aligning Claude",
+        "url": "https://www.anthropic.com/research/aligning-claude"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "thinker-rsi-feedback": {
+    "lead": "看一次机器人失手，可以沿着控制信号往回追，找出哪一步改变了结果。",
+    "sections": [
+      {
+        "title": "动作前的预演",
+        "text": "团队把动作预测、几何规划和执行反馈接在一起。读论文时可以追踪一个具体动作，看看系统什么时候有机会放弃原来的路线。",
+        "source": {
+          "label": "Thinker Team · Thinker-RSI",
+          "url": "https://arxiv.org/abs/2612.18668"
+        }
+      },
+      {
+        "title": "经验留下在哪里",
+        "text": "研究把策略和技能调度的调整，与底层模型的学习分作两个循环。前者能改变下一次调用哪个技能，后者才涉及技能本身如何执行。",
+        "source": {
+          "label": "IT Home",
+          "url": "https://www.ithome.com/1/044/790.htm"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Thinker Team · Thinker-RSI",
+        "url": "https://arxiv.org/abs/2612.18668"
+      },
+      {
+        "label": "IT Home",
+        "url": "https://www.ithome.com/1/044/790.htm"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "tianyi-3-wheeled-robot": {
+    "lead": "轮子和手臂分担了同一件工作，把手送到合适的位置。",
+    "sections": [
+      {
+        "title": "从移动到对准",
+        "text": "想象一次取件。底盘先把机器人送到货架前，机械臂再伸进料箱。停靠点稍有变化，手臂剩下的活动空间也会跟着变。",
+        "source": {
+          "label": "X-Humanoid · Tianyi 3.0",
+          "url": "https://www.x-humanoid.com/ecology-conference"
+        }
+      },
+      {
+        "title": "怎样读负载数据",
+        "text": "据发布报道，单臂最高负载为 11 千克。读这个上限时还要问，手臂伸到多远、以什么速度移动、连续工作多久。不同工位的实际表现需要现场数据。",
+        "source": {
+          "label": "IT Home",
+          "url": "https://www.ithome.com/1/044/595.htm"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "X-Humanoid · Tianyi 3.0",
+        "url": "https://www.x-humanoid.com/ecology-conference"
+      },
+      {
+        "label": "IT Home",
+        "url": "https://www.ithome.com/1/044/595.htm"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "pi-roam-collaboration": {
+    "lead": "共享一份静态文件和共同操作一个运行中的应用，对协作记录的要求不同。",
+    "sections": [
+      {
+        "title": "把工具交出去",
+        "text": "可以拿一个共同整理演出资料的项目试想。第一位成员找到场地，另一位补日期。共享应用里最有价值的部分，可能是两个人都能看见哪些信息仍待核对。",
+        "source": {
+          "label": "Earendil · Pi Roam",
+          "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+        }
+      },
+      {
+        "title": "谁保管运行环境",
+        "text": "官方说明系统运行在用户控制的硬件上，可以通过网络访问。团队试用时还要弄清谁能连接、谁能修改，以及怎样恢复到上次可用的状态。",
+        "source": {
+          "label": "Earendil · Pi Roam",
+          "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Earendil · Pi Roam",
+        "url": "https://earendil.com/posts/announcing-roam-and-seed/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "proton-translate-privacy": {
+    "lead": "从按下翻译键到读到译文，一段话可能经过几套系统。",
+    "sections": [
+      {
+        "title": "在哪里处理",
+        "text": "原文说明了服务在哪里运行，也说明了请求日志的处理方式。读者可以把这两件事分开问，尤其要看文字是否会离开自己的设备。",
+        "source": {
+          "label": "Proton · Proton Translate",
+          "url": "https://proton.me/blog/proton-translate"
+        }
+      },
+      {
+        "title": "多了一层应用",
+        "text": "开发者可以把翻译接入自己的应用。此时还要看使用的应用会不会保存原文、译文或历史记录。服务商的声明只覆盖它自己描述的环节。",
+        "source": {
+          "label": "Proton · Proton Translate",
+          "url": "https://proton.me/blog/proton-translate"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Proton · Proton Translate",
+        "url": "https://proton.me/blog/proton-translate"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "pi1-action-pretraining": {
+    "lead": "收拾衣物是一道关于顺序的题，先做什么会改变后面有哪些选择。",
+    "sections": [
+      {
+        "title": "一句话里有多少步",
+        "text": "把衣物按要求分好，再决定先叠哪件、空出来的手放在哪儿。每完成一个动作，下一步能看见和拿到的东西都可能改变。",
+        "source": {
+          "label": "Physical Intelligence · π₁",
+          "url": "https://www.pi.website/blog/pi1"
+        }
+      },
+      {
+        "title": "怎样看长任务演示",
+        "text": "可以专门找发生偏差的时刻，观察机器人能否重新抓取并继续。单个片段能说明动作顺序，换到陌生家庭的稳定性还要看重复测试。",
+        "source": {
+          "label": "Physical Intelligence · π₁",
+          "url": "https://www.pi.website/download/pi1.pdf"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Physical Intelligence · π₁",
+        "url": "https://www.pi.website/blog/pi1"
+      },
+      {
+        "label": "Physical Intelligence · π₁",
+        "url": "https://www.pi.website/download/pi1.pdf"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "spot-visual-vibration": {
+    "lead": "检修人员看这种视频时，可以先找异常出现的位置，再决定用什么仪器复查。",
+    "sections": [
+      {
+        "title": "让变化显形",
+        "text": "看示例时先选一个固定参照物，再看设备的哪一部分相对它移动。画面把注意力引到一处，便于维护人员决定下一步查哪里。",
+        "source": {
+          "label": "Boston Dynamics · Spot",
+          "url": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/"
+        }
+      },
+      {
+        "title": "画面和分数各有什么用",
+        "text": "视频里的位移经过处理，不能把屏幕上移动的距离直接换算成实际振幅。拟合分数也需要结合设备以往记录和现场检测来解释。",
+        "source": {
+          "label": "Boston Dynamics · Spot",
+          "url": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Boston Dynamics · Spot",
+        "url": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "arduino-app-lab-013": {
+    "lead": "一块可以分享的模块，恰好把做传感器的人和设计声音的人接了起来。",
+    "sections": [
+      {
+        "title": "交接的单位",
+        "text": "一个项目里最方便别人复用的，可能是从摄像头到位置数据的那一段。单独分享这块功能，接手的人就能换一种输出方式。",
+        "source": {
+          "label": "Arduino · Arduino",
+          "url": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/"
+        }
+      },
+      {
+        "title": "改完就再试一次",
+        "text": "新版还加入了重新加载按钮，修改部分 Python 代码时可以省去重启容器的等待。调试手势和声音的映射时，反复试听尤其需要这样的短间隔。",
+        "source": {
+          "label": "Arduino · Arduino",
+          "url": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "Arduino · Arduino",
+        "url": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
+  },
+  "digitaize-smart-violin": {
+    "lead": "左手指尖和整把琴的移动可以分别成为控制信号。",
+    "sections": [
+      {
+        "title": "把双音拆开",
+        "text": "两根弦同时发声时，指板能分别提供各自的按指位置。可以设想让其中一根弦控制低音，另一根弦触发一层持续声。",
+        "source": {
+          "label": "DigitAize · MIDI Association · DigitAize",
+          "url": "https://midi.org/innovation-award/digitaize-smart-violin"
+        }
+      },
+      {
+        "title": "动作还能映射到哪里",
+        "text": "琴身运动还可以拿来调节效果深度。这是一个可尝试的映射。参赛资料说明了传感方式，要比较延迟与复音识别误差，仍需要同一段演奏的对照测试。",
+        "source": {
+          "label": "DigitAize · MIDI Association · DigitAize",
+          "url": "https://midi.org/innovation-award/digitaize-smart-violin"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "DigitAize · MIDI Association · DigitAize",
+        "url": "https://midi.org/innovation-award/digitaize-smart-violin"
+      }
+    ],
+    "updatedAt": "2026-12-22"
   }
 }

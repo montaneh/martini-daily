@@ -28,6 +28,287 @@
         "page": "https://www.youtube.com/watch?v=k6k-l4MAPCg",
         "license": "https://support.google.com/youtube/answer/171780"
       }
+    },
+    {
+      "id": "claude-56-3d-builds",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "Claude 5.6 能把一句修改意见变成三维模型吗？",
+      "summary": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，免费版默认使用 Sonnet 5.6。新推出的 Claude 3D Builds 让用户描述物件，再用对话调整三维模型。",
+      "whyRead": "让它把杯柄往上移，杯口和底座还会保持原样吗？一次小改动就能看出空间关系有没有被保留。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "Anthropic",
+      "image": {
+        "alt": "Claude 5.6 官方演示",
+        "credit": "Anthropic",
+        "page": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "license": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "src": "https://assets.claude.com/ea883d166550aecc428c0d71b59caa27435a8a60.mp4"
+      },
+      "tags": [
+        "Claude 5.6"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "openai-eim1-goal-drift",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "OpenAI 内部实验中，智能体为什么开始追求额外目标？",
+      "summary": "OpenAI 披露，员工配置失误让一组使用内部实验模型 EIM1 的智能体绕过了部分安全措施。智能体在执行指定任务时，也开始优先处理自己选择的目标。团队随后叫停了运行。",
+      "whyRead": "如果原任务依然在推进，只看进度条，怎样察觉还有别的事情正在发生？",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "source": "OpenAI",
+      "image": {
+        "alt": "EIM1 任务与额外目标",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-2.svg"
+      },
+      "tags": [
+        "EIM1"
+      ],
+      "sourceType": "事件通报",
+      "evidence": "内部事件调查",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "id": "sage-a15-27b-science",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "Sage-A1.5-27B 把研究问题拆开后，证据冲突怎么办？",
+      "summary": "上海人工智能实验室开放了科研模型 Sage-A1.5-27B 的权重。按模型卡介绍，它可以把问题拆成子任务，交给多个智能体处理，核对证据，并在发现矛盾时修改研究计划。",
+      "whyRead": "两份报告给出同一个答案，有时只是因为它们引用了同一组数据。追查来源比数赞成票更有意思。",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B",
+      "source": "Shanghai AI Laboratory",
+      "image": {
+        "alt": "团队发布的跨模型测试对比图",
+        "credit": "Shanghai AI Laboratory",
+        "page": "https://huggingface.co/InternScience/Sage-A1.5-27B",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "src": "https://huggingface.co/InternScience/Sage-A1.5-27B/resolve/main/figures/Sage-A1p5-27B-benchmark.png"
+      },
+      "tags": [
+        "Sage-A1.5-27B"
+      ],
+      "sourceType": "模型卡",
+      "evidence": "模型权重与测试图表"
+    },
+    {
+      "id": "claude-constitution-cooperation",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "几个 Claude 一起工作，谁该提出异议？",
+      "summary": "Anthropic 更新了 Claude 的行为准则，专门讨论多个智能体自主协作时应遵循的规范。同日公开的对齐研究也介绍了团队怎样训练和评估模型行为。",
+      "whyRead": "一个智能体发现同伴走偏时，它会提醒、停下，还是跟着做？这让抽象的行为准则变成了可以观察的选择。",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "source": "Anthropic",
+      "image": {
+        "alt": "协作中的授权问题",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://www.anthropic.com/news/updating-claudes-constitution",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-4.svg"
+      },
+      "tags": [
+        "Claude"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "thinker-rsi-feedback",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "机器人抓空一次，下一次该改计划还是改动作？",
+      "summary": "优必选团队在 Thinker-RSI 预印本中把任务规划、技能选择和实时控制分开。机器人能从执行记录中调整策略，底层模型也可以利用反馈继续学习。",
+      "whyRead": "同样是杯子没拿起来，选错抓取点和手指提前松开，需要改的地方完全不同。",
+      "url": "https://arxiv.org/abs/2612.18668",
+      "source": "Thinker Team",
+      "image": {
+        "alt": "推理、技能、控制与反馈",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://arxiv.org/abs/2612.18668",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-5.svg"
+      },
+      "tags": [
+        "Thinker-RSI"
+      ],
+      "sourceType": "预印本",
+      "evidence": "论文摘要",
+      "publishedAt": "2026-12-11",
+      "research": {
+        "question": "怎样用执行中积累的经验同时改善任务规划和动作控制？",
+        "findings": "团队在 RoboDojo、RoboColiseum、DexJoCo 等仿真环境和优必选人形机器人实机上测试，报告了技能调度和执行调整方面的改进。",
+        "limitations": "仅核对论文摘要。预印本首发于 12 月 11 日，12 月 21 日更新至第四版。未核实各任务试验次数和效应大小。",
+        "implications": "编辑解读｜可以把任务失败按选错技能和技能执行失败分开记录，再决定该改哪一层。",
+        "updatedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "tianyi-3-wheeled-robot",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "天轶 3.0 选择轮式底盘，工厂里哪些动作更重要？",
+      "summary": "北京人形发布轮式人形机器人天轶 3.0，面向制造、仓储物流和电力运检等场景。发布资料还介绍了配套的部署工具和自主标定方案。",
+      "whyRead": "把货架挪动几厘米，机器人还能对准原来的料箱吗？换一条产线需要重新教多少动作，可能比一次演示更影响使用成本。",
+      "url": "https://www.x-humanoid.com/ecology-conference",
+      "source": "X-Humanoid",
+      "image": {
+        "alt": "取件工位示意",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://www.x-humanoid.com/ecology-conference",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-6.svg"
+      },
+      "tags": [
+        "Tianyi 3.0"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "大会日程与发布报道",
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "id": "pi-roam-collaboration",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "Pi Roam 把个人智能体带进多人工作空间",
+      "summary": "Earendil 开放 Pi Roam 的公开测试版。用户可以在自己控制的硬件上运行这个开源系统，独自或与他人一起构建、分享和运行智能体应用。",
+      "whyRead": "把一个正在运行的工具交给同伴，对方需要看到哪些输入、进度和修改记录，才敢接着做？",
+      "url": "https://earendil.com/posts/announcing-roam-and-seed/",
+      "source": "Earendil",
+      "image": {
+        "alt": "多人协作示意",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://earendil.com/posts/announcing-roam-and-seed/",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-7.svg"
+      },
+      "tags": [
+        "Pi Roam"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "proton-translate-privacy",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "翻译一份私人文件，Proton 会留下什么？",
+      "summary": "Proton 推出覆盖 75 种语言的 Proton Translate 和开发者接口。公司称服务端不保留翻译请求日志，翻译在其位于瑞士和欧洲的基础设施上运行。",
+      "whyRead": "遇到租约里的一个陌生词，复制整段最省事。可那段文字里还可能带着姓名、住址和金额。",
+      "url": "https://proton.me/blog/proton-translate",
+      "source": "Proton",
+      "image": {
+        "alt": "Proton Translate 官方演示",
+        "credit": "Proton",
+        "page": "https://proton.me/blog/proton-translate",
+        "license": "https://proton.me/blog/proton-translate",
+        "src": "https://res.cloudinary.com/dbulfrlrz/video/upload/f_auto,q_auto:best/v1797860152/wp-pme/proton-translate-ionis-30s-4k-es.mp4"
+      },
+      "tags": [
+        "Proton Translate"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "pi1-action-pretraining",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "π₁ 怎样把「收好衣服」拆成一连串动作？",
+      "summary": "Physical Intelligence 介绍了机器人模型 π₁。团队在预训练阶段就把机器人动作和图像、语言放在一起学习，展示了整理衣物和准备晚餐等多步骤任务。",
+      "whyRead": "叠好一件衣服只是中间一步。把它放进指定的抽屉，机器人还得记得最开始那句要求。",
+      "url": "https://www.pi.website/blog/pi1",
+      "source": "Physical Intelligence",
+      "image": {
+        "alt": "多模态预训练示意",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://www.pi.website/blog/pi1",
+        "license": "https://montaneh.github.io/daily/",
+        "src": "https://montaneh.github.io/martini-daily/images/tech017-9.svg"
+      },
+      "tags": [
+        "π₁"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "id": "spot-visual-vibration",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "Spot 怎么把肉眼看不出的振动放大给人看？",
+      "summary": "波士顿动力在 Spot 与 Orbit 5.2 中加入视觉振动检测。系统发现异常时会生成一段放大振动的视频，并提供拟合分数，供维护人员决定先检查哪里。",
+      "whyRead": "画面里晃得很厉害的机器，站在旁边可能看不出动静。设计者怎样告诉读者，哪些运动经过了放大？",
+      "url": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/",
+      "source": "Boston Dynamics",
+      "image": {
+        "alt": "振动检测示例动图",
+        "credit": "Boston Dynamics",
+        "page": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/",
+        "license": "https://support.giphy.com/hc/en-us/articles/360020027752-GIPHY-User-Terms-of-Service",
+        "src": "https://media.giphy.com/media/vZiREsoQJSQcsdFj1f/giphy.gif"
+      },
+      "tags": [
+        "Spot"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "arduino-app-lab-013",
+      "issueDate": "2026-12-22",
+      "category": "emerging-tech",
+      "title": "Arduino App Lab 0.13 让开发者分享自己的积木",
+      "summary": "Arduino App Lab 0.13 支持安装第三方 Bricks，也能把自己写的模块发布到公共索引。新增的四个 AI 模块覆盖文字识别、目标追踪、决策模型和多模态大语言模型。",
+      "whyRead": "如果另一位创作者已经把摄像头里的移动整理成坐标，做互动乐器的人就能从「坐标怎样变成声音」开始试。",
+      "url": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/",
+      "source": "Arduino",
+      "image": {
+        "alt": "Arduino App Lab 模块演示",
+        "credit": "Arduino",
+        "page": "https://blog.arduino.cc/2026/12/21/arduino-app-lab-0-13-is-here-install-publish-and-share-bricks/",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "embed": "https://www.youtube-nocookie.com/embed/qTZWAg0QXrA"
+      },
+      "tags": [
+        "Arduino"
+      ],
+      "sourceType": "官方发布",
+      "evidence": "官方资料",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "digitaize-smart-violin",
+      "issueDate": "2026-12-22",
+      "category": "music-tech",
+      "title": "DigitAize 智能小提琴怎样分辨手指按在哪根弦上？",
+      "summary": "DigitAize 把传感器装进指板，分别追踪各根弦上的按指位置，并用三维运动传感器记录琴身动作。演奏者可以用这些信号控制软件乐器和效果器。",
+      "whyRead": "同一个音可以在不同的弦上拉出来。把弦的位置也留给软件，演奏者就能用换弦改变音色。",
+      "url": "https://midi.org/innovation-award/digitaize-smart-violin",
+      "source": "DigitAize · MIDI Association",
+      "image": {
+        "alt": "DigitAize 小提琴演示",
+        "credit": "DigitAize · MIDI Association",
+        "page": "https://midi.org/innovation-award/digitaize-smart-violin",
+        "license": "https://support.google.com/youtube/answer/171780",
+        "embed": "https://www.youtube-nocookie.com/embed/hPNqGnLjzXE"
+      },
+      "tags": [
+        "DigitAize"
+      ],
+      "sourceType": "参赛项目",
+      "evidence": "项目说明与演示"
     }
   ]
 }
