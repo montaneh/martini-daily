@@ -285,5 +285,367 @@
         "video": "https://perfectday.blog/1/video.mp4"
       }
     ]
+  },
+  "c-c125be2323d0a82261": {
+    "source": "https://www.riken.jp/en/news_pubs/research_news/pr/2026/20260919_1/index.html",
+    "visuals": [
+      {
+        "src": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c15b/13588162/33ca7b94b8ae/sciadv.aeh6203-f1.webp",
+        "alt": "超薄可拉伸导电膜的结构、拉伸实拍和贴合过程。",
+        "credit": "Shumpei Katayama et al. · Science Advances · Fig. 1 · CC BY 4.0",
+        "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13588162/#F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "c-e6cd6cf7892907be07": {
+    "source": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+    "visuals": [
+      {
+        "src": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/dragonfly/DraGNS_Install.jpg?w=1024",
+        "alt": "两名工程师在洁净室内为“蜻蜓号”安装 DraGNS 仪器。",
+        "credit": "NASA/Johns Hopkins APL/Ed Whitman",
+        "page": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+        "license": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      }
+    ]
+  },
+  "c-789d7046fb68eb79ed": {
+    "source": "https://dl.acm.org/doi/abs/10.1145/3857990",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/foothack-fig1.png",
+        "alt": "FootHack 鞋垫的振动马达、鞋底内部组件和装好的原型鞋。",
+        "credit": "Marco Torge Gabrecht et al. · FootHack · Fig. 1a–c (photo panels) · CC BY 4.0",
+        "page": "https://doi.org/10.1145/3857990",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "c-836b520054d4c418f3": {
+    "source": "https://worldlabs.ai/blog/martel",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-4.svg",
+        "page": "https://worldlabs.ai/blog/martel",
+        "alt": "双视角街区示意图，红圈标出同一扇门。图为日报绘制。",
+        "credit": "马天尼DAILY · 日报制图"
+      }
+    ]
+  },
+  "c-ab1bb2cd8f7cfe3ca1": {
+    "source": "https://spectrum.ieee.org/fully-implantable-cochlear-implant-device",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/amr6YHaqLKs",
+        "alt": "MED-EL 演示全植入式人工耳蜗 TICI UNICO 如何在皮下拾音。",
+        "credit": "MED-EL · How Invisible Cochlear Implants Work · 厂商演示",
+        "page": "https://youtu.be/amr6YHaqLKs",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-98e742bb9efdfaf15b": {
+    "source": "https://www.cogneurosociety.org/untangling-motivational-impairment-and-mental-health/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/VhPOqNZAhfw",
+        "alt": "Deanna Barch 在 IPAM 讲解动机、努力成本与精神病性障碍。",
+        "credit": "Deanna Barch · Institute for Pure & Applied Mathematics (IPAM) · 受访者的另一场讲座",
+        "page": "https://youtu.be/VhPOqNZAhfw",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-ab039e51f0792354de": {
+    "source": "https://ieeexplore.ieee.org/document/11845977",
+    "visuals": [
+      {
+        "alt": "40 人研究的离线与在线脑电识别平均正确率",
+        "credit": "马天尼DAILY · 日报制图",
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-8.svg",
+        "page": "https://doi.org/10.1109/TNSRE.2026.3764309"
+      }
+    ]
+  },
+  "c-e1ca21e633ff7339b5": {
+    "source": "https://arxiv.org/abs/2612.26306",
+    "visuals": [
+      {
+        "src": "https://arxiv.org/html/2612.26306v1/counting_example.png",
+        "alt": "PI-EMG 手指计数动作示例，对照有起始姿势的跟踪和未知起点的回归。",
+        "credit": "Hannah Y. Lee et al. · PI-EMG · Fig. A.1 · CC BY 4.0",
+        "page": "https://arxiv.org/html/2612.26306v1#A1.F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "c-09f3db4b4d4a5a37ac": {
+    "source": "https://arxiv.org/abs/2612.30935",
+    "visuals": [
+      {
+        "alt": "10 名受试者的平均表现，加入图说训练后 CLIP 提高，像素相关性不变",
+        "credit": "马天尼DAILY · 日报制图",
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-10.svg",
+        "page": "https://arxiv.org/html/2612.30935v1#A3.T5"
+      }
+    ]
+  },
+  "c-8399f78c7e46d3aeaf": {
+    "source": "https://www.nccih.nih.gov/news/press-releases/nih-study-reveals-how-inflammation-makes-touch-painful",
+    "visuals": [
+      {
+        "src": "https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs41586-025-08875-6/MediaObjects/41586_2025_8875_Fig5_HTML.png",
+        "alt": "小鼠实验中，研究者比较沉默伤害感受神经元前后的机械刺激反应。",
+        "credit": "Nima Ghitani et al. · Nature · Fig. 5 · CC BY 4.0",
+        "page": "https://www.nature.com/articles/s41586-025-08875-6#Fig5",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "c-107e01070ad181bff0": {
+    "source": "https://templodevices.com/pages/presale",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-17.svg",
+        "alt": "变速叠录示意图。先录下一段声音，再放慢回放，最后在拉开的节奏空隙中录入另一声部。",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://templodevices.com/pages/presale"
+      }
+    ]
+  },
+  "c-3b45a6c4dcae89c666": {
+    "source": "https://www.wired.com/story/meet-the-man-making-music-with-his-brain-implant/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/T6E5hAdhgUQ",
+        "alt": "Galen Buckwalter 所在乐队 SIGGY 的《Wirehead》音乐视频与脑信号创作幕后。",
+        "credit": "Siggy · YouTube",
+        "page": "https://youtu.be/T6E5hAdhgUQ",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-db07956fff167eedf0": {
+    "source": "https://midiroom.app/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/woeXo3wP4Bo",
+        "alt": "MIDI Room 演示如何在 Mac 上为硬件乐器连接 MIDI 路由、观察消息流动。",
+        "credit": "MIDI Room · YouTube",
+        "page": "https://youtu.be/woeXo3wP4Bo",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-0d68a5c25500167cf8": {
+    "source": "https://www.20k.org/episodes/music-of-peanuts",
+    "visuals": [
+      {
+        "src": "https://f.prxu.org/18144/0edbfc7f-e16a-46ab-89e5-9ac781020b64/images/eeb65abe-aea9-45cd-a75c-442566bea989/20kHz_Vince_Guaraldi_Square.jpg",
+        "alt": "《Twenty Thousand Hertz》单集封面，讲述 Vince Guaraldi 怎样为《花生漫画》配乐。",
+        "credit": "Twenty Thousand Hertz · PRX",
+        "page": "https://www.20k.org/episodes/music-of-peanuts"
+      }
+    ]
+  },
+  "c-57ffca0884fd7f2acb": {
+    "source": "https://nime.org/proceedings/2026/nime2026_2.html",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/nime-2026-2-fig2.png",
+        "alt": "论文图 2 从既有研究提炼出与场地相关的户外乐器设计问题。",
+        "credit": "Xinran Chen, Nicolò Merendino, Iurii Kuzmin & Mark Grimshaw-Aagaard · NIME 2026 · Fig. 2 · CC BY 4.0",
+        "page": "https://nime.org/proceedings/2026/nime2026_2.pdf#page=4",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "c-864bb0a45ccdd52fbb": {
+    "source": "https://www.20k.org/episodes/looney-tunes-legend",
+    "visuals": [
+      {
+        "src": "https://f.prxu.org/18144/922ac143-19e3-478c-a740-2d3167ab6f6c/images/6e67beab-5d3c-4fae-82df-cc4f571f3793/Eric_Bauza_SQUARE.jpg",
+        "alt": "《Twenty Thousand Hertz》配音演员 Eric Bauza 专访单集封面。",
+        "credit": "Twenty Thousand Hertz · PRX",
+        "page": "https://www.20k.org/episodes/looney-tunes-legend"
+      }
+    ]
+  },
+  "c-dbdb458fb732ae9f88": {
+    "source": "https://www.soundonsound.com/people/cabaret-voltaire-interview-sos-podcast",
+    "visuals": [
+      {
+        "src": "https://img.transistorcdn.com/yGibFhub3fUc3x80Acd215Tn-2oA-1yJzm0t1wlDGFk/rs:fill:0:0:1/w:1400/h:1400/q:60/mb:500000/aHR0cHM6Ly9pbWct/dXBsb2FkLXByb2R1/Y3Rpb24udHJhbnNp/c3Rvci5mbS8zNzRm/MDdiOWZjMDAwYTFi/ZjliMTlhMDIzMDcz/MzlmZi5qcGc.jpg",
+        "alt": "Sound On Sound 电子音乐播客单集封面，访谈嘉宾为 Cabaret Voltaire 的 Chris Watson 与 Stephen Mallinder。",
+        "credit": "Sound On Sound · Transistor",
+        "page": "https://www.soundonsound.com/people/cabaret-voltaire-interview-sos-podcast"
+      }
+    ]
+  },
+  "c-0f3801b9aa62ffb25d": {
+    "source": "https://press.moma.org/news/culturalalliance/",
+    "visuals": [
+      {
+        "src": "https://press.moma.org/wp-content/uploads/2026/10/20261030_WestK_5256.jpg",
+        "alt": "2026 年 10 月 30 日，蓬皮杜中心、M+ 与纽约现代艺术博物馆的负责人在香港 M+ 签署文化合作框架协议。",
+        "credit": "Photo: Winnie Yeung @ Visual Voices. Image courtesy of M+, Hong Kong",
+        "page": "https://press.moma.org/news/culturalalliance/",
+        "license": "https://press.moma.org/news/culturalalliance/"
+      }
+    ]
+  },
+  "c-2515e40fb8824ec311": {
+    "source": "https://www.elle.com/fashion/shopping/a74759499/how-to-style-turtlenecks-outfits/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-40.svg",
+        "alt": "搭配示意图。同一件樱桃红高领内搭，巧克力棕圆领和 V 领露出的红色面积不同。",
+        "credit": "马天尼DAILY · 日报制图",
+        "page": "https://www.elle.com/fashion/shopping/a74759499/how-to-style-turtlenecks-outfits/"
+      }
+    ]
+  },
+  "c-25ee09c7526cfab396": {
+    "source": "https://www.uffizi.it/en/news/cera-una-volta-is-coming-to-the-uffizi",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/FytwximT5vs",
+        "alt": "乌菲齐美术馆的《Cera una volta》展览视频，介绍美第奇家族收藏的蜡塑。",
+        "credit": "Uffizi TV · YouTube",
+        "page": "https://youtu.be/FytwximT5vs",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-560c17f2fc12a669ac": {
+    "source": "https://artsandculture.google.com/story/AAXhPG2Oba2bPg",
+    "visuals": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg",
+        "alt": "月冈芳年《月百姿》中的《武藏野之月》，低悬的满月下有一只狐狸。",
+        "credit": "月冈芳年 ·《武藏野之月》· Wikimedia Commons · 公有领域",
+        "page": "https://commons.wikimedia.org/wiki/File:Yoshitoshi_-_100_Aspects_of_the_Moon_-_91.jpg",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/"
+      }
+    ]
+  },
+  "c-8afd39760b9951e9b7": {
+    "source": "https://www.dazeddigital.com/fashion/article/71571/1/has-effort-signalling-become-the-new-clout-chasing-craft-marketing-ai",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/ANMgMw1stpg",
+        "alt": "LOEWE 创立 180 周年官方短片。",
+        "credit": "LOEWE · YouTube",
+        "page": "https://youtu.be/ANMgMw1stpg",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-c454cb692478a4b685": {
+    "source": "https://thecreativeindependent.com/people/visual-artist-megumi-shauna-arai-on-a-cyclical-creative-process/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/t_52_v_GD6U",
+        "alt": "艺术家访谈，Megumi Shauna Arai 谈她的创作。",
+        "credit": "The Here and There Collective · YouTube · 同一艺术家的另一场访谈",
+        "page": "https://youtu.be/t_52_v_GD6U",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-7a47bfcb65bdd19648": {
+    "source": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/IYTZwBzjNC0",
+        "alt": "NHS inform 的减压呼吸练习示范。",
+        "credit": "NHS inform · YouTube · 同题示范，非本练习录像",
+        "page": "https://youtu.be/IYTZwBzjNC0",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-a3764ee83dd4fe92d7": {
+    "source": "https://www.polar.com/en/smart-coaching/serene",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/F8K6L5ZYqMw",
+        "alt": "Polar 官方演示如何使用 Serene 呼吸练习。",
+        "credit": "Polar · YouTube",
+        "page": "https://youtu.be/F8K6L5ZYqMw",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-c4ebfdb972547b8eaa": {
+    "source": "https://iep.utm.edu/yoga/",
+    "visuals": [
+      {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Patanjali%27s_Yogabhasya%2C_Sanskrit%2C_Devanagari_script%2C_sample_pages.jpg",
+        "alt": "《瑜伽经》注疏的梵文手稿，天城文抄写，宾夕法尼亚大学藏。",
+        "credit": "Ms Sarah Welch · Wikimedia Commons · CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Patanjali%27s_Yogabhasya,_Sanskrit,_Devanagari_script,_sample_pages.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
+  },
+  "c-d058cf244e627b1f41": {
+    "source": "https://www.downdogapp.com/contact-us/",
+    "visuals": [
+      {
+        "embed": "https://www.youtube-nocookie.com/embed/CN45wxT4oIo",
+        "alt": "Down Dog 官方演示初级瑜伽练习。",
+        "credit": "Down Dog · YouTube · 课程示例，非调音教程",
+        "page": "https://youtu.be/CN45wxT4oIo",
+        "license": "https://www.youtube.com/t/terms"
+      }
+    ]
+  },
+  "c-6db3ffd15969304110": {
+    "source": "https://doi.org/10.1177/13591053261514660",
+    "visuals": [
+      {
+        "alt": "呼吸练习与健康指标的合并效应量及 95% 置信区间",
+        "credit": "马天尼DAILY · 日报制图",
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-55.svg",
+        "page": "https://doi.org/10.1177/13591053261514660"
+      }
+    ]
+  },
+  "c-08447f492ce5219951": {
+    "source": "https://neurips.cc/virtual/2026/loc/sydney/poster/154000",
+    "visuals": [
+      {
+        "alt": "人类评判者在辩论前后的判断正确率",
+        "credit": "马天尼DAILY · 日报制图",
+        "src": "https://montaneh.github.io/martini-daily/images/issue017-56.svg",
+        "page": "https://neurips.cc/virtual/2026/loc/sydney/poster/154000"
+      }
+    ]
+  },
+  "c-88c3b255ca904d0a07": {
+    "source": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+    "visuals": [
+      {
+        "src": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/11/PI_26.11.09_AIFUTUREIMPACT-dot-plot.png",
+        "alt": "皮尤研究中心原图，比较美国成年人在 2024 和 2026 年对人工智能未来影响的看法。",
+        "credit": "“What We Learned About AI in 2026.” Pew Research Center, Washington, D.C. (December 18, 2026)",
+        "page": "https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/",
+        "license": "https://www.pewresearch.org/about/terms-and-conditions/"
+      }
+    ]
+  },
+  "c-8978206f1770ec1d0d": {
+    "source": "https://standardebooks.org/ebooks/john-dewey/democracy-and-education",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/dewey-democracy-education-017.jpg",
+        "alt": "约翰·杜威《民主与教育》英文版书封。",
+        "credit": "Standard Ebooks · CC0 1.0",
+        "page": "https://standardebooks.org/ebooks/john-dewey/democracy-and-education",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
   }
 }

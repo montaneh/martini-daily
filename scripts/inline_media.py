@@ -49,11 +49,18 @@ def step_chart(chart):
 
 def visual_markup(visual):
     page, credit, alt = safe_url(visual["page"]), escape(visual["credit"]), escape(visual["alt"])
-    types = set(visual) & {"video", "src", "chart"}
+    types = set(visual) & {"video", "src", "chart", "embed"}
     if len(types) != 1 or not credit or not alt:
         raise ValueError("Expected one visual with credit and description")
     image_types = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif")
-    if "video" in types:
+    if "embed" in types:
+        url = visual["embed"]
+        if not re.fullmatch(r"https://www\.youtube-nocookie\.com/embed/[a-zA-Z0-9_-]{11}", url):
+            raise ValueError("Expected an official YouTube player")
+        media = (f'<iframe src="{url}" title="{alt}" class="source-video-frame" '
+                 'loading="lazy" referrerpolicy="strict-origin-when-cross-origin" '
+                 'allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>')
+    elif "video" in types:
         src = safe_url(visual["video"], (".mp4", ".webm", ".m4v"))
         poster = f' poster="{safe_url(visual["poster"], image_types)}"' if visual.get("poster") else ""
         media = (f'<video controls playsinline loading="lazy" preload="metadata" aria-label="{alt}"'

@@ -39,7 +39,7 @@ EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
-THEME_STYLE = HOME + "themes.css?v=20261221-inline"
+THEME_STYLE = HOME + "themes.css?v=20261222-media"
 MEDIA_SCRIPT = HOME + "inline-media.js?v=20261221-1"
 BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js", "montane-read.js")
 THEME_ASSETS = ("inline-media.js", "theme.js", "themes.css", "fonts/newspaper-serif.woff2",
