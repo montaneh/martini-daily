@@ -31633,5 +31633,49 @@
       }
     ],
     "updatedAt": "2026-12-22"
+  },
+  "c-2b9b48ceebaccea437": {
+    "lead": "读 Voyager 的案例，可以先问一句，谁在操作模型，又是谁在判断结果好不好？游戏团队看角色的一举一动，物理学家则要看方程里的微小扰动。",
+    "sections": [
+      {
+        "title": "开放到哪一步",
+        "text": "OpenAI 把 GPT-Ada 列为 Voyager 首个开放的模型，并列出了 Codex、OpenAI API 和合作伙伴平台等使用渠道。能否使用取决于合作项目的具体任务。对想拿自己的问题试一试的人来说，知道入口在哪里，还得知道谁能拿到权限。",
+        "source": {
+          "label": "OpenAI · Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager/"
+        }
+      },
+      {
+        "title": "原片没拍过的动作",
+        "text": "据 OpenAI 介绍，团队把动画片《CRITTERZ》的片段和概念图交给 GPT-Ada，让它从中提取动作节奏和细微手势，再做出玩家可以操控的角色。试着把上岸那一幕和原片并排看，留意她发力前停了多久、抖完水怎样站稳。这样的对照能帮人判断角色是否连贯。要估算制作时间省了多少，还得看美术师修改了几轮。",
+        "source": {
+          "label": "OpenAI · The next generation of game development",
+          "url": "https://openai.com/index/next-generation-game-development/"
+        }
+      },
+      {
+        "title": "物理学家怎样检验一个想法",
+        "text": "OpenAI 还介绍了两篇物理学预印本。其中一组研究者和 GPT-Ada 一起检验一个描述宇宙加速膨胀的理论模型。如果一个额外维度被轻轻拉长，它会回到原来的大小吗？这个问题把“稳定”变成了可以计算的条件。即使模型通过这项检验，它能否解释我们观测到的宇宙，仍是另一个问题。",
+        "source": {
+          "label": "OpenAI · GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics/"
+        }
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenAI · Introducing OpenAI Voyager",
+        "url": "https://openai.com/index/voyager/"
+      },
+      {
+        "label": "OpenAI · The next generation of game development",
+        "url": "https://openai.com/index/next-generation-game-development/"
+      },
+      {
+        "label": "OpenAI · GPT-Ada helps physicists make progress on decades-old problems",
+        "url": "https://openai.com/index/gpt-ada-physics/"
+      }
+    ],
+    "updatedAt": "2026-12-22"
   }
 }

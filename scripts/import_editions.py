@@ -146,6 +146,10 @@ def main():
     try:
         for submission in sorted(args.submissions.glob("*.json")):
             count = import_edition(args.database, submission, today)
+            # A separately approved supplement leaves the original submission intact.
+            supplement = submission.parent / "supplements" / submission.name
+            if supplement.is_file():
+                count += import_edition(args.database, supplement, today)
             print(f"{submission.stem}: {count} new articles")
     except (KeyError, OSError, TypeError, ValueError) as error:
         parser.exit(1, f"Edition import failed: {error}\n")

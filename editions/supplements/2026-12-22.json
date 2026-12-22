@@ -1,0 +1,33 @@
+{
+  "issue": {
+    "date": "2026-12-22",
+    "note": ""
+  },
+  "articles": [
+    {
+      "id": "c-2b9b48ceebaccea437",
+      "issueDate": "2026-12-22",
+      "publishedAt": "2026-12-21",
+      "category": "emerging-tech",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/voyager/",
+      "sourceType": "官方发布",
+      "evidence": "开放计划与官方演示",
+      "title": "GPT-Ada 向谁开放？OpenAI 推出 Voyager 计划",
+      "summary": "GPT-Ada 是 OpenAI 通过 Voyager 开放的首个模型。首批参与的少数企业和研究机构可以在特定项目中使用它。有的团队能直接操作模型，有的则由 OpenAI 研究人员代为运行实验。",
+      "whyRead": "游戏里的 Skye 从水塘爬上岸，抖了抖身上的水。原片里没有这个镜头。要让人一眼认出她，除了画对长相，还得抓住她怎么动。",
+      "tags": [
+        "GPT-Ada",
+        "OpenAI Voyager",
+        "游戏开发"
+      ],
+      "image": {
+        "alt": "OpenAI 官方短片介绍 Voyager 与 GPT-Ada",
+        "credit": "OpenAI · Introducing OpenAI Voyager",
+        "embed": "https://www.youtube-nocookie.com/embed/k6k-l4MAPCg",
+        "page": "https://www.youtube.com/watch?v=k6k-l4MAPCg",
+        "license": "https://support.google.com/youtube/answer/171780"
+      }
+    }
+  ]
+}
