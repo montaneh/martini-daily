@@ -114,8 +114,10 @@ def practice_reflection(article):
 
 def article_row(article, position):
     issue = iso_date(string_field(article, "issueDate")).isoformat()
-    for field in ("title", "summary", "source", "sourceType", "evidence", "url"):
+    for field in ("title", "summary", "source", "sourceType", "url"):
         string_field(article, field)
+    if "evidence" in article:
+        string_field(article, "evidence")
     if "whyRead" in article:
         reason = string_field(article, "whyRead").strip()
         if reason in (article["title"].strip(), article["summary"].strip()):

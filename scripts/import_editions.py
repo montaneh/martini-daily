@@ -24,7 +24,7 @@ def url_key(value):
 def validate_article(article, index, day):
     article_row(article, index)
     identifier = article["id"]
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", identifier):
+    if not re.fullmatch(r"(?:[a-z0-9]+(?:-[a-z0-9]+)*|yt-[A-Za-z0-9_-]{11})", identifier):
         raise ValueError(f"Invalid article ID: {identifier!r}.")
     if article["issueDate"] != day or (article.get("publishedAt") and iso_date(article["publishedAt"]) > iso_date(day)):
         raise ValueError(f"{identifier} has a date outside its edition.")

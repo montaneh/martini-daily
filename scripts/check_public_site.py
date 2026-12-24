@@ -15,7 +15,7 @@ from unicodedata import normalize
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
-from build_public_site import supplemental_videos
+from build_public_site import link_only_music_video, supplemental_videos
 from archive_store import connect, SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
 from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
@@ -1007,7 +1007,7 @@ def check(output, source):
             item = json.loads(row["payload"])
             items.append(item)
             source_dates[row["id"]] = item.get("publishedAt")
-            source_embeds[row["id"]] = (item.get("image") or {}).get("embed")
+            source_embeds[row["id"]] = None if link_only_music_video(item) else (item.get("image") or {}).get("embed")
     supplemental = supplemental_videos(source, items)
     sitemap = read_sitemap(output)
     manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]

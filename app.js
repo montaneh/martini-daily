@@ -899,6 +899,20 @@
     }
     card.classList.add("has-image");
 
+    if (image.embed && article.issueDate === "2026-12-24" && [
+      "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
+      "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys"
+    ].includes(article.id)) {
+      const source = document.createElement("a");
+      source.className = "original-link";
+      source.href = image.page || article.url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = image.alt || article.title;
+      card.append(source);
+      return;
+    }
+
     if (image.embed) {
       const player = document.createElement("iframe");
       player.title = image.alt;

@@ -133,7 +133,7 @@ def updated(item, fallback):
 
 
 def slug(item):
-    if not isinstance(item, str) or not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", item):
+    if not isinstance(item, str) or not re.fullmatch(r"(?:[a-z0-9][a-z0-9_-]*|yt-[A-Za-z0-9_-]{11})", item):
         raise ValueError(f"Invalid public URL identifier {item!r}")
     return item
 
@@ -349,7 +349,7 @@ def render_card(item, *, category=None):
         f'<article class="article-card{" is-text-only" if item.get("textOnly") and not audio and not picture else " has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}{source_date(item)}'
-        f'{topic}<span class="evidence{review}">{html(item["evidence"])}</span>{category_label}</div>'
+        f'{topic}<span class="evidence{review}">{html(item.get("evidence", item["sourceType"]))}</span>{category_label}</div>'
         f'<h3>{title}</h3>{details}<p class="card-summary">{html(item["summary"])}</p>{reading_guide_markup(item)}{reading_guide}'
         f'<p class="public-byline">策展与摘要：{AUTHOR} · 期次 {context}</p>'
         f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
@@ -788,7 +788,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
         meta = with_meta(meta, alternates=alternate_paths(route, english_article_path(item["id"])))
     source = link(item["url"], item["source"], new_tab=True)
     source_type = html(item["sourceType"])
-    evidence = html(item["evidence"])
+    evidence = html(item.get("evidence", item["sourceType"]))
     revised = f' · 笔记更新于 {time_html(changed)}' if changed != day else ""
     return_path = f'{issue_path(day)}#article-{item["id"]}'
     byline = (
@@ -800,7 +800,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
         f'{source_date(item)}'
     )
     header = detail_header(title, metadata, item["summary"], byline, reason=reading_guide_markup(item), research=True)
-    findings_label = "论文主要主张" if "观点" in item["evidence"] else "主要发现"
+    findings_label = "论文主要主张" if "观点" in item.get("evidence", item["sourceType"]) else "主要发现"
     fields = [("核心研究问题", "question"), (findings_label, "findings"),
               ("证据局限", "limitations"), ("编辑启发", "implications")]
     sections = "".join(f'<section class="public-research-field"><h3>{label}</h3><p>{html(note[field])}</p></section>'
@@ -862,11 +862,23 @@ def story_figure(item):
     return markup + item.get("_visual", "")
 
 
+def link_only_music_video(item):
+    return item.get("issueDate") == "2026-12-24" and item["id"] in {
+        "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
+        "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys",
+    }
+
+
 def primary_player(item, *, detail=False):
     image = item.get("image") or {}
     embed = image.get("embed")
     if not external(embed):
         return ""
+    if link_only_music_video(item):
+        source = image.get("page") or item["url"]
+        label = image.get("alt") or item["title"]
+        return (f'<a class="original-link" href="{html(source)}" target="_blank" '
+                f'rel="noopener noreferrer">{html(label)}</a>')
     parsed = urlsplit(embed)
     prefix = {"player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}.get(parsed.netloc)
     if not (YOUTUBE_PLAYER.fullmatch(embed) or
@@ -920,7 +932,7 @@ def story_page(item, note, category, footer, details, topics):
                     image=visual, image_alt=(item.get("image") or {}).get("alt"),
                     topics=(category["name"], *item["tags"]), sources=tuple(row["url"] for row in details["sourceLinks"]))
     metadata = (
-        f'{source_name(item)} <span>{html(item["evidence"])}</span> '
+        f'{source_name(item)} <span>{html(item.get("evidence", item["sourceType"]))}</span> '
         f'{source_date(item)}'
     )
     byline = (
@@ -1043,7 +1055,7 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
             continue
         heading, path, _ = article_row(item)
         note = (translations[item["id"]] if english else research[item["id"]])["findings"]
-        evidence = "Peer-reviewed research" if english else item["evidence"]
+        evidence = "Peer-reviewed research" if english else item.get("evidence", item["sourceType"])
         day = item.get("publishedAt")
         prefix = f"{time_html(day)} · " if day else ""
         dated.append((day or "", f'{link(path, heading)} <small>{prefix}{html(evidence)}</small><p>{html(note)}</p>'))

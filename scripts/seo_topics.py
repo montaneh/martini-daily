@@ -13,7 +13,7 @@ BASE = "/daily/"
 BOOKS_TOPIC = "books"
 SEARCH_INTENTS = {"informational", "research", "practical", "commercial", "navigational"}
 LANGUAGES = {"zh-CN", "en"}
-SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")
+SLUG = re.compile(r"(?:[a-z0-9][a-z0-9_-]*|yt-[A-Za-z0-9_-]{11})")
 TERM_FIELDS = ("synonyms", "keywordsZh", "keywordsEn", "longTail")
 GENERIC_TAGS = {"ai", "播客", "书籍", "学术", "视频", "研究", "研究资讯", "预印本"}
 
