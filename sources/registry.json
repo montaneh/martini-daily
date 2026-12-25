@@ -1,0 +1,865 @@
+{
+  "schemaVersion": 1,
+  "generatedFrom": "SOURCES.md",
+  "sourceCount": 60,
+  "rssEnabledCount": 13,
+  "sources": [
+    {
+      "id": "nature-neuroscience-rss",
+      "name": "Nature Neuroscience 的 RSS",
+      "url": "https://www.nature.com/neuro.rss",
+      "categories": [
+        "emerging-tech",
+        "brain-cognition",
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.nature.com/neuro.rss",
+      "reason": "SOURCES.md 首查原始发布显式列出的官方订阅源",
+      "verifiedAt": null,
+      "origin": "explicit-feed",
+      "status": "active"
+    },
+    {
+      "id": "ace-music",
+      "name": "ACE Music 项目发布订阅",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases.atom",
+      "categories": [
+        "emerging-tech",
+        "brain-cognition",
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases.atom",
+      "reason": "SOURCES.md 首查原始发布显式列出的官方订阅源",
+      "verifiedAt": null,
+      "origin": "explicit-feed",
+      "status": "active"
+    },
+    {
+      "id": "synthtopia",
+      "name": "Synthtopia 的发布订阅",
+      "url": "https://www.synthtopia.com/feed/",
+      "categories": [
+        "emerging-tech",
+        "brain-cognition",
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.synthtopia.com/feed/",
+      "reason": "SOURCES.md 首查原始发布显式列出的官方订阅源",
+      "verifiedAt": null,
+      "origin": "explicit-feed",
+      "status": "active"
+    },
+    {
+      "id": "the-creative-independent",
+      "name": "The Creative Independent",
+      "url": "https://thecreativeindependent.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://thecreativeindependent.com/feed.xml",
+      "reason": "署名原创访谈，关注音乐人的合作方式、创作习惯和限制。个人经验仅代表受访者。",
+      "verifiedAt": "2026-12-17",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "arxiv",
+      "name": "arXiv",
+      "url": "https://arxiv.org/search/",
+      "categories": [
+        "emerging-tech",
+        "brain-cognition",
+        "yoga-science",
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "学术预印本存档，可追踪 AI、计算神经科学、瑜伽动作与呼吸测量、音频研究。引用时核对版本；有已核验的正式同行评审版本时优先引用正式版。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "a16z-substack",
+      "name": "a16z · Substack",
+      "url": "https://www.a16z.news/",
+      "categories": [
+        "emerging-tech",
+        "ai-thinker-watch"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.a16z.news/feed",
+      "reason": "风投机构自办通讯，跟踪 AI 应用、产业趋势和创业者观点。引用时标明投资机构视角及已披露的利益关系。涉及产品表现和行业数据时回查原始数据或独立证据。",
+      "verifiedAt": "2026-12-17",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "arduino-blog",
+      "name": "Arduino Blog",
+      "url": "https://blog.arduino.cc/",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://blog.arduino.cc/feed/",
+      "reason": "厂商官方博客，跟踪开放硬件、嵌入式开发与机器人平台的技术更新。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "the-transmitter",
+      "name": "The Transmitter",
+      "url": "https://www.thetransmitter.org/",
+      "categories": [
+        "brain-cognition"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.thetransmitter.org/feed/",
+      "reason": "神经科学专业媒体，跟踪原创报道、署名专家评论与书评。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "international-journal-of-yoga-therapy",
+      "name": "International Journal of Yoga Therapy",
+      "url": "https://www.iayt.org/page/Publications_of_IAYT",
+      "categories": [
+        "yoga-science"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "同行评审期刊，关注瑜伽干预试验和综述，抽查样本、对照与局限。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "cdm-create-digital-music",
+      "name": "CDM Create Digital Music",
+      "url": "https://cdm.link/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://cdm.link/feed/",
+      "reason": "音乐科技专业媒体，关注合成、插件试用与创作工作流。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "cooper-hewitt-smithsonian-design-museum",
+      "name": "Cooper Hewitt, Smithsonian Design Museum",
+      "url": "https://www.cooperhewitt.org/press/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "博物馆新闻室，跟踪设计收藏、展览与策展资料。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "google-arts-culture",
+      "name": "Google Arts & Culture",
+      "url": "https://artsandculture.google.com/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "博物馆与文化机构的数字策展平台。追踪服饰工艺、艺术史与馆藏细读、线上展览和数字艺术，同时查 [The Lab](https://artsandculture.google.com/lab) 和 [Play](https://artsandculture.google.com/play) 的可体验交互项目。作品背景、原始日期及媒体许可另查实际发布方或权利方。",
+      "verifiedAt": "2026-12-12",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "sonicstate",
+      "name": "sonicstate",
+      "url": "https://www.youtube.com/@sonicstate/videos",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "乐器与合成器评测、现场演示。对照操作过程和声音变化，区分厂商讲解与独立实测。",
+      "verifiedAt": "2026-12-15",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "tone3000",
+      "name": "TONE3000",
+      "url": "https://www.tone3000.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "音色建模平台技术公告与设备合作发布。追踪模型架构怎样进入具体设备，厂商自测与功能交付另核。",
+      "verifiedAt": "2026-12-14",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "nime-paper-proceedings",
+      "name": "NIME · Paper Proceedings",
+      "url": "https://nime.org/papers/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "新音乐表达界面国际会议的同行评审论文档案，跟踪数字乐器、声音交互和入门者创作工具。以论文和演示核对实现，区分原型体验与更广泛的用户证据。",
+      "verifiedAt": "2026-12-13",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "ars-electronica-mediaservice",
+      "name": "Ars Electronica Mediaservice",
+      "url": "https://ars.electronica.art/mediaservice/en/releases/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "展馆与创作机构官方发布，追踪具身交互、机器人展览和公共空间的科普装置。核对公告与实际开放时间，并按素材单独确认使用条件。",
+      "verifiedAt": "2026-12-13",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "inspiration-grid-art",
+      "name": "Inspiration Grid · Art",
+      "url": "https://theinspirationgrid.com/category/art/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "艺术与设计选介，发掘绘画、插画、摄影与装置项目。作品背景及配图许可回到艺术家或权利方核对。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "showstudio-projects-exhibitions",
+      "name": "SHOWstudio · Projects & Exhibitions",
+      "url": "https://shop.showstudio.com/blogs/projects-exhibitions",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "时尚影像与创作平台，跟踪时尚插画、数字时装及幕后创作。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "yoshua-bengio-research",
+      "name": "Yoshua Bengio · Research",
+      "url": "https://yoshuabengio.org/en/research",
+      "categories": [
+        "ai-thinker-watch"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "作者研究清单，追踪 AI 安全与评估的原始论文。按论文版本标记证据。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "nasa-science",
+      "name": "NASA Science",
+      "url": "https://science.nasa.gov/",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "航天机构的一手技术与观测发布，留意科学仪器、工程实测与可公开获取的图像及数据。区分调试观测与正式研究。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "meta-fair-brain-ai",
+      "name": "Meta FAIR · Brain & AI",
+      "url": "https://ai.meta.com/research/publications/",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "团队一手技术报告、评测与研究代码。追踪脑信号、非侵入式脑机接口及评测方法，按实际报告版本和公开权重区分可复现范围。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "neuralink-engineering",
+      "name": "Neuralink · Engineering",
+      "url": "https://neuralink.com/updates/engineering/",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "项目方工程记录，跟踪解码器与辅助设备的真实试验场景。公司演示及披露须对照试验登记、独立研究与适用边界。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "plos-computational-biology",
+      "name": "PLOS Computational Biology",
+      "url": "https://journals.plos.org/ploscompbiol/",
+      "categories": [
+        "brain-cognition"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://journals.plos.org/ploscompbiol/feed/atom",
+      "reason": "同行评审开放期刊，侧重可检验的计算模型。核对模型、数据及代码，注明哪些现象来自模拟。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "spacekid-labs",
+      "name": "SpaceKid Labs",
+      "url": "https://spacekidlabs.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "独立开发者的原始发布，关注有明确合成原理、试听和版本记录的开源创作工具。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "uffizi-galleries",
+      "name": "Uffizi Galleries",
+      "url": "https://www.uffizi.it/en/news",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "博物馆官方来源，追踪藏品研究、出借档案及跨媒介策展。图像可用性按实际馆藏权利声明核对。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "grand-palais-magazine",
+      "name": "Grand Palais · Magazine",
+      "url": "https://www.grandpalais.fr/en/magazine",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "博物馆官方策展文章及原始影像，关注时装、摄影与跨媒介艺术的文化背景。",
+      "verifiedAt": "2026-12-09",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "gresham-college-lectures",
+      "name": "Gresham College · Lectures",
+      "url": "https://www.gresham.ac.uk/watch-now/browse-all",
+      "categories": [
+        "yoga-science",
+        "ai-thinker-watch"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "学者公开讲座，提供完整录像和讲稿，可追溯论证及参考材料。持续关注瑜伽思想史和 AI 如何影响创作。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "neurips-virtual-program",
+      "name": "NeurIPS · Virtual Program",
+      "url": "https://neurips.cc/virtual/2026/",
+      "categories": [
+        "ai-thinker-watch",
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "会议官方论文、作者和报告日程，适合核对收录版本。工作坊与正式会议论文分别标示。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "the-github-podcast",
+      "name": "The GitHub Podcast",
+      "url": "https://the-github-podcast.simplecast.com/",
+      "categories": [
+        "music-tech",
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "访谈创作者和开源维护者，核对原始单集、署名、工具及发布时间。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "tonebenders",
+      "name": "Tonebenders",
+      "url": "https://tonebenderspodcast.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "声音编辑师与声音设计师的单集访谈，适合追踪制作实践和原始工作流程。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "mix",
+      "name": "Mix",
+      "url": "https://www.mixonline.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "专业音频媒体刊载声音团队的原始访谈，适合追踪录音、声音编辑与混音如何分工。注明影片方赞助。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "the-ivors-academy",
+      "name": "The Ivors Academy",
+      "url": "https://ivorsacademy.com/news/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "英国词曲创作奖主办方。追踪创作署名、评奖资格及行业规则，以原始规则文件为准。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "neural",
+      "name": "Neural",
+      "url": "https://neural.it/",
+      "categories": [
+        "fashion-art",
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://neural.it/feed/",
+      "reason": "数字文化与媒体艺术专业刊物，跟踪声音装置和创意技术。区分评论发布日与作品首展日期，另核艺术家档案。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "world-labs-research-insights",
+      "name": "World Labs · Research & Insights",
+      "url": "https://worldlabs.ai/blog",
+      "categories": [
+        "emerging-tech",
+        "ai-thinker-watch"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "研究团队技术文章，跟踪视角合成、空间智能和网页渲染。核对实验设置、代码与失败情形，单独标注团队自测和预印本。",
+      "verifiedAt": "2026-12-11",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "scientific-reports",
+      "name": "Scientific Reports",
+      "url": "https://www.nature.com/srep/",
+      "categories": [
+        "brain-cognition",
+        "yoga-science"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.nature.com/neuro.rss",
+      "reason": "多学科同行评审期刊。关注可复核的行为实验、感觉与认知，区分观察关联和受控比较，逐图检查复用授权。",
+      "verifiedAt": "2026-12-11",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "huberman-lab",
+      "name": "Huberman Lab",
+      "url": "https://www.hubermanlab.com/all-episodes",
+      "categories": [
+        "brain-cognition",
+        "yoga-science"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "科学访谈和精编节目，适合对照注意力练习与认知机制。区分嘉宾解释、赞助口播和原始证据，健康主张回查论文。",
+      "verifiedAt": "2026-12-11",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "vernissagetv",
+      "name": "VernissageTV",
+      "url": "https://vernissage.tv/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "展场影像和艺术家访谈，可核对交互装置、空间编排和创作者的设计选择。区分现场观察、受访者判断和附录里的画廊宣传材料。",
+      "verifiedAt": "2026-12-11",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "house-of-anansi-press",
+      "name": "House of Anansi Press",
+      "url": "https://houseofanansi.com/",
+      "categories": [
+        "daily-books"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "加拿大独立出版社。文学、思想与科技社会议题可从其正式书目、讲座系列及授权试读发掘。",
+      "verifiedAt": "2026-12-10",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "spotify-research",
+      "name": "Spotify Research",
+      "url": "https://research.atspotify.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "平台研究团队的署名技术文章与论文索引。跟踪音频发现、推荐与节目分发的产品实验。核对数据口径和实验限制，区分公司披露、会议论文与独立证据。",
+      "verifiedAt": "2026-12-12",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "tate",
+      "name": "Tate · 艺术家与工艺影像",
+      "url": "https://www.youtube.com/@Tate/videos",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "馆方持续采访艺术家，材料、地点与第一人称解释可以相互核对。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "ableton",
+      "name": "Ableton · 教学频道",
+      "url": "https://www.youtube.com/@Ableton/videos",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "讲者与软件版本明确，调律与重采样有不同方法。厂方课不作横向性能评价。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "arturia",
+      "name": "Arturia · 工作室与教程",
+      "url": "https://www.youtube.com/@ArturiaOfficial/videos",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "有具名创作者、工程流程与器材边界，标明品牌立场。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "the-met",
+      "name": "The Met · 馆方影像",
+      "url": "https://www.youtube.com/@metmuseum/videos",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "与新闻室、馆藏和播客区分，策展人绘画细读及修复师工艺重现均保留作品信息。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "ted",
+      "name": "TED · 原始讲演频道",
+      "url": "https://www.youtube.com/@TED/videos",
+      "categories": [
+        "ai-thinker-watch"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "讲者身份、录制与上线日期可分，保留利益关系与观点边界。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "loopop",
+      "name": "loopop · 设备评测",
+      "url": "https://www.youtube.com/@Loopop/videos",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "按时间索引拆机能与操作，披露分佣和样机关系。使用时保留披露。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "native-instruments",
+      "name": "Native Instruments · 访谈与教学",
+      "url": "https://www.youtube.com/@NativeInstruments/videos",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "有具名艺术家与讲师，可跨访谈、教程核对，不能当独立实测。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "adobe-creative-cloud",
+      "name": "Adobe Creative Cloud · 设计教程",
+      "url": "https://www.youtube.com/@AdobeCreativeCloud/videos",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "youtube",
+      "feedUrl": null,
+      "reason": "恢复版面与矢量化两条不同路径，可用具体输入与输出核验。",
+      "verifiedAt": "2026-12-16",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "sound-connections",
+      "name": "Sound Connections",
+      "url": "https://soundconnections.io/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "关注音乐技术、制作流程与产业变化的署名访谈，部分单集提供逐字稿。核对产品方背景，把嘉宾观点与可独立验证的性能、授权和分账规则分开。",
+      "verifiedAt": "2026-12-12",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "music-ally",
+      "name": "Music Ally",
+      "url": "https://musically.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://musically.com/feed/",
+      "reason": "音乐产业专业媒体。每日浏览新闻、专题和往期，关注创作工具、数字乐器、AI 音乐、互动体验与授权。用官方 RSS 补查，产品和授权信息回查一手出处。",
+      "verifiedAt": "2026-12-18",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "designboom",
+      "name": "designboom",
+      "url": "https://www.designboom.com/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "rss",
+      "feedUrl": "https://www.designboom.com/feed/",
+      "reason": "跟踪声音装置、交互设计与艺术家的创作方法，区分编辑报道和作者投稿，回查作品原始记录。",
+      "verifiedAt": "2026-12-18",
+      "origin": "curated-table",
+      "status": "active"
+    },
+    {
+      "id": "the-a16z-show",
+      "name": "The a16z Show",
+      "url": "https://a16z.com/podcasts/a16z-show/",
+      "categories": [
+        "emerging-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "speaking-of-psychology-apa",
+      "name": "Speaking of Psychology（APA）",
+      "url": "https://www.apa.org/news/podcasts/speaking-of-psychology",
+      "categories": [
+        "brain-cognition"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "the-brain-podcast",
+      "name": "The BRAIN Podcast",
+      "url": "https://academic.oup.com/brain/pages/podcast",
+      "categories": [
+        "brain-cognition"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "tape-notes",
+      "name": "Tape Notes",
+      "url": "https://tapenotes.co.uk/",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "sound-on-sound-podcasts",
+      "name": "Sound On Sound Podcasts",
+      "url": "https://www.soundonsound.com/sos-podcasts",
+      "categories": [
+        "music-tech"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "the-bof-podcast",
+      "name": "The BoF Podcast",
+      "url": "https://www.businessoffashion.com/podcasts/",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "immaterial-the-met",
+      "name": "Immaterial（The Met）",
+      "url": "https://www.metmuseum.org/perspectives/series/immaterial-podcast",
+      "categories": [
+        "fashion-art"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "the-yogic-studies-podcast",
+      "name": "The Yogic Studies Podcast（历史与哲学）",
+      "url": "https://podcast.yogicstudies.com/",
+      "categories": [
+        "yoga-science"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "yoga-research-beyond",
+      "name": "Yoga Research & Beyond（科学）",
+      "url": "https://www.julesmitchell.com/podcast/",
+      "categories": [
+        "yoga-science"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    },
+    {
+      "id": "fitt-insider",
+      "name": "Fitt Insider（商业）",
+      "url": "https://insider.fitt.co/podcast/",
+      "categories": [
+        "yoga-science"
+      ],
+      "fetchMode": "web",
+      "feedUrl": null,
+      "reason": "播客持续追踪来源",
+      "verifiedAt": null,
+      "origin": "podcast-list",
+      "status": "active"
+    }
+  ]
+}

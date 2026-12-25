@@ -605,7 +605,7 @@
             <span class="source-name">${article.source}</span>
             ${article.publishedAt ? `<time datetime="${article.publishedAt}">${article.publishedAt}${article.dateLabel ? ` ${escapeHtml(english ? language.text(article.dateLabel) : article.dateLabel)}` : ""}</time>` : ""}
             ${article.topic ? `<span class="card-topic">${article.topic}</span>` : ""}
-            <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence}</span>
+            <span class="evidence ${article.peerReviewed ? "is-reviewed" : ""}">${article.evidence ?? article.sourceType ?? ""}</span>
             ${categoryBadge}
             ${issueLink}
           </div>
@@ -899,10 +899,11 @@
     }
     card.classList.add("has-image");
 
-    if (image.embed && article.issueDate === "2026-12-24" && [
+    const legacyLinkOnlyEmbed = article.issueDate === "2026-12-24" && [
       "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
       "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys"
-    ].includes(article.id)) {
+    ].includes(article.id);
+    if (image.embed && (image.display === "link" || legacyLinkOnlyEmbed)) {
       const source = document.createElement("a");
       source.className = "original-link";
       source.href = image.page || article.url;
