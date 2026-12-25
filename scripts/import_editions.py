@@ -40,10 +40,19 @@ def validate_article(article, index, day):
         raise ValueError(f"{identifier} has no image description.")
     if not isinstance(visual.get("credit"), str) or not visual["credit"].strip():
         raise ValueError(f"{identifier} has no image credit.")
-    if bool(visual.get("src")) == bool(visual.get("embed")):
-        raise ValueError(f"{identifier} needs one original image or one official embed.")
-    for key in ("license", "page", "src" if visual.get("src") else "embed"):
-        url_key(visual[key])
+    if visual.get("display") == "link":
+        if visual.get("src") and visual.get("embed"):
+            raise ValueError(f"{identifier} cannot combine image src and embed in link mode.")
+        for key in ("license", "page"):
+            url_key(visual[key])
+        for opt in ("src", "embed"):
+            if visual.get(opt):
+                url_key(visual[opt])
+    else:
+        if bool(visual.get("src")) == bool(visual.get("embed")):
+            raise ValueError(f"{identifier} needs one original image or one official embed.")
+        for key in ("license", "page", "src" if visual.get("src") else "embed"):
+            url_key(visual[key])
     return origin
 
 

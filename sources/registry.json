@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "generatedFrom": "SOURCES.md",
   "sourceCount": 60,
-  "rssEnabledCount": 13,
+  "rssEnabledCount": 14,
   "sources": [
     {
       "id": "nature-neuroscience-rss",
@@ -76,8 +76,8 @@
         "yoga-science",
         "music-tech"
       ],
-      "fetchMode": "web",
-      "feedUrl": null,
+      "fetchMode": "rss",
+      "feedUrl": "https://rss.arxiv.org/rss/cs.HC",
       "reason": "学术预印本存档，可追踪 AI、计算神经科学、瑜伽动作与呼吸测量、音频研究。引用时核对版本；有已核验的正式同行评审版本时优先引用正式版。",
       "verifiedAt": "2026-12-09",
       "origin": "curated-table",

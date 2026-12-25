@@ -6,8 +6,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from unittest.mock import patch
+
 from collect_candidates import build_candidate_pool
-from sync_source_registry import parse_sources_markdown, propose_source
+from sync_source_registry import apply_pending_sources, parse_sources_markdown, propose_source
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -93,6 +95,84 @@ class CandidatePipelineTests(unittest.TestCase):
             music = by_url[social_url]
             self.assertTrue(music["needsPrimaryVerification"])
             self.assertEqual(music["suggestedCategory"], "music-tech")
+            self.assertNotIn("textOnly", music["editionSkeleton"])
+            self.assertIn("image", music["editionSkeleton"])
+
+    def test_skips_urlless_business_ideas_and_resolves_x_oembed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "sources" / "x-briefs").mkdir(parents=True)
+            (root / "storage").mkdir(parents=True)
+            (root / "seo-keywords.json").write_text(
+                (PROJECT / "seo-keywords.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            social_url = "https://x.com/OpenAIDevs/status/2135893530501685493"
+            (root / "sources" / "x-briefs" / "2026-12-25.md").write_text(
+                "# X 热点与商机简报 · 2026-12-25\n\n"
+                "## 今日热点\n\n"
+                f"1. **OpenAI 升级声音生成**：支持分层立体声。[OpenAI Devs]({social_url})\n\n"
+                "## 商机挖掘\n\n"
+                "1. **可演奏音效硬件构想**：纯内部产品脑暴无外链。\n",
+                encoding="utf-8",
+            )
+            fake_oembed = {
+                "authorName": "OpenAI Developers",
+                "authorUrl": "https://x.com/OpenAIDevs",
+                "text": "Improved layered stereo audio generation in ChatGPT and Codex.",
+                "externalLinks": ["https://developers.openai.com/api/docs/changelog"],
+            }
+            with patch("collect_candidates.resolve_x_oembed", return_value=fake_oembed):
+                pool = build_candidate_pool(root, "2026-12-25", fetch_feeds=False, resolve_x=True)
+            self.assertEqual(pool["stats"]["kept"], 1)
+            item = pool["candidates"][0]
+            self.assertFalse(item["needsPrimaryVerification"])
+            self.assertEqual(item["source"], "OpenAI Developers")
+            self.assertIn("https://developers.openai.com/api/docs/changelog", item["extraUrls"])
+
+    def test_apply_pending_sources_merges_qualified_idempotently(self):
+        with tempfile.TemporaryDirectory() as temp:
+            tmp = Path(temp)
+            md = tmp / "SOURCES.md"
+            md.write_text((PROJECT / "SOURCES.md").read_text(encoding="utf-8"), encoding="utf-8")
+            pending = tmp / "sources-pending.json"
+            pending.write_text(
+                json.dumps([
+                    {
+                        "name": "MIT Responsive Environments",
+                        "category": "music-tech",
+                        "entry": "https://www.media.mit.edu/groups/responsive-environments/overview/",
+                        "decision": "qualified",
+                        "reason": "可穿戴传感与实时协作即兴乐器一手实验室研究",
+                        "verifiedAt": "2026-12-25",
+                        "works": [
+                            {
+                                "title": "FiberCircuits",
+                                "url": "https://www.media.mit.edu/projects/fibercircuits/overview/",
+                                "publishedAt": "2026-12-24",
+                            },
+                            {
+                                "title": "jam_bot",
+                                "url": "https://www.media.mit.edu/projects/jordan-rudess-genai/overview/",
+                            },
+                        ],
+                    },
+                    {
+                        "name": "Watch Only Lab",
+                        "category": "emerging-tech",
+                        "entry": "https://watch-only.example.org/",
+                        "decision": "watch",
+                        "reason": "暂留观察不应写入",
+                    },
+                ], ensure_ascii=False),
+                encoding="utf-8",
+            )
+            self.assertEqual(apply_pending_sources(pending, md, day="2026-12-25"), 1)
+            # Second run must be a no-op (idempotent deduplication)
+            self.assertEqual(apply_pending_sources(pending, md, day="2026-12-25"), 0)
+            updated_text = md.read_text(encoding="utf-8")
+            self.assertIn("[MIT Responsive Environments](https://www.media.mit.edu/groups/responsive-environments/overview/)", updated_text)
+            self.assertNotIn("Watch Only Lab", updated_text)
 
 
 if __name__ == "__main__":

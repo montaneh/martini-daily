@@ -903,7 +903,7 @@
       "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
       "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys"
     ].includes(article.id);
-    if (image.embed && (image.display === "link" || legacyLinkOnlyEmbed)) {
+    if ((image.display === "link" && !image.src) || (image.embed && legacyLinkOnlyEmbed)) {
       const source = document.createElement("a");
       source.className = "original-link";
       source.href = image.page || article.url;

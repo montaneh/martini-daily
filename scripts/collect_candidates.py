@@ -127,7 +127,7 @@ def safe_slug(text, fallback="item"):
     return f"{fallback}-{digits:06d}"
 
 
-def parse_markdown_brief(path, channel, day):
+def parse_markdown_brief(path, channel, day, *, include_ideas=False):
     if not path.is_file():
         return []
     candidates = []
@@ -142,6 +142,8 @@ def parse_markdown_brief(path, channel, day):
         title = match.group(1).strip()
         body = match.group(2).strip()
         links = LINK_RE.findall(body)
+        if not links and not include_ideas and ("商机" in section or "机会" in section):
+            continue
         clean_summary = LINK_RE.sub("", body).replace("｜", " ").strip(" .。|")
         primary_url = links[0][1] if links else ""
         extra_urls = [url for _, url in links[1:]]
@@ -256,6 +258,34 @@ def fetch_single_feed(source_entry, cutoff, timeout=10):
     return results, None
 
 
+def resolve_x_oembed(status_url, timeout=8):
+    """Fetch public tweet text & author via login-free X oEmbed endpoint when x.com returns 403."""
+    if not is_social_url(status_url):
+        return None
+    endpoint = "https://publish.twitter.com/oembed?" + urlencode({"url": status_url, "omit_script": "true"})
+    req = urllib.request.Request(endpoint, headers={"User-Agent": "MontaneDAILY-Collector/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            if resp.status != 200:
+                return None
+            data = json.loads(resp.read().decode("utf-8"))
+    except (OSError, urllib.error.URLError, ValueError):
+        return None
+    raw_html = str(data.get("html") or "")
+    external_links = [
+        href for href in re.findall(r'href="(https?://[^"]+)"', raw_html)
+        if not is_social_url(href) and "twitter.com" not in href and "pic.twitter.com" not in href
+    ]
+    plain_text = re.sub(r"<[^>]+>", " ", raw_html)
+    plain_text = re.sub(r"\s+", " ", plain_text).strip()
+    return {
+        "authorName": str(data.get("author_name") or "").strip(),
+        "authorUrl": str(data.get("author_url") or "").strip(),
+        "text": plain_text[:600],
+        "externalLinks": external_links,
+    }
+
+
 def collect_rss_candidates(registry_path, cutoff, max_workers=6):
     if not registry_path.is_file():
         return [], []
@@ -271,7 +301,7 @@ def collect_rss_candidates(registry_path, cutoff, max_workers=6):
     return candidates, errors
 
 
-def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, max_age_hours=72):
+def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, resolve_x=False, include_ideas=False, max_age_hours=72):
     database = database or (project / "storage" / "archive.sqlite3")
     archived_keys = load_archived_url_keys(database)
     cat_terms, topic_terms = load_keyword_rules(project / "seo-keywords.json")
@@ -280,15 +310,15 @@ def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, max_
     feed_errors = []
 
     # 1. Existing X / Grok brief pushed by Cursor Agent
-    raw.extend(parse_markdown_brief(project / "sources" / "x-briefs" / f"{day}.md", "x-brief", day))
+    raw.extend(parse_markdown_brief(project / "sources" / "x-briefs" / f"{day}.md", "x-brief", day, include_ideas=include_ideas))
 
     # 2. Dedicated GrokBot drop-in (optional JSON or Markdown)
     raw.extend(parse_json_brief(project / "sources" / "grok-briefs" / f"{day}.json", "grok-bot", day))
-    raw.extend(parse_markdown_brief(project / "sources" / "grok-briefs" / f"{day}.md", "grok-bot", day))
+    raw.extend(parse_markdown_brief(project / "sources" / "grok-briefs" / f"{day}.md", "grok-bot", day, include_ideas=include_ideas))
 
     # 3. Dedicated GPT daily recommendation drop-in (optional JSON or Markdown)
     raw.extend(parse_json_brief(project / "sources" / "gpt-briefs" / f"{day}.json", "gpt-daily", day))
-    raw.extend(parse_markdown_brief(project / "sources" / "gpt-briefs" / f"{day}.md", "gpt-daily", day))
+    raw.extend(parse_markdown_brief(project / "sources" / "gpt-briefs" / f"{day}.md", "gpt-daily", day, include_ideas=include_ideas))
 
     # 4. Live RSS/Atom feeds from SOURCES registry (opt-in)
     if fetch_feeds:
@@ -324,15 +354,31 @@ def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, max_
         else:
             no_url_items.append({**item, "channels": [item["channel"]]})
 
+    ordered_items = [*by_key.values(), *no_url_items]
+    x_resolved = {}
+    if resolve_x:
+        social_urls = [item["url"] for item in ordered_items if item.get("url") and is_social_url(item["url"])]
+        if social_urls:
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                for u, info in zip(social_urls, pool.map(resolve_x_oembed, social_urls)):
+                    if info:
+                        x_resolved[u] = info
+
     enriched = []
     used_ids = set()
-    for index, item in enumerate([*by_key.values(), *no_url_items], start=1):
+    for index, item in enumerate(ordered_items, start=1):
         category, score, topics = classify_candidate(
             item["title"], item["summary"], item.get("hintCategories"), cat_terms, topic_terms
         )
         # Boost candidates surfaced by multiple channels
         score += (len(item["channels"]) - 1) * 3
-        needs_primary = not item["url"] or is_social_url(item["url"])
+        oembed = x_resolved.get(item["url"])
+        extra_urls = list(item.get("extraUrls", []))
+        if oembed:
+            for ext in oembed.get("externalLinks", []):
+                if ext not in extra_urls:
+                    extra_urls.append(ext)
+        needs_primary = not item["url"] or (is_social_url(item["url"]) and not oembed)
         base_id = safe_slug(item["title"], fallback=f"cand-{day.replace('-', '')}-{index}")
         cand_id = base_id
         suffix = 2
@@ -341,13 +387,14 @@ def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, max_
             suffix += 1
         used_ids.add(cand_id)
 
-        enriched.append({
+        source_label = (oembed.get("authorName") if oembed and oembed.get("authorName") else "") or item["sourceName"]
+        row_out = {
             "id": cand_id,
             "title": item["title"],
             "summary": item["summary"],
             "url": item["url"],
-            "extraUrls": item.get("extraUrls", []),
-            "source": item["sourceName"],
+            "extraUrls": extra_urls,
+            "source": source_label,
             "channels": item["channels"],
             "briefSection": item.get("briefSection", ""),
             "suggestedCategory": category,
@@ -364,14 +411,23 @@ def build_candidate_pool(project, day, *, database=None, fetch_feeds=False, max_
                 "title": item["title"],
                 "summary": item["summary"],
                 "whyRead": "",
-                "source": item["sourceName"],
-                "sourceType": "社媒线索（待核验原文）" if needs_primary else "官方发布",
-                "evidence": "待核验" if needs_primary else "原始发布",
+                "source": source_label,
+                "sourceType": "官方社媒帖" if oembed else ("社媒线索（待核验原文）" if needs_primary else "官方发布"),
+                "evidence": "官方社媒帖" if oembed else ("待核验" if needs_primary else "原始发布"),
                 "url": item["url"],
                 "tags": topics[:4],
-                "textOnly": True,
+                "image": {
+                    "src": "",
+                    "alt": "",
+                    "credit": "",
+                    "page": item["url"],
+                    "license": "",
+                },
             },
-        })
+        }
+        if oembed:
+            row_out["xOembed"] = oembed
+        enriched.append(row_out)
 
     enriched.sort(key=lambda row: (-row["relevanceScore"], row["needsPrimaryVerification"], row["title"]))
 
@@ -409,6 +465,8 @@ def main():
     parser.add_argument("--project", type=Path, default=PROJECT)
     parser.add_argument("--database", type=Path, default=DATABASE)
     parser.add_argument("--fetch-feeds", action="store_true", help="Also fetch live RSS/Atom feeds from sources/registry.json")
+    parser.add_argument("--resolve-x", action="store_true", help="Enrich X/Twitter URLs via login-free public oEmbed endpoint")
+    parser.add_argument("--include-ideas", action="store_true", help="Include URL-less commentary/opportunity items from briefs")
     parser.add_argument("--max-age-hours", type=int, default=72, help="Lookback window for RSS/Atom items")
     parser.add_argument("--out", type=Path, help="Output JSON path (default: sources/inbox/<date>.json)")
     args = parser.parse_args()
@@ -418,6 +476,8 @@ def main():
         args.date,
         database=args.database,
         fetch_feeds=args.fetch_feeds,
+        resolve_x=args.resolve_x,
+        include_ideas=args.include_ideas,
         max_age_hours=args.max_age_hours,
     )
     out_path = args.out or (args.project / "sources" / "inbox" / f"{args.date}.json")

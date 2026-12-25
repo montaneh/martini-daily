@@ -28,6 +28,16 @@ CATEGORY_MAP = {
     "每日书籍推荐": "daily-books",
 }
 
+CATEGORY_LABELS = {
+    "emerging-tech": "新兴科技",
+    "brain-cognition": "脑认知科学",
+    "music-tech": "音乐科技与乐器",
+    "fashion-art": "时尚与艺术品",
+    "yoga-science": "瑜伽",
+    "ai-thinker-watch": "AI Thinker Watch",
+    "daily-books": "每日书籍推荐",
+}
+
 KNOWN_FEEDS = {
     "www.a16z.news": "https://www.a16z.news/feed",
     "blog.arduino.cc": "https://blog.arduino.cc/feed/",
@@ -40,6 +50,9 @@ KNOWN_FEEDS = {
     "www.nature.com": "https://www.nature.com/neuro.rss",
     "thecreativeindependent.com": "https://thecreativeindependent.com/feed.xml",
     "journals.plos.org": "https://journals.plos.org/ploscompbiol/feed/atom",
+    "spectrum.ieee.org": "https://spectrum.ieee.org/feeds/feed.rss",
+    "blogs.nvidia.com": "https://blogs.nvidia.com/feed/",
+    "arxiv.org": "https://rss.arxiv.org/rss/cs.HC",
 }
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
@@ -193,6 +206,98 @@ def propose_source(proposals_path, name, url, categories, reason, feed_url=None)
     return True
 
 
+def clean_cell(value):
+    return re.sub(r"\s+", " ", str(value or "").replace("|", "｜")).strip()
+
+
+def format_category_label(raw_categories):
+    if isinstance(raw_categories, str):
+        parts = [p.strip() for p in re.split(r"[、,，/]+", raw_categories) if p.strip()]
+    elif isinstance(raw_categories, list):
+        parts = [str(p).strip() for p in raw_categories if str(p).strip()]
+    else:
+        parts = []
+    labels = []
+    for part in parts:
+        label = CATEGORY_LABELS.get(part, part if part in CATEGORY_MAP else CATEGORY_LABELS.get(CATEGORY_MAP.get(part, ""), part))
+        if label and label not in labels:
+            labels.append(label)
+    return "、".join(labels) or "新兴科技"
+
+
+def normalize_source_url(url):
+    parsed = urlsplit(str(url or "").strip())
+    if parsed.scheme not in ("https", "http") or not parsed.netloc:
+        return ""
+    return f"{parsed.netloc.lower().removeprefix('www.')}{parsed.path.rstrip('/')}"
+
+
+def apply_pending_sources(pending_path, sources_md_path=SOURCES_MD, day=None):
+    """Append qualified pending sources or approved proposals into SOURCES.md idempotently."""
+    if not pending_path.is_file():
+        return 0
+    payload = json.loads(pending_path.read_text(encoding="utf-8"))
+    if isinstance(payload, dict):
+        items = [p for p in payload.get("proposals", []) if p.get("status") in (None, "approved", "qualified", "pending-review")]
+    elif isinstance(payload, list):
+        items = payload
+    else:
+        return 0
+    if not items:
+        return 0
+
+    doc = sources_md_path.read_text(encoding="utf-8")
+    existing_keys = {normalize_source_url(u) for _, u in LINK_RE.findall(doc)} - {""}
+    default_day = day or datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat()
+
+    new_rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        if item.get("decision") and item["decision"] != "qualified":
+            continue
+        name = clean_cell(item.get("name"))
+        entry = str(item.get("entry") or item.get("url") or "").strip()
+        key = normalize_source_url(entry)
+        if not name or not key or key in existing_keys:
+            continue
+        category_cell = format_category_label(item.get("categories") or item.get("category"))
+        reason = clean_cell(item.get("reason"))
+        if not reason:
+            continue
+        works = item.get("works") or item.get("representatives") or []
+        work_cells = []
+        for work in works[:2]:
+            if not isinstance(work, dict):
+                continue
+            w_url = str(work.get("url") or "").strip()
+            if not w_url.startswith(("https://", "http://")):
+                continue
+            w_title = clean_cell(work.get("title") or work.get("id") or "代表作")
+            w_date = clean_cell(work.get("publishedAt") or work.get("date") or "")
+            work_cells.append(f"[{w_title}]({w_url})" + (f"，{w_date}" if w_date else ""))
+        work_text = "；".join(work_cells) if work_cells else f"[{name}]({entry})"
+        verified_at = clean_cell(item.get("verifiedAt") or item.get("proposedAt") or default_day)[:10]
+        new_rows.append(f"| {category_cell} | [{name}]({entry}) | {reason} | {work_text} | {verified_at} |")
+        existing_keys.add(key)
+
+    if not new_rows:
+        return 0
+
+    section_header = "## 持续关注的来源"
+    if section_header not in doc:
+        raise ValueError("Missing '## 持续关注的来源' section in SOURCES.md")
+    head, sep, tail = doc.partition(section_header)
+    next_sec = re.search(r"\n##\s+", tail)
+    if next_sec:
+        pos = next_sec.start()
+        updated = head + sep + tail[:pos].rstrip() + "\n" + "\n".join(new_rows) + "\n" + tail[pos:]
+    else:
+        updated = doc.rstrip() + "\n" + "\n".join(new_rows) + "\n"
+    sources_md_path.write_text(updated, encoding="utf-8")
+    return len(new_rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -209,10 +314,27 @@ def main():
     prop_cmd.add_argument("--feed-url")
     prop_cmd.add_argument("--out", type=Path, default=PROPOSALS)
 
+    apply_cmd = sub.add_parser("apply", help="Merge qualified sources from sources-pending.json into SOURCES.md")
+    apply_cmd.add_argument("--from", dest="pending_file", type=Path, required=True)
+    apply_cmd.add_argument("--sources", type=Path, default=SOURCES_MD)
+    apply_cmd.add_argument("--date", help="Verification date (YYYY-MM-DD)")
+    apply_cmd.add_argument("--sync-registry", action="store_true", help="Also regenerate sources/registry.json")
+    apply_cmd.add_argument("--registry-out", type=Path, default=REGISTRY)
+
     args = parser.parse_args()
     if args.command == "propose":
         added = propose_source(args.out, args.name, args.url, args.category, args.reason, args.feed_url)
         print("Added source proposal." if added else "Source URL already in proposals.")
+        return
+
+    if args.command == "apply":
+        count = apply_pending_sources(args.pending_file, args.sources, day=args.date)
+        print(f"Applied {count} new sources into {args.sources}")
+        if args.sync_registry and count > 0:
+            registry = parse_sources_markdown(args.sources)
+            args.registry_out.parent.mkdir(parents=True, exist_ok=True)
+            args.registry_out.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Synced {registry['sourceCount']} sources to {args.registry_out}")
         return
 
     sources_path = getattr(args, "sources", SOURCES_MD)

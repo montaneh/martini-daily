@@ -20,8 +20,8 @@ python3 -B scripts/sync_source_registry.py sync
 # 2. 汇聚当日候选（离线模式，读取 x-briefs / grok-briefs / gpt-briefs）
 python3 -B scripts/collect_candidates.py --date 2026-12-25
 
-# 3. 汇聚当日候选并实时抓取 registry.json 中的 RSS/Atom 订阅源
-python3 -B scripts/collect_candidates.py --date 2026-12-25 --fetch-feeds
+# 3. 汇聚当日候选并实时抓取 registry.json 中的 RSS/Atom 订阅源 + X 免登录 oEmbed 原帖核验
+python3 -B scripts/collect_candidates.py --date 2026-12-25 --fetch-feeds --resolve-x
 
 # 4. 记录动态发现的新来源到待审提案
 python3 -B scripts/sync_source_registry.py propose \
@@ -29,6 +29,11 @@ python3 -B scripts/sync_source_registry.py propose \
   --url "https://example.com" \
   --category emerging-tech \
   --reason "持续发布一手硬件原型与实测"
+
+# 5. 将已批准私稿中的 sources-pending.json（或提案队列）幂等合并写回 SOURCES.md
+python3 -B scripts/sync_source_registry.py apply \
+  --from /path/to/sources-pending.json \
+  --date 2026-12-25
 ```
 
 ## GPT / GrokBot 投递格式

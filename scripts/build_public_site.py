@@ -884,14 +884,16 @@ link_only_music_video = is_link_only_embed
 
 def primary_player(item, *, detail=False):
     image = item.get("image") or {}
-    embed = image.get("embed")
-    if not external(embed):
-        return ""
-    if is_link_only_embed(item):
-        source = image.get("page") or item["url"]
+    if is_link_only_embed(item) and not image.get("src"):
+        source = image.get("page") or item.get("url")
+        if not external(source):
+            return ""
         label = image.get("alt") or item["title"]
         return (f'<a class="original-link" href="{html(source)}" target="_blank" '
                 f'rel="noopener noreferrer">{html(label)}</a>')
+    embed = image.get("embed")
+    if not external(embed):
+        return ""
     parsed = urlsplit(embed)
     prefix = {"player.vimeo.com": "/video/", "bandcamp.com": "/EmbeddedPlayer/"}.get(parsed.netloc)
     if not (YOUTUBE_PLAYER.fullmatch(embed) or
