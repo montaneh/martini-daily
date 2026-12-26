@@ -1,0 +1,167 @@
+{
+  "alert-003": null,
+  "alert-015": {
+    "src": "https://arxiv.org/html/2612.30820v1/corticall_overview.png",
+    "alt": "CortiCall system overview",
+    "credit": "Michal Olak et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.30820",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "alert-030": {
+    "src": "https://montaneh.github.io/martini-daily/images/daily-020-audio-weight-figure-2.png",
+    "alt": "Figure 2: participant ratings for pitch, loudness and timbre",
+    "credit": "Wanali & Langbehn · GI VR/AR 2026",
+    "page": "https://dl.gi.de/items/83482eba-a6c1-4826-964a-ad691d88013c",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "display": "contain"
+  },
+  "alert-044": {
+    "src": "https://www.hamk.fi/wp-content/uploads/2025/02/5.jpg",
+    "alt": "Ripple haptic sleeve prototype on the HAMK research project page",
+    "credit": "HAMK",
+    "page": "https://www.hamk.fi/en/projects/smart-wearables-for-team-strengthening/",
+    "license": "https://www.hamk.fi/en/projects/smart-wearables-for-team-strengthening/",
+    "display": "contain"
+  },
+  "alert-047": null,
+  "alert-065": null,
+  "alert-084": null,
+  "alert-089": null,
+  "work-233": null,
+  "alert-090": null,
+  "ar-2612-35127": {
+    "src": "https://arxiv.org/html/2612.35127v1/response.png",
+    "alt": "Response plot from the paper",
+    "credit": "Mateusz Modrzejewski et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.35127",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "ar-2612-38000": {
+    "src": "https://arxiv.org/html/2612.38000v1/figures/fig_chi_genai_cst_landscape.png",
+    "alt": "Overview charts for the 202-paper corpus",
+    "credit": "Daijin Yang et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.38000",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "ar-2612-38281": {
+    "src": "https://arxiv.org/html/2612.38281v1/threeangles.png",
+    "alt": "asEars prototype and three views of the device",
+    "credit": "Ken Takaki et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.38281",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "ar-2612-38557": null,
+  "ar-2612-38842": null,
+  "ar-2612-40556": null,
+  "ar-2612-40558": null,
+  "ar-2612-40640": {
+    "src": "https://arxiv.org/html/2612.40640v1/pyramid.png",
+    "alt": "Benchmark structure from the paper",
+    "credit": "Junmin Gong et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.40640",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "ar-2612-40796": null,
+  "ar-2612-40848": {
+    "src": "https://arxiv.org/html/2612.40848v1/figs/Teaser.png",
+    "alt": "Smart-glasses task examples from the study",
+    "credit": "Xianhao Carton Liu et al. · arXiv",
+    "page": "https://arxiv.org/html/2612.40848",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "display": "contain"
+  },
+  "ar-2612-40954": null,
+  "armonii-sway": null,
+  "brain-token": null,
+  "deep-100": {
+    "src": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini_transcribe_bundle__blog-header.width-1300.jpg",
+    "alt": "Gemini Transcribe announcement graphic",
+    "credit": "Google",
+    "page": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "license": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "display": "contain"
+  },
+  "feed-37-0": null,
+  "feed-38-14": null,
+  "feed-38-3": {
+    "src": "https://www.sinevibes.com/media/rerun/screen/SinevibesRerun-v3-title.png",
+    "alt": "Rerun v3 plugin interface",
+    "credit": "Sinevibes",
+    "page": "https://www.sinevibes.com/rerun/",
+    "license": "https://www.sinevibes.com/rerun/",
+    "display": "contain"
+  },
+  "feed-38-5": {
+    "src": "https://www.synthtopia.com/wp-content/uploads/2026/12/carrier-synth-fm-synthesizer.jpg",
+    "alt": "Carrier Synth FM synthesizer interface",
+    "credit": "Synthtopia",
+    "page": "https://www.synthtopia.com/content/2026/12/24/paulk-soundworks-carrier-synth-puts-four-operator-fm-synthesis-on-one-screen/",
+    "license": "https://www.synthtopia.com/content/2026/12/24/paulk-soundworks-carrier-synth-puts-four-operator-fm-synthesis-on-one-screen/",
+    "display": "contain"
+  },
+  "feed-38-7": {
+    "src": "https://in.modbap.com/plugins/mpc/media/live3-front.webp",
+    "alt": "Tape Theory running on an MPC Live III",
+    "credit": "Modbap",
+    "page": "https://in.modbap.com/plugins/mpc/",
+    "license": "https://in.modbap.com/plugins/mpc/",
+    "display": "contain"
+  },
+  "feed-38-9": null,
+  "fitts-reaching-assistance": null,
+  "motor-imagery-session-monitor": null,
+  "page-103-8": {
+    "src": "https://spacekidlabs.com/tools/weird-fuzz.webp",
+    "alt": "WEIRD FUZZ plugin interface",
+    "credit": "SPACEKID LABS",
+    "page": "https://spacekidlabs.com/tools/weird-fuzz",
+    "license": "https://spacekidlabs.com/tools/weird-fuzz",
+    "display": "contain"
+  },
+  "page-103-9": {
+    "src": "https://spacekidlabs.com/tools/alias-filter.webp",
+    "alt": "ALIAS FILTER plugin interface",
+    "credit": "SpaceKid Labs",
+    "page": "https://spacekidlabs.com/tools/alias-filter",
+    "license": "https://spacekidlabs.com/tools/alias-filter",
+    "display": "contain"
+  },
+  "page-127-26": null,
+  "page-144-5": {
+    "src": "https://images.ctfassets.net/p762jor363g1/EOSIOAUEgupm7JUnCBVLh/c67a4143c1939243cc3186f0602e9296/4.1.png",
+    "alt": "Feature illustration from Spotify Research",
+    "credit": "Spotify Research",
+    "page": "https://research.atspotify.com/2026/12/causal-representations-for-generalisable-recommendation",
+    "license": "https://research.atspotify.com/2026/12/causal-representations-for-generalisable-recommendation",
+    "display": "contain"
+  },
+  "page-225-167": null,
+  "page-459-28": null,
+  "page-464-12": {
+    "src": "https://musictech.com/wp-content/uploads/2026/12/alphatheta-hdj-f9-hero@2000x1500-1068x801.jpg",
+    "alt": "AlphaTheta HDJ-F9 headphones and transmitter",
+    "credit": "MusicTech",
+    "page": "https://musictech.com/reviews/dj/alphatheta-hdj-f9-headphones/",
+    "license": "https://musictech.com/reviews/dj/alphatheta-hdj-f9-headphones/",
+    "display": "contain"
+  },
+  "page-49-38": null,
+  "page-50-26": null,
+  "page-75-45": {
+    "src": "https://cdn.sanity.io/images/cwdo0dfy/production/593398dbce747d85f073cc5618ccedef3c4a1c8a-2400x1382.png",
+    "alt": "TONE3000 map of guitar tones",
+    "credit": "TONE3000",
+    "page": "https://www.tone3000.com/blog/search-by-audio-tone2vec",
+    "license": "https://www.tone3000.com/blog/search-by-audio-tone2vec",
+    "display": "contain"
+  },
+  "personal-music-captions": null,
+  "proof-offloading": null,
+  "suno-mpe": null,
+  "temperley-musical-structures": null
+}

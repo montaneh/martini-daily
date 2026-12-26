@@ -70,12 +70,25 @@ def import_reviewed_media(database, submission, day, articles):
         archived = {a["id"]: a for a in read_articles(db, day)}
         for identifier, image in images.items():
             original = originals[identifier]
-            if original.get("textOnly") is not True or "image" in original:
-                raise ValueError(f"{identifier} was not submitted as text only.")
-            if not isinstance(image, dict) or image.keys() - {"alt", "credit", "page", "license", "display", "src", "embed"}:
-                raise ValueError(f"Unexpected media fields for {identifier}.")
-            updated = dict(original, image=image)
-            del updated["textOnly"]
+            old_visual = original.get("image") or {}
+            editorial_diagram = (
+                day == "2026-12-26"
+                and old_visual.get("credit") == "马天尼 DAILY"
+                and old_visual.get("src", "").startswith(
+                    "https://montaneh.github.io/martini-daily/images/md-20261226-"
+                )
+            )
+            if not editorial_diagram and (original.get("textOnly") is not True or "image" in original):
+                raise ValueError(f"{identifier} was not submitted as text only or scoped for a diagram correction.")
+            updated = dict(original)
+            if image is None and editorial_diagram:
+                updated.pop("image")
+                updated["textOnly"] = True
+            else:
+                if not isinstance(image, dict) or image.keys() - {"alt", "credit", "page", "license", "display", "src", "embed"}:
+                    raise ValueError(f"Unexpected media fields for {identifier}.")
+                updated["image"] = image
+                updated.pop("textOnly", None)
             validate_article(updated, 0, day)
             current = archived.get(identifier)
             # Backdated imports can acquire a revision date during upsert.
