@@ -182,6 +182,7 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 音乐科技与乐器 | [Sound Connections](https://soundconnections.io/) | 关注音乐技术、制作流程与产业变化的署名访谈，部分单集提供逐字稿。核对产品方背景，把嘉宾观点与可独立验证的性能、授权和分账规则分开。 | [Jongpil Lee 谈 AI 音乐归因](https://soundconnections.io/sound-connections/175-ai-attribution-and-the-new-music-economy-jongpil-lee/)，2026-12-09 | 2026-12-12 |
 | 音乐科技与乐器 | [Music Ally](https://musically.com/) | 音乐产业专业媒体。每日浏览新闻、专题和往期，关注创作工具、数字乐器、AI 音乐、互动体验与授权。用官方 RSS 补查，产品和授权信息回查一手出处。 | [Aiode 与 Delphos 创作工具](https://musically.com/2026/12/17/aiode-and-delphos-open-up-their-ai-music-tech-to-more-creators/)，2026-12-17；[Roblox 与用户创作趋势](https://musically.com/2026/12/16/reports-explore-2026s-big-trends-with-roblox-and-ugc-gaming/)，2026-12-16 | 2026-12-18 |
 | 音乐科技与乐器 | [designboom](https://www.designboom.com/) | 跟踪声音装置、交互设计与艺术家的创作方法，区分编辑报道和作者投稿，回查作品原始记录。 | [Sonic Motion](https://www.designboom.com/design/sonic-motion-installation-jentsch-vollenweider-han-ferrara-06-30-2015/)，2015-06-30；[Yuri Suzuki 的 UTOOTO 互动声学装置](https://www.designboom.com/art/in-yuri-suzuki-utooto-sonic-interactive-installation-modular-horns-london-08-11-2025/)，2025-08-11 | 2026-12-18 |
+| 时尚与艺术品 | [National Gallery of Art](https://www.nga.gov/) | 馆方编目、图像细读、收藏来源及权利可交叉核实，海达宴席与伦勃朗自画像两篇独立原作已选，网页首发日不明。 | [Banquet Piece with Mince Pie](https://www.nga.gov/artworks/72869-banquet-piece-mince-pie)；[Self-Portrait](https://www.nga.gov/artworks/79-self-portrait) | 2026-12-25 |
 
 ## 书籍选题
 
