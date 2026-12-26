@@ -619,7 +619,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <script src="{asset_url("language.js")}?v=20261218"></script>
   <script src="{THEME_SCRIPT}"></script>
   <link rel="stylesheet" href="{asset_url("language.css")}?v=20261218">
-  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261210-daily-books">
+  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261226-vector-contain">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="stylesheet" href="{THEME_STYLE}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
