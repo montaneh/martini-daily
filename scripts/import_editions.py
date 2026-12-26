@@ -78,8 +78,20 @@ def import_reviewed_media(database, submission, day, articles):
                     "https://montaneh.github.io/martini-daily/images/md-20261226-"
                 )
             )
-            if not editorial_diagram and (original.get("textOnly") is not True or "image" in original):
-                raise ValueError(f"{identifier} was not submitted as text only or scoped for a diagram correction.")
+            link_poster = (
+                old_visual.get("display") == "link"
+                and bool(old_visual.get("embed"))
+                and isinstance(image, dict)
+                and image.get("display") == "link"
+                and image.get("page") == old_visual.get("page")
+                and image.get("credit") == old_visual.get("credit")
+                and image.get("license") == old_visual.get("license")
+                and bool(image.get("src"))
+                and "embed" not in image
+            )
+            if (not editorial_diagram and not link_poster
+                    and (original.get("textOnly") is not True or "image" in original)):
+                raise ValueError(f"{identifier} was not submitted as text only or scoped for a media correction.")
             updated = dict(original)
             if image is None and editorial_diagram:
                 updated.pop("image")

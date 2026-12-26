@@ -163,5 +163,13 @@
   "personal-music-captions": null,
   "proof-offloading": null,
   "suno-mpe": null,
-  "temperley-musical-structures": null
+  "temperley-musical-structures": null,
+  "artlens-studio-collage": {
+    "alt": "前往克利夫兰艺术博物馆官方频道查看 Studio Play 档案",
+    "credit": "Cleveland Museum of Art",
+    "display": "link",
+    "license": "https://artsandculture.google.com/asset/artlens-studio-collage-maker-the-cleveland-museum-of-art/tgGtu4UXDk6Bhw?hl=en",
+    "page": "https://www.youtube.com/watch?v=xh7KIRO4cHg",
+    "src": "https://i.ytimg.com/vi/xh7KIRO4cHg/hqdefault.jpg"
+  }
 }
