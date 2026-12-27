@@ -324,7 +324,7 @@ def render_card(item, *, category=None):
     detail = article_path(item_id)
     title = link(detail, item["title"], "public-card-title article-title-link")
     source = source_name(item)
-    picture = item.get("_visual") or primary_player(item) or picture_markup(item)
+    picture = card_visual(item) or picture_markup(item)
     audio = item.get("_audio", "")
     issue = item["issueDate"]
     context = time_html(issue)
@@ -863,7 +863,10 @@ def story_figure(item):
     markup = detail_figure(item)
     if item.get("_supplemental"):
         markup += detail_figure({**item, "image": item["_supplemental"]})
-    return markup + item.get("_visual", "")
+    visual = item.get("_visual") or ""
+    if item.get("_visual_has_video") and not (item.get("image") or {}).get("embed"):
+        return visual + markup
+    return markup + visual
 
 
 LEGACY_LINK_ONLY_EMBEDS_2026_12_24 = frozenset({
@@ -884,7 +887,9 @@ link_only_music_video = is_link_only_embed
 
 def primary_player(item, *, detail=False):
     image = item.get("image") or {}
-    if is_link_only_embed(item) and not image.get("src"):
+    if is_link_only_embed(item):
+        if image.get("src"):
+            return ""
         source = image.get("page") or item.get("url")
         if not external(source):
             return ""
@@ -910,6 +915,13 @@ def primary_player(item, *, detail=False):
         return frame
     modifier = " media-embed-square" if square else ""
     return f'<div class="card-visual media-embed{modifier}">{frame}</div>'
+
+
+def card_visual(item):
+    reviewed_visual = item.get("_visual") or ""
+    if item.get("_visual_has_video") or is_link_only_embed(item):
+        return reviewed_visual or primary_player(item)
+    return primary_player(item) or reviewed_visual
 
 
 def detail_figure(item):
@@ -1267,7 +1279,9 @@ def render_archive(source, database, output):
     supplemental = supplemental_videos(source, items)
     for item in items:
         item["_supplemental"] = supplemental.get(item["id"])
-    visuals = json.dumps(prepare_visuals(source, items), ensure_ascii=False, separators=(",", ":"))
+    prepare_visuals(source, items)
+    card_visuals = {item["id"]: markup for item in items if (markup := card_visual(item))}
+    visuals = json.dumps(card_visuals, ensure_ascii=False, separators=(",", ":"))
     players = json.dumps(prepare_audio(source, items), ensure_ascii=False, separators=(",", ":"))
     links_script = release / "article-links.js"
     links_script.write_text(f"window.MARTINI_PUBLIC_ARTICLE_IDS = {catalog};\n"

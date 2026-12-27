@@ -914,11 +914,12 @@
       return;
     }
 
-    if (image.embed) {
+    if (image.embed && image.display !== "link") {
       const player = document.createElement("iframe");
       player.title = image.alt;
       player.loading = "lazy";
       player.referrerPolicy = "strict-origin-when-cross-origin";
+      player.allow = "encrypted-media; picture-in-picture";
       player.allowFullscreen = true;
       player.src = image.embed;
       const panel = document.createElement("div");

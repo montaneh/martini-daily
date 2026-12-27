@@ -83,6 +83,7 @@ def prepare_visuals(source, items):
     cards = {}
     for item in items:
         item.pop("_visual", None)
+        item.pop("_visual_has_video", None)
         key = item["id"]
         record = records.get(key)
         image = item.get("image") or {}
@@ -97,6 +98,8 @@ def prepare_visuals(source, items):
             continue
         if record.get("source") != item["url"] or not record.get("visuals"):
             raise ValueError(f"Visual source mismatch for {key}")
-        figures = "".join(visual_markup(v) for v in record["visuals"])
+        visuals = sorted(record["visuals"], key=lambda v: not ("video" in v or "embed" in v))
+        item["_visual_has_video"] = "video" in visuals[0] or "embed" in visuals[0]
+        figures = "".join(visual_markup(visual) for visual in visuals)
         cards[key] = item["_visual"] = f'<div class="source-visual">{figures}</div>'
     return cards
