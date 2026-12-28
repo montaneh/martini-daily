@@ -185,6 +185,12 @@ Grok 简报已到且能补足栏目缺口时，可从 `sources/x-briefs/` 选具
 | 时尚与艺术品 | [National Gallery of Art](https://www.nga.gov/) | 馆方编目、图像细读、收藏来源及权利可交叉核实，海达宴席与伦勃朗自画像两篇独立原作已选，网页首发日不明。 | [Banquet Piece with Mince Pie](https://www.nga.gov/artworks/72869-banquet-piece-mince-pie)；[Self-Portrait](https://www.nga.gov/artworks/79-self-portrait) | 2026-12-25 |
 | 互动艺术工作室 | [ART+COM Studios](https://artcom.de/en/) | 工作室两件不同年份的原创装置均核过正式项目页并入选。 | [Bodymover](https://artcom.de/en/?project=bodymover-2)；[Grasp Pendulum](https://artcom.de/en/?project=grasp-pendulum) | 2026-12-26 |
 | 数字乐器研究组 | [Augmented Instruments Laboratory](https://instrumentslab.org/) | HaptiCoupler 入选，另核 TouchKeys 键面触摸感测项目，两项原作有独立项目页。 | [The HaptiCoupler](https://instrumentslab.org/project/hapticoupler)，2025-01；[TouchKeys](https://instrumentslab.org/project/touchkeys-2) | 2026-12-27 |
+| 时尚与艺术品 | [Daily tous les jours](https://www.dailytouslesjours.com/en/work) | 工作室公开两件不同作品的输入、声音映射和协作条件。日期取原页 datePublished。 | [Daydreamer](https://www.dailytouslesjours.com/en/work/daydreamer)，2022-12-19；[Musical Swings Buchheim](https://www.dailytouslesjours.com/en/work/musical-swings-buchheim)，2023-10-16 | 2026-12-27 |
+| 时尚与艺术品 | [Ying Gao](https://yinggao.ca/) | 设计师分别记录光驱动模仿和目光触发，原页仅标创作年份，依次为2007与2013。 | [Living Pod](https://yinggao.ca/interactifs/living-pod/)，2007；[(no)where (now)here](https://yinggao.ca/interactifs/nowhere-nowhere/)，2013 | 2026-12-27 |
+| 脑认知科学 | [Exploratorium](https://www.exploratorium.edu/exhibits) | 馆方记录金属条有效长度、抛物面声学与克拉尼图形，日期取展品页 article:published_time。 | [Pitch Slider](https://www.exploratorium.edu/exhibits/pitch-slider)，2026-01-22；[Listening Vessels](https://www.exploratorium.edu/exhibits/listening-vessels)，2026-09-25 | 2026-12-27 |
+| 时尚与艺术品 | [ENESS](https://www.eness.com/) | 两件互动公共艺术均有独立项目说明；日期取各官网项目 item.publishOn UTC，非首展日。 | [JEM](https://www.eness.com/permanent/jem)，2019-07-02；[Sonic Light Bubble](https://www.eness.com/temporary/sonic-light-bubble)，2019-07-02 | 2026-12-27 |
+| 音乐科技与乐器 | [MIT Media Lab](https://www.media.mit.edu/) | 核对两项不同乐器研究。日期分别取实验室出版记录及 VocalCords 首演事件，不作为项目页面首发时间。 | [SoundFORMS: Manipulating Sound Through Touch](https://www.media.mit.edu/publications/soundforms-chi16/)，2016-02-16；[In Tense Dimensions · VocalCords](https://www.media.mit.edu/projects/vocal-cords/events/)，2023-06-30 | 2026-12-27 |
+| 音乐科技与乐器 | [EJTECH](https://ejtech.studio/) | 核实织物扬声器与印刷控制器两件不同作品，年份取公开展出年。 | [Dung Dkar Cloak](https://ejtech.studio/DUNG-DKAR)，2023；[Liquid MIDI](https://ejtech.studio/LIQUID-MIDI)，2017 | 2026-12-28 |
 
 ## 书籍选题
 
