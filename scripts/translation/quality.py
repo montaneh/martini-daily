@@ -11,11 +11,14 @@ _ZH_SCALE = {"万": 4, "百万": 6, "千万": 7, "亿": 8, "十亿": 9, "百亿"
              "千亿": 11, "万亿": 12, "百万亿": 14, "千万亿": 15}
 _EN_SCALE = {"thousand": 3, "million": 6, "billion": 9, "trillion": 12, "quadrillion": 15}
 _ZH_AMOUNT = re.compile(rf"({_NUMBER})\s*({'|'.join(sorted(_ZH_SCALE, key=len, reverse=True))})")
+# Attributive and suspended compounds include “2.7-billion-parameter”
+# and “1.3-billion- and 2.7-billion-parameter”.
+_EN_SCALE_SUFFIX = rf"(?:\s*|[-‐])({'|'.join(_EN_SCALE)})\b"
 _EN_AMOUNT = re.compile(
-    rf"({_NUMBER})(?:\s*({'|'.join(_EN_SCALE)})\b|(?:e|\s*[×x*]\s*10\s*\^\s*)\+?(\d{{1,2}}))?"
+    rf"({_NUMBER})(?:{_EN_SCALE_SUFFIX}|(?:e|\s*[×x*]\s*10\s*\^\s*)\+?(\d{{1,2}}))?"
 )
 _SHARED_UNIT = re.compile(
-    rf"({_NUMBER})\s*(?:to|[-–—])\s*{_NUMBER}\s*({'|'.join(_EN_SCALE)})\b"
+    rf"({_NUMBER})\s*(?:to|[-–—])\s*{_NUMBER}{_EN_SCALE_SUFFIX}"
 )
 
 

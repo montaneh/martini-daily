@@ -29,6 +29,14 @@ class NumericTests(unittest.TestCase):
         self.assertEqual(validate_pair("3,000 万至 3,500 万美元", "$30 to 35 million"), [])
         self.assertTrue(validate_pair("726 亿总参数", "7.26 billion total parameters"))
 
+    def test_hyphenated_parameter_counts(self):
+        zh = "3.7 亿、13 亿和 27 亿参数"
+        en = "370-million-, 1.3-billion- and 2.7-billion-parameter versions"
+        self.assertEqual(validate_pair(zh, en), [])
+        self.assertEqual(validate_pair(zh, en.replace("-", "‑")), [])
+        self.assertTrue(validate_pair(zh, en.replace("1.3-billion", "1.3-million")))
+        self.assertTrue(validate_pair(zh, en.replace("2.7-billion", "3.7-billion")))
+
     def test_percentages(self):
         zh = "从 55％ 升至 91%。"
         self.assertEqual(validate_pair(zh, "Up from 55.0 percent to 91%."), [])
