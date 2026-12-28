@@ -647,5 +647,77 @@
         "license": "https://creativecommons.org/publicdomain/zero/1.0/"
       }
     ]
+  },
+  "meta-fair-paired-prompts": {
+    "source": "https://arxiv.org/abs/2507.02533",
+    "visuals": [
+      {
+        "alt": "Workflow for generating, running, and evaluating paired-prompt tests.",
+        "credit": "Miguel Romero-Arjona et al. · arXiv:2507.02533v2 · Fig. 1 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "page": "https://arxiv.org/pdf/2507.02533v2#page=9",
+        "src": "https://arxiv.org/html/2507.02533v2/approach_overview.png"
+      }
+    ]
+  },
+  "alert-003": {
+    "source": "https://arxiv.org/abs/2611.41402",
+    "visuals": [
+      {
+        "alt": "Memoro 2 architecture showing speech processing on the phone and server.",
+        "credit": "Wazeer Zulfikar, Sally Ahmed et al. · arXiv:2611.41402v1 · Fig. 3 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "page": "https://arxiv.org/pdf/2611.41402v1#page=6",
+        "src": "https://arxiv.org/html/2611.41402v1/system_overview.svg"
+      }
+    ]
+  },
+  "ar-2612-38557": {
+    "source": "https://arxiv.org/abs/2612.38557",
+    "visuals": [
+      {
+        "alt": "EPI-300K overview showing EEG acquisition, regional averaging, pretraining, and clinical readouts.",
+        "credit": "Maximilian Kalcher et al. · arXiv:2612.38557v1 · Fig. 1 · CC BY-NC-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "page": "https://arxiv.org/pdf/2612.38557v1#page=12",
+        "src": "https://arxiv.org/html/2612.38557v1/figure1hero.png"
+      }
+    ]
+  },
+  "fitts-reaching-assistance": {
+    "source": "https://arxiv.org/abs/2611.40094",
+    "visuals": [
+      {
+        "alt": "Reaching experiment: the participant display and the ArmMotus M2 planar robot.",
+        "credit": "Andrew Razjigaev et al. · arXiv:2611.40094v1 · Fig. 3 · CC BY-NC-SA 4.0 · Figure extracted from PDF",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "page": "https://arxiv.org/pdf/2611.40094v1#page=5",
+        "src": "https://montaneh.github.io/martini-daily/images/arxiv-2611.40094v1-fig3.png"
+      }
+    ]
+  },
+  "musicgo": {
+    "source": "https://arxiv.org/abs/2612.41009v1",
+    "visuals": [
+      {
+        "alt": "Comparison of three training schedules and policy update methods in the MusicGo paper.",
+        "credit": "Ziya Zhou et al. · arXiv:2612.41009v1 · Fig. 2 · CC BY-NC-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "page": "https://arxiv.org/pdf/2612.41009v1#page=7",
+        "src": "https://arxiv.org/html/2612.41009v1/method_comparison.png"
+      }
+    ]
+  },
+  "open-auditory": {
+    "source": "https://arxiv.org/abs/2612.36856v1",
+    "visuals": [
+      {
+        "alt": "BottleFlow architecture with the BaseEEG and PathFlow modules.",
+        "credit": "Xue Yuan et al. · arXiv:2612.36856v1 · Fig. 2 · CC BY-NC-SA 4.0 · Figure extracted from PDF",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "page": "https://arxiv.org/pdf/2612.36856v1#page=3",
+        "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.36856v1-fig2.png"
+      }
+    ]
   }
 }
