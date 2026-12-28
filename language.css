@@ -25,6 +25,27 @@
 .public-reading-header .language-choice { float: right; }
 .public-detail-page .public-detail-return { margin-inline-start: auto; }
 .public-detail-page .public-reading-header .public-reading-frame { flex-wrap: wrap; }
+.column-subscribe {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 100%;
+}
+.column-subscribe[hidden] { display: none; }
+.column-subscribe .button {
+  white-space: nowrap;
+  text-decoration: none;
+}
+.opportunities-entry { margin-top: 0; }
+@media (max-width: 720px) {
+  .column-subscribe { justify-self: start; align-items: flex-start; grid-column: 1 / -1; }
+  .column-subscribe .button { white-space: normal; }
+  .mobile-bar:has(.press-link) + .issue-hero .hero-topline span:first-child { opacity: 0; }
+}
 .translation-status {
   color: var(--muted);
   margin: .75rem 5% .25rem;

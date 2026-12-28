@@ -33,6 +33,8 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 完整归档保存在 [SQLite 数据库](./storage/archive.sqlite3)。期次 JSON 包含 `issue` 和 `articles`，其中 `issue` 填写 `date` 和 `note`。有内容的期次按发布日期从早到晚自动编号，最早一期为 001。编辑已有期次时，先导出整期 JSON。
 
+「离钳近」（Money Grip）不进入 SQLite 归档，也不改各日期刊或全站 RSS。每个工作日把一份 `columns/opportunities/YYYY-MM-DD.json` 放进仓库即可。文件名必须与其中的 `date` 相同。`items` 为当天商机，每条需要稳定的 `id`、`title` 和 `summary`；有来源时再写 `source`、`url`、`topic`、`evidence`、`tags`、`links`，以及 `whyClose`（为什么离钱近）和 `howToEnter`（怎么切入）。`whyClose` 与 `howToEnter` 可以是字符串，或由纯文本和 `{ "text", "url" }` 链接组成的列表。构建会生成 `/daily/opportunities/`、`/daily/opportunities/YYYY-MM-DD/` 和栏目 RSS/Atom。各栏目也可单独订阅，例如 `/daily/music-tech/rss.xml`。
+
 ```sh
 python3 scripts/archive_store.py read-issue YYYY-MM-DD > issue.json
 python3 scripts/archive_store.py upsert-issue issue.json
