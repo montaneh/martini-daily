@@ -214,5 +214,21 @@
     "credit": "The MIT Press",
     "alt": "The MIT Press paperback cover of Mind as Motion.",
     "display": "contain"
+  },
+  "unieqa": {
+    "src": "https://arxiv.org/html/2611.39805v1/intro.png",
+    "alt": "Figure 1. UniEQA overview showing the EEG question-answer format, abstraction levels and task families.",
+    "credit": "Yaojun Hu et al. · Fig. 1 · CC BY-NC-ND 4.0",
+    "page": "https://arxiv.org/pdf/2611.39805v1#page=1",
+    "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "display": "contain"
+  },
+  "bioserenity": {
+    "src": "https://arxiv.org/html/2612.37439v1/embedding_neighbours.svg",
+    "alt": "Figure 7(b). Neighbour correlations across EEG frequency bands in BioSerenity-H1 embeddings.",
+    "credit": "Antoine Honoré et al. · Fig. 7(b) · CC BY-NC-SA 4.0",
+    "page": "https://arxiv.org/pdf/2612.37439v1#page=10",
+    "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "display": "contain"
   }
 }
