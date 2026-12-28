@@ -1,8 +1,14 @@
-# 马天尼DAILY
+# 马天尼DAILY · MontaneDAILY
+
+[读今日马天尼日报](https://montaneh.github.io/daily/) · [专题](https://montaneh.github.io/daily/topics/human-enhancement/) · [策展人](https://montaneh.github.io/daily/about/#curator) · [往期](https://montaneh.github.io/daily/archive/)
+
+MontaneDAILY (马天尼日报) is a bilingual daily curated by Montane. I follow research, creative work and emerging products to explore how technology changes the way we think, make music and use our bodies. Each pick includes my reason for choosing it and a link to the original source.
+
+[About & consulting](https://montaneh.github.io/daily/en/) · [Human enhancement](https://montaneh.github.io/daily/en/topics/human-enhancement/) · [Music and interaction](https://montaneh.github.io/daily/topics/ai-instruments/#curator-note)
 
 马天尼DAILY 是 Montane 策展、支持中英双语阅读的日报，以人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）为编辑主线。栏目涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品，以及 AI Thinker Watch。新兴科技、脑认知科学和瑜伽也推荐优质中英文书籍。
 
-[阅读马天尼DAILY](https://montaneh.github.io/daily/) · [每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [书籍专题](https://montaneh.github.io/daily/topics/books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [日期归档](https://montaneh.github.io/daily/archive/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
+[每日书籍推荐](https://montaneh.github.io/daily/daily-books/) · [书籍专题](https://montaneh.github.io/daily/topics/books/) · [AI Thinker Watch](https://montaneh.github.io/daily/ai-thinker-watch/) · [RSS](https://montaneh.github.io/daily/rss.xml) · [Atom](https://montaneh.github.io/daily/atom.xml)
 
 ## 阅读与筛选
 

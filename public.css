@@ -151,6 +151,34 @@
   border-inline-start: .2rem solid var(--button);
   font-weight: 750;
 }
+.public-about :is(#curator, #consulting) { scroll-margin-block-start: 1rem; }
+.public-about a { text-underline-offset: .2em; }
+.public-about a:is(:hover, :focus-visible) { text-decoration-thickness: .12em; }
+.public-about .about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-block: .6rem 1.2rem;
+  font-size: .94rem;
+}
+.public-about .about-links a, .public-about #consulting a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 650;
+}
+.public-about #consulting {
+  margin-block-start: 1.6rem;
+  padding-block-start: 1.3rem;
+  border-block-start: 1px solid var(--line);
+}
+.public-about #consulting p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+}
+.public-about #consulting span { color: var(--muted); font-size: .9rem; }
 .public-category-intro { max-width: 76ch; }
 .public-section-stack { padding-bottom: 2rem; }
 .public-source-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; }

@@ -188,6 +188,8 @@ def read_documents(output, sitemap, manifest):
             continue
         path = "/" + file.parent.relative_to(output).as_posix() + "/"
         body = file.read_bytes()
+        if path == BASE:
+            require(len(body) < 1_500_000, f"{path}: homepage HTML is too large ({len(body)} bytes)")
         require_manifest_blob(manifest, relative, body)
         doc = Document(body.decode("utf-8")).root
         kind = page_type(path)
@@ -321,6 +323,11 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     needed = {primary, "Person"} | ({"BreadcrumbList"} if kind != "home" else set())
     require(needed.issubset(types), f"{path}: missing Schema.org nodes {needed - types.keys()}")
     require(types["Person"].get("name") == "Montane", f"{path}: incorrect Schema.org author")
+    identity = types["Person"]
+    require(identity.get("@id") == SITE_URL + "#montane"
+            and identity.get("url") == canonical(ABOUT_PATH) + "#curator"
+            and {"https://github.com/montaneh", "https://www.linkedin.com/in/montane-m-huang-725163130/"}
+            == set(identity.get("sameAs", [])) and not identity.get("alternateName"), f"{path}: inconsistent curator identity")
     data = types[primary]
     require(data.get("url") == canonical(path), f"{path}: structured data URL differs from sitemap")
     if kind == "home":
@@ -424,6 +431,12 @@ def verify_topic(main, path, kind):
         ("topic-history", path != BOOKS_PATH, (ARTICLE_PATH, EN_PATH + "articles/", BASE + "issues/")),
         ("topic-related", False, (TOPIC_PATH, EN_PATH + "topics/")),
     )
+    if path in {TOPIC_PATH + slug + "/" for slug in ("ai-instruments", "ai-hardware", "body-awareness")}:
+        note = exactly_one(main.find("section", css="curator-note", visible_only=True), f"{path}: curator note missing")
+        require(len(readable_paragraphs(note)) >= 3 and len(list(note.find("time"))) == 1
+                and any(a.attrs.get("href", "").startswith("https://") for a in note.find("a"))
+                and any(a.attrs.get("href") == ABOUT_PATH + "#consulting" for a in main.find("a")),
+                f"{path}: missing curator evidence, date or consulting link")
     for class_name, required, prefixes in sections:
         blocks = list(main.find(css=class_name, visible_only=True))
         if not blocks and not required:
@@ -520,6 +533,14 @@ def verify_readable(doc, path, kind):
     main = exactly_one(doc.find("main"), f"{path}: expected a single main element")
     readable_copy = main.text()
     require("Montane" in readable_copy, f"{path}: missing visible Montane byline or attribution")
+    if kind in ("about", "en-about"):
+        for target in ("curator", "consulting"):
+            exactly_one((node for node in main.find(visible_only=True) if node.attrs.get("id") == target),
+                        f"{path}: missing or repeated {target} target")
+        destinations = {a.attrs.get("href", "") for a in main.find("a", visible_only=True)}
+        require({BASE, "#consulting", ARTICLE_PATH + "calculator/", TOPIC_PATH + "body-awareness/"} <= destinations
+                and any(href.startswith("mailto:") and len(href) > 7 for href in destinations),
+                f"{path}: missing reading example, homepage or contact")
     if kind == "about":
         require(h1.text() == "关于马天尼DAILY", f"{path}: incorrect About heading")
         about = exactly_one(main.find(css="public-about", visible_only=True), f"{path}: missing About content")
@@ -528,15 +549,13 @@ def verify_readable(doc, path, kind):
                 f"{path}: About must have visible Chinese and English sections")
         chinese, english = sections
         zh_paragraphs = tuple(p.text() for p in chinese.find("p", visible_only=True))
-        require(zh_paragraphs[:2] == (
-            "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。",
-            "我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、"
-            "创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。",
-        ), f"{path}: incorrect Chinese brand introduction")
-        require(len(zh_paragraphs) >= 3 and all(
-            term in zh_paragraphs[2] for term in ("人类潜能增强", "人类能力增强", "Human Enhancement",
-                                                  "Human Augmentation", "AI Thinker Watch")
-        ), f"{path}: missing editorial mission")
+        require(zh_paragraphs[0] ==
+                "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。",
+                f"{path}: incorrect Chinese brand introduction")
+        require(len(zh_paragraphs) >= 3 and "我是 Montane" in zh_paragraphs[1] and all(
+            term in chinese.text() for term in ("策展人", "人类潜能增强", "人类能力增强", "Human Enhancement",
+                                               "Human Augmentation", "AI Thinker Watch", "原文", "证据")
+        ), f"{path}: missing editorial mission or curator")
         en_heading = exactly_one(english.find("h2", visible_only=True), f"{path}: missing English About heading")
         require(en_heading.text() == "About MontaneDAILY", f"{path}: incorrect English heading")
         en_paragraphs = tuple(p.text() for p in english.find("p", visible_only=True))
@@ -811,6 +830,46 @@ def verify_issue_numbers(docs):
         require(label.startswith(f"第 {numbers[day]} 期 · "), f"Wrong archive issue number for {day}")
 
 
+def verify_home(docs, catalog):
+    issues = [BASE + "issues/" + date + "/" for date in sorted(catalog, reverse=True)]
+    require(bool(issues), "Homepage needs at least one dated edition")
+    home = docs[BASE]
+    latest = docs[issues[0]]
+    main = exactly_one(home.find("main", visible_only=True), "Missing homepage content")
+    intro = exactly_one(main.find("nav", css="home-intro", visible_only=True), "Missing homepage introduction")
+    stack = exactly_one(main.find("div", css="section-stack", visible_only=True), "Missing homepage stories")
+    require(intro in main.children and stack in main.children and main.children.index(intro) < main.children.index(stack),
+            "Homepage introduction must precede the stories and survive interactive rendering")
+    require("马天尼日报（MontaneDAILY）由 Montane 策展。" in intro.text(), "Missing homepage curator credit")
+    links = {a.attrs.get("href") for a in intro.find("a", visible_only=True) if a.text()}
+    require({ABOUT_PATH, BASE + "archive/", TOPIC_PATH + "human-enhancement/"}.issubset(links),
+            "Missing homepage links to About, archive or human enhancement")
+    heading = exactly_one(main.find("h1", visible_only=True), "Missing homepage heading")
+    require(any(a.attrs.get("href") == issues[0] for a in heading.find("a", visible_only=True)),
+            "Homepage must link to the latest dated issue")
+    require(exactly_one(heading.find("time"), "Missing homepage date").attrs.get("datetime") == max(catalog),
+            "Wrong homepage date")
+    for key in ("issue-index", "issue-summary", "prev-issue", "next-issue"):
+        def control(page):
+            return exactly_one((node for node in page.find(visible_only=True) if node.attrs.get("id") == key),
+                               f"Missing {key} on homepage or latest issue")
+        require(control(main) == control(latest), f"Homepage {key} differs from the latest issue")
+    expected = exactly_one(latest.find("div", css="section-stack", visible_only=True), "Missing latest issue stories")
+    require(stack == expected and len(list(home.find("article", css="article-card"))) == len(catalog[max(catalog)]),
+            "Homepage must show only the complete latest edition, in the same sections and order")
+    recent = list(main.find("nav", css="home-editions", visible_only=True))
+    if len(issues) > 1:
+        past = exactly_one(recent, "Missing links to recent issues")
+        require([a.attrs.get("href") for a in past.find("a", visible_only=True) if a.text()]
+                == issues[1:7] + [BASE + "archive/"], "Missing or misordered recent issues on homepage")
+    else:
+        require(not recent, "Single-issue homepage has stale links to past issues")
+    archive = exactly_one(docs[BASE + "archive/"].find("section", css="public-archive-list", visible_only=True),
+                          "Missing public archive")
+    require([a.attrs.get("href") for a in archive.find("a", visible_only=True) if a.text()] == issues,
+            "The homepage archive must link to every issue in date order without JavaScript")
+
+
 def verify_aggregates(docs):
     catalog = {}
     for path, doc in docs.items():
@@ -862,6 +921,7 @@ def verify_aggregates(docs):
                 f"{path}: missing daily SomaFlow practice")
         catalog[day] = cards
 
+    verify_home(docs, catalog)
     issue_counts = {day: Counter(path.removeprefix(BASE).strip("/") for path in cards.values())
                     for day, cards in catalog.items()}
     archive_counts = sum(issue_counts.values(), Counter())
@@ -869,8 +929,8 @@ def verify_aggregates(docs):
     for path, doc in docs.items():
         kind = page_type(path)
         if kind in ("home", "category", "issue"):
-            day = path.strip("/").split("/")[-1]
-            expected_counts = issue_counts[day] if kind == "issue" else archive_counts
+            day = max(catalog) if kind == "home" else path.strip("/").split("/")[-1]
+            expected_counts = archive_counts if kind == "category" else issue_counts[day]
             expected_sidebar = {category: f"{expected_counts[category]:02}" for category in archive_counts}
             expected_sidebar["all"] = f"{sum(expected_counts.values()):02}"
             counts = {}
@@ -891,10 +951,10 @@ def verify_aggregates(docs):
             require(date_control.attrs.get("href") == expected_href, f"{path}: wrong all-dates URL")
             require([span.text() for span in date_control.find("span")] == ["全部日期", str(archive_total)],
                     f"{path}: all-dates count differs from the full archive")
-        if kind not in ("home", "category"):
+        if kind != "category":
             continue
         aggregate = list(doc.find("section", css="issue-date-group"))
-        expected = {day: {key: category for key, category in cards.items() if kind == "home" or category == path}
+        expected = {day: {key: category for key, category in cards.items() if category == path}
                     for day, cards in catalog.items()}
         dates = [section.attrs.get("data-issue-date") for section in aggregate]
         require(dates == sorted((day for day in expected if expected[day]), reverse=True),

@@ -40,7 +40,7 @@ ARCHIVE = "/daily/archive/"
 ABOUT = "/daily/about/"
 EN_HOME = "/daily/en/"
 ASSETS = "/martini-daily/"
-PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
+PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261228-curator"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
 THEME_STYLE = HOME + "themes.css?v=20261222-media"
 MEDIA_SCRIPT = HOME + "inline-media.js?v=20261228-1"
@@ -616,21 +616,17 @@ def daily_heading(template, title, index, summary):
     return replace(template, '<p id="issue-summary"></p>', f'<p id="issue-summary">{html(summary)}</p>')
 
 
-def issue_page(template, issue, issues, categories, revision, topics, opportunities=None):
+def single_issue_layout(template, issue, issues, categories, opportunities, *, permalink=False):
+    """Render the same complete edition on the homepage and its dated page."""
     day = issue["date"]
     by_category = {category["id"]: [item for item in issue["articles"] if item["category"] == category["id"]]
                    for category in categories}
     active = [category for category in categories if by_category[category["id"]]]
-    nav = [(BRAND, HOME), ("日期归档", ARCHIVE), (chinese_date(day), issue_path(day))]
-    top_titles = [item["title"] for item in issue["articles"][:3]]
-    description = f'{chinese_date(day)}的{BRAND}，由 Montane 策展整理 {issue["count"]} 条推荐。包括' + "、".join(top_titles) + "。"
-    meta = PageMeta(
-        f"{chinese_date(day)}日报 | {BRAND}", description, issue_path(day),
-        kind="article", published=day, modified=recorded_update(issue), topics=tuple(cat["name"] for cat in active),
-        sources=tuple(dict.fromkeys(item["url"] for item in issue["articles"])),
-    )
     template = static_sidebar(template, issues, categories, issue["articles"], issue=issue, opportunities=opportunities)
-    template = daily_heading(template, time_html(day, chinese_date(day)), f'ISSUE {issue["number"]}',
+    title = time_html(day, chinese_date(day))
+    if permalink:
+        title = f'<a href="{issue_path(day)}" class="public-card-title">{title}</a>'
+    template = daily_heading(template, title, f'ISSUE {issue["number"]}',
                              f'{len(active)} 个栏目 · {issue["count"]} 条内容')
     for key, label in (("prev", "上一期"), ("next", "下一期")):
         short = "previous" if key == "prev" else "next"
@@ -640,6 +636,20 @@ def issue_page(template, issue, issues, categories, revision, topics, opportunit
         cat["short"], link(category_path(cat["id"]), cat["name"], "public-card-title"),
         f'section-{cat["id"]}', [render_card(item) for item in by_category[cat["id"]]], len(by_category[cat["id"]])
     ) for cat in active]
+    return template, sections, active
+
+
+def issue_page(template, issue, issues, categories, revision, topics, opportunities=None):
+    template, sections, active = single_issue_layout(template, issue, issues, categories, opportunities)
+    day = issue["date"]
+    nav = [(BRAND, HOME), ("日期归档", ARCHIVE), (chinese_date(day), issue_path(day))]
+    top_titles = [item["title"] for item in issue["articles"][:3]]
+    description = f'{chinese_date(day)}的{BRAND}，由 Montane 策展整理 {issue["count"]} 条推荐。包括' + "、".join(top_titles) + "。"
+    meta = PageMeta(
+        f"{chinese_date(day)}日报 | {BRAND}", description, issue_path(day),
+        kind="article", published=day, modified=recorded_update(issue), topics=tuple(cat["name"] for cat in active),
+        sources=tuple(dict.fromkeys(item["url"] for item in issue["articles"])),
+    )
     return render_daily(template, meta, revision, sections, byline_navigation(categories, topics), article(meta), breadcrumbs(nav))
 
 
@@ -804,7 +814,7 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
   <script src="{asset_url("language.js")}?v=20261218"></script>
   <script src="{THEME_SCRIPT}"></script>
   <link rel="stylesheet" href="{asset_url("language.css")}?v=20261218">
-  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261226-vector-contain">
+  <link rel="stylesheet" href="{asset_url("styles.css")}?v=20261228-curator">
   <link rel="stylesheet" href="{PUBLIC_STYLESHEET}">
   <link rel="stylesheet" href="{THEME_STYLE}">
   <link rel="icon" href="{asset_url("images/wine-glass-oil.png")}">
@@ -833,15 +843,12 @@ def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, i
 
 
 ABOUT_CHINESE = "马天尼DAILY（马天尼日报，亦称马天尼日刊）是一份关注人类潜能增强（Human Enhancement）的独立研究与科技日刊。"
-EDITORIAL_MISSION = (
-    "我们的编辑主线是人类潜能增强与人类能力增强（Human Enhancement、Human Augmentation）。我们关注技术与实践怎样拓展学习、沟通、创作和身体觉察，"
-    "并追问证据、适用条件和人保留的自主权。AI Thinker Watch 选读 AI 研究者和实践者的新论证，看看这些思想怎样影响人与技术的协作。"
-)
+ABOUT_CONTACT = "mailto:sedanhmt@gmail.com?subject=MontaneDAILY%20%7C%20Consulting"
 ABOUT_ENGLISH = (
     "MontaneDAILY, also known by its Chinese names 马天尼日报 and 马天尼日刊, is an independent research and technology daily focused on human enhancement.",
-    "Every day, we follow research, innovative products, and ideas from around the world in emerging technology, brain and cognitive science, music technology and instruments, fashion and art, and yoga science. We explore how technology can expand human cognition, creativity, and bodily awareness.",
-    "Our editorial focus is human enhancement and human augmentation. We ask how tools and practices can expand learning, communication, creativity and bodily awareness, "
-    "what the evidence shows, and how much control people retain. AI Thinker Watch selects original arguments from AI researchers and practitioners and examines what these ideas mean for how people work with technology.",
+    "I’m Montane, the curator. When I see an instrument that can accompany a musician, I wonder what happens if the player holds back for half a beat. Will the instrument wait?",
+    "That’s how I think about human augmentation. What can someone do now, and which decisions are still theirs? "
+    "I look for answers in emerging technology, cognitive science, music, fashion, art and yoga. In AI Thinker Watch, I follow the arguments researchers and practitioners make in their own words.",
 )
 
 
@@ -850,36 +857,85 @@ def language_link(path, language):
     return f'<p class="public-language"><a href="{path}" lang="{language}" hreflang="{language}">{label}</a></p>'
 
 
+def about_links(english):
+    labels = (("Today’s edition", "Human Enhancement", "Consulting") if english else
+              ("今日选读", "人类潜能增强专题", "咨询"))
+    topic = topic_path("human-enhancement", "en" if english else "zh-CN")
+    return (
+        f'<nav class="about-links" aria-label="{"Start reading" if english else "阅读与咨询"}">'
+        + link(HOME, labels[0]) + link(topic, labels[1]) + link("#consulting", labels[2]) + '</nav>'
+    )
+
+
 def about_page(footer, brand_names, *, english=False):
     title = "关于马天尼DAILY"
-    description = ABOUT_CHINESE
+    description = ABOUT_CHINESE + "策展人 Montane 谈选题、研究证据，以及 AI 硬件、音乐科技与人机交互咨询。"
     alternates = alternate_paths(ABOUT, EN_HOME)
     meta = PageMeta(f"{title} | About MontaneDAILY", description, ABOUT, alternates=alternates,
                     topics=("人类潜能增强", "人类能力增强", "Human Enhancement", "Human Augmentation"))
+    introduction = "".join(f"<p>{html(paragraph)}</p>" for paragraph in ABOUT_ENGLISH)
+    instrument = link(article_path("calculator"), "InstaChord’s KANTAN Play core" if english else "InstaChord 的 KANTAN Play core")
+    awareness = link(topic_path("body-awareness"), "Body Awareness" if english else "身体觉察专题")
     if english:
         title = "About MontaneDAILY"
-        meta = PageMeta(title, ABOUT_ENGLISH[0], EN_HOME, language="en", alternates=alternates)
+        description = (
+            "Meet Montane, curator of MontaneDAILY. Explore the daily, see how I choose stories, "
+            "or discuss AI hardware, music technology and human–computer interaction."
+        )
+        meta = PageMeta(title, description, EN_HOME, language="en", alternates=alternates)
         nav = [(BRAND, HOME), (title, EN_HOME)]
-        content = ('<div class="public-about"><section aria-label="English introduction">'
-                   + "".join(f"<p>{html(paragraph)}</p>" for paragraph in ABOUT_ENGLISH)
-                   + '<p class="public-about-slogan">Expand Our Possibilities.</p></section>'
-                   + language_link(ABOUT, "zh-CN") + '</div>')
+        curator = (
+            '<section id="curator" lang="en" aria-label="A note from Montane">'
+            f'{introduction}{about_links(True)}'
+            '<h2>How I choose what to share</h2>'
+            '<p>I choose work that gives me a better question to ask. I link to the original so you can see '
+            'where the evidence ends and my interpretation begins.</p>'
+            f'<p>{instrument} lets players choose chords by number. '
+            'I picked it because I’d like to try playing the same song in a different key. '
+            'Could my fingers follow the same path? A product demo alone can’t tell me how easy that feels.</p>'
+            f'<p>For the {awareness} collection, I look at what a study actually measured. '
+            'A questionnaire can tell us whether people say they notice their breathing more often. '
+            'To find out whether they sensed changes in their breathing more accurately, I’d look for a separate test.</p>'
+            '</section>'
+        )
+        consulting = (
+            '<h2 id="consulting-title">Discuss a question with Montane</h2>'
+            '<p>For a consultation on AI hardware, music technology or human–computer interaction, '
+            'tell me who you’re designing for and one decision you’re weighing. '
+            'Please leave confidential material out of your first email.</p>'
+            f'<p>{link(ABOUT_CONTACT, "Email Montane")} <span>Consulting has no bearing on what I cover.</span></p>'
+        )
     else:
         nav = [(BRAND, HOME), (title, ABOUT)]
-        content = (
-            '<div class="public-about">'
-            '<section lang="zh-CN" aria-label="中文介绍">'
-            f'<p>{html(description)}</p>'
-            '<p>我们每日追踪全球新兴科技、脑认知科学、音乐科技与乐器、时尚艺术及瑜伽科学领域的研究、创新产品和思想，探索技术如何拓展人的认知、创造力与身体感知。</p>'
-            f'<p>{html(EDITORIAL_MISSION)}</p>'
+        curator = (
+            '<section id="curator" lang="zh-CN" aria-label="策展人 Montane">'
+            f'<p>{html(ABOUT_CHINESE)}</p>'
+            '<p>我是 Montane，这份日刊的策展人。看到一件会自动伴奏的乐器，我常常想，如果我故意慢半拍，它会等我吗？</p>'
+            '<p>这也是我理解「人类能力增强」（Human Augmentation）的起点。多了这件工具，我能做什么？哪些决定还在我手里？'
+            '我在新兴科技、脑认知科学、音乐科技与乐器、时尚艺术和瑜伽研究里找线索，也在 AI Thinker Watch 里读研究者和实践者自己的论述。</p>'
+            f'{about_links(False)}'
+            '<h2>我怎样选题</h2>'
+            '<p>我偏爱能把问题问得更具体的材料。每条推荐都留着原文入口，方便你对照原文，看看哪些是证据，哪些是我的判断。</p>'
+            f'<p>{instrument} 用数字选和弦。我选它，是因为想试试同一首歌换个调，手指还能不能沿着原来的路径走。'
+            '只看产品演示，我还不知道弹起来顺不顺手。</p>'
+            f'<p>{awareness}里，我会先看研究到底测了什么。问卷能记录练习者是否觉得自己更常留意呼吸了。'
+            '要知道他们能不能更准确地察觉呼吸的变化，还得另做测试。</p>'
             '</section>'
             '<section lang="en" aria-labelledby="about-english">'
             '<h2 id="about-english">About MontaneDAILY</h2>'
-            + "".join(f"<p>{html(paragraph)}</p>" for paragraph in ABOUT_ENGLISH)
-            + '</section>'
-            '<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>'
-            + language_link(EN_HOME, "en") + '</div>'
+            f'{introduction}</section>'
         )
+        consulting = (
+            '<h2 id="consulting-title">与 Montane 讨论一个问题</h2>'
+            '<p>如果你想咨询 AI 硬件、音乐科技或人机交互方面的问题，欢迎写信说说你在为谁做设计，眼下有哪个具体问题拿不准。初次来信无需提供机密材料。</p>'
+            f'<p>{link(ABOUT_CONTACT, "给 Montane 写信")} <span>我独立选题，咨询关系不影响日刊的收录和评价。</span></p>'
+        )
+    switch = language_link(ABOUT, "zh-CN") if english else language_link(EN_HOME, "en")
+    content = (
+        f'<div class="public-about">{curator}'
+        f'<p class="public-about-slogan" lang="en">Expand Our Possibilities.</p>{switch}'
+        f'<aside id="consulting" aria-labelledby="consulting-title">{consulting}</aside></div>'
+    )
     site = website(brand_names)
     schema = {
         "@type": "AboutPage",
@@ -889,42 +945,65 @@ def about_page(footer, brand_names, *, english=False):
         "description": meta.description,
         "inLanguage": "en" if english else ["zh-CN", "en"],
         "isPartOf": {"@id": site["@id"]},
+        "about": [{"@id": site["@id"]}, {"@id": site["publisher"]["@id"]}],
     }
     return reader_page(meta, title, nav, content, footer, schema, site), meta
 
 
+def home_page(template, issues, categories, revision, topics, brand_names, opportunities):
+    latest = issues[0]
+    modified = max(updated(latest, latest["date"]), *(updated(item, item["issueDate"]) for item in latest["articles"]))
+    meta = PageMeta(HOME_TITLE, HOME_DESCRIPTION, HOME, modified=modified,
+                    topics=tuple(cat["name"] for cat in categories),
+                    og_title=HOME_OG_TITLE, og_description=HOME_OG_DESCRIPTION)
+    template, sections, _ = single_issue_layout(template, latest, issues, categories, opportunities, permalink=True)
+    # Keep these links outside the story list, which the reader replaces on startup.
+    intro = (
+        '<nav class="home-intro" aria-label="日报导航">'
+        '<span>马天尼日报（MontaneDAILY）由 Montane 策展。</span>'
+        '<span class="home-links">'
+        + link(ABOUT, "关于日报") + link(ARCHIVE, "日期归档")
+        + link(topic_path("human-enhancement"), "人类潜能增强")
+        + '</span></nav>'
+    )
+    template = replace(template, '<p id="issue-load-status"', intro + '<p id="issue-load-status"')
+    if len(issues) > 1:
+        past = ['<nav class="home-editions" aria-label="往期"><span>往期</span>']
+        for issue in issues[1:7]:
+            day = issue["date"]
+            past.append(f'<a href="{issue_path(day)}">{time_html(day, day.replace("-", "."))}</a>')
+        past.append(link(ARCHIVE, "日期归档") + '</nav>')
+        marker = '<section class="favorites-panel"'
+        template = replace(template, marker, "".join(past) + marker)
+    aliases = "、".join(brand_names[1:])
+    footer = (f'<p class="byline-brand-names">{BRAND}（{html(brand_names[0])}）也写作{html(aliases)}。</p>'
+              + byline_navigation(categories, topics))
+    return render_daily(template, meta, revision, sections, footer, website(brand_names))
+
+
 def aggregate_page(template, issues, categories, research, revision, topics, brand_names, *, category=None, editorial=None, opportunities=None):
-    category_id = category["id"] if category else None
+    if category is None:
+        return home_page(template, issues, categories, revision, topics, brand_names, opportunities)
+    category_id = category["id"]
     categories_by_id = {cat["id"]: cat for cat in categories}
     populated = []
     for issue in issues:
-        matches = [item for item in issue["articles"] if not category_id or item["category"] == category_id]
+        matches = [item for item in issue["articles"] if item["category"] == category_id]
         if matches:
             populated.append((issue, matches))
     items = [item for _, matches in populated for item in matches]
-    title = category["name"] if category else "全部内容"
+    title = category["name"]
     footer = byline_navigation(categories, topics)
-    if category:
-        description = CATEGORY_INTROS.get(category_id, f"{BRAND}中的{title}推荐与原文出处。")
-        route = category_path(category_id)
-        rss_href, atom_href = column_feed_urls(category_id)
-        meta = PageMeta(f"{title} | {BRAND}", description, route, kind="website",
-                        modified=max(updated(item, item["issueDate"]) for item in items),
-                        topics=(title, *category.get("topics", ())),
-                        rss_href=rss_href, atom_href=atom_href)
-        paths = [(chinese_date(issue["date"]), issue_path(issue["date"])) for issue, _ in populated]
-        paths.extend((item["title"], article_path(item["id"])) for item in items if item["id"] in research or item["id"] in (editorial or {}))
-        schemas = (collection(meta, paths), breadcrumbs([(BRAND, HOME), (title, route)]))
-    else:
-        modified = max(updated(row, row["date"]) for row in issues)
-        modified = max(modified, max(updated(item, item["issueDate"]) for item in items))
-        meta = PageMeta(HOME_TITLE, HOME_DESCRIPTION, HOME, modified=modified,
-                        topics=tuple(cat["name"] for cat in categories),
-                        og_title=HOME_OG_TITLE, og_description=HOME_OG_DESCRIPTION)
-        schemas = (website(brand_names),)
-        english_brand = brand_names[0]
-        aliases = "、".join(brand_names[1:])
-        footer = f'<p class="byline-brand-names">{BRAND}（{html(english_brand)}）也写作{html(aliases)}。</p>' + footer
+    description = CATEGORY_INTROS.get(category_id, f"{BRAND}中的{title}推荐与原文出处。")
+    route = category_path(category_id)
+    rss_href, atom_href = column_feed_urls(category_id)
+    meta = PageMeta(f"{title} | {BRAND}", description, route, kind="website",
+                    modified=max(updated(item, item["issueDate"]) for item in items),
+                    topics=(title, *category.get("topics", ())),
+                    rss_href=rss_href, atom_href=atom_href)
+    paths = [(chinese_date(issue["date"]), issue_path(issue["date"])) for issue, _ in populated]
+    paths.extend((item["title"], article_path(item["id"])) for item in items if item["id"] in research or item["id"] in (editorial or {}))
+    schemas = (collection(meta, paths), breadcrumbs([(BRAND, HOME), (title, route)]))
     sections = []
     for issue, matches in populated:
         day = issue["date"]
@@ -938,7 +1017,7 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
             '<nav class="topic-filter" id="topic-filter" aria-label="书籍导航">'
             + link(topic_path(BOOKS_TOPIC), "书籍专题", "button") + '</nav>',
         )
-    elif category:
+    else:
         related = ((topic["title"], topic_path(key)) for key, topic in topics.items() if topic["category"] == category_id)
         sections.insert(0, topic_navigation(related, "专题"))
     template = static_sidebar(template, issues, categories, items, category_id=category_id, opportunities=opportunities)
@@ -946,9 +1025,8 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     template = replace(template, '<span>DAILY ISSUE</span>', '<span>DAILY INDEX</span>')
     template = replace(template, '<nav class="issue-nav" aria-label="期刊日期切换">',
                        '<nav class="issue-nav" aria-label="期刊日期切换" hidden>')
-    if category:
-        template = replace(template, '<div class="column-subscribe" id="column-subscribe" hidden></div>',
-                           column_subscribe(category_id, title))
+    template = replace(template, '<div class="column-subscribe" id="column-subscribe" hidden></div>',
+                       column_subscribe(category_id, title))
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
@@ -1213,6 +1291,15 @@ def load_topic_content(source, config, items):
             row["featured"] = [item["id"] for item in items if item.get("book")]
         elif set(row["featured"]) - item_ids or not row["featured"]:
             raise ValueError(f"Topic has missing featured articles: {key}")
+        note = row.get("curatorNote")
+        if note:
+            if not (note["question"].strip() and note["paragraphs"] and note["sources"]):
+                raise ValueError(f"Missing curator evidence: {key}")
+            if not all(external(ref["url"]) and ref["url"].startswith("https://") and ref["label"].strip()
+                       for ref in note["sources"]):
+                raise ValueError(f"Invalid curator reference: {key}")
+            if note.get("issue") is not None:
+                iso_date(note["issue"]["date"])
         for reference in [*row.get("references", []), *row.get("research", [])]:
             if not external(reference["url"]):
                 raise ValueError(f"Invalid public topic source: {key}")
@@ -1228,6 +1315,22 @@ def list_section(css, label, entries):
         return ""
     return (f'<section class="{css}"><h2>{label}</h2><ul>'
             + "".join(f"<li>{entry}</li>" for entry in entries) + "</ul></section>")
+
+
+def curator_note(content):
+    note = content.get("curatorNote")
+    if not note:
+        return ""
+    refs = [link(ref["url"], ref["label"], new_tab=True) for ref in note["sources"]]
+    if note.get("issue"):
+        refs.insert(0, link(issue_path(note["issue"]["date"]), note["issue"]["label"]))
+    return (
+        '<section class="curator-note" id="curator-note">'
+        f'<small>策展笔记 · Montane</small> · {time_html(content["updatedAt"])}'
+        f'<h2>{html(note["question"])}</h2>'
+        + "".join(f"<p>{html(line)}</p>" for line in note["paragraphs"])
+        + '<p class="public-topic-links">' + " · ".join(refs) + '</p></section>'
+    )
 
 
 def topic_page(key, topics, items, research, details, footer, *, translations=None, english=False):
@@ -1304,11 +1407,15 @@ def topic_page(key, topics, items, research, details, footer, *, translations=No
     body = ('<div class="public-topic">'
             + (swap if alternates else "")
             + '<div class="topic-intro">' + "".join(f"<p>{html(paragraph)}</p>" for paragraph in content["intro"]) + '</div>'
+            + curator_note(content)
             + list_section("topic-featured", labels[0], picks)
             + list_section("topic-research", labels[1], [entry for _, entry in sorted(dated, key=lambda row: row[0], reverse=True)])
             + list_section("topic-history", labels[2], history)
             + list_section("topic-related", labels[3], related)
-            + list_section("topic-references", labels[4], references) + '</div>')
+            + list_section("topic-references", labels[4], references)
+            + ('<p class="public-topic-links">' + link(ABOUT + "#consulting", "与 Montane 讨论一个问题") + '</p>'
+               if content.get("curatorNote") else "")
+            + '</div>')
     schema = collection(meta, [(heading, path) for heading, path, _ in featured_links])
     return reader_page(meta, title, nav, body, footer, schema), meta
 

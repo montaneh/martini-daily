@@ -242,7 +242,7 @@
   function syncUrl(mode) {
     const anchor = mode === "replace" ? issueArticleHash() : "";
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    const defaultHome = mode === "replace" && onDailySite && current === dailyHome &&
+    const defaultHome = mode === "replace" && onDailySite && (current === dailyHome || /^\/daily\/\?lang=(en|zh)$/.test(current)) &&
       state.date === defaultDate && state.category === "all" &&
       !state.topic && !state.query && !state.source && !state.showFavorites;
     // Keep the canonical homepage in the address bar while showing the latest edition.
@@ -1054,6 +1054,11 @@
     if (!preserveStatic || available) renderCategoryList();
     renderArchiveList();
     $(".issue-hero").hidden = state.showFavorites;
+    const home = normalizedPath(location.pathname) === dailyHome && !state.showFavorites;
+    const intro = $(".home-intro");
+    const past = $(".home-editions");
+    if (intro) intro.hidden = !home;
+    if (past) past.hidden = !home || !state.date;
     $(".sources-section").hidden = state.showFavorites;
     $("#source-filter-bar").hidden = state.showFavorites || !state.source;
     $("#section-stack").hidden = state.showFavorites;

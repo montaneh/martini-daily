@@ -427,6 +427,29 @@ html:lang(en) .brand-note-cn { white-space: normal; overflow-wrap: anywhere; }
 .issue-nav :is(button:disabled, [aria-disabled="true"]) { border-color: #656565; color: #aeaeae; background: #303030; cursor: not-allowed; }
 .issue-nav :is(button, a):focus-visible { outline-color: var(--button); }
 
+.home-intro:not([hidden]), .home-links, .home-editions:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+}
+.home-intro, .home-editions {
+  margin-inline: clamp(1.25rem, 4vw, 5rem);
+  color: var(--muted);
+  font-size: .84rem;
+}
+.home-intro { margin-top: .7rem; }
+.home-editions { margin-block: -2rem 2rem; }
+.home-intro a, .home-editions a {
+  line-height: 1.6rem;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--line);
+}
+.home-intro a:hover, .home-editions a:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
 .topic-filter:not([hidden]) {
   display: flex;
   flex-wrap: wrap;

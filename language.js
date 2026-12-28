@@ -37,6 +37,8 @@
     "导入未完成，请稍后重试。": "Import failed. Please try again later.",
     "未能完成收藏，请再点一次收藏。": "Couldn’t save. Try the star again.",
     "马天尼DAILY": "MontaneDAILY", "首页": "Home", "全部内容": "All stories", "全部日期": "All dates",
+    "马天尼日报（MontaneDAILY）由 Montane 策展。": "MontaneDAILY is curated by Montane.",
+    "关于日报": "About", "人类潜能增强": "Human Enhancement", "往期": "Past issues",
     "科技、脑意识、声音、与身体感知的每日切片": "Technology, mind, sound and movement.",
     "搜索": "Search", "标题 / 来源 / 关键词": "Title, source, topic", "分类": "Sections",
     "联系作者": "Contact", "分类筛选": "Filter by section", "筛选与归档": "Filters and archive",
@@ -172,10 +174,18 @@
   }
   window.MontaneLanguage = { english, prepare, text };
 
+  function pairedPage(href) {
+    const url = new URL(href);
+    // Both About pages expose the same two destinations.
+    if (["/daily/about/", "/daily/en/"].includes(url.pathname)
+        && ["#curator", "#consulting"].includes(location.hash)) url.hash = location.hash;
+    return url;
+  }
+
   function change(lang) {
     remember(lang);
     const native = document.querySelector('.public-language a[hreflang="' + (lang === "en" ? "en" : "zh-CN") + '"]');
-    const url = new URL(native?.href || location.href);
+    const url = pairedPage(native?.href || location.href);
     url.searchParams.set("lang", lang);
     if (history.state?.martiniAggregate && !url.searchParams.has("view")) url.searchParams.set("view", "all");
     location.replace(url.href);
@@ -199,7 +209,10 @@
       else slot.append(button);
     }
     for (const link of document.querySelectorAll(".public-language a")) {
-      link.addEventListener("click", () => remember(link.hreflang.startsWith("zh") ? "zh" : "en"));
+      link.addEventListener("click", () => {
+        link.href = pairedPage(link.href).href;
+        remember(link.hreflang.startsWith("zh") ? "zh" : "en");
+      });
     }
     if (nativeEnglish) {
       // Keep manually written English pages and point readers back to the bilingual daily.
@@ -220,7 +233,7 @@
     if (!english) return;
     const edited = document.querySelector('.public-language a[hreflang="en"]');
     if (edited) {
-      location.replace(edited.href);
+      location.replace(pairedPage(edited.href).href);
       return;
     }
     if (reader || main) {

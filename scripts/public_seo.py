@@ -15,11 +15,14 @@ ORIGIN = "https://montaneh.github.io"
 BASE = "/daily/"
 SITE_URL = f"{ORIGIN}{BASE}"
 SITE_NAME = "马天尼DAILY"
-SITE_DESCRIPTION = "Montane 策展的中文日报，涵盖新兴科技、脑认知科学、瑜伽、音乐科技与乐器、时尚与艺术品。"
+SITE_DESCRIPTION = (
+    "马天尼DAILY 是 Montane 策展的独立日刊。从 AI 硬件、音乐科技与人机交互，到脑认知科学、瑜伽和艺术，"
+    "每期选读研究与作品，说明推荐理由和证据的局限，保留原文入口。"
+)
 HOME_TITLE = "马天尼DAILY（MontaneDAILY）｜前沿科技与人类潜能探索"
 HOME_DESCRIPTION = (
     "马天尼DAILY（MontaneDAILY）是 Montane 策展的独立日刊，也称马天尼 DAILY、Montane Daily、马天尼日报或马天尼日刊。"
-    "每日精选 AI 硬件、脑机接口、脑认知科学、音乐科技、时尚艺术和瑜伽内容，关注人类潜能增强。"
+    "从 AI 硬件、脑机接口、音乐科技与人机交互，到脑认知科学、时尚艺术和瑜伽，探索人类潜能增强。"
 )
 HOME_OG_TITLE = "马天尼DAILY｜MontaneDAILY"
 HOME_OG_DESCRIPTION = "科技、脑意识、声音与身体感知的每日切片。"
@@ -125,7 +128,16 @@ class PageMeta:
 
 
 def person():
-    return {"@type": "Person", "@id": PERSON_ID, "name": AUTHOR}
+    return {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        "name": AUTHOR,
+        "url": f"{SITE_URL}about/#curator",
+        "sameAs": [
+            "https://github.com/montaneh",
+            "https://www.linkedin.com/in/montane-m-huang-725163130/",
+        ],
+    }
 
 
 def website(alternate_names=()):
