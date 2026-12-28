@@ -1,0 +1,10 @@
+{
+  "speech-asr": {
+    "src": "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeIYbutJzzYgApfqfENo-i5PkbS3vpVCDPxE8YW3JzPSBxoc6YIEd5muluWXQnveCv083P7gCRVvyrxUNe5EYaESQmmMnkn1h1tsapVHGJVlYpl0-6QaS_DrLK3su8hEJ057Oqcw8WPQAgMIbd-RXgE3RdMdvX9NUNv5wxqrfXQK0K34p3JIlBwS5_6vJosGO9cmCah791cMwM2hrFd3S4CzEjaxnj91gTBB5EEwlM=w1280",
+    "alt": "Whisper-NEURAL architecture: neural features pass through domain adaptation, an encoder and a decoder to produce text.",
+    "credit": "Willsey Lab, University of Michigan",
+    "page": "https://www.willseylab.org/home/research#h.l5zglo52cct7",
+    "license": "https://www.willseylab.org/home/research#h.l5zglo52cct7",
+    "display": "contain"
+  }
+}

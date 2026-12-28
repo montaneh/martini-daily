@@ -89,7 +89,17 @@ def import_reviewed_media(database, submission, day, articles):
                 and bool(image.get("src"))
                 and "embed" not in image
             )
-            if (not editorial_diagram and not link_poster
+            link_only_still = (
+                day == "2026-12-28"
+                and identifier == "speech-asr"
+                and old_visual.get("display") == "link"
+                and not (old_visual.get("src") or old_visual.get("embed"))
+                and isinstance(image, dict)
+                and image.get("display") == "contain"
+                and bool(image.get("src"))
+                and "embed" not in image
+            )
+            if (not editorial_diagram and not link_poster and not link_only_still
                     and (original.get("textOnly") is not True or "image" in original)):
                 raise ValueError(f"{identifier} was not submitted as text only or scoped for a media correction.")
             updated = dict(original)
