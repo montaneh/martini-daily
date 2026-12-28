@@ -206,15 +206,17 @@
     const pathCategory = categoryInPath(pathname);
     const categoryParam = params.get("category");
     const category = pathCategory ?? (Object.hasOwn(categoryById, categoryParam) ? categoryParam : "all");
+    const query = params.get("q")?.trim() ?? "";
+    const home = normalizedPath(pathname) === dailyHome;
     const all = params.get("view") === "all" || params.get("scope") === "all" || Boolean(pathCategory) ||
-      (normalizedPath(pathname) === dailyHome && historyState?.martiniAggregate === true);
+      (home && (Boolean(query) || historyState?.martiniAggregate === true));
     const topic = params.get("topic");
     return {
       date: date ?? (all ? null : defaultDate),
       category,
       topic: categoryById[category]?.topics?.includes(topic) ? topic : "",
       source: params.get("source") ?? "",
-      query: params.get("q")?.trim() ?? "",
+      query,
       showFavorites: params.get("view") === "favorites"
     };
   }
@@ -1228,7 +1230,10 @@
 
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    void navigate({ ...state, showFavorites: false, query: $("#site-search").value.trim(), source: "" });
+    const query = $("#site-search").value.trim();
+    const searchFromHome = onDailySite && normalizedPath(window.location.pathname) === dailyHome;
+    const date = searchFromHome && query ? null : state.date;
+    void navigate({ ...state, date, showFavorites: false, query, source: "" });
     setSidebar(false);
   });
   $("#site-search").addEventListener("input", (event) => {
