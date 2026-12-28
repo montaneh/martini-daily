@@ -171,5 +171,53 @@
     "license": "https://artsandculture.google.com/asset/artlens-studio-collage-maker-the-cleveland-museum-of-art/tgGtu4UXDk6Bhw?hl=en",
     "page": "https://www.youtube.com/watch?v=xh7KIRO4cHg",
     "src": "https://i.ytimg.com/vi/xh7KIRO4cHg/hqdefault.jpg"
+  },
+  "feed-38-1": {
+    "credit": "Squall Audio · STRATA: stochos on TrimUI Brick",
+    "page": "https://youtube.com/shorts/WDAl2JeTO74",
+    "license": "https://squallaudio.com/stochos/",
+    "display": "link",
+    "src": "https://squallaudio.com/media/stochos-app.jpg?v=b5addeba",
+    "alt": "Stochos on an iPhone, showing the score and synthesis controls."
+  },
+  "feed-38-10": {
+    "credit": "sonicLAB",
+    "page": "https://www.youtube.com/watch?v=NJLN44t0YBY",
+    "license": "https://www.sonic-lab.com/thermospatial",
+    "display": "link",
+    "src": "https://www.sonic-lab.com/img/thermospatial-hall.webp",
+    "alt": "The ThermoSpatial installation with its glass horns, gauges and waveform display."
+  },
+  "feed-38-12": {
+    "credit": "Isla Electronics",
+    "page": "https://www.youtube.com/watch?v=Ixai5e_UbeA",
+    "license": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Ixai5e_UbeA&format=json",
+    "display": "link",
+    "src": "https://i.ytimg.com/vi/Ixai5e_UbeA/maxresdefault.jpg",
+    "alt": "Isla Electronics' official S2400 firmware update thumbnail."
+  },
+  "feed-38-6": {
+    "credit": "SinTH2",
+    "page": "https://www.youtube.com/watch?v=LBbXy56RjrI",
+    "license": "https://sinth2.com/",
+    "display": "link",
+    "src": "https://sinth2.com/wp-content/uploads/2026/12/sinth2-product-09-faceplate-front-1024x768.jpg",
+    "alt": "The SinTH2 synthesizer and its front panel."
+  },
+  "live-bands": {
+    "credit": "Ableton · Coming in Live 13 – Multiband Rack and Transient Shaper",
+    "page": "https://www.youtube.com/watch?v=-_VB5oNlA1E",
+    "license": "https://www.ableton.com/en/blog/live-13-is-coming/",
+    "display": "link",
+    "src": "https://cdn-resources.ableton.com/resources/unsorted-uploads/live13_002_ara_2.png",
+    "alt": "Ableton Live 13 beta showing the ARA editing interface."
+  },
+  "opti-deko": {
+    "credit": "コレット楽器(Collet Instruments Inc.)",
+    "page": "https://www.youtube.com/watch?v=IULxywW3-ls",
+    "license": "https://collet-inst.com/en/opti-deko/",
+    "display": "link",
+    "src": "https://collet-inst.com/wp-content/uploads/2026/10/PXL_20261015_101554380.PORTRAIT-1024x771.jpg",
+    "alt": "The Opti Deko optical accessory mounted on a keyboard."
   }
 }

@@ -43,7 +43,7 @@ ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261213-reflection"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
 THEME_STYLE = HOME + "themes.css?v=20261222-media"
-MEDIA_SCRIPT = HOME + "inline-media.js?v=20261221-1"
+MEDIA_SCRIPT = HOME + "inline-media.js?v=20261228-1"
 BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js", "montane-read.js")
 THEME_ASSETS = ("inline-media.js", "theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
@@ -330,7 +330,7 @@ def picture_markup(item, *, detail=False):
     page = image.get("page")
     page = page if external(page) else item["url"]
     visual_class = "public-detail-image" if detail else "card-visual"
-    if not detail and image.get("display") == "contain":
+    if not detail and image.get("display") in ("contain", "link"):
         visual_class += " preserve-image"
     return (
         f'<a class="{visual_class}" href="{html(page)}" target="_blank" rel="noopener noreferrer">'
@@ -383,7 +383,7 @@ def render_card(item, *, category=None):
     review = " is-reviewed" if item.get("peerReviewed") else ""
     topic = f'<span class="card-topic">{html(item["topic"])}</span>' if item.get("topic") else ""
     tags = "".join(f"<span>{html(tag)}</span>" for tag in item["tags"])
-    links = [source_action(item)]
+    links = [source_action(item), linked_media_action(item)]
     podcast = item.get("podcast")
     book = item.get("book")
     details = ""
@@ -398,7 +398,7 @@ def render_card(item, *, category=None):
         if reading_guide:
             links[0] = link(item["url"], "查看书籍", "button original-link", new_tab=True)
     return (
-        f'<article class="article-card{" is-text-only" if item.get("textOnly") and not audio and not picture else " has-image" if picture else ""}{" is-book" if book else ""}" '
+        f'<article class="article-card{" is-text-only" if not audio and not picture else " has-image" if picture else ""}{" is-book" if book else ""}" '
         f'id="article-{item_id}" data-article-id="{item_id}"{somaflow_attribute(item)}><div class="card-body">'
         f'<div class="card-meta">{source}{source_date(item)}'
         f'{topic}<span class="evidence{review}">{html(evidence_label(item))}</span>{category_label}</div>'
@@ -999,7 +999,7 @@ def research_page(item, note, category, footer, editorial, details, topics, tran
               ("证据局限", "limitations"), ("编辑启发", "implications")]
     sections = "".join(f'<section class="public-research-field"><h3>{label}</h3><p>{html(note[field])}</p></section>'
                        for label, field in fields)
-    links = link(item["url"], "阅读原文", "button original-link", new_tab=True)
+    links = link(item["url"], "阅读原文", "button original-link", new_tab=True) + linked_media_action(item)
     support = item.get("supportingSource", {})
     if external(support.get("url")):
         links += link(support["url"], support["label"], "supporting-link", new_tab=True)
@@ -1075,17 +1075,19 @@ def is_link_only_embed(item):
 link_only_music_video = is_link_only_embed
 
 
+def linked_media_action(item):
+    image = item.get("image") or {}
+    page = image.get("page")
+    if is_link_only_embed(item) and not image.get("src") and external(page) and page != item["url"]:
+        label = image.get("alt") or "查看原站媒体"
+        return link(page, label, "original-link supporting-link", new_tab=True)
+    return ""
+
+
 def primary_player(item, *, detail=False):
     image = item.get("image") or {}
     if is_link_only_embed(item):
-        if image.get("src"):
-            return ""
-        source = image.get("page") or item.get("url")
-        if not external(source):
-            return ""
-        label = image.get("alt") or item["title"]
-        return (f'<a class="original-link" href="{html(source)}" target="_blank" '
-                f'rel="noopener noreferrer">{html(label)}</a>')
+        return ""
     embed = image.get("embed")
     if not external(embed):
         return ""
@@ -1160,7 +1162,7 @@ def story_page(item, note, category, footer, details, topics):
     body = []
     book = item.get("book")
     podcast = item.get("podcast")
-    actions = [source_action(item)]
+    actions = [source_action(item), linked_media_action(item)]
     if book:
         reading_guide = book_reading_guide(book)
         body.extend((book_metadata(book), reading_guide))

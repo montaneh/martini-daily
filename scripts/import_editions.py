@@ -90,9 +90,7 @@ def import_reviewed_media(database, submission, day, articles):
                 and "embed" not in image
             )
             link_only_still = (
-                day == "2026-12-28"
-                and identifier == "speech-asr"
-                and old_visual.get("display") == "link"
+                old_visual.get("display") == "link"
                 and not (old_visual.get("src") or old_visual.get("embed"))
                 and isinstance(image, dict)
                 and image.get("display") == "contain"

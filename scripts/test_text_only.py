@@ -1,7 +1,7 @@
 """Regression tests that never touch the production archive."""
 import unittest
 from import_editions import validate_article
-from build_public_site import render_card, story_figure
+from build_public_site import linked_media_action, render_card, story_figure
 
 class TextOnlyTests(unittest.TestCase):
     def setUp(self):
@@ -53,8 +53,11 @@ class TextOnlyTests(unittest.TestCase):
                 self.assertIn('original-link', card_html)
                 self.assertIn(image['page'], card_html)
                 self.assertNotIn('<iframe', card_html)
-                self.assertIn(image['page'], detail_html)
-                self.assertNotIn('<iframe', detail_html)
+                self.assertIn('is-text-only', card_html)
+                self.assertNotIn('card-visual', card_html)
+                self.assertEqual(detail_html, '')
+                self.assertIn(image['page'], linked_media_action(story))
+                self.assertEqual(linked_media_action({**story, 'url': image['page']}), '')
 
         with self.assertRaises(ValueError):
             validate_article({

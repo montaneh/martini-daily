@@ -6,5 +6,213 @@
     "page": "https://www.willseylab.org/home/research#h.l5zglo52cct7",
     "license": "https://www.willseylab.org/home/research#h.l5zglo52cct7",
     "display": "contain"
+  },
+  "gemini-safety": {
+    "src": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+    "alt": "Google DeepMind's illustration for its Gemini cryptanalysis safeguards announcement.",
+    "credit": "Google DeepMind",
+    "page": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "license": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+    "display": "contain"
+  },
+  "minimax-chip": {
+    "src": "https://file.cdn.minimax.io/public/eda-chip-design-fpga-03-1797921441538.png?x-oss-process=image/format,webp",
+    "alt": "The FPGA prototype system shown in MiniMax's report.",
+    "credit": "MiniMax",
+    "page": "https://www.minimax.io/blog/eda-chip-design",
+    "license": "https://www.minimax.io/blog/eda-chip-design",
+    "display": "contain"
+  },
+  "plates": {
+    "src": "https://www.exploratorium.edu/sites/default/files/styles/social_standard/public/humming-plates-sq.jpg?h=e688e4e6&itok=XcFpt3Rk",
+    "alt": "Sand patterns on the Exploratorium's Humming Plates exhibit.",
+    "credit": "Exploratorium",
+    "page": "https://www.exploratorium.edu/exhibits/humming-plates",
+    "license": "https://www.exploratorium.edu/exhibits/humming-plates",
+    "display": "contain"
+  },
+  "tooth-sound": {
+    "src": "https://www.exploratorium.edu/sites/default/files/styles/social_standard/public/Sound-Bite-960x916.jpg?h=e688e4e6&itok=3UfaOJYq",
+    "alt": "A visitor trying the Exploratorium's Sound Bite exhibit.",
+    "credit": "Exploratorium",
+    "page": "https://www.exploratorium.edu/exhibits/sound-bite",
+    "license": "https://www.exploratorium.edu/exhibits/sound-bite",
+    "display": "contain"
+  },
+  "ace-editor": {
+    "src": "https://opengraph.githubassets.com/60327309fd8c862085179afeff59ab5b971c8d55ee0ca5119ddbd573ca3f6e67/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.4.2",
+    "alt": "The ACE Music team's version 0.4.2 release card.",
+    "credit": "ACE Music",
+    "page": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.4.2",
+    "license": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.4.2",
+    "display": "contain"
+  },
+  "calculator": {
+    "src": "https://kantan-play.com/assets/img/sampler-startup-pad.gif",
+    "alt": "The KANTAN Play core held in one hand.",
+    "credit": "InstaChord",
+    "page": "https://kantan-play.com/co/",
+    "license": "https://kantan-play.com/co/",
+    "display": "contain"
+  },
+  "dynamo": {
+    "src": "https://www.sound-machines.it/cms/wp-content/uploads/2026/11/get-it-4-music-scaled.png",
+    "alt": "The DYNAMO sensor pads connected to their controller.",
+    "credit": "soundmachines",
+    "page": "https://www.sound-machines.it/dynamo/",
+    "license": "https://www.sound-machines.it/dynamo/",
+    "display": "contain"
+  },
+  "finger-synth": {
+    "src": "https://dam-prod.media.mit.edu/thumb/files/Display/fingersynth-martini.jpg.1400x1400.jpg",
+    "alt": "A FingerSynth prototype worn while interacting with a wooden surface.",
+    "credit": "MIT Media Lab",
+    "page": "https://www.media.mit.edu/projects/fingersynth-wearable-transducers-for-exploring-the-environment-through-sound/overview/",
+    "license": "https://www.media.mit.edu/projects/fingersynth-wearable-transducers-for-exploring-the-environment-through-sound/overview/",
+    "display": "contain"
+  },
+  "flexur": {
+    "src": "https://images.squarespace-cdn.com/content/v1/6541d06c21e6a07d0662d44c/9654d9e6-7dfe-4efc-8221-c4ad68060fd9/Articulate+FT2_top.jpg",
+    "alt": "The Flexur T2 synthesizer with its two touch bars.",
+    "credit": "Sound Workshop",
+    "page": "https://soundwork.shop/store/p/ahzfgc53rrm1fkg5qlof19fea4qapt",
+    "license": "https://soundwork.shop/store/p/ahzfgc53rrm1fkg5qlof19fea4qapt",
+    "display": "contain"
+  },
+  "ikeys": {
+    "src": "https://lumbeat.com/ikeys/img/og-ikeys.jpg",
+    "alt": "Lumbeat's iKeys product image.",
+    "credit": "Lumbeat",
+    "page": "https://lumbeat.com/ikeys/",
+    "license": "https://lumbeat.com/ikeys/",
+    "display": "contain"
+  },
+  "senju": {
+    "src": "https://senjuaudio.com/img/app/reel/slide-1-800.webp?v=3",
+    "alt": "The Senju desktop editor and mobile interface.",
+    "credit": "Senju",
+    "page": "https://senjuaudio.com/#features",
+    "license": "https://senjuaudio.com/#features",
+    "display": "contain"
+  },
+  "sitala": {
+    "src": "https://decomposer.de/images/sitala-features/velocity-layers.png",
+    "alt": "The Sitala 3 drum-sampler interface.",
+    "credit": "Decomposer",
+    "page": "https://decomposer.de/sitala/",
+    "license": "https://decomposer.de/sitala/",
+    "display": "contain"
+  },
+  "slide-pitch": {
+    "src": "https://www.exploratorium.edu/sites/default/files/styles/social_standard/public/pitch-slider-sq.jpg?h=e688e4e6&itok=SgHAR4UI",
+    "alt": "A visitor using the Pitch Slider at the Exploratorium.",
+    "credit": "Exploratorium",
+    "page": "https://www.exploratorium.edu/exhibits/pitch-slider",
+    "license": "https://www.exploratorium.edu/exhibits/pitch-slider",
+    "display": "contain"
+  },
+  "smartlab-strings": {
+    "src": "https://cdn.myonlinestore.eu/93f34389-6be1-11e9-a722-44a8421b9960/image/cache/structureddata/1503c58ff1d7b6c887d179b4b87fc56913514ea0.jpg",
+    "alt": "The SmartLab prototype with its controls and connections.",
+    "credit": "Error Instruments × TINRS",
+    "page": "https://www.errorinstruments.com/a-125549149/new-on-error-eurorack-and-more-welcom/smartlab-prototype-soon-dec-jan/",
+    "license": "https://www.errorinstruments.com/a-125549149/new-on-error-eurorack-and-more-welcom/smartlab-prototype-soon-dec-jan/",
+    "display": "contain"
+  },
+  "vocal-cords": {
+    "src": "https://dam-prod.media.mit.edu/uuid-thumb/e66f164a-798a-4843-a7b7-2a9e7b8f11e7.1400x1400.png",
+    "alt": "The VocalCords instrument with its four elastic cords.",
+    "credit": "MIT Media Lab",
+    "page": "https://www.media.mit.edu/projects/vocal-cords/overview/",
+    "license": "https://www.media.mit.edu/projects/vocal-cords/overview/",
+    "display": "contain"
+  },
+  "winds-kq": {
+    "src": "https://www.kiraqtech.jp/site/media/kq-phonelle-app/03-small.png",
+    "alt": "The KQ Phonelle mobile interface with an on-screen keyboard.",
+    "credit": "Kira Q Tech",
+    "page": "https://www.kiraqtech.jp/site/ja/kq-phonelle/",
+    "license": "https://www.kiraqtech.jp/site/ja/kq-phonelle/",
+    "display": "contain"
+  },
+  "daydreamer-bench": {
+    "src": "https://static.dailytouslesjours.com/files/2022/12/Daydreamer_3_Dtlj_PhotobyDtlj-728x672.jpg",
+    "alt": "The Daydreamer benches installed in an outdoor plaza.",
+    "credit": "Daily tous les jours",
+    "page": "https://www.dailytouslesjours.com/en/work/daydreamer",
+    "license": "https://www.dailytouslesjours.com/en/work/daydreamer",
+    "display": "contain"
+  },
+  "doodle-feedback": {
+    "src": "https://lh3.googleusercontent.com/ci/ACXH6ONhCxA1xlu9z2L78ru_uI-PhrJJeOAxp0Wg_fNRQR3-RTRPveyiajKJ-h0ORjlmCntOqcT7LcIZ",
+    "alt": "Example sketches from the Doodle Guide experiment.",
+    "credit": "Google Arts & Culture",
+    "page": "https://artsandculture.google.com/experiment/doodle-guide/FQFug-9023UsLw",
+    "license": "https://artsandculture.google.com/experiment/doodle-guide/FQFug-9023UsLw",
+    "display": "contain"
+  },
+  "eye-dress": {
+    "src": "https://yinggao.ca/files/gimgs/33_2now2.jpg",
+    "alt": "Ying Gao's illuminated interactive garment.",
+    "credit": "Ying Gao",
+    "page": "https://yinggao.ca/interactifs/nowhere-nowhere/",
+    "license": "https://yinggao.ca/interactifs/nowhere-nowhere/",
+    "display": "contain"
+  },
+  "jem-light": {
+    "src": "https://images.squarespace-cdn.com/content/v1/5e5cde230e4624584d9a22a6/3c4dfb52-fd63-41e1-b662-d950d1659306/ENESS%2BJEM%2BFlowstate%2Bsouth%2Bbank%2Bbrisbane%2Binteractive%2Bpublic%2Bsculpture_04.jpg",
+    "alt": "ENESS's illuminated JEM installation at night.",
+    "credit": "ENESS",
+    "page": "https://www.eness.com/permanent/jem",
+    "license": "https://www.eness.com/permanent/jem",
+    "display": "contain"
+  },
+  "light-bubble": {
+    "src": "https://images.squarespace-cdn.com/content/v1/5e5cde230e4624584d9a22a6/1583496422694-5BZU474P4IZOJ4L7KOLL/ENESS+Light+Bubble+8N9A2589.jpg",
+    "alt": "A visitor touching the Sonic Light Bubble.",
+    "credit": "ENESS",
+    "page": "https://www.eness.com/temporary/sonic-light-bubble",
+    "license": "https://www.eness.com/temporary/sonic-light-bubble",
+    "display": "contain"
+  },
+  "living-pod": {
+    "src": "https://yinggao.ca/files/gimgs/12_livingpod2.jpg",
+    "alt": "One of Ying Gao's Living Pod garments.",
+    "credit": "Ying Gao",
+    "page": "https://yinggao.ca/interactifs/living-pod/",
+    "license": "https://yinggao.ca/interactifs/living-pod/",
+    "display": "contain"
+  },
+  "soft-sound": {
+    "src": "https://freight.cargo.site/w/1200/i/9a1fb4fcb33de54d41817ed26ef6e390b6420bd606e35354bff2d24944992990/8f1a395c-4b3f-4cde-a157-60be0c64e9a1_rw_1920.jpg",
+    "alt": "The Dung Dkar Cloak installation in the exhibition space.",
+    "credit": "EJTECH",
+    "page": "https://ejtech.studio/DUNG-DKAR",
+    "license": "https://ejtech.studio/DUNG-DKAR",
+    "display": "contain"
+  },
+  "swing-buchheim": {
+    "src": "https://static.dailytouslesjours.com/files/2023/10/MusicalSwingsBuchheim_04_createdByDailytlj_photoByFlorianHolzherr-1-728x546.jpg",
+    "alt": "The Musical Swings installation at the Buchheim Museum.",
+    "credit": "Daily tous les jours",
+    "page": "https://www.dailytouslesjours.com/en/work/musical-swings-buchheim",
+    "license": "https://www.dailytouslesjours.com/en/work/musical-swings-buchheim",
+    "display": "contain"
+  },
+  "vessels": {
+    "src": "https://www.exploratorium.edu/sites/default/files/listening-vessel-hero1.jpg",
+    "page": "https://www.exploratorium.edu/exhibits/listening-vessels",
+    "license": "https://www.exploratorium.edu/exhibits/listening-vessels",
+    "credit": "Exploratorium",
+    "alt": "The Exploratorium Listening Vessels exhibit.",
+    "display": "contain"
+  },
+  "mind-motion": {
+    "src": "https://mit-press-new-us.imgix.net/covers/9780262661102.jpg?auto=format&w=500",
+    "page": "https://mitpress.mit.edu/9780262661102/mind-as-motion/",
+    "license": "https://mitpress.mit.edu/9780262661102/mind-as-motion/",
+    "credit": "The MIT Press",
+    "alt": "The MIT Press paperback cover of Mind as Motion.",
+    "display": "contain"
   }
 }

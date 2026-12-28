@@ -3,6 +3,22 @@
   const time = t => [Math.floor(t / 60), Math.floor(t % 60)].map(n => String(n).padStart(2, "0")).join(":");
   const label = (zh, en) => document.documentElement.lang === "en" ? en : zh;
 
+  const sourceImage = ".card-visual > img, .public-detail-image > img";
+  function removeBrokenSourceImage(image) {
+    if (!(image instanceof HTMLImageElement) || !image.matches(sourceImage)) return;
+    if (image.complete && image.naturalWidth === 0) {
+      const card = image.closest(".article-card");
+      const figure = image.closest(".public-detail-figure");
+      (figure || image.parentElement).remove();
+      if (card && !card.querySelector(".card-visual, .source-visual")) {
+        card.classList.remove("has-image");
+        if (!card.querySelector(".episode-audio")) card.classList.add("is-text-only");
+      }
+    }
+  }
+  document.addEventListener("error", event => removeBrokenSourceImage(event.target), true);
+  document.querySelectorAll(sourceImage).forEach(removeBrokenSourceImage);
+
   class Narration extends HTMLElement {
     connectedCallback() {
       if (this.audio) return;

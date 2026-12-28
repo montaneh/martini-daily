@@ -627,6 +627,10 @@ def verify_readable(doc, path, kind):
             require(all("original-link" in link.attrs.get("class", "").split() for link in actions.find("a")),
                     f"{path}: supplemental links belong in the story detail")
             original = original_source(card, path)
+            if "has-image" in card.attrs.get("class", "").split():
+                require(any(list(card.find(tag, visible_only=True)) for tag in ("img", "iframe", "video"))
+                        or list(card.find(css="source-chart", visible_only=True)),
+                        f"{path}: visual column without visible media")
             if "is-text-only" in card.attrs.get("class", "").split():
                 require("has-image" not in card.attrs["class"].split()
                         and not any(list(card.find(tag)) for tag in ("img", "iframe", "figure"))

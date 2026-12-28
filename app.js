@@ -908,6 +908,25 @@
     const image = article.image;
     if (!image) return;
 
+    const linkOnly = image.display === "link" || (article.issueDate === "2026-12-24" && [
+      "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
+      "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys"
+    ].includes(article.id));
+    if (linkOnly && !image.src) {
+      if (!audioPlayers.has(article.id)) card.classList.add("is-text-only");
+      const actions = card.querySelector(".card-links");
+      if (actions && image.page && image.page !== article.url) {
+        const source = document.createElement("a");
+        source.className = "original-link supporting-link";
+        source.href = image.page;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = image.alt || (english ? "Open source media" : "查看原站媒体");
+        actions.append(source);
+      }
+      return;
+    }
+
     let credit;
     if (!card.querySelector(".article-title-link") && image.credit) {
       credit = document.createElement("a");
@@ -920,22 +939,7 @@
     }
     card.classList.add("has-image");
 
-    const legacyLinkOnlyEmbed = article.issueDate === "2026-12-24" && [
-      "addac322", "assisttext", "exquis", "gendy", "glayden", "glover", "jam",
-      "jambot", "lab-tian", "meetup", "mimu", "muro", "virtualkeys"
-    ].includes(article.id);
-    if ((image.display === "link" && !image.src) || (image.embed && legacyLinkOnlyEmbed)) {
-      const source = document.createElement("a");
-      source.className = "original-link";
-      source.href = image.page || article.url;
-      source.target = "_blank";
-      source.rel = "noopener noreferrer";
-      source.textContent = image.alt || article.title;
-      card.append(source);
-      return;
-    }
-
-    if (image.embed && image.display !== "link") {
+    if (image.embed && !linkOnly) {
       const player = document.createElement("iframe");
       player.title = image.alt;
       player.loading = "lazy";
@@ -964,7 +968,7 @@
     picture.loading = "lazy";
     picture.decoding = "async";
     picture.referrerPolicy = "no-referrer";
-    if (image.display === "contain") link.classList.add("preserve-image");
+    if (image.display === "contain" || linkOnly) link.classList.add("preserve-image");
 
     picture.addEventListener("error", () => {
       link.remove();
