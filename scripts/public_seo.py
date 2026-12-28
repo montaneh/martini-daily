@@ -52,6 +52,19 @@ def _timestamp(value):
 
 
 @dataclass(frozen=True)
+class FeedEntry:
+    title: str
+    description: str
+    url: str
+    published: str
+    modified: str | None = None
+
+    @property
+    def lastmod(self):
+        return self.modified or self.published
+
+
+@dataclass(frozen=True)
 class PageMeta:
     title: str
     description: str
@@ -67,9 +80,17 @@ class PageMeta:
     og_description: str | None = None
     language: str = LANGUAGE
     alternates: tuple = ()
+    rss_href: str | None = None
+    atom_href: str | None = None
 
     def __post_init__(self):
         canonical(self.path)
+        for href in (self.rss_href, self.atom_href):
+            if href is None:
+                continue
+            parsed = urlsplit(href)
+            if parsed.scheme != "https" or parsed.netloc != urlsplit(ORIGIN).netloc or not parsed.path.startswith(BASE):
+                raise ValueError(f"Invalid column feed URL: {href}")
         if self.language not in ("zh-CN", "en"):
             raise ValueError(f"Unsupported page language: {self.language}")
         if self.alternates:
@@ -193,6 +214,10 @@ def render_head(meta, *schemas):
         f'<link rel="alternate" type="application/rss+xml" title="RSS" href="{SITE_URL}rss.xml">',
         f'<link rel="alternate" type="application/atom+xml" title="Atom" href="{SITE_URL}atom.xml">',
     ]
+    if meta.rss_href:
+        tags.append(f'<link rel="alternate" type="application/rss+xml" title="RSS" href="{escape(meta.rss_href, quote=True)}">')
+    if meta.atom_href:
+        tags.append(f'<link rel="alternate" type="application/atom+xml" title="Atom" href="{escape(meta.atom_href, quote=True)}">')
     tags.extend(f'<link rel="alternate" hreflang="{locale}" href="{canonical(path)}">'
                 for locale, path in meta.alternates)
     large_image = meta.social_image != BRAND_IMAGE
@@ -268,30 +293,40 @@ def _atom_stamp(value):
     return _utc_stamp(value).isoformat().replace("+00:00", "Z")
 
 
-def write_feeds(output_dir, items):
-    items = _unique_pages(items)
+def write_feeds(output_dir, items, *, title=SITE_NAME, description=SITE_DESCRIPTION, link=SITE_URL,
+                rss_name="rss.xml", atom_name="atom.xml", rss_href=None, atom_href=None):
+    items = list(items)
+    if items and hasattr(items[0], "path"):
+        items = _unique_pages(items)
+    elif len({item.url for item in items}) != len(items):
+        raise ValueError("Duplicate URLs in discovery file")
     if not items or any(not item.published for item in items):
         raise ValueError("Feeds need at least one dated item")
-    items = sorted(items, key=lambda item: (_timestamp(item.published), item.path), reverse=True)
+    items = sorted(items, key=lambda item: (_timestamp(item.published), getattr(item, "path", item.url)), reverse=True)
     latest = max((item.lastmod for item in items), key=_timestamp)
     output = Path(output_dir)
+    if link == SITE_URL and rss_name == "rss.xml" and atom_name == "atom.xml":
+        rss_href, atom_href = f"{SITE_URL}rss.xml", f"{SITE_URL}atom.xml"
+    else:
+        rss_href = rss_href or f"{link.rstrip('/')}/{rss_name}"
+        atom_href = atom_href or f"{link.rstrip('/')}/{atom_name}"
 
     rss = ET.Element("rss", version="2.0", attrib={"xmlns:atom": ATOM_NS, "xmlns:dc": DC_NS})
     channel = ET.SubElement(rss, "channel")
-    _entry(channel, "title", SITE_NAME)
-    _entry(channel, "description", SITE_DESCRIPTION)
-    _entry(channel, "link", SITE_URL)
+    _entry(channel, "title", title)
+    _entry(channel, "description", description)
+    _entry(channel, "link", link)
     _entry(channel, "language", LANGUAGE)
     _entry(channel, "lastBuildDate", format_datetime(_utc_stamp(latest), usegmt=True))
-    ET.SubElement(channel, "atom:link", href=f"{SITE_URL}rss.xml", rel="self", type="application/rss+xml")
+    ET.SubElement(channel, "atom:link", href=rss_href, rel="self", type="application/rss+xml")
 
     atom = ET.Element("feed", xmlns=ATOM_NS, attrib={"xml:lang": LANGUAGE})
-    _entry(atom, "title", SITE_NAME)
-    _entry(atom, "subtitle", SITE_DESCRIPTION)
-    _entry(atom, "id", SITE_URL)
+    _entry(atom, "title", title)
+    _entry(atom, "subtitle", description)
+    _entry(atom, "id", link)
     _entry(atom, "updated", _atom_stamp(latest))
-    ET.SubElement(atom, "link", href=SITE_URL, rel="alternate", type="text/html")
-    ET.SubElement(atom, "link", href=f"{SITE_URL}atom.xml", rel="self", type="application/atom+xml")
+    ET.SubElement(atom, "link", href=link, rel="alternate", type="text/html")
+    ET.SubElement(atom, "link", href=atom_href, rel="self", type="application/atom+xml")
     _entry(ET.SubElement(atom, "author"), "name", AUTHOR)
 
     for item in items:
@@ -311,5 +346,6 @@ def write_feeds(output_dir, items):
         _entry(atom_item, "updated", _atom_stamp(item.lastmod))
         _entry(atom_item, "summary", item.description, type="text")
 
-    _write_xml(output / "rss.xml", rss)
-    _write_xml(output / "atom.xml", atom)
+    output.mkdir(parents=True, exist_ok=True)
+    _write_xml(output / rss_name, rss)
+    _write_xml(output / atom_name, atom)

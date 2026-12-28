@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-23",
+  "items": [
+    {
+      "id": "opp-20261223-01",
+      "title": "给 AI Coding Agent 卖「可安装的审美」",
+      "summary": "参考案例：Skillry / Yihui，Stripe 验证 ~$6K MRR。",
+      "evidence": "商机"
+    },
+    {
+      "id": "opp-20261223-02",
+      "title": "聊天软件内的「语音 AI 助理」",
+      "summary": "参考案例：Notis.ai，TrustMRR 验证 $12.8k MRR。",
+      "evidence": "商机"
+    },
+    {
+      "id": "opp-20261223-03",
+      "title": "垂直创意手艺人的「接单前刚需工序」AI 工具",
+      "summary": "参考案例：Stencil AI，TrustMRR 验证 $48.8k MRR。",
+      "evidence": "商机"
+    },
+    {
+      "id": "opp-20261223-04",
+      "title": "「开源免费自部署 + 一键托管云版」商业化",
+      "summary": "参考案例：Rakazo，6 周破 $103K ARR。",
+      "evidence": "商机"
+    },
+    {
+      "id": "opp-20261223-05",
+      "title": "节日/情绪节点的「个性化定制 AI 音视频礼物」",
+      "summary": "参考案例：$100K Hackathon 冠军，3 周销售额 $186k。",
+      "evidence": "商机"
+    }
+  ]
+}

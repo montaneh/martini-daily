@@ -42,6 +42,16 @@
     "联系作者": "Contact", "分类筛选": "Filter by section", "筛选与归档": "Filters and archive",
     "新兴科技": "Emerging Tech", "脑认知科学": "Cognitive Science", "瑜伽": "Yoga",
     "音乐科技与乐器": "Music Tech & Instruments", "时尚与艺术品": "Fashion & Art", "每日书籍推荐": "Book of the Day",
+    "离钳近": "Money Grip", "为什么离钱近": "Why it is close to money", "怎么切入": "How to start",
+    "策展与整理": "Curated by",
+    "订阅 马天尼DAILY · 新兴科技": "Subscribe · MontaneDAILY · Emerging Tech",
+    "订阅 马天尼DAILY · 脑认知科学": "Subscribe · MontaneDAILY · Cognitive Science",
+    "订阅 马天尼DAILY · 瑜伽": "Subscribe · MontaneDAILY · Yoga",
+    "订阅 马天尼DAILY · 音乐科技与乐器": "Subscribe · MontaneDAILY · Music Tech & Instruments",
+    "订阅 马天尼DAILY · 时尚与艺术品": "Subscribe · MontaneDAILY · Fashion & Art",
+    "订阅 马天尼DAILY · AI Thinker Watch": "Subscribe · MontaneDAILY · AI Thinker Watch",
+    "订阅 马天尼DAILY · 每日书籍推荐": "Subscribe · MontaneDAILY · Book of the Day",
+    "订阅 马天尼DAILY · 离钳近": "Subscribe · MontaneDAILY · Money Grip",
     "本期来源": "Sources in this issue", "来源": "Sources", "全部主题": "All topics", "栏目主题": "Topics",
     "研究资讯": "Research", "书籍推荐": "Books", "练习": "Practice", "商业": "Business", "哲学": "Philosophy",
     "科学": "Science", "科技": "Tech", "书籍专题": "Book collection", "书籍导航": "Books",
@@ -93,6 +103,9 @@
         .replace(/^(\d{4})年(\d+)月(\d+)日(日报)?$/, (_, y, m, d) => months[m-1] + " " + d + ", " + y)
         .replace(/^星期(.) · (\d+) 个栏目 · (\d+) 条内容$/, (_, day, n, count) => weekdays[days.indexOf(day)] + " · " + n + " sections · " + count + " stories")
         .replace(/^(\d+) 期 · (\d+) 条内容$/, "$1 issues · $2 stories")
+        .replace(/^马天尼DAILY \/ MontaneDAILY · Money Grip · (\d+) 期 · (\d+) 条商机$/, "MontaneDAILY / Money Grip · $1 issues · $2 opportunities")
+        .replace(/^马天尼DAILY \/ MontaneDAILY · Money Grip · (\d+) 条商机$/, "MontaneDAILY / Money Grip · $1 opportunities")
+        .replace(/^策展与整理：Montane · (\d{4}-\d\d-\d\d)$/, "Curated by Montane · $1")
         .replace(/^第\s*(\d+)\s*期$/, "Issue $1")
         .replace(/^(\d{4}-\d\d-\d\d) ([一-鿿]+)$/, (_, day, label) => day + " · " + text(label))
         .replace(/^收录于 /, "From ")

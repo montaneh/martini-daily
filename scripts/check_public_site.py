@@ -17,6 +17,7 @@ from xml.etree import ElementTree as ET
 
 from build_public_site import is_link_only_embed, supplemental_videos
 from archive_store import connect, SOMAFLOW_FIRST_ISSUE, SOMAFLOW_TOPICS, YOGA_CATEGORY
+from opportunities import COLUMN_ID, COLUMN_NAME, load_opportunities
 from public_seo import (
     ATOM_NS, BASE, HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE,
     ORIGIN, SITE_URL, SITEMAP_NS, canonical,
@@ -116,7 +117,11 @@ def page_type(path):
                          (EN_PATH + "articles/", "en-article"), (EN_PATH + "topics/", "en-topic")):
         if path.startswith(prefix) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*/", path.removeprefix(prefix)):
             return kind
-    reserved = {"all", "articles", "categories", "data", "en", "issues", "topics"}
+    if path == BASE + COLUMN_ID + "/":
+        return "opportunities"
+    if re.fullmatch(rf"/daily/{COLUMN_ID}/\d{{4}}-\d{{2}}-\d{{2}}/", path):
+        return "opportunity-issue"
+    reserved = {"all", "articles", "categories", "data", "en", "issues", "topics", COLUMN_ID}
     if re.fullmatch(r"/daily/[a-z0-9][a-z0-9_-]*/", path) and path.split("/")[2] not in reserved:
         return "category"
     raise ValueError(f"Unsupported canonical path: {path}")
@@ -230,6 +235,17 @@ def verify_head(doc, path, *, indexable):
             and item.attrs.get("type") == mime
             for item in links
         ), f"{path}: missing {suffix} discovery link")
+    kind = page_type(path)
+    if kind in ("category", "opportunities", "opportunity-issue"):
+        column = COLUMN_ID if kind != "category" else path.strip("/").split("/")[-1]
+        for suffix, mime in (("rss", "application/rss+xml"), ("atom", "application/atom+xml")):
+            href = f"{ORIGIN}{BASE}{column}/{suffix}.xml"
+            require(any(
+                "alternate" in item.attrs.get("rel", "").split()
+                and item.attrs.get("href") == href
+                and item.attrs.get("type") == mime
+                for item in links
+            ), f"{path}: missing column {suffix} discovery link")
     keys = (
         "description", "og:type", "og:site_name", "og:title", "og:url",
         "og:description", "og:image", "twitter:card", "twitter:title",
@@ -298,6 +314,7 @@ def verify_schema(doc, path, kind, lastmod, visible_dates):
     primary = {
         "home": "WebSite", "about": "AboutPage", "en-about": "AboutPage", "issue": "Article",
         "archive": "CollectionPage", "category": "CollectionPage", "topic": "CollectionPage",
+        "opportunities": "CollectionPage", "opportunity-issue": "CollectionPage",
         "en-topic": "CollectionPage", "research": "Article", "detail": "Article", "editorial": "Article",
         "en-article": "Article",
     }[kind]
@@ -543,6 +560,41 @@ def verify_readable(doc, path, kind):
         links = [link for link in main.find("a") if link.attrs.get("href", "").startswith(BASE + "issues/")]
         require(bool(links), f"{path}: no archive entries available without JavaScript")
         return None
+    if kind in ("opportunities", "opportunity-issue"):
+        footer = exactly_one(main.find("footer", css="site-footer", visible_only=True), f"{path}: missing site footer")
+        about_link = exactly_one(footer.find("a", css="footer-about", visible_only=True),
+                                 f"{path}: missing footer About link")
+        require(about_link.attrs.get("href") == ABOUT_PATH and any(about_link.find("img", visible_only=True)),
+                f"{path}: footer About link must contain the brand logo and point to About")
+        cards = list(main.find("article", css="article-card"))
+        require(bool(cards), f"{path}: no opportunities available without JavaScript")
+        subscribe = exactly_one(doc.find(css="column-subscribe", visible_only=True),
+                                f"{path}: missing column subscribe button")
+        button = exactly_one(subscribe.find("a", visible_only=True), f"{path}: subscribe control must be a link")
+        require(button.attrs.get("href") == BASE + COLUMN_ID + "/rss.xml",
+                f"{path}: subscribe button must open the column RSS feed")
+        require(button.text() == f"订阅 马天尼DAILY · {COLUMN_NAME}", f"{path}: wrong subscribe label")
+        require(h1.text() == COLUMN_NAME or kind == "opportunity-issue", f"{path}: wrong opportunities heading")
+        summaries = []
+        for card in cards:
+            heading = exactly_one(card.find("h3"), f"{path}: missing opportunity heading")
+            require(bool(heading.text()), f"{path}: empty opportunity title")
+            summary = exactly_one(card.find("p", css="card-summary"), f"{path}: missing opportunity summary")
+            require(bool(summary.text()), f"{path}: empty opportunity summary")
+            summaries.append(summary.text())
+            require(any(element.attrs.get("datetime") for element in card.find("time")),
+                    f"{path}: missing opportunity date")
+            badge = exactly_one(card.find("a", css="card-category"), f"{path}: missing opportunities badge")
+            require(badge.attrs.get("href") == BASE + COLUMN_ID + "/", f"{path}: opportunity badge points elsewhere")
+        return tuple(summaries)
+    if kind == "category":
+        subscribe = exactly_one(doc.find(css="column-subscribe", visible_only=True),
+                                f"{path}: missing column subscribe button")
+        button = exactly_one(subscribe.find("a", visible_only=True), f"{path}: subscribe control must be a link")
+        column = path.strip("/").split("/")[-1]
+        require(button.attrs.get("href") == BASE + column + "/rss.xml",
+                f"{path}: subscribe button must open the column RSS feed")
+        require(button.text().startswith("订阅 马天尼DAILY · "), f"{path}: wrong subscribe label")
     if kind in ("home", "issue", "category"):
         footer = exactly_one(main.find("footer", css="site-footer", visible_only=True), f"{path}: missing site footer")
         if kind == "home":
@@ -740,6 +792,8 @@ def verify_issue_numbers(docs):
                             f"{path}: missing issue number")
         require(label.text() == f"ISSUE {numbers[day]}", f"{path}: issue number must follow publication order")
     for path, doc in docs.items():
+        if page_type(path) in ("opportunities", "opportunity-issue"):
+            continue
         for section in doc.find("section", css="issue-date-group"):
             day = section.attrs["data-issue-date"]
             label = next(section.find("span")).text()
@@ -817,6 +871,8 @@ def verify_aggregates(docs):
             expected_sidebar["all"] = f"{sum(expected_counts.values()):02}"
             counts = {}
             for anchor in doc.find("a", css="filter-item"):
+                if "opportunities-entry" in anchor.attrs.get("class", "").split():
+                    continue
                 spans = list(anchor.find("span"))
                 category = anchor.attrs.get("data-category")
                 require(len(spans) == 2 and category not in counts, f"{path}: malformed category count")
@@ -949,6 +1005,108 @@ def verify_feeds(output, pages):
     return len(rss_urls)
 
 
+def _feed_urls(output, rss_path, atom_path, *, channel_link, title):
+    rss = ET.parse(output / rss_path).getroot()
+    require(rss.tag == "rss" and rss.get("version") == "2.0", f"{rss_path}: unexpected RSS format")
+    channel = rss.find("channel")
+    require(channel is not None and channel.findtext("link") == channel_link, f"{rss_path}: wrong RSS channel URL")
+    require(channel.findtext("title") == title, f"{rss_path}: wrong RSS title")
+    rss_urls = []
+    for item in channel.findall("item"):
+        url = item.findtext("link")
+        require(url and item.findtext("guid") == url, f"{rss_path}: RSS GUID differs from the URL")
+        require(item.findtext("description") and item.findtext("title"), f"{rss_path}: incomplete RSS entry")
+        require(parsedate_to_datetime(item.findtext("pubDate", "")) is not None, f"{rss_path}: invalid RSS date")
+        rss_urls.append(url)
+    atom = ET.parse(output / atom_path).getroot()
+    ns = {"a": ATOM_NS}
+    require(atom.tag == f"{{{ATOM_NS}}}feed", f"{atom_path}: unexpected Atom format")
+    require(atom.findtext("a:title", namespaces=ns) == title, f"{atom_path}: wrong Atom title")
+    atom_urls = []
+    for item in atom.findall("a:entry", ns):
+        url = item.findtext("a:id", namespaces=ns)
+        link = item.find("a:link[@rel='alternate']", ns)
+        require(url and link is not None and link.get("href") == url, f"{atom_path}: Atom entry has mismatched URL and ID")
+        require(item.findtext("a:summary", namespaces=ns) and item.findtext("a:title", namespaces=ns),
+                f"{atom_path}: incomplete Atom entry")
+        atom_urls.append(url)
+    require(rss_urls and rss_urls == atom_urls and len(rss_urls) == len(set(rss_urls)),
+            f"{rss_path}: RSS and Atom entries differ or are missing")
+    return rss_urls
+
+
+def verify_column_feeds(output, docs, source):
+    categories = []
+    home = docs[BASE]
+    for anchor in home.find("a", css="filter-item"):
+        category = anchor.attrs.get("data-category")
+        if category and category != "all":
+            categories.append((category, next(anchor.find("span")).text()))
+    require(categories, "Homepage is missing category links")
+    entry = exactly_one(home.find("a", css="opportunities-entry"), "Homepage is missing the 离钳近 sidebar entry")
+    require(entry.attrs.get("href") == BASE + COLUMN_ID + "/", "离钳近 must open /daily/opportunities/")
+    for path, doc in docs.items():
+        kind = page_type(path)
+        if kind in ("home", "issue", "category", "opportunities", "opportunity-issue"):
+            found = exactly_one(doc.find("a", css="opportunities-entry"), f"{path}: missing 离钳近 sidebar entry")
+            require(found.attrs.get("href") == BASE + COLUMN_ID + "/", f"{path}: 离钳近 sidebar link is wrong")
+            footer = exactly_one(doc.find("footer"), f"{path}: missing footer")
+            footer_links = [anchor.attrs.get("href") for anchor in footer.find("a")]
+            require(BASE + COLUMN_ID + "/" not in footer_links, f"{path}: 离钳近 must not appear in the footer")
+        if kind == "home":
+            subscribe = exactly_one(doc.find(css="column-subscribe"), f"{path}: missing subscribe placeholder")
+            require("hidden" in subscribe.attrs, f"{path}: homepage subscribe button stays hidden until a column is selected")
+    opportunities = load_opportunities(source)
+    expected_count = str(sum(issue["count"] for issue in opportunities))
+    require([span.text() for span in entry.find("span")] == [COLUMN_NAME, expected_count],
+            "Homepage 离钳近 count differs from the opportunities files")
+    for category, name in categories:
+        title = f"马天尼DAILY · {name}"
+        urls = _feed_urls(
+            output, f"daily/{category}/rss.xml", f"daily/{category}/atom.xml",
+            channel_link=canonical(BASE + category + "/"), title=title,
+        )
+        for url in urls:
+            path = urlsplit(url).path
+            require(path in docs and page_type(path) == "article",
+                    f"{category} feed references a missing article {url}")
+        page_ids = {
+            card.attrs["data-article-id"]
+            for card in docs[BASE + category + "/"].find("article", css="article-card")
+        }
+        feed_ids = {urlsplit(url).path.rstrip("/").split("/")[-1] for url in urls}
+        require(feed_ids == page_ids, f"{category} feed does not match the column page")
+        manifest_rss = output / "daily" / category / "rss.xml"
+        require(manifest_rss.is_file(), f"Missing {category} RSS feed")
+    if opportunities:
+        title = f"马天尼DAILY · {COLUMN_NAME}"
+        urls = _feed_urls(
+            output, f"daily/{COLUMN_ID}/rss.xml", f"daily/{COLUMN_ID}/atom.xml",
+            channel_link=canonical(BASE + COLUMN_ID + "/"), title=title,
+        )
+        expected = {
+            canonical(BASE + COLUMN_ID + "/" + item["issueDate"] + "/") + "#" + item["id"]
+            for issue in opportunities for item in issue["items"]
+        }
+        require(set(urls) == expected, "Opportunity feed does not match the published items")
+        index_titles = [exactly_one(card.find("h3"), "Opportunity card needs a heading").text()
+                        for card in docs[BASE + COLUMN_ID + "/"].find("article", css="article-card")]
+        source_titles = [item["title"] for issue in opportunities for item in issue["items"]]
+        require(index_titles == source_titles, "Opportunity index titles differ from the source files")
+        for issue in opportunities:
+            path = BASE + COLUMN_ID + "/" + issue["date"] + "/"
+            require(path in docs, f"Missing opportunity issue page {path}")
+            titles = [exactly_one(card.find("h3"), f"{path}: opportunity card needs a heading").text()
+                      for card in docs[path].find("article", css="article-card")]
+            require(titles == [item["title"] for item in issue["items"]], f"{path}: titles differ from the source file")
+    manifest = json.loads((output / BASE.strip("/") / "build-manifest.json").read_text(encoding="utf-8"))["files"]
+    for category, _name in [*categories, (COLUMN_ID, COLUMN_NAME)]:
+        for suffix in ("rss.xml", "atom.xml"):
+            relative = f"daily/{category}/{suffix}"
+            require_manifest_blob(manifest, relative, (output / relative).read_bytes())
+
+
+
 def verify_article_seo(output, article_pages, topic_paths, manifest):
     relative_path = "daily/data/article-seo.json"
     data = (output / relative_path).read_bytes()
@@ -1060,13 +1218,14 @@ def check(output, source):
                 f"{path}: theme preference must apply before rendering")
         exactly_one((node for node in head.find("link") if urlsplit(node.attrs.get("href", "")).path == BASE + "themes.css"),
                     f"{path}: missing theme stylesheet")
-        for card in doc.find("article", css="article-card"):
-            card_id = card.attrs["data-article-id"]
-            verify_source_date(card, "card-meta", source_dates[card_id], path)
-            expected = source_embeds[card_id]
-            actual = list(card.find("iframe", css="public-card-player", visible_only=True))
-            require([frame.attrs.get("src") for frame in actual] == ([expected] if expected else []),
-                    f"{path}: missing, wrong or duplicate video on card {card_id}")
+        if kind not in ("opportunities", "opportunity-issue"):
+            for card in doc.find("article", css="article-card"):
+                card_id = card.attrs["data-article-id"]
+                verify_source_date(card, "card-meta", source_dates[card_id], path)
+                expected = source_embeds[card_id]
+                actual = list(card.find("iframe", css="public-card-player", visible_only=True))
+                require([frame.attrs.get("src") for frame in actual] == ([expected] if expected else []),
+                        f"{path}: missing, wrong or duplicate video on card {card_id}")
         fingerprint = verify_readable(doc, path, kind)
         if fingerprint is not None:
             fingerprint = tuple(normalized_copy(part) for part in fingerprint)
@@ -1114,6 +1273,7 @@ def check(output, source):
             pending.extend(graph[path] - reached)
     require(reached == docs.keys(), f"Pages unreachable through static anchors: {sorted(docs.keys() - reached)}")
     count = verify_feeds(output, sitemap)
+    verify_column_feeds(output, docs, source)
     groups = Counter(types.values())
     summary = ", ".join(f"{kind}={number}" for kind, number in sorted(groups.items()))
     print(f"Verified {len(docs)} canonical HTML pages ({len(sitemap)} in sitemap; {summary}), "

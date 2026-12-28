@@ -77,6 +77,9 @@
   }
   const onDailySite = !isLocalFile && (normalizedPath(window.location.pathname) === dailyHome ||
     Boolean(dateInPath(window.location.pathname) || categoryInPath(window.location.pathname)));
+  const onOpportunities = !isLocalFile && /^\/daily\/opportunities(?:\/\d{4}-\d{2}-\d{2})?\/$/.test(
+    normalizedPath(window.location.pathname)
+  );
   const sourceVisuals = new Map(Object.entries(window.MARTINI_VISUALS ?? {}));
   const audioPlayers = new Map(Object.entries(window.MARTINI_AUDIO_PLAYERS ?? {}));
   const publicArticles = new Set(window.MARTINI_PUBLIC_ARTICLE_IDS ?? []);
@@ -374,6 +377,7 @@
   }
 
   async function toggleArchive() {
+    if (onOpportunities) return;
     state.archiveExpanded = !state.archiveExpanded;
     if (!state.archiveExpanded || legacyArchive || readRecentArchive()) {
       renderArchiveList();
@@ -410,6 +414,23 @@
   }
 
   const aggregateTitle = () => categoryById[state.category]?.name ?? "全部内容";
+
+  function renderColumnSubscribe() {
+    const box = $("#column-subscribe");
+    if (!box || onOpportunities) return;
+    const category = !state.showFavorites && state.category !== "all" ? categoryById[state.category] : null;
+    box.hidden = !category;
+    if (!category) {
+      box.replaceChildren();
+      return;
+    }
+    const link = document.createElement("a");
+    link.className = "button";
+    link.id = "column-subscribe-link";
+    link.href = `${dailyHome}${category.id}/rss.xml`;
+    link.textContent = `订阅 马天尼DAILY · ${category.name}`;
+    box.replaceChildren(link);
+  }
 
   function renderHero(available) {
     const title = $("#issue-title");
@@ -1051,6 +1072,7 @@
         }
       }
     }
+    renderColumnSubscribe();
     syncFavoriteControls();
     $("#site-search").value = state.query;
     if (available || state.showFavorites) {
@@ -1063,6 +1085,7 @@
   }
 
   async function navigate(route, { historyMode = "push", preserveStatic = false, scroll = false } = {}) {
+    if (onOpportunities) return;
     const selection = ++issueSelection;
     const pageChanged = route.date !== state.date || route.category !== state.category ||
       route.showFavorites !== state.showFavorites;
@@ -1118,6 +1141,7 @@
   }
 
   document.addEventListener("click", async (event) => {
+    if (onOpportunities) return;
     const favorite = event.target.closest("[data-favorite]");
     if (favorite) {
       await toggleFavorite(favorite);
@@ -1250,23 +1274,27 @@
     if (event.key === "Escape") setSidebar(false);
   });
 
-  if (!onDailySite) document.title = data.site.title;
-  else for (const link of document.querySelectorAll(".brand-lockup .brand, .mobile-brand")) link.href = issuePath(defaultDate);
-  const initialRoute = parseUrlState();
-  const staticTitle = $("#issue-title");
-  const preserveStatic = !initialRoute.showFavorites && !initialRoute.topic && !initialRoute.query && !initialRoute.source &&
-    (initialRoute.date ? initialRoute.category === "all" && staticTitle.querySelector("time")?.dateTime === initialRoute.date :
-      Boolean($("#section-stack .issue-date-group")) &&
-      $('#category-list a[aria-current="page"]')?.dataset.category === initialRoute.category);
-  void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(scrollToIssueArticle);
-  window.addEventListener("popstate", () => {
-    setSidebar(false);
-    void navigate(parseUrlState(), { historyMode: "replace" });
-  });
-  favorites?.subscribe(refreshFavorites);
-  account?.subscribe(renderAccountFavorites);
-  renderAccountFavorites();
-  void restorePendingStar();
+  if (onOpportunities) {
+    $("#search-form")?.addEventListener("submit", (event) => event.preventDefault());
+  } else {
+    if (!onDailySite) document.title = data.site.title;
+    else for (const link of document.querySelectorAll(".brand-lockup .brand, .mobile-brand")) link.href = issuePath(defaultDate);
+    const initialRoute = parseUrlState();
+    const staticTitle = $("#issue-title");
+    const preserveStatic = !initialRoute.showFavorites && !initialRoute.topic && !initialRoute.query && !initialRoute.source &&
+      (initialRoute.date ? initialRoute.category === "all" && staticTitle.querySelector("time")?.dateTime === initialRoute.date :
+        Boolean($("#section-stack .issue-date-group")) &&
+        $('#category-list a[aria-current="page"]')?.dataset.category === initialRoute.category);
+    void navigate(initialRoute, { historyMode: "replace", preserveStatic }).then(scrollToIssueArticle);
+    window.addEventListener("popstate", () => {
+      setSidebar(false);
+      void navigate(parseUrlState(), { historyMode: "replace" });
+    });
+    favorites?.subscribe(refreshFavorites);
+    account?.subscribe(renderAccountFavorites);
+    renderAccountFavorites();
+    void restorePendingStar();
+  }
 
   if ("ResizeObserver" in window) {
     const issueHero = $(".issue-hero");

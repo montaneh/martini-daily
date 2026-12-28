@@ -24,9 +24,12 @@ from audio_players import prepare_audio
 from inline_media import prepare_visuals
 from book_highlights import collect_highlights
 from archive_store import check_integrity, connect, export_archive, iso_date, practice_reflection, read_articles, read_index, reading_reason
+from opportunities import (
+    COLUMN_ENGLISH, COLUMN_ID, COLUMN_NAME, load_opportunities, rich_text,
+)
 from public_seo import (
     HOME_DESCRIPTION, HOME_OG_DESCRIPTION, HOME_OG_TITLE, HOME_TITLE, ORIGIN,
-    PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
+    FeedEntry, PageMeta, article, breadcrumbs, canonical, collection, person, render_head, website, write_feeds, write_sitemap,
 )
 
 from seo_topics import BOOKS_TOPIC, article_metadata, load_keywords
@@ -57,7 +60,22 @@ CATEGORY_INTROS = {
     "ai-thinker-watch": "选读 AI 研究者和实践者的新论证，追踪 AI 技术、商业与社会变化及其对人类能力和自主权的影响。",
     "daily-books": "每期选一本书，探索新的理解、判断、表达与行动方式。轮换文学、历史、哲学、认知科学、艺术与身体实践，给出推荐版本和具体读法。",
 }
-RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "en", "issues", "topics"}
+RESERVED_CATEGORY_IDS = {"about", "all", "archive", "articles", "categories", "data", "en", "issues", "topics", COLUMN_ID}
+OPPORTUNITIES = HOME + COLUMN_ID + "/"
+OPPORTUNITIES_DESCRIPTION = (
+    "马天尼DAILY · 离钳近（MontaneDAILY · Money Grip）每日整理贴近收入的生意机会，"
+    "写清为什么离钱近、可以怎样切入，并保留来源与证据说明。"
+)
+CATEGORY_ENGLISH = {
+    "emerging-tech": "Emerging Tech",
+    "brain-cognition": "Cognitive Science",
+    "yoga-science": "Yoga",
+    "music-tech": "Music Tech & Instruments",
+    "fashion-art": "Fashion & Art",
+    "ai-thinker-watch": "AI Thinker Watch",
+    "daily-books": "Book of the Day",
+    COLUMN_ID: COLUMN_ENGLISH,
+}
 
 
 def issue_path(day):
@@ -66,6 +84,36 @@ def issue_path(day):
 
 def category_path(category_id):
     return f"{HOME}{category_id}/"
+
+
+def opportunities_path(day=None):
+    return f"{OPPORTUNITIES}{day}/" if day else OPPORTUNITIES
+
+
+def column_feed_urls(column_id):
+    base = f"{ORIGIN}{HOME}{column_id}/"
+    return base + "rss.xml", base + "atom.xml"
+
+
+def subscribe_label(name):
+    return f"订阅 {BRAND} · {name}"
+
+
+def column_subscribe(column_id, name):
+    href = f"{HOME}{column_id}/rss.xml"
+    return (
+        f'<div class="column-subscribe" id="column-subscribe">'
+        f'<a class="button" id="column-subscribe-link" href="{html(href)}">{html(subscribe_label(name))}</a></div>'
+    )
+
+
+def opportunities_entry(count, *, active=False):
+    current = ' aria-current="page"' if active else ""
+    selected = " is-active" if active else ""
+    return (
+        f'<a class="filter-item opportunities-entry{selected}" data-column="{COLUMN_ID}" '
+        f'href="{OPPORTUNITIES}"{current}><span>{html(COLUMN_NAME)}</span><span>{count}</span></a>'
+    )
 
 
 def article_path(article_id):
@@ -451,7 +499,8 @@ def replace_re(source, expression, value):
     return changed
 
 
-def static_sidebar(template, issues, categories, items, *, issue=None, category_id=None):
+def static_sidebar(template, issues, categories, items, *, issue=None, category_id=None,
+                   opportunities=None, opportunities_active=False, opportunities_day=None):
     articles = issue["articles"] if issue else (item for edition in issues for item in edition["articles"])
     counts = Counter(item["category"] for item in articles)
     archive_total = sum(edition["count"] for edition in issues)
@@ -469,23 +518,47 @@ def static_sidebar(template, issues, categories, items, *, issue=None, category_
                               f'<span>{html(label)}</span><span>{count:02}</span></a>')
     template = replace(template, 'id="category-list" aria-label="分类筛选"></nav>',
                        'id="category-list" aria-label="分类筛选">' + "".join(category_links) + "</nav>")
+    if opportunities is not None:
+        count = sum(row["count"] for row in opportunities)
+        template = replace(
+            template, '<button class="button favorites-entry"',
+            opportunities_entry(count, active=opportunities_active) + '<button class="button favorites-entry"',
+        )
 
-    recent = iso_date(issues[0]["date"]) - timedelta(days=6)
-    all_dates = category_path(category_id) if category_id else HOME + "?view=all"
-    active = ' is-active' if not issue else ""
-    current = ' aria-current="page"' if not issue else ""
-    date_links = [f'<a class="archive-item{active}" id="archive-all-dates" data-date="all" data-clear-date href="{all_dates}"{current}>'
-                  f'<span>全部日期</span><span>{archive_total}</span></a>']
-    for row in issues:
-        day = row["date"]
-        if iso_date(day) < recent:
-            break
-        is_current = issue and day == issue["date"]
-        current = "date" if is_current else "false"
-        active = " is-active" if is_current else ""
-        href = f'{issue_path(day)}?category={category_id}' if category_id else issue_path(day)
-        date_links.append(f'<a class="archive-item{active}" data-date="{day}" href="{href}" aria-current="{current}">'
-                          f'<span>{time_html(day, day.replace("-", "."))}</span><span>{row["count"]}</span></a>')
+    if opportunities_active:
+        recent = iso_date(opportunities[0]["date"]) - timedelta(days=6) if opportunities else None
+        all_dates = OPPORTUNITIES
+        active = ' is-active' if not opportunities_day else ""
+        current = ' aria-current="page"' if not opportunities_day else ""
+        total = sum(row["count"] for row in opportunities)
+        date_links = [f'<a class="archive-item{active}" id="archive-all-dates" data-date="all" data-clear-date href="{all_dates}"{current}>'
+                      f'<span>全部日期</span><span>{total}</span></a>']
+        for row in opportunities:
+            day = row["date"]
+            if recent and iso_date(day) < recent:
+                break
+            is_current = opportunities_day == day
+            current = "date" if is_current else "false"
+            active = " is-active" if is_current else ""
+            date_links.append(f'<a class="archive-item{active}" data-date="{day}" href="{opportunities_path(day)}" aria-current="{current}">'
+                              f'<span>{time_html(day, day.replace("-", "."))}</span><span>{row["count"]}</span></a>')
+    else:
+        recent = iso_date(issues[0]["date"]) - timedelta(days=6)
+        all_dates = category_path(category_id) if category_id else HOME + "?view=all"
+        active = ' is-active' if not issue else ""
+        current = ' aria-current="page"' if not issue else ""
+        date_links = [f'<a class="archive-item{active}" id="archive-all-dates" data-date="all" data-clear-date href="{all_dates}"{current}>'
+                      f'<span>全部日期</span><span>{archive_total}</span></a>']
+        for row in issues:
+            day = row["date"]
+            if iso_date(day) < recent:
+                break
+            is_current = issue and day == issue["date"]
+            current = "date" if is_current else "false"
+            active = " is-active" if is_current else ""
+            href = f'{issue_path(day)}?category={category_id}' if category_id else issue_path(day)
+            date_links.append(f'<a class="archive-item{active}" data-date="{day}" href="{href}" aria-current="{current}">'
+                              f'<span>{time_html(day, day.replace("-", "."))}</span><span>{row["count"]}</span></a>')
     template = replace(template, 'id="archive-list" aria-label="日期归档"></nav>',
                        'id="archive-list" aria-label="日期归档">' + "".join(date_links) + "</nav>")
     template = replace(template, 'href="./archive.html" aria-label="ALL，查看完整日期归档" hidden',
@@ -543,7 +616,7 @@ def daily_heading(template, title, index, summary):
     return replace(template, '<p id="issue-summary"></p>', f'<p id="issue-summary">{html(summary)}</p>')
 
 
-def issue_page(template, issue, issues, categories, revision, topics):
+def issue_page(template, issue, issues, categories, revision, topics, opportunities=None):
     day = issue["date"]
     by_category = {category["id"]: [item for item in issue["articles"] if item["category"] == category["id"]]
                    for category in categories}
@@ -556,7 +629,7 @@ def issue_page(template, issue, issues, categories, revision, topics):
         kind="article", published=day, modified=recorded_update(issue), topics=tuple(cat["name"] for cat in active),
         sources=tuple(dict.fromkeys(item["url"] for item in issue["articles"])),
     )
-    template = static_sidebar(template, issues, categories, issue["articles"], issue=issue)
+    template = static_sidebar(template, issues, categories, issue["articles"], issue=issue, opportunities=opportunities)
     template = daily_heading(template, time_html(day, chinese_date(day)), f'ISSUE {issue["number"]}',
                              f'{len(active)} 个栏目 · {issue["count"]} 条内容')
     for key, label in (("prev", "上一期"), ("next", "下一期")):
@@ -596,6 +669,118 @@ def archive_page(template, issues, categories, revision, topics):
     template = replace(template, '<footer class="calendar-frame public-footer"><div data-theme-picker></div></footer>',
                        f'<footer class="calendar-frame public-footer">{footer}<div data-theme-picker></div></footer>')
     return template, meta
+
+
+def rich_markup(value):
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return html(value)
+    parts = []
+    for part in value:
+        if isinstance(part, str):
+            parts.append(html(part))
+        else:
+            parts.append(link(part["url"], part["text"], new_tab=True))
+    return "".join(parts)
+
+
+def opportunity_card(item):
+    source = ""
+    if item.get("source") and item.get("url"):
+        source = link(item["url"], item["source"], "source-name", new_tab=True)
+    elif item.get("source"):
+        source = f'<span class="source-name">{html(item["source"])}</span>'
+    topic = f'<span class="card-topic">{html(item["topic"])}</span>' if item.get("topic") else ""
+    evidence = f'<span class="evidence">{html(item["evidence"])}</span>' if item.get("evidence") else ""
+    category_label = link(OPPORTUNITIES, COLUMN_NAME, "card-category")
+    guide = ""
+    if item.get("whyClose") or item.get("howToEnter"):
+        blocks = []
+        if item.get("whyClose"):
+            blocks.append(f'<div><dt>为什么离钱近</dt><dd class="reading-reason">{rich_markup(item["whyClose"])}</dd></div>')
+        if item.get("howToEnter"):
+            blocks.append(f'<div><dt>怎么切入</dt><dd>{rich_markup(item["howToEnter"])}</dd></div>')
+        guide = '<dl class="book-reading-guide">' + "".join(blocks) + "</dl>"
+    tags = "".join(f"<span>{html(tag)}</span>" for tag in item.get("tags") or [])
+    links = []
+    for index, row in enumerate(item.get("links") or []):
+        css = "button original-link" if index == 0 else "supporting-link"
+        links.append(link(row["url"], row["label"], css, new_tab=True))
+    footer = ""
+    if tags or links:
+        footer = (
+            f'<div class="card-footer"><div class="tag-list" aria-label="关键词">{tags}</div>'
+            f'<div class="card-links">{"".join(links)}</div></div>'
+        )
+    day = item["issueDate"]
+    return (
+        f'<article class="article-card is-text-only" id="{html(item["id"])}" data-opportunity-id="{html(item["id"])}">'
+        f'<div class="card-body"><div class="card-meta">{source}{topic}{evidence}{category_label}</div>'
+        f'<h3><span class="public-card-title">{html(item["title"])}</span></h3>'
+        f'<p class="card-summary">{html(item["summary"])}</p>{guide}'
+        f'<p class="public-byline">策展与整理：{AUTHOR} · {time_html(day)}</p>'
+        f'{footer}</div></article>'
+    )
+
+
+def opportunity_summary(issues, items):
+    return f"{BRAND} / MontaneDAILY · {COLUMN_ENGLISH} · {len(issues)} 期 · {len(items)} 条商机"
+
+
+def opportunities_page(template, issues, categories, daily_issues, revision, topics, *, day=None):
+    selected = [issue for issue in issues if day is None or issue["date"] == day]
+    if day and not selected:
+        raise ValueError(f"No opportunities issue for {day}")
+    items = [item for issue in selected for item in issue["items"]]
+    route = opportunities_path(day)
+    rss_href, atom_href = column_feed_urls(COLUMN_ID)
+    if day:
+        title = f"{chinese_date(day)} · {COLUMN_NAME} | {BRAND}"
+        description = f"{chinese_date(day)}的{BRAND} · {COLUMN_NAME}，整理 {len(items)} 条贴近收入的生意机会，并保留来源与切入方式。"
+        heading = time_html(day, chinese_date(day))
+        index = f'第 {selected[0]["number"]} 期'
+        summary = f"{BRAND} / MontaneDAILY · {COLUMN_ENGLISH} · {len(items)} 条商机"
+        modified = day
+        nav = [(BRAND, HOME), (COLUMN_NAME, OPPORTUNITIES), (chinese_date(day), route)]
+    else:
+        title = f"{BRAND} · {COLUMN_NAME} | MontaneDAILY · {COLUMN_ENGLISH}"
+        description = OPPORTUNITIES_DESCRIPTION
+        heading = html(COLUMN_NAME)
+        index = "ALL DATES"
+        summary = opportunity_summary(issues, [item for issue in issues for item in issue["items"]])
+        modified = issues[0]["date"]
+        nav = [(BRAND, HOME), (COLUMN_NAME, route)]
+    meta = PageMeta(title, description, route, kind="website", modified=modified,
+                    topics=(COLUMN_NAME, COLUMN_ENGLISH), rss_href=rss_href, atom_href=atom_href)
+    paths = [(item["title"], opportunities_path(item["issueDate"])) for item in items]
+    # Date pages are the crawlable destinations; item titles stay on those pages.
+    if day is None:
+        paths = [(chinese_date(issue["date"]), opportunities_path(issue["date"])) for issue in issues]
+        paths.extend((item["title"], opportunities_path(item["issueDate"])) for item in items)
+    sections = []
+    for issue in selected:
+        day_value = issue["date"]
+        title_link = f'<a href="{opportunities_path(day_value)}" class="public-card-title">{time_html(day_value, chinese_date(day_value))}</a>'
+        if day:
+            title_link = time_html(day_value, chinese_date(day_value))
+        cards = [opportunity_card(item) for item in issue["items"]]
+        sections.append(section_markup(f'第 {issue["number"]} 期', title_link, f'opp-{day_value}',
+                                       cards, len(cards), issue_date=day_value))
+    source_items = [{"source": item.get("source") or COLUMN_NAME, "url": item.get("url") or OPPORTUNITIES} for item in items]
+    template = static_sidebar(
+        template, daily_issues, categories, source_items,
+        opportunities=issues, opportunities_active=True, opportunities_day=day,
+    )
+    template = daily_heading(template, heading, index, summary)
+    template = replace(template, '<span>DAILY ISSUE</span>', '<span>马天尼DAILY / MontaneDAILY</span>')
+    template = replace(template, '<nav class="issue-nav" aria-label="期刊日期切换">',
+                       '<nav class="issue-nav" aria-label="期刊日期切换" hidden>')
+    template = replace(template, '<div class="column-subscribe" id="column-subscribe" hidden></div>',
+                       column_subscribe(COLUMN_ID, COLUMN_NAME))
+    footer = byline_navigation(categories, topics)
+    schemas = (collection(meta, paths), breadcrumbs(nav))
+    return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
 def reader_page(meta, title, nav, content, footer, *schemas, return_path=None, indexable=True):
@@ -708,7 +893,7 @@ def about_page(footer, brand_names, *, english=False):
     return reader_page(meta, title, nav, content, footer, schema, site), meta
 
 
-def aggregate_page(template, issues, categories, research, revision, topics, brand_names, *, category=None, editorial=None):
+def aggregate_page(template, issues, categories, research, revision, topics, brand_names, *, category=None, editorial=None, opportunities=None):
     category_id = category["id"] if category else None
     categories_by_id = {cat["id"]: cat for cat in categories}
     populated = []
@@ -722,9 +907,11 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     if category:
         description = CATEGORY_INTROS.get(category_id, f"{BRAND}中的{title}推荐与原文出处。")
         route = category_path(category_id)
+        rss_href, atom_href = column_feed_urls(category_id)
         meta = PageMeta(f"{title} | {BRAND}", description, route, kind="website",
                         modified=max(updated(item, item["issueDate"]) for item in items),
-                        topics=(title, *category.get("topics", ())))
+                        topics=(title, *category.get("topics", ())),
+                        rss_href=rss_href, atom_href=atom_href)
         paths = [(chinese_date(issue["date"]), issue_path(issue["date"])) for issue, _ in populated]
         paths.extend((item["title"], article_path(item["id"])) for item in items if item["id"] in research or item["id"] in (editorial or {}))
         schemas = (collection(meta, paths), breadcrumbs([(BRAND, HOME), (title, route)]))
@@ -754,11 +941,14 @@ def aggregate_page(template, issues, categories, research, revision, topics, bra
     elif category:
         related = ((topic["title"], topic_path(key)) for key, topic in topics.items() if topic["category"] == category_id)
         sections.insert(0, topic_navigation(related, "专题"))
-    template = static_sidebar(template, issues, categories, items, category_id=category_id)
+    template = static_sidebar(template, issues, categories, items, category_id=category_id, opportunities=opportunities)
     template = daily_heading(template, html(title), "ALL DATES", f'{len(populated)} 个期次 · {len(items)} 条内容')
     template = replace(template, '<span>DAILY ISSUE</span>', '<span>DAILY INDEX</span>')
     template = replace(template, '<nav class="issue-nav" aria-label="期刊日期切换">',
                        '<nav class="issue-nav" aria-label="期刊日期切换" hidden>')
+    if category:
+        template = replace(template, '<div class="column-subscribe" id="column-subscribe" hidden></div>',
+                           column_subscribe(category_id, title))
     return render_daily(template, meta, revision, sections, footer, *schemas)
 
 
@@ -1239,6 +1429,7 @@ def render_archive(source, database, output):
         row["topics"] = [key for key in row["topics"] if key in topics]
     for topic in topics.values():
         topic["related"] = [key for key in topic["related"] if key in topics]
+    opportunities = load_opportunities(source)
     template = (source / "index.html").read_text(encoding="utf-8")
     intro = re.search(r'<p class="byline-intro">([^<]+)</p>', template)
     if not intro:
@@ -1292,20 +1483,65 @@ def render_archive(source, database, output):
     for data_file in [links_script, release / "data.js", *sorted((release / "data").rglob("*.js"))]:
         fingerprint.update(data_file.read_bytes())
     revision = fingerprint.hexdigest()[:16]
-    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision, topics, brand_names))]
+    pages = [write_page(output, aggregate_page(template, issues, categories, research, revision, topics, brand_names, opportunities=opportunities))]
     for issue in issues:
-        pages.append(write_page(output, issue_page(template, issue, issues, categories, revision, topics)))
+        pages.append(write_page(output, issue_page(template, issue, issues, categories, revision, topics, opportunities=opportunities)))
     feed = pages[1:]
     pages.append(write_page(output, archive_page(archive, issues, categories, revision, topics)))
     pages.append(write_page(output, about_page(reading_footer, brand_names)))
     pages.append(write_page(output, about_page(english_footer, brand_names, english=True)))
     aliases = []
+    column_feeds = []
     for category in categories:
-        page = aggregate_page(template, issues, categories, research, revision, topics, brand_names, category=category, editorial=editorial)
+        page = aggregate_page(template, issues, categories, research, revision, topics, brand_names, category=category, editorial=editorial, opportunities=opportunities)
         pages.append(write_page(output, page))
         alias = f'{HOME}categories/{category["id"]}/'
         write_page(output, page, alias=alias)
         aliases.append(alias)
+        entries = []
+        for item in items:
+            if item["category"] != category["id"]:
+                continue
+            detail = details[item["id"]]
+            entries.append(FeedEntry(
+                item["title"], item["summary"], canonical(article_path(item["id"])),
+                item["issueDate"], detail.get("dateModified"),
+            ))
+        if entries:
+            folder = release / category["id"]
+            write_feeds(
+                folder, entries,
+                title=f"{BRAND} · {category['name']}",
+                description=CATEGORY_INTROS.get(category["id"], f"{BRAND}中的{category['name']}推荐与原文出处。"),
+                link=canonical(category_path(category["id"])),
+                rss_href=column_feed_urls(category["id"])[0],
+                atom_href=column_feed_urls(category["id"])[1],
+            )
+            column_feeds.extend((folder / "rss.xml", folder / "atom.xml"))
+    if opportunities:
+        pages.append(write_page(output, opportunities_page(
+            template, opportunities, categories, issues, revision, topics)))
+        for issue in opportunities:
+            pages.append(write_page(output, opportunities_page(
+                template, opportunities, categories, issues, revision, topics, day=issue["date"])))
+        opp_entries = [
+            FeedEntry(
+                item["title"], item["summary"],
+                canonical(opportunities_path(item["issueDate"])) + "#" + item["id"],
+                item["issueDate"],
+            )
+            for issue in opportunities for item in issue["items"]
+        ]
+        folder = release / COLUMN_ID
+        write_feeds(
+            folder, opp_entries,
+            title=f"{BRAND} · {COLUMN_NAME}",
+            description=OPPORTUNITIES_DESCRIPTION,
+            link=canonical(OPPORTUNITIES),
+            rss_href=column_feed_urls(COLUMN_ID)[0],
+            atom_href=column_feed_urls(COLUMN_ID)[1],
+        )
+        column_feeds.extend((folder / "rss.xml", folder / "atom.xml"))
     for item in items:
         item_id = item["id"]
         category = categories_by_id[item["category"]]
@@ -1339,6 +1575,7 @@ def render_archive(source, database, output):
         *(output / page.path.strip("/") / "index.html" for page in pages),
         *(output / alias.strip("/") / "index.html" for alias in aliases),
         *(release / name for name in ("sitemap.xml", "rss.xml", "atom.xml", "article-links.js", "data.js")),
+        *column_feeds,
         release / "data" / "archive.js", release / "data" / "three-months.js", seo_index,
         *(release / "data" / "issues" / f"{issue['date']}.js" for issue in issues),
     ]
