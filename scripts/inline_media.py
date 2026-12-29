@@ -80,6 +80,7 @@ def visual_markup(visual):
 def prepare_visuals(source, items):
     path = source / "data" / "media-links.json"
     records = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    placeholder_issues = set(records.pop("_placeholderIssues", []))
     cards = {}
     for item in items:
         item.pop("_visual", None)
@@ -95,6 +96,14 @@ def prepare_visuals(source, items):
             del video["src"]
             record = dict(source=item["url"], visuals=[video])
         if record is None:
+            if (item.get("issueDate") in placeholder_issues
+                    and not (image.get("src") or image.get("embed"))):
+                cards[key] = item["_visual"] = (
+                    '<div class="source-visual"><figure>'
+                    '<img class="daily-visual-placeholder" width="640" height="360" loading="lazy"'
+                    ' decoding="async" alt="" src="/martini-daily/images/daily-visual-placeholder.png">'
+                    '</figure></div>'
+                )
             continue
         if record.get("source") != item["url"] or not record.get("visuals"):
             raise ValueError(f"Visual source mismatch for {key}")

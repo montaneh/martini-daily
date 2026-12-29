@@ -719,5 +719,44 @@
         "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.36856v1-fig2.png"
       }
     ]
+  },
+  "_placeholderIssues": [
+    "2026-12-29"
+  ],
+  "ar29661": {
+    "source": "https://arxiv.org/abs/2612.29661v1",
+    "visuals": [
+      {
+        "alt": "Rhythms at several timescales and two networks with the same mean coupling.",
+        "credit": "Nicolás Hinrichs et al. · arXiv:2612.29661v1 · Fig. 2 · CC BY-NC-ND 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "page": "https://arxiv.org/pdf/2612.29661v1#page=10",
+        "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.29661v1-fig2.png"
+      }
+    ]
+  },
+  "ar40674": {
+    "source": "https://arxiv.org/abs/2612.40674v1",
+    "visuals": [
+      {
+        "alt": "Ideation outcomes for the bus-driver, colleague, and baseline conditions.",
+        "credit": "Tianhao He et al. · arXiv:2612.40674v1 · Fig. 3 · CC BY-NC-SA 4.0",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "page": "https://arxiv.org/pdf/2612.40674v1#page=9",
+        "src": "https://montaneh.github.io/martini-daily/images/arxiv-2612.40674v1-fig3.png"
+      }
+    ]
+  },
+  "ace-local-043": {
+    "source": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.4.3",
+    "visuals": [
+      {
+        "alt": "The ACE Music desktop editor with a preview and a multitrack timeline.",
+        "credit": "ACE Music · Official desktop editor screenshot",
+        "license": "https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.4.3/LICENSE",
+        "page": "https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.4.3/docs/images/editor.jpg",
+        "src": "https://raw.githubusercontent.com/ACE-Music/ACE-Music-V1-Flash/v0.4.3/docs/images/editor.jpg"
+      }
+    ]
   }
 }
