@@ -758,5 +758,77 @@
         "src": "https://raw.githubusercontent.com/ACE-Music/ACE-Music-V1-Flash/v0.4.3/docs/images/editor.jpg"
       }
     ]
+  },
+  "giant-mirror": {
+    "source": "https://www.exploratorium.edu/exhibits/giant-mirror",
+    "visuals": [
+      {
+        "alt": "Visitors reflected in the Giant Mirror exhibit at the Exploratorium.",
+        "credit": "© The Exploratorium · Giant Mirror · Wikimedia Commons",
+        "page": "https://commons.wikimedia.org/wiki/File:Giant_Mirror_at_the_Exploratorium.jpeg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/exploratorium-giant-mirror.jpg"
+      }
+    ]
+  },
+  "foot-notes": {
+    "source": "https://vernissage.tv/2026/12/28/foot-notes-shoes-symbolism-and-society-at-the-wolfsonian-fiu-miami-beach/",
+    "visuals": [
+      {
+        "alt": "An archival example of a shoe-fitting X-ray machine made around 1938.",
+        "credit": "National Museum of Health and Medicine, AFIP · Archival example, circa 1938 · Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:NMHM_ShoeFluorscope.jpg",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/nmhm-shoe-fluoroscope.jpg"
+      }
+    ]
+  },
+  "spaghetti-chorus": {
+    "source": "https://www.dailytouslesjours.com/en/work/spaghetti-chorus",
+    "visuals": [
+      {
+        "alt": "Spaghetti Chorus light tubes in the Great Hall at the National Gallery of Canada.",
+        "credit": "Maryn Devine · Daily tous les jours · v2com editorial press kit",
+        "page": "https://www.v2com-newswire.com/en/newsroom/categories/art/press-kits/1851-08/spaghetti-chorus-returns-to-the-national-gallery-of-canada",
+        "license": "https://www.v2com-newswire.com/en/newsroom/categories/art/press-kits/1851-08/spaghetti-chorus-returns-to-the-national-gallery-of-canada",
+        "src": "https://montaneh.github.io/martini-daily/images/spaghetti-chorus-press.jpg"
+      }
+    ]
+  },
+  "colored-shadows": {
+    "source": "https://www.exploratorium.edu/exhibits/colored-shadows",
+    "visuals": [
+      {
+        "alt": "Red, green and blue lamps cast colored shadows in an Exploratorium demonstration.",
+        "credit": "© The Exploratorium Teacher Institute · Colored Shadows demonstration · CC BY-NC-SA 4.0",
+        "page": "https://www.exploratorium.edu/snacks/colored-shadows",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/exploratorium-colored-shadows.jpg"
+      }
+    ]
+  },
+  "explo-bird": {
+    "source": "https://www.exploratorium.edu/exhibits/bird-in-a-cage",
+    "visuals": [
+      {
+        "alt": "The red bird used as the fixation target in the Bird in a Cage afterimage demonstration.",
+        "credit": "© The Exploratorium Teacher Institute · Bird in a Cage demonstration · CC BY-NC-SA 4.0",
+        "page": "https://www.exploratorium.edu/snacks/bird-in-cage",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/exploratorium-bird-in-cage.gif"
+      }
+    ]
+  },
+  "sound-innovation-nelson": {
+    "source": "https://mitpress.mit.edu/9780262548946/the-sound-of-innovation/",
+    "visuals": [
+      {
+        "alt": "The computer lab at Stanford’s Center for Computer Research in Music and Acoustics.",
+        "credit": "Visnu Pitiyanuvath · Stanford CCRMA computer lab · CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Stanford_CCRMA_Computer_Lab.jpg",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/stanford-ccrma-lab.jpg"
+      }
+    ]
   }
 }
