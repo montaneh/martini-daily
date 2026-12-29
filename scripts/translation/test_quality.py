@@ -46,6 +46,13 @@ class NumericTests(unittest.TestCase):
         self.assertTrue(validate_pair("8%、8%、5%", "8% and 5%"))
         self.assertEqual(validate_pair("准确率为 82.79%–97.71%", "Accuracy: 82.79%–97.71%"), [])
 
+    def test_percentage_ranges_with_shared_unit(self):
+        zh = "两组分别为 98% 至 100% 和 69% 至 86%。"
+        self.assertEqual(validate_pair(zh, "The two ranges were 98–100% and 69–86%."), [])
+        self.assertEqual(validate_pair("范围为 98 到 100%", "98% to 100%"), [])
+        self.assertTrue(validate_pair(zh, "The two ranges were 97–100% and 69–86%."))
+        self.assertTrue(validate_pair(zh, "The rates were 100% and 69–86%."))
+
     def test_fraction_is_not_tenths_of_a_percent(self):
         zh = "约八成半，不能直接读作答对了 85% 的问题。"
         self.assertTrue(validate_pair(zh, "8.5% of baseline, not 85% of all questions."))

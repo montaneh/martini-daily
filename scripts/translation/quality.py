@@ -6,7 +6,9 @@ from decimal import Decimal
 
 
 _NUMBER = r"(?<![\d.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
-_PERCENT = re.compile(rf"({_NUMBER})\s*(?:%|per\s*cent\b)")
+_PERCENT_UNIT = r"(?:%|per\s*cent\b)"
+_PERCENT = re.compile(rf"({_NUMBER})\s*{_PERCENT_UNIT}")
+_SHARED_PERCENT = re.compile(rf"({_NUMBER})\s*(?:to\b|至|到|[-–—])\s*{_NUMBER}\s*{_PERCENT_UNIT}")
 _ZH_SCALE = {"万": 4, "百万": 6, "千万": 7, "亿": 8, "十亿": 9, "百亿": 10,
              "千亿": 11, "万亿": 12, "百万亿": 14, "千万亿": 15}
 _EN_SCALE = {"thousand": 3, "million": 6, "billion": 9, "trillion": 12, "quadrillion": 15}
@@ -65,6 +67,9 @@ def validate_pair(zh: str, en: str) -> list[str]:
     errors = []
     expected = Counter(_number(n) for n in _PERCENT.findall(zh))
     actual = Counter(_number(n) for n in _PERCENT.findall(en))
+    # A range such as “98–100%” uses the same unit at both endpoints.
+    expected.update(_number(n) for n in _SHARED_PERCENT.findall(zh))
+    actual.update(_number(n) for n in _SHARED_PERCENT.findall(en))
     # An idiom may be translated numerically or left in words.
     for digit in re.findall(r"([一二三四五六七八九])成半", zh):
         rate = Decimal("零一二三四五六七八九".index(digit) * 10 + 5)
