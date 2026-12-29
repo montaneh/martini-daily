@@ -8,7 +8,7 @@ from decimal import Decimal
 _NUMBER = r"(?<![\d.])(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?"
 _PERCENT_UNIT = r"(?:%|per\s*cent\b)"
 _PERCENT = re.compile(rf"({_NUMBER})\s*{_PERCENT_UNIT}")
-_SHARED_PERCENT = re.compile(rf"({_NUMBER})\s*(?:to\b|至|到|[-–—])\s*{_NUMBER}\s*{_PERCENT_UNIT}")
+_SHARED_PERCENT = re.compile(rf"({_NUMBER})\s*(?:至|到|[-–—])\s*{_NUMBER}\s*{_PERCENT_UNIT}")
 _ZH_SCALE = {"万": 4, "百万": 6, "千万": 7, "亿": 8, "十亿": 9, "百亿": 10,
              "千亿": 11, "万亿": 12, "百万亿": 14, "千万亿": 15}
 _EN_SCALE = {"thousand": 3, "million": 6, "billion": 9, "trillion": 12, "quadrillion": 15}

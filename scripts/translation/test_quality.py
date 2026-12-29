@@ -52,6 +52,8 @@ class NumericTests(unittest.TestCase):
         self.assertEqual(validate_pair("范围为 98 到 100%", "98% to 100%"), [])
         self.assertTrue(validate_pair(zh, "The two ranges were 97–100% and 69–86%."))
         self.assertTrue(validate_pair(zh, "The rates were 100% and 69–86%."))
+        self.assertEqual(validate_pair("从 2024 年的 25% 升到 2026 年的 52%。",
+                                       "It rose from 25% in 2024 to 52% in 2026."), [])
 
     def test_fraction_is_not_tenths_of_a_percent(self):
         zh = "约八成半，不能直接读作答对了 85% 的问题。"
