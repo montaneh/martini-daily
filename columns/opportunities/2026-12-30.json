@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-30",
+  "note": "众筹金额是支持者认缴额，不是审计后的营收。LumiSleep D1 的众筹数字来自搜索引擎抓取的页面快照，可能已更新；Whop 收入是 Whop Trends 的估算区间。",
+  "items": [
+    {
+      "id": "opp-20261230-01",
+      "title": "按脑电实时调整助眠声音的睡眠头带",
+      "summary": "卖给入睡困难、愿意为睡眠花几百美元的人：头带读取前额脑电，按脑电变化实时调整助眠声音。",
+      "whyClose": [
+        "LumiMind 的 LumiSleep D1 在 Kickstarter 首发特价约 US$389（标价 US$569），页面快照显示 67 名支持者认缴 HK$193,247（",
+        {
+          "text": "项目页",
+          "url": "https://www.kickstarter.com/projects/lumimind/lumisleep-d1-an-eeg-headband-with-adaptive-sound"
+        },
+        "）。2026-12-22 它上线自营网店转入常规销售（",
+        {
+          "text": "新闻稿",
+          "url": "https://www.manilatimes.net/2026/12/22/tmt-newswire/globenewswire/lumimind-launches-direct-to-consumer-online-store-expanding-access-to-lumisleep-d1-ahead-of-ces-2027/2496310"
+        },
+        "）。国内 12 月 9 日也有「脑音·宫和」脑电加 AIGC 音乐耳机在京东众筹，早鸟价 698 元（",
+        {
+          "text": "报道",
+          "url": "https://www.toutiao.com/article/7717634681251889699/"
+        },
+        "）。"
+      ],
+      "howToEnter": "先不做头带。闭环的核心是从脑电到声音的映射，可以用现成可开发的消费级头环（Muse 2 标价 $249.99，见 NeuroGeeks 价格表）做一个 App：读取放松和困倦指标，实时调整白噪、颂钵和低频音色的层次与音量。先卖给已经有头环的用户，买断或订阅都可以，到头环用户社群和睡眠话题里找第一批人。不做医疗功效宣称。",
+      "source": "Kickstarter / GlobeNewswire",
+      "url": "https://www.kickstarter.com/projects/lumimind/lumisleep-d1-an-eeg-headband-with-adaptive-sound",
+      "topic": "脑机",
+      "evidence": "众筹认缴、公开定价",
+      "tags": [
+        "脑机",
+        "脑电",
+        "睡眠",
+        "声音"
+      ],
+      "links": [
+        {
+          "label": "Kickstarter",
+          "url": "https://www.kickstarter.com/projects/lumimind/lumisleep-d1-an-eeg-headband-with-adaptive-sound"
+        },
+        {
+          "label": "DTC 上线新闻稿",
+          "url": "https://www.manilatimes.net/2026/12/22/tmt-newswire/globenewswire/lumimind-launches-direct-to-consumer-online-store-expanding-access-to-lumisleep-d1-ahead-of-ces-2027/2496310"
+        },
+        {
+          "label": "脑音·宫和报道",
+          "url": "https://www.toutiao.com/article/7717634681251889699/"
+        },
+        {
+          "label": "头环价格表",
+          "url": "https://neurogeeks.org/devices/neurofeedback"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261230-02",
+      "title": "给已有手表加健康监测的隐形传感器",
+      "summary": "卖给舍不得换掉自己喜欢的手表、又想要心率和睡眠数据的人。",
+      "whyClose": [
+        {
+          "text": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/watch-sensor-maker-raises-1-27m-on-kickstarter-against-10000-goal-19888/"
+        },
+        " 报道，Hiyd 的表背传感器在 Kickstarter 上 2026-11-10 至 12-11 筹得 $1.27M，6,993 名支持者，目标只有 $10,000。传感器厚 2.7 毫米，贴在原有手表下面，没有屏幕，用 App 和 AI 教练解读数据，众筹用户免订阅，预计 2027 年 5 月交付。"
+      ],
+      "howToEnter": "真正的卖点是不用换掉自己喜欢的东西。小团队可以先用落地页加定金验证外观和佩戴方式，再用公版心率（PPG）模组和开源固件做十来个原型，在腕表爱好者社群里做付费内测。外观和佩戴体验是差异点，算法先用现成方案。同样的思路也可以用在其他舍不得换的物件上。",
+      "source": "CrowdFund.News",
+      "url": "https://crowdfund.news/projects/watch-sensor-maker-raises-1-27m-on-kickstarter-against-10000-goal-19888/",
+      "topic": "硬件",
+      "evidence": "众筹认缴",
+      "tags": [
+        "硬件",
+        "可穿戴",
+        "健康"
+      ],
+      "links": [
+        {
+          "label": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/watch-sensor-maker-raises-1-27m-on-kickstarter-against-10000-goal-19888/"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261230-03",
+      "title": "围绕折叠键盘的随身练琴内容与工具",
+      "summary": "卖给买了便携或折叠键盘、想在路上和宿舍里练琴的人。",
+      "whyClose": [
+        {
+          "text": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/folding-piano-kickstarter-ends-with-730692-on-a-3000-goal-31863/"
+        },
+        " 报道，PLIAVO 折叠电钢琴在 Kickstarter 上 2026-11-17 至 12-22 筹得 $730,692，目标 $3,000，4,513 名支持者。它有 60 键和 84 键两款，折起来 16 厘米，支持 USB 和蓝牙 MIDI，预计 2027 年 2 月交付。"
+      ],
+      "howToEnter": "不跟它拼琴，做配套。几千名支持者 2 月才拿到琴，正好需要入门曲目和练习方法。可以做一个通过蓝牙 MIDI 直连的练习 App，提供按键反馈和每天 15 分钟的练习计划，或者先卖付费的入门曲目包。Web MIDI 或 CoreMIDI 大约一个月能做出最小版本，再到众筹评论区和同类键盘的用户群找第一批人。",
+      "source": "CrowdFund.News",
+      "url": "https://crowdfund.news/projects/folding-piano-kickstarter-ends-with-730692-on-a-3000-goal-31863/",
+      "topic": "音乐",
+      "evidence": "众筹认缴",
+      "tags": [
+        "音乐",
+        "键盘",
+        "MIDI"
+      ],
+      "links": [
+        {
+          "label": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/folding-piano-kickstarter-ends-with-730692-on-a-3000-goal-31863/"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261230-04",
+      "title": "能像包一样背走的折叠瑜伽垫",
+      "summary": "卖给通勤、出差或去户外练习的瑜伽和普拉提练习者。",
+      "whyClose": [
+        "AROVA 折叠瑜伽垫在 Kickstarter 上 2026-11-24 至 12-24 筹得约 $26,171，161 名支持者，人均约 $162.55，目标 CA$7,000，预计 2027 年 4 月交付（",
+        {
+          "text": "项目页",
+          "url": "https://www.kickstarter.com/projects/arova/arova-foldable-yoga-mat-for-life-on-the-go"
+        },
+        "、",
+        {
+          "text": "众筹数据",
+          "url": "https://www.backerkit.com/projects/arova/arova-foldable-yoga-mat-for-life-on-the-go"
+        },
+        "）。项目页注明由 Jellop 做广告投放，说明这类产品靠付费投放也能跑通。"
+      ],
+      "howToEnter": "垫子本身是标准品，可以找国内瑜伽垫工厂做小批量折叠款，差异化放在收纳方式和配色上。先发设计稿收定金预售，或者把垫子和扫码可看的 15 分钟旅行练习序列打包卖，让一张垫子同时带着练习内容。",
+      "source": "Kickstarter",
+      "url": "https://www.kickstarter.com/projects/arova/arova-foldable-yoga-mat-for-life-on-the-go",
+      "topic": "瑜伽",
+      "evidence": "众筹认缴",
+      "tags": [
+        "瑜伽",
+        "装备",
+        "众筹"
+      ],
+      "links": [
+        {
+          "label": "Kickstarter",
+          "url": "https://www.kickstarter.com/projects/arova/arova-foldable-yoga-mat-for-life-on-the-go"
+        },
+        {
+          "label": "众筹数据",
+          "url": "https://www.backerkit.com/projects/arova/arova-foldable-yoga-mat-for-life-on-the-go"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261230-05",
+      "title": "讲科学、不讲玄学的呼吸练习付费小社群",
+      "summary": "卖给压力大、想学会自己调节紧张的人：讲清呼吸和神经系统的关系，按月带练。",
+      "whyClose": [
+        "Whop 上的呼吸练习会员 Pause Breathwork 定价 $100/月，46 名成员，Whop Trends 估算收入在 $1K–5K 区间（",
+        {
+          "text": "Whop Trends",
+          "url": "https://whoptrends.com/rankings/breathwork"
+        },
+        "）。国内方面，",
+        {
+          "text": "虎嗅",
+          "url": "https://m.huxiu.com/article/4916093.html"
+        },
+        " 2026-12-23 文章称，12 月 6 日央视连播两期疗愈调查后，大量身心灵账号被封，靠制造焦虑再引到私域收费的玄学疗愈被集中清理。需求还在，可信的供给出现了空档。"
+      ],
+      "howToEnter": "内容不碰能量、前世这类说法，也不做医疗宣称，用呼吸节律和心率变异（HRV）给出练习前后可见的对比。最小版本是一个 4 周线上带练营：每周两次直播加录播，配一个记录练习前后心率的小工具，先小规模收费验证。",
+      "source": "Whop Trends / 虎嗅",
+      "url": "https://whoptrends.com/rankings/breathwork",
+      "topic": "疗愈",
+      "evidence": "公开定价与成员数、收入估算",
+      "tags": [
+        "疗愈",
+        "呼吸",
+        "会员制"
+      ],
+      "links": [
+        {
+          "label": "Whop Trends",
+          "url": "https://whoptrends.com/rankings/breathwork"
+        },
+        {
+          "label": "虎嗅",
+          "url": "https://m.huxiu.com/article/4916093.html"
+        }
+      ]
+    }
+  ]
+}
