@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-29",
+  "note": "众筹金额是支持者认缴额，不是审计后的营收。TICKEY 的金额来自媒体报道。",
+  "items": [
+    {
+      "id": "opp-20261229-01",
+      "title": "无屏幕的 EEG 专注与平静反馈头环",
+      "summary": "卖给想知道自己何时专注、何时紧绷，又不想再盯一块屏幕的人。",
+      "whyClose": [
+        "Aura NeuroBand 用干电极读取脑电，再用灯光和震动提示状态，不靠声音和耳机。它在 Kickstarter 上 2026-11-17 至 12-17 筹得 £13,391，目标 £5,000，74 名支持者，人均约 £181（",
+        {"text": "项目页", "url": "https://www.kickstarter.com/projects/auraneurobandltd/aura-neuroband-the-eeg-headband-for-focus-and-calm"},
+        "、",
+        {"text": "众筹数据", "url": "https://www.backerkit.com/projects/auraneurobandltd/aura-neuroband-the-eeg-headband-for-focus-and-calm"},
+        "）。"
+      ],
+      "howToEnter": "不必先做整机。最小版本是一套状态反馈体验：用现成的消费级脑电或心率设备，把专注、平静翻译成灯光或震动，而不是图表。先向冥想、深度工作和瑜伽练习者收一场付费体验或小批量预订，看看大家愿不愿意为不用看屏幕的反馈付钱。",
+      "source": "Kickstarter",
+      "url": "https://www.kickstarter.com/projects/auraneurobandltd/aura-neuroband-the-eeg-headband-for-focus-and-calm",
+      "topic": "脑机",
+      "evidence": "众筹认缴",
+      "tags": ["脑机", "脑电", "众筹"],
+      "links": [
+        {"label": "Kickstarter", "url": "https://www.kickstarter.com/projects/auraneurobandltd/aura-neuroband-the-eeg-headband-for-focus-and-calm"},
+        {"label": "众筹数据", "url": "https://www.backerkit.com/projects/auraneurobandltd/aura-neuroband-the-eeg-headband-for-focus-and-calm"}
+      ]
+    },
+    {
+      "id": "opp-20261229-02",
+      "title": "开源彩色墨水屏随身挂件的内容和外观",
+      "summary": "卖给想要一块能当工牌、包饰或桌面摆件，并且可以自己改固件的人。",
+      "whyClose": [
+        {"text": "中关村在线", "url": "https://news.zol.com.cn/1288/12884440.html"},
+        " 2026-12-25 报道，ENILINX 的 TICKEY 众筹累计超过 85 万美元，海外预订起售价 49.90 美元，标准版约 49.90 至 59.90 美元。产品是信用卡尺寸的彩色墨水屏挂件，固件开源。"
+      ],
+      "howToEnter": "不要正面复制这块已经筹到大量订单的挂件，可以做它上面的内容和外观。比如一套有审美的开源表盘、像素画或电子名片模板，按套卖给已经买了同类墨水屏设备的人，或者做小批量定制挂件预售。从模板和定制外观切入，而不是从开模开始。",
+      "source": "中关村在线",
+      "url": "https://news.zol.com.cn/1288/12884440.html",
+      "topic": "硬件",
+      "evidence": "媒体报道",
+      "tags": ["硬件", "墨水屏", "开源"],
+      "links": [
+        {"label": "中关村在线", "url": "https://news.zol.com.cn/1288/12884440.html"}
+      ]
+    },
+    {
+      "id": "opp-20261229-03",
+      "title": "把旧 Game Boy 变成便携音乐播放器的卡带",
+      "summary": "卖给手里还有旧掌机、想用实体设备听自己曲库的人。",
+      "whyClose": [
+        "东京团队 nanu 的音乐卡带「anyway」可播放 microSD 里的 MP3、FLAC 等文件，并带节奏游戏。",
+        {"text": "TechnoEdge", "url": "https://www.techno-edge.net/article/2026/12/25/6155.html"},
+        " 2026-12-25 报道：单价 1.6 万日元，先着 25 名 1.48 万日元；目标 200 万日元已达成，当时 120 人支持、约 213 万日元。募集至 2027-01-23。"
+      ],
+      "howToEnter": "卡带本身要做硬件和兼容测试，不适合当第一周的产品。更小的切口是给这类复古播放器做付费内容包：按专辑整理好的曲库、封面和播放列表，或者一套把旧掌机屏幕做成播放界面的皮肤与说明。先在已经讨论旧掌机和实体听歌的社区里收预订。",
+      "source": "TechnoEdge",
+      "url": "https://www.techno-edge.net/article/2026/12/25/6155.html",
+      "topic": "音乐",
+      "evidence": "众筹认缴",
+      "tags": ["音乐", "复古硬件", "众筹"],
+      "links": [
+        {"label": "TechnoEdge", "url": "https://www.techno-edge.net/article/2026/12/25/6155.html"}
+      ]
+    },
+    {
+      "id": "opp-20261229-04",
+      "title": "把不同流派的体式生物力学收成几条通用原则的瑜伽内容",
+      "summary": "卖给想弄清体式为什么这样做的练习者和老师。",
+      "whyClose": [
+        "Kim Tang 的《From the Knowing in My Tissues》定位为跨流派的体式生物力学。它在 Kickstarter 上 2026-11-13 至 12-13 筹得 $8,823，目标 $8,500，57 名支持者，人均约 $155（",
+        {"text": "项目页", "url": "https://www.kickstarter.com/projects/kimtangyoga/from-the-knowing-in-my-tissues"},
+        "、",
+        {"text": "众筹数据", "url": "https://www.backerkit.com/projects/kimtangyoga/from-the-knowing-in-my-tissues"},
+        "）。"
+      ],
+      "howToEnter": "最小版本可以是一份给私教学员的原创中文讲义：围绕学员反复卡住的几个体式，写清发力、代偿和调整方法，按份收费，或做成私教课包的加购。先卖给现有学员和老师，再决定要不要扩成小册子。不要直接翻译或重做 Kim Tang 的书。",
+      "source": "Kickstarter",
+      "url": "https://www.kickstarter.com/projects/kimtangyoga/from-the-knowing-in-my-tissues",
+      "topic": "瑜伽",
+      "evidence": "众筹认缴",
+      "tags": ["瑜伽", "生物力学", "众筹"],
+      "links": [
+        {"label": "Kickstarter", "url": "https://www.kickstarter.com/projects/kimtangyoga/from-the-knowing-in-my-tissues"},
+        {"label": "众筹数据", "url": "https://www.backerkit.com/projects/kimtangyoga/from-the-knowing-in-my-tissues"}
+      ]
+    },
+    {
+      "id": "opp-20261229-05",
+      "title": "不依赖手机的多感官引导放松",
+      "summary": "卖给想在家里、学校或办公室做一段引导式放松，又不想打开手机的人。",
+      "whyClose": [
+        "Zen Cube 是面向成人和儿童的个性化冥想设备，Kickstarter 从 2026-12-01 进行到 12-31。",
+        {"text": "众筹数据", "url": "https://www.backerkit.com/projects/zencube/zen-cube-your-portable-sanctuary"},
+        "显示已筹得 $10,584，目标 $10,000，51 名支持者，人均约 $208，已达标。"
+      ],
+      "howToEnter": "整机有设计和生产周期，可以先卖一段不依赖新硬件的付费体验：短时、多感官的引导放松，配合现成的灯光、触感或声音物件，按次或按小班收费。先找已经在买冥想课、声音疗愈体验的人，看他们是否愿意为离开手机的一段引导付钱。这里卖的是放松练习，不是音乐作品。",
+      "source": "Kickstarter",
+      "url": "https://www.kickstarter.com/projects/zencube/zen-cube-your-portable-sanctuary",
+      "topic": "疗愈",
+      "evidence": "众筹认缴",
+      "tags": ["疗愈", "冥想", "众筹"],
+      "links": [
+        {"label": "Kickstarter", "url": "https://www.kickstarter.com/projects/zencube/zen-cube-your-portable-sanctuary"},
+        {"label": "众筹数据", "url": "https://www.backerkit.com/projects/zencube/zen-cube-your-portable-sanctuary"}
+      ]
+    }
+  ]
+}
