@@ -720,9 +720,6 @@
       }
     ]
   },
-  "_placeholderIssues": [
-    "2026-12-29"
-  ],
   "ar29661": {
     "source": "https://arxiv.org/abs/2612.29661v1",
     "visuals": [
@@ -828,6 +825,66 @@
         "page": "https://commons.wikimedia.org/wiki/File:Stanford_CCRMA_Computer_Lab.jpg",
         "license": "https://creativecommons.org/licenses/by/2.0/",
         "src": "https://montaneh.github.io/martini-daily/images/stanford-ccrma-lab.jpg"
+      }
+    ]
+  },
+  "minicpm-o-55": {
+    "source": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "visuals": [
+      {
+        "alt": "OpenBMB’s diagram of full-duplex speech, visual input, and foreground and background tools.",
+        "credit": "OpenBMB · MiniCPM-o 5.5 duplex architecture diagram · Apache-2.0",
+        "page": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md",
+        "license": "https://github.com/OpenBMB/MiniCPM-o/blob/main/LICENSE",
+        "src": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/main/assets/minicpmo5dot5/duflex_en_preview.png"
+      }
+    ]
+  },
+  "omnivia": {
+    "source": "https://arxiv.org/abs/2612.45296",
+    "visuals": [
+      {
+        "alt": "The OMNIVIA architecture linking the real-time Talker and the external Thinker.",
+        "credit": "Maxim Smolyakov et al. · arXiv:2612.45296v1 · Fig. 1 · CC BY-NC-SA 4.0",
+        "page": "https://arxiv.org/pdf/2612.45296v1#page=4",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://arxiv.org/html/2612.45296v1/2_architecture_model.svg"
+      }
+    ]
+  },
+  "ifixit-workbench": {
+    "source": "https://www.ifixit.com/go/workbench/about",
+    "visuals": [
+      {
+        "alt": "A phone used alongside an open laptop during a repair.",
+        "credit": "iFixit · Workbench official photo · CC BY-NC-SA 3.0",
+        "page": "https://www.ifixit.com/go/workbench/about",
+        "license": "https://about.ifixit.com/Info/Licensing",
+        "src": "https://www.ifixit.com/_next/static/media/hero-repair.3w9vax3je23_x.jpg"
+      }
+    ]
+  },
+  "neo-first-delivery": {
+    "source": "https://www.1x.tech/discover/1x-delivery-update",
+    "visuals": [
+      {
+        "alt": "1X NEO holding a folded garment in a living room in an official product photo.",
+        "credit": "Courtesy of 1X · NEO product photo from the official press gallery",
+        "page": "https://www.1x.tech/press",
+        "license": "https://www.1x.tech/press",
+        "src": "https://cdn.sanity.io/images/qka6yvsc/production/27d9416b8c38cb79b87d0eddec3c39e501c75a64-3006x1686.jpg?w=1200"
+      }
+    ]
+  },
+  "tubularium": {
+    "source": "https://airlab.itu.dk/tubularium/",
+    "visuals": [
+      {
+        "alt": "The Tubularium prototype with seven vertical light tubes.",
+        "credit": "Lucía Montesinos, Halfdan Hauch Jensen & Anders Sundnes Løvlie · NIME 2025 · Fig. 2 · CC BY 4.0 · Figure extracted from PDF",
+        "page": "https://nime.org/proceedings/2025/nime2025_77.pdf#page=3",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/nime-tubularium-fig2.png"
       }
     ]
   }

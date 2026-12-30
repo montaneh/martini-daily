@@ -3,21 +3,30 @@
   const time = t => [Math.floor(t / 60), Math.floor(t % 60)].map(n => String(n).padStart(2, "0")).join(":");
   const label = (zh, en) => document.documentElement.lang === "en" ? en : zh;
 
-  const sourceImage = ".card-visual > img, .public-detail-image > img";
-  function removeBrokenSourceImage(image) {
-    if (!(image instanceof HTMLImageElement) || !image.matches(sourceImage)) return;
+  const sourceImage = ".card-visual > img, .public-detail-image > img, .source-visual img";
+  function showImageFallback(image) {
+    if (!(image instanceof HTMLImageElement) || !image.matches(sourceImage)
+        || image.classList.contains("daily-visual-placeholder")) return;
     if (image.complete && image.naturalWidth === 0) {
-      const card = image.closest(".article-card");
-      const figure = image.closest(".public-detail-figure");
-      (figure || image.parentElement).remove();
-      if (card && !card.querySelector(".card-visual, .source-visual")) {
-        card.classList.remove("has-image");
-        if (!card.querySelector(".episode-audio")) card.classList.add("is-text-only");
+      const placeholder = document.createElement("img");
+      placeholder.className = "daily-visual-placeholder";
+      placeholder.alt = "";
+      placeholder.width = 640;
+      placeholder.height = 360;
+      placeholder.src = "/martini-daily/images/daily-visual-placeholder.png";
+      const figure = image.closest("figure");
+      figure?.querySelector("figcaption")?.remove();
+      const wrapper = image.parentElement;
+      if (wrapper instanceof HTMLAnchorElement) {
+        wrapper.removeAttribute("href");
+        wrapper.removeAttribute("aria-label");
+        wrapper.removeAttribute("title");
       }
+      image.replaceWith(placeholder);
     }
   }
-  document.addEventListener("error", event => removeBrokenSourceImage(event.target), true);
-  document.querySelectorAll(sourceImage).forEach(removeBrokenSourceImage);
+  document.addEventListener("error", event => showImageFallback(event.target), true);
+  document.querySelectorAll(sourceImage).forEach(showImageFallback);
 
   class Narration extends HTMLElement {
     connectedCallback() {

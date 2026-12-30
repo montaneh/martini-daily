@@ -43,7 +43,7 @@ ASSETS = "/martini-daily/"
 PUBLIC_STYLESHEET = ASSETS + "public.css?v=20261228-curator"
 THEME_SCRIPT = HOME + "theme.js?v=20261215-newsprint-v3"
 THEME_STYLE = HOME + "themes.css?v=20261222-media"
-MEDIA_SCRIPT = HOME + "inline-media.js?v=20261228-1"
+MEDIA_SCRIPT = HOME + "inline-media.js?v=20261230-placeholder"
 BILINGUAL_ASSETS = ("language.js", "language.css", "app.js", "archive.js", "montane-read.js")
 THEME_ASSETS = ("inline-media.js", "theme.js", "themes.css", "fonts/newspaper-serif.woff2",
                 "fonts/OFL-Newspaper-Serif.txt", "fonts/newsprint-fangsong.woff2",
@@ -1580,6 +1580,14 @@ def render_archive(source, database, output):
     for item in items:
         item["_supplemental"] = supplemental.get(item["id"])
     prepare_visuals(source, items)
+    for item in items:
+        if not (card_visual(item) or resolve_visual(item)):
+            item["_visual"] = (
+                '<div class="source-visual"><figure>'
+                '<img class="daily-visual-placeholder" width="640" height="360" loading="lazy"'
+                f' decoding="async" alt="" src="{asset_url("images/daily-visual-placeholder.png")}">'
+                '</figure></div>'
+            )
     card_visuals = {item["id"]: markup for item in items if (markup := card_visual(item))}
     visuals = json.dumps(card_visuals, ensure_ascii=False, separators=(",", ":"))
     players = json.dumps(prepare_audio(source, items), ensure_ascii=False, separators=(",", ":"))

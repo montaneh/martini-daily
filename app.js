@@ -972,11 +972,13 @@
     picture.referrerPolicy = "no-referrer";
     if (image.display === "contain" || linkOnly) link.classList.add("preserve-image");
 
-    picture.addEventListener("error", () => {
-      link.remove();
-      credit?.remove();
-      card.classList.replace("has-image", "is-text-only");
-    }, { once: true });
+    if (!onDailySite) {
+      picture.addEventListener("error", () => {
+        link.remove();
+        credit?.remove();
+        card.classList.replace("has-image", "is-text-only");
+      }, { once: true });
+    }
 
     link.append(picture);
     card.append(link);
