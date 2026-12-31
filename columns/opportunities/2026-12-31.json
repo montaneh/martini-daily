@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-31",
+  "note": "众筹金额是支持者认缴额，不是审计后的营收；PiEEG XR 数字为截止前数小时的页面快照，OCTANE 数字为项目页 12 月 25 日更新时的数字。ShutEye 收入来自点点数据的第三方估算。Floga 为 2025 年的案例，因有支付平台背书收录。",
+  "items": [
+    {
+      "id": "opp-20261231-01",
+      "title": "把脑电和面部信号接到虚拟形象与直播上的「神经表情」工具",
+      "summary": "卖给 VTuber、VRChat 玩家和 XR 开发者：用头显面罩里的传感器读出表情、眨眼和专注度，实时驱动虚拟形象或直播特效。",
+      "whyClose": [
+        "PiEEG XR 在 Kickstarter 的目标是 $6,365。12 月 31 日页面显示 31 名支持者认缴 $11,771，人均约 $380，北京时间 12 月 31 日 18:38 截止（",
+        {
+          "text": "项目页",
+          "url": "https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing"
+        },
+        "）。定价方面，单块控制板 £250，Quest 3/3S 早鸟版 £499（每款限 10 台），研究套件 £3,000；配套 App BodyPress 已经上了 Meta Quest Store（早期访问）和 Google Play（",
+        {
+          "text": "MoguLive 报道",
+          "url": "https://www.moguravr.com/pieeg-xr-kickstarter-1/"
+        },
+        "）。"
+      ],
+      "howToEnter": "硬件用现成的，先做软件层：把消费级头环或 PiEEG 这类开源板读出的专注、放松指标，通过 OSC 映射成 VRChat 头像参数、OBS 直播滤镜或灯光变化，做成成套的映射预设加小工具，一次买断。第一批用户去 VRChat、VTuber 社群和 Booth 这类虚拟形象素材市场找，配一段「脑波变色」的短视频演示。不做医疗功效宣称。",
+      "source": "Kickstarter / MoguLive",
+      "url": "https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing",
+      "topic": "脑机",
+      "evidence": "众筹认缴、公开定价",
+      "tags": [
+        "脑机",
+        "脑电",
+        "XR",
+        "虚拟形象"
+      ],
+      "links": [
+        {
+          "label": "Kickstarter",
+          "url": "https://www.kickstarter.com/projects/42415505/pieeg-xr-neural-face-interface-for-spatial-computing"
+        },
+        {
+          "label": "MoguLive 报道",
+          "url": "https://www.moguravr.com/pieeg-xr-kickstarter-1/"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261231-02",
+      "title": "可改造掌上 Linux 终端的配套系统镜像与配件",
+      "summary": "卖给开发者和硬件爱好者：带 61 键键盘和小触屏、能换算力模块的随身 Linux 电脑，以及让它开箱就好用的软件和配件。",
+      "whyClose": [
+        {
+          "text": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/palm-sized-linux-pc-raises-201055-on-a-5000-kickstarter-goal-33132/"
+        },
+        " 12 月 25 日报道：TypixDeck Pro 12 月 24 日结束众筹，451 名支持者认缴 $201,055，目标只有 $5,000，人均约 $446。卖点是可更换的 Raspberry Pi 计算模块（支持 CM4/CM5）、QMK 开源键盘固件，以及公开的原理图、固件和设计文件，预计 2027 年 2 月交付。"
+      ],
+      "howToEnter": "不用再造一台电脑。这 451 位支持者 2 月收到货后，需要的是能直接用的东西：适配 3.2 英寸屏和 61 键的终端主题、QMK 键位方案、预装 AI 编码代理和远程连接的系统镜像，或者 3D 打印的外壳和挂绳配件。先在项目评论区和社群里问大家最想先装什么，做一个 $10–30 的付费镜像或配置包，赶在交货前上架。",
+      "source": "CrowdFund.News",
+      "url": "https://crowdfund.news/projects/palm-sized-linux-pc-raises-201055-on-a-5000-kickstarter-goal-33132/",
+      "topic": "硬件",
+      "evidence": "众筹认缴",
+      "tags": [
+        "硬件",
+        "开源硬件",
+        "Linux",
+        "开发者"
+      ],
+      "links": [
+        {
+          "label": "CrowdFund.News",
+          "url": "https://crowdfund.news/projects/palm-sized-linux-pc-raises-201055-on-a-5000-kickstarter-goal-33132/"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261231-03",
+      "title": "开源可编程 MIDI 路由盒的脚本与预设包",
+      "summary": "卖给手里有好几台硬件合成器和效果器的音乐人：一个小盒子同时接 8 路 TRS MIDI 输入和 8 路输出，还能用脚本自定义路由和处理。",
+      "whyClose": [
+        "Fred's Lab 的 OCTANE 11 月中旬上线 Kickstarter（",
+        {
+          "text": "Mod Wiggler 论坛帖",
+          "url": "https://www.modwiggler.com/forum/viewtopic.php?t=303233"
+        },
+        "），项目页 12 月 25 日更新时显示 107 名支持者认缴 €15,151，目标 €7,900，人均约 €142（",
+        {
+          "text": "项目页",
+          "url": "https://www.kickstarter.com/projects/fredslab/octane-the-usb-midi-octopus"
+        },
+        "）。硬件、固件（RP2354 芯片，Rust 编写）和外壳全部开源；除了即插即用的默认固件，还有一套可以编程的固件。"
+      ],
+      "howToEnter": "开源硬件的钱常常在「让它好用」这一层。可以围绕这类可编程 MIDI 设备做现成的脚本和预设包，比如和弦触发、多台合成器叠音色、演出时一键切换场景，或者做一个图形化路由编辑器，按包或买断卖。第一批用户去 Mod Wiggler、Elektronauts 和 Reddit r/synthesizers 找有多台硬件的人。",
+      "source": "Kickstarter / Mod Wiggler",
+      "url": "https://www.kickstarter.com/projects/fredslab/octane-the-usb-midi-octopus",
+      "topic": "音乐",
+      "evidence": "众筹认缴",
+      "tags": [
+        "音乐",
+        "MIDI",
+        "开源硬件",
+        "合成器"
+      ],
+      "links": [
+        {
+          "label": "Kickstarter",
+          "url": "https://www.kickstarter.com/projects/fredslab/octane-the-usb-midi-octopus"
+        },
+        {
+          "label": "Mod Wiggler",
+          "url": "https://www.modwiggler.com/forum/viewtopic.php?t=303233"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261231-04",
+      "title": "给瑜伽老师用的体式卡片与排课工具",
+      "summary": "卖给瑜伽老师和认真练习的人：用卡片式体式库快速编序列、排课、带课。",
+      "whyClose": [
+        "Floga 原本卖实体瑜伽体式卡片，转做 App 时，在预售当天用 RevenueCat 网页支付卖终身会员，分 $109、$199、$349 三档，一天收入超过 $120K（",
+        {
+          "text": "RevenueCat 客户案例",
+          "url": "https://www.revenuecat.com/customers/floga/"
+        },
+        "）；创始人 2026 年 6 月在 ",
+        {
+          "text": "Indie Hackers",
+          "url": "https://www.indiehackers.com/post/tech/from-physical-product-to-10k-mo-app-JLVZDxJ9RfjdYdvINqgp"
+        },
+        " 说已有约 4,000 名活跃用户。这不是本周的新案例，但收入有支付平台背书，付费意愿清楚。"
+      ],
+      "howToEnter": "中文市场还缺一个顺手的排课工具。MVP 可以先做网页版：体式库、拖拽编序列、一键导出课表或打印卡片，按年订阅或买断。先在小红书卖实体或电子体式卡片给瑜伽老师和 RYT 学员，再把买卡的人转成工具用户，这正是 Floga 走过的路。",
+      "source": "RevenueCat / Indie Hackers",
+      "url": "https://www.revenuecat.com/customers/floga/",
+      "topic": "瑜伽",
+      "evidence": "支付平台客户案例、创始人自述",
+      "tags": [
+        "瑜伽",
+        "工具",
+        "订阅",
+        "卡片"
+      ],
+      "links": [
+        {
+          "label": "RevenueCat 案例",
+          "url": "https://www.revenuecat.com/customers/floga/"
+        },
+        {
+          "label": "Indie Hackers",
+          "url": "https://www.indiehackers.com/post/tech/from-physical-product-to-10k-mo-app-JLVZDxJ9RfjdYdvINqgp"
+        }
+      ]
+    },
+    {
+      "id": "opp-20261231-05",
+      "title": "有结构的失眠自助计划（睡眠日记 + 放松练习）",
+      "summary": "卖给长期睡不好、但还不想吃药或没去看医生的人：按失眠认知行为疗法（CBT-I）的原则做几周的自助计划，配睡前放松音频和醒后记录。",
+      "whyClose": [
+        "点点数据显示，截至 2026 年 12 月 18 日，安纳卓力旗下睡眠 App ShutEye 全球累计收入突破 8,000 万美元（",
+        {
+          "text": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/estate/integration/2026-12-21/doc-inkewzhm7598952.shtml"
+        },
+        "）。",
+        {
+          "text": "虎嗅",
+          "url": "https://www.huxiu.com/article/4915433.html"
+        },
+        " 12 月 21 日拆解了它的模式：睡前音频、睡眠监测、醒后报告和录音回听连成闭环，靠基于 CBT-I 的个性化睡眠计划撑起每年 59.99 美元的订阅。"
+      ],
+      "howToEnter": "不做监测硬件，也不做医疗宣称。先做一个 14 天的中文自助计划：每天一张睡眠日记、一节 10 分钟放松练习、一条作息提醒，用小程序或付费专栏交付，定价几十到一百元。第一批用户去小红书和公众号的失眠话题里找，先做 20 人的付费内测拿反馈。严重失眠的人要明确建议就医。",
+      "source": "新浪财经 / 虎嗅",
+      "url": "https://www.huxiu.com/article/4915433.html",
+      "topic": "疗愈",
+      "evidence": "第三方数据平台累计收入、公开订阅价",
+      "tags": [
+        "疗愈",
+        "睡眠",
+        "CBT-I",
+        "订阅"
+      ],
+      "links": [
+        {
+          "label": "新浪财经",
+          "url": "https://finance.sina.com.cn/stock/estate/integration/2026-12-21/doc-inkewzhm7598952.shtml"
+        },
+        {
+          "label": "虎嗅",
+          "url": "https://www.huxiu.com/article/4915433.html"
+        }
+      ]
+    }
+  ]
+}
