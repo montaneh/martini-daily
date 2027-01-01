@@ -959,5 +959,53 @@
         "src": "https://about.fb.com/wp-content/uploads/2026/09/02_Ray-Ban-Meta-Audio_Carousel_01.jpg"
       }
     ]
+  },
+  "roli-air": {
+    "source": "https://musictech.com/reviews/controllers/roli-airwave-review/",
+    "visuals": [
+      {
+        "alt": "ROLI’s press photo shows a player using Airwave and two Seaboard M controllers.",
+        "credit": "ROLI · Airwave launch press photograph",
+        "page": "https://www.globenewswire.com/fr/news-release/2024/10/08/2959762/0/en/roli-introduces-new-era-of-intelligent-intuitive-musical-instruments-with-launch-of-airwave.html",
+        "license": "https://www.globenewswire.com/NewsRoom/AttachmentNg/15dba2c7-a6a6-408e-8e31-22b474e0b6ae",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-roli-airwave.jpg"
+      }
+    ]
+  },
+  "mim-stem": {
+    "source": "https://mim.org/galleries/collier-stem-gallery/",
+    "visuals": [
+      {
+        "alt": "Original Stratocaster tremolo patent drawings showing the guitar body, pickups, bridge and spring mechanism.",
+        "credit": "Clarence L. Fender · US2741146A · Figs. 1–5 · original patent drawings",
+        "page": "https://patents.google.com/patent/US2741146A/en#drawings",
+        "license": "https://www.uspto.gov/terms-use-uspto-website",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-fender-patent.png"
+      }
+    ]
+  },
+  "gallery-mixtape": {
+    "source": "https://artsandculture.google.com/experiment/national-gallery-mixtape/iwHPaSXS-zrryg",
+    "visuals": [
+      {
+        "alt": "Vincent van Gogh’s 1888 Sunflowers, one of the works available in National Gallery Mixtape.",
+        "credit": "Vincent van Gogh · Sunflowers (1888) · The National Gallery, London (NG3863) · public domain reproduction",
+        "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Sunflowers_(1888,_National_Gallery_London).jpg",
+        "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-mixtape-sunflowers.jpg"
+      }
+    ]
+  },
+  "book-kraus": {
+    "source": "https://brainvolts.northwestern.edu/of-sound-mind/",
+    "visuals": [
+      {
+        "alt": "The official paperback cover of Of Sound Mind by Nina Kraus.",
+        "credit": "The MIT Press · Of Sound Mind (ISBN 9780262545075) · Penguin Random House publicity cover",
+        "page": "https://www.penguinrandomhouse.com/books/675902/of-sound-mind-by-nina-kraus/9780262545075/",
+        "license": "https://www.penguinrandomhouse.biz/media/digital",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-of-sound-mind-cover.jpg"
+      }
+    ]
   }
 }
