@@ -887,5 +887,77 @@
         "src": "https://montaneh.github.io/martini-daily/images/nime-tubularium-fig2.png"
       }
     ]
+  },
+  "codesign-kids": {
+    "source": "https://arxiv.org/abs/2612.47427",
+    "visuals": [
+      {
+        "alt": "Five artifacts made during the child–adult co-design sessions, including playable prototypes.",
+        "credit": "Daeun Hwang et al. · Fig. 2 · arXiv:2612.47427v1 · CC BY 4.0",
+        "page": "https://arxiv.org/pdf/2612.47427v1#page=6",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-codesign-fig2.png"
+      }
+    ]
+  },
+  "16n-rework": {
+    "source": "https://www.superbooth.com/en/events/details/diy-workshop-atovproject-16n-rework-diy.html",
+    "visuals": [
+      {
+        "alt": "The original laser-cut enclosure layout for the AtoVproject 16n Rework DIY faderbank.",
+        "credit": "AtoVproject and 16n contributors · 16n Rework enclosure layout · CC BY-SA 4.0 · Rasterized with increased line contrast",
+        "page": "https://github.com/ATOVproject/16n-AtoVproject-rework/tree/3248ac6c3d079e6bfd2598b6d9e2d824c286b515/Case",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270101-atov-enclosure.png"
+      }
+    ]
+  },
+  "yoga-visual": {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/41441966/",
+    "visuals": [
+      {
+        "alt": "Figure 1 from the published study protocol, showing screening, group assignment and assessments around the twenty-minute intervention.",
+        "credit": "K. A. Krithika A. Ramaswamy, Sahana Shetty and Prashanth Shetty · Study protocol Fig. 1 · Frontiers in Neurology · CC BY 4.0",
+        "page": "https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2023.1197026/full#F1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "src": "https://www.frontiersin.org/files/Articles/1197026/xml-images/fneur-14-1197026-g0001.webp"
+      }
+    ]
+  },
+  "mollick-detectors": {
+    "source": "https://www.oneusefulthing.org/p/what-people-ask-me-most-also-some",
+    "visuals": [
+      {
+        "alt": "Figure 1 from the cited research compares detector misclassification for TOEFL essays and US eighth-grade essays.",
+        "credit": "Weixin Liang et al. · Patterns · Fig. 1 from the cited study · CC BY-NC-ND 4.0",
+        "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10382961/#fig1",
+        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "src": "https://ars.els-cdn.com/content/image/1-s2.0-S2666389923001307-gr1_lrg.jpg"
+      }
+    ]
+  },
+  "chladni-voice": {
+    "source": "https://www.exploratorium.edu/exhibits/chladni-singing",
+    "visuals": [
+      {
+        "alt": "Sand collected along nodal lines in a separate Chladni plate demonstration.",
+        "credit": "Revisorius · Chladni plate demonstration photo · Wikimedia Commons · CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chladni_Plate_Pattern_2.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/1/14/Chladni_Plate_Pattern_2.jpg"
+      }
+    ]
+  },
+  "glasses-privacy": {
+    "source": "https://www.wired.com/story/expired-tired-wired-smartglasses-ethics/",
+    "visuals": [
+      {
+        "alt": "Official product image of camera-free Ray-Ban Meta Audio Clubmaster glasses.",
+        "credit": "Meta and EssilorLuxottica · Ray-Ban Meta Audio Clubmaster · Meta Newsroom press image",
+        "page": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+        "license": "https://about.fb.com/news/2026/09/introducing-ray-ban-meta-audio-glasses-new-styles-plus-muse/",
+        "src": "https://about.fb.com/wp-content/uploads/2026/09/02_Ray-Ban-Meta-Audio_Carousel_01.jpg"
+      }
+    ]
   }
 }
