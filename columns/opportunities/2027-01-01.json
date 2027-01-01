@@ -1,0 +1,143 @@
+{
+  "date": "2027-01-01",
+  "note": "众筹金额是支持者认缴额，不是审计后的营收。SecondBrain VoicePad 的追踪页标题写 $126,534、1,026 名支持者，正文另写结束时 $125,898、1,022 人，这里采用标题数字。TRETTITRE 的赞助人数 497 含重复赞助，不重复赞助人数为 449。Estee Fletter Yoga 的会员和月收入来自 PatreonStats 的第三方统计。脑机方向今天没有找到有依据的新商机，因此没有写入条目。",
+  "items": [
+    {
+      "id": "opp-20270101-01",
+      "title": "桌面上的五键语音 AI 小键盘",
+      "summary": "卖给整天在电脑前写东西、开会和调用 AI 的人：一个五键小键盘，按住一个键说话，就能听写、记会议或打开应用。",
+      "whyClose": [
+        "Genspark 的 SecondBrain VoicePad 是一块五键、可自定义的 AI 语音小键盘，按住键说话，用于听写、会议记录或打开应用，兼容 Mac 和 Windows。Kickstarter 从 2026 年 11 月 24 日进行到 12 月 29 日，追踪页显示结束时筹得 $126,534，目标 $20,000，1,026 名支持者（",
+        {
+          "text": "CrowdFund.News",
+          "url": "https://crowdfund.news/crowdfunding-project/secondbrain-voicepad-fully-customizable-ai-gadget/"
+        },
+        "）。官方商店目前标价早鸟 $119，原价 $169（",
+        {
+          "text": "Genspark Shop",
+          "url": "https://shop.genspark.ai/products/secondbrain-voicepad"
+        },
+        "）。"
+      ],
+      "howToEnter": "不必先做整机。最小版本是一套给现成键盘或宏键盘用的语音按键配置：一个键听写，一个键记会议，一个键把口述整理成待办或发给指定的 AI。按套卖配置文件、说明和提示词，或者做小批量定制键帽预售。第一批用户去已经在用语音输入和 AI 助手的效率工具社区里找。",
+      "source": "CrowdFund.News / Genspark Shop",
+      "url": "https://crowdfund.news/crowdfunding-project/secondbrain-voicepad-fully-customizable-ai-gadget/",
+      "topic": "硬件",
+      "evidence": "众筹认缴、公开售价",
+      "tags": [
+        "硬件",
+        "语音交互",
+        "AI 小键盘",
+        "众筹"
+      ],
+      "links": [
+        {
+          "label": "CrowdFund.News",
+          "url": "https://crowdfund.news/crowdfunding-project/secondbrain-voicepad-fully-customizable-ai-gadget/"
+        },
+        {
+          "label": "Genspark Shop",
+          "url": "https://shop.genspark.ai/products/secondbrain-voicepad"
+        }
+      ]
+    },
+    {
+      "id": "opp-20270101-02",
+      "title": "能挂上墙的黑胶、CD 和卡带播放系统",
+      "summary": "卖给还收藏黑胶、CD 或卡带，又希望播放器本身成为家里一件摆设的人：可壁挂、可随身放的无线播放器，带氛围灯。",
+      "whyClose": [
+        "TRETTITRE 的「浮光 Deco」是一套黑胶、CD、卡带三合一无线音响，可以平放，也可以磁吸挂墙，并带光谱氛围灯。嘖嘖页面显示，募资期为 2026 年 10 月 21 日至 2027 年 1 月 20 日，累计集资 NT$5,210,450，目标 NT$10,000，赞助 497 人次，不重复赞助人数 449；计划更新发布于 2026 年 12 月 23 日（",
+        {
+          "text": "嘖嘖项目页",
+          "url": "https://www.zeczec.com/projects/trettitre"
+        },
+        "）。"
+      ],
+      "howToEnter": "播放器本身要开模和做声学，不适合作为第一周的产品。更小的切口是给已经买了壁挂或复古播放器的人做配套：壁挂支架、氛围灯场景，或按专辑整理好的实体唱片陈列方案，先收小批量预订。也可以先做一款只解决「播放器怎么上墙、线怎么藏」的配件。",
+      "source": "嘖嘖",
+      "url": "https://www.zeczec.com/projects/trettitre",
+      "topic": "音乐",
+      "evidence": "众筹认缴",
+      "tags": [
+        "音乐",
+        "黑胶",
+        "壁挂音响",
+        "众筹"
+      ],
+      "links": [
+        {
+          "label": "嘖嘖项目页",
+          "url": "https://www.zeczec.com/projects/trettitre"
+        }
+      ]
+    },
+    {
+      "id": "opp-20270101-03",
+      "title": "给不想练的日子准备的线上瑜伽短练习会员",
+      "summary": "卖给想保持练习、但常常提不起劲上完整一堂课的人：线上社区里持续更新短时、温和的跟练。",
+      "whyClose": [
+        "PatreonStats 显示，瑜伽老师 Estee Fletter 的 Patreon 有 118 名成员，其中付费成员 53 人，月收入 $387，人均约 $7.30。页面上最近的公开帖包括 2026 年 12 月 27 日的「practice for when you don't feel like practicing」，以及多条短时跟练（",
+        {
+          "text": "PatreonStats",
+          "url": "https://patreonstats.com/creator/esteefletteryoga"
+        },
+        "）。这是第三方统计，不是支付平台审计。"
+      ],
+      "howToEnter": "最小版本是一个低价月费会员：每周两三条 10 到 20 分钟的短练习，专门给不想上完整课的日子，再加一次直播。先向已经在跟练的人收首月费用，看续费，而不是先做大型课程平台。内容要自己拍、自己编排，不搬运别人的课。",
+      "source": "PatreonStats",
+      "url": "https://patreonstats.com/creator/esteefletteryoga",
+      "topic": "瑜伽",
+      "evidence": "第三方会员与月收入统计",
+      "tags": [
+        "瑜伽",
+        "线上会员",
+        "Patreon"
+      ],
+      "links": [
+        {
+          "label": "PatreonStats",
+          "url": "https://patreonstats.com/creator/esteefletteryoga"
+        }
+      ]
+    },
+    {
+      "id": "opp-20270101-04",
+      "title": "隔着衣服做迷走神经刺激的放松与助眠穿戴",
+      "summary": "卖给身体累、脑子停不下来，想放松或睡前缓下来的人：一件隔着衣服佩戴的轻量设备，用不同模式对应放松、睡眠和专注。",
+      "whyClose": [
+        "AMO Lab 的 AMOFIT S Pro 主打隔着衣服做非接触式迷走神经刺激，不需要导电膏，模式包括放松、睡眠和专注。Indiegogo 页面显示目标 $5,000，已筹 $66,375，305 名支持者，达成率为 1,327%，目标在 19 分 15 秒内达成，页面写着还剩 11 天（",
+        {
+          "text": "Indiegogo",
+          "url": "https://www.indiegogo.com/en/projects/amolabinc/amofit-s-pro"
+        },
+        "）。CrowdFund.News 记录活动从 2026 年 12 月 1 日到 2027 年 1 月 12 日（",
+        {
+          "text": "CrowdFund.News",
+          "url": "https://crowdfund.news/crowdfunding-project/amofit-s-pro-more-restful-nights-less-stressful-days/"
+        },
+        "）。"
+      ],
+      "howToEnter": "不要复制这台刺激设备，也不要做治疗宣称。可以先做它周围的付费内容：一套睡前或工间的 20 到 30 分钟放松流程，配合呼吸、身体扫描和作息记录，按次或按小班收费。如果以后要碰硬件，也先用现成设备做体验，而不是自己做刺激电路。",
+      "source": "Indiegogo / CrowdFund.News",
+      "url": "https://www.indiegogo.com/en/projects/amolabinc/amofit-s-pro",
+      "topic": "疗愈",
+      "evidence": "众筹认缴",
+      "tags": [
+        "疗愈",
+        "迷走神经",
+        "睡眠",
+        "众筹"
+      ],
+      "links": [
+        {
+          "label": "Indiegogo",
+          "url": "https://www.indiegogo.com/en/projects/amolabinc/amofit-s-pro"
+        },
+        {
+          "label": "CrowdFund.News",
+          "url": "https://crowdfund.news/crowdfunding-project/amofit-s-pro-more-restful-nights-less-stressful-days/"
+        }
+      ]
+    }
+  ]
+}
