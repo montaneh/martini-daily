@@ -1055,5 +1055,53 @@
         "src": "https://montaneh.github.io/martini-daily/images/md-20270102-extended-mind.jpg"
       }
     ]
+  },
+  "tangible-scores": {
+    "source": "https://tamlab.kunstuni-linz.at/projects/tangible-scores/",
+    "visuals": [
+      {
+        "alt": "Hands play an engraved wooden Tangible Score in Figure 1 of the authors’ NIME paper.",
+        "credit": "Enrique Tomás and Martin Kaltenbrunner · NIME 2014 · Fig. 1 · CC BY 4.0 · Extracted from the paper",
+        "page": "https://nime.org/proceedings/2014/nime2014_352.pdf#page=1",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-tangible-fig1.jpg"
+      }
+    ]
+  },
+  "sound-tossing": {
+    "source": "https://tamlab.kunstuni-linz.at/projects/sound-tossing/",
+    "visuals": [
+      {
+        "alt": "Figure 3 shows the Urban Cricket sound device hanging over a London street in 2011.",
+        "credit": "Reinhard Gupfinger and Martin Kaltenbrunner · NIME 2014 · Fig. 3 · CC BY 4.0 · Extracted from the paper",
+        "page": "https://nime.org/proceedings/2014/nime2014_385.pdf#page=4",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-sound-fig3.jpg"
+      }
+    ]
+  },
+  "writes-graham": {
+    "source": "https://paulgraham.com/writes.html",
+    "visuals": [
+      {
+        "alt": "Paul Graham speaking into a microphone in Dave Thomas’s portrait.",
+        "credit": "Dave Thomas · Paul Graham · CC BY 2.0",
+        "page": "https://www.flickr.com/photos/pragdave/173643703/",
+        "license": "https://creativecommons.org/licenses/by/2.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-paul-graham.jpg"
+      }
+    ]
+  },
+  "ace-050": {
+    "source": "https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/tag/v0.5.0",
+    "visuals": [
+      {
+        "alt": "The ACE Music Flash v0.5.0 editor, showing its multitrack timeline.",
+        "credit": "ACE Music contributors · v0.5.0 editor documentation screenshot · Apache-2.0",
+        "page": "https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.5.0/docs/images/editor.jpg",
+        "license": "https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/v0.5.0/LICENSE",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-ace-editor.jpg"
+      }
+    ]
   }
 }
