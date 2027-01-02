@@ -1007,5 +1007,53 @@
         "src": "https://montaneh.github.io/martini-daily/images/md-20270101-of-sound-mind-cover.jpg"
       }
     ]
+  },
+  "pulse-garden": {
+    "source": "https://www.lozano-hemmer.com/pulse_garden.php",
+    "visuals": [
+      {
+        "alt": "A visitor holds the pulse sensor among illuminated bulbs in Pulse Garden.",
+        "credit": "Rafael Lozano-Hemmer · Pulse Garden (2026) · Photo by Jimmy Hamelin · CC BY-NC-SA 4.0",
+        "page": "https://www.lozano-hemmer.com/pulse_garden.php",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-pulse-garden.jpg"
+      }
+    ]
+  },
+  "spiral-reflector": {
+    "source": "https://www.lozano-hemmer.com/spiral_reflector.php",
+    "visuals": [
+      {
+        "alt": "An overhead photograph of Spiral Reflector, a light and mirror installation in Mexico City.",
+        "credit": "Rafael Lozano-Hemmer · Spiral Reflector (2026) · Photo by Jimmy Hamelin · CC BY-NC-SA 4.0",
+        "page": "https://www.lozano-hemmer.com/spiral_reflector.php",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-spiral-reflector.jpg"
+      }
+    ]
+  },
+  "undercurrents": {
+    "source": "https://www.lozano-hemmer.com/undercurrents.php",
+    "visuals": [
+      {
+        "alt": "Undercurrents installed among the columns of the Buffalo Bayou Park Cistern in Houston.",
+        "credit": "Rafael Lozano-Hemmer · Undercurrents (2026) · Photo by Nicki Evans · CC BY-NC-SA 4.0",
+        "page": "https://www.lozano-hemmer.com/undercurrents.php",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-undercurrents.jpg"
+      }
+    ]
+  },
+  "extended-mind-menary": {
+    "source": "https://mitpress.mit.edu/9780262518017/the-extended-mind/",
+    "visuals": [
+      {
+        "alt": "The official cover of The Extended Mind, edited by Richard Menary.",
+        "credit": "The MIT Press · The Extended Mind (ISBN 9780262518017) · Publisher publicity cover",
+        "page": "https://www.penguinrandomhouse.com/books/655013/the-extended-mind-by-edited-by-richard-menary/",
+        "license": "https://www.penguinrandomhouse.biz/media/digital",
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-extended-mind.jpg"
+      }
+    ]
   }
 }
