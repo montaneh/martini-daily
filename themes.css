@@ -431,6 +431,7 @@
 }
 .source-visual figcaption a { color: inherit; text-decoration: none; }
 .article-card > .source-visual figcaption { display: none; }
+.article-card > .source-visual .source-entry-screenshot figcaption { display: block; }
 .source-visual figcaption a:hover { text-decoration: underline; }
 .article-card > .source-visual { margin: 0 1rem 1rem; }
 .article-card > .source-visual :is(img, video) { max-height: 25rem; }

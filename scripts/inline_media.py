@@ -52,6 +52,9 @@ def visual_markup(visual):
     types = set(visual) & {"video", "src", "chart", "embed"}
     if len(types) != 1 or not credit or not alt:
         raise ValueError("Expected one visual with credit and description")
+    screenshot = visual.get("entryScreenshot") is True
+    if screenshot and (types != {"src"} or not visual.get("license")):
+        raise ValueError("Expected a source screenshot with documented reuse basis")
     image_types = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif")
     if "embed" in types:
         url = visual["embed"]
@@ -69,11 +72,14 @@ def visual_markup(visual):
         media = f'<div role="img" aria-label="{alt}" class="source-chart">{step_chart(visual["chart"])}</div>'
     else:
         src = safe_url(visual["src"], image_types)
-        media = (f'<a href="{src}" target="_blank" rel="noopener noreferrer">'
+        target = page if screenshot else src
+        media = (f'<a href="{target}" target="_blank" rel="noopener noreferrer">'
                  f'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="{src}" alt="{alt}"></a>')
     attribution = f'<a href="{page}" target="_blank" rel="noopener noreferrer">{credit}</a>'
     if visual.get("license") and visual["license"] != visual["page"]:
         attribution += f' · <a href="{safe_url(visual["license"])}" target="_blank" rel="noopener noreferrer">许可</a>'
+    if screenshot:
+        return f'<figure class="source-entry-screenshot">{media}<figcaption><span>原文入口截图</span> · {attribution}</figcaption></figure>'
     return f'<figure>{media}<figcaption>{attribution}</figcaption></figure>'
 
 
@@ -99,6 +105,8 @@ def prepare_visuals(source, items):
         if record.get("source") != item["url"] or not record.get("visuals"):
             raise ValueError(f"Visual source mismatch for {key}")
         visuals = sorted(record["visuals"], key=lambda v: not ("video" in v or "embed" in v))
+        if any(v.get("entryScreenshot") is True and v.get("page") != item["url"] for v in visuals):
+            raise ValueError(f"Screenshot must link to the original source for {key}")
         item["_visual_has_video"] = "video" in visuals[0] or "embed" in visuals[0]
         figures = "".join(visual_markup(visual) for visual in visuals)
         cards[key] = item["_visual"] = f'<div class="source-visual">{figures}</div>'

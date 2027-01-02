@@ -1103,5 +1103,265 @@
         "src": "https://montaneh.github.io/martini-daily/images/md-20270102-ace-editor.jpg"
       }
     ]
+  },
+  "dreamone": {
+    "source": "https://arxiv.org/abs/2612.51192",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-dreamone.png",
+        "page": "https://arxiv.org/abs/2612.51192",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · arXiv · 2612.51192",
+        "credit": "arXiv · 2612.51192",
+        "license": "https://info.arxiv.org/help/api/tou.html"
+      }
+    ]
+  },
+  "imagined-leakage": {
+    "source": "https://arxiv.org/abs/2610.20954",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-imagined-leakage.png",
+        "page": "https://arxiv.org/abs/2610.20954",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · arXiv · 2610.20954",
+        "credit": "arXiv · 2610.20954",
+        "license": "https://info.arxiv.org/help/api/tou.html"
+      }
+    ]
+  },
+  "groovamusic": {
+    "source": "https://arxiv.org/abs/2612.48515",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-groovamusic.png",
+        "page": "https://arxiv.org/abs/2612.48515",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · arXiv · 2612.48515",
+        "credit": "arXiv · 2612.48515",
+        "license": "https://info.arxiv.org/help/api/tou.html"
+      }
+    ]
+  },
+  "soma-gaze-chin": {
+    "source": "https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-soma-gaze-chin.png",
+        "page": "https://www.nhs.uk/mental-health/self-help/tips-and-support/mindfulness/",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Information from the NHS website, as at 020127. Information from the NHS website is licensed under the Open Government Licence v3.0.",
+        "credit": "Information from the NHS website, as at 020127. Information from the NHS website is licensed under the Open Government Licence v3.0.",
+        "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+      }
+    ]
+  },
+  "arcee-neo-base": {
+    "source": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-arcee-neo-base.png",
+        "page": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Arcee AI",
+        "credit": "Arcee AI",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "plaud-files": {
+    "source": "https://security.plaud.ai/notice",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-plaud-files.png",
+        "page": "https://security.plaud.ai/notice",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Plaud · public incident notice",
+        "credit": "Plaud · public incident notice",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "roberts-math-update": {
+    "source": "https://github.com/openai/math/pull/12",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-roberts-math-update.png",
+        "page": "https://github.com/openai/math/pull/12",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · OpenAI Math · GitHub pull request 12",
+        "credit": "OpenAI Math · GitHub pull request 12",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "zou-attention": {
+    "source": "https://srl.mcgill.ca/publications/thesis/2026-MASTER-Zou.pdf",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-zou-attention.png",
+        "page": "https://srl.mcgill.ca/publications/thesis/2026-MASTER-Zou.pdf",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Yichen Zou · McGill University thesis",
+        "credit": "Yichen Zou · McGill University thesis",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "bcg-calibration": {
+    "source": "https://vichithanh.github.io/files/publications/05-bcg-a-game-based-approach-to-motor-imagery-adaptation-and-bci-calibration.pdf",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-bcg-calibration.png",
+        "page": "https://vichithanh.github.io/files/publications/05-bcg-a-game-based-approach-to-motor-imagery-adaptation-and-bci-calibration.pdf",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Đăng Khoa Cao, Hoàng Trang Nguyễn and Chí Thành Vi · author manuscript",
+        "credit": "Đăng Khoa Cao, Hoàng Trang Nguyễn and Chí Thành Vi · author manuscript",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "richness-hai": {
+    "source": "https://www.bhadayun.com/papers/beyondhappyandmeaningful.pdf",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-richness-hai.png",
+        "page": "https://www.bhadayun.com/papers/beyondhappyandmeaningful.pdf",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Grace Wang and Bhada Yun · author manuscript",
+        "credit": "Grace Wang and Bhada Yun · author manuscript",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "aether-fm1": {
+    "source": "https://github.com/Flierelier/aether-fm1",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-aether-fm1.png",
+        "page": "https://github.com/Flierelier/aether-fm1",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Flierelier · AETHER-FM1 repository",
+        "credit": "Flierelier · AETHER-FM1 repository",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "chimera-preen": {
+    "source": "https://github.com/joegiralt/chimera-releases/releases/tag/v0.4.1",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-chimera-preen.png",
+        "page": "https://github.com/joegiralt/chimera-releases/releases/tag/v0.4.1",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Joe Giralt · Chimera release 0.4.1",
+        "credit": "Joe Giralt · Chimera release 0.4.1",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "espi-mini": {
+    "source": "https://www.synthtopia.com/content/2027/01/01/first-espi-mini-prototype-analog-filter-effects/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-espi-mini.png",
+        "page": "https://www.synthtopia.com/content/2027/01/01/first-espi-mini-prototype-analog-filter-effects/",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Synthtopia",
+        "credit": "Synthtopia",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "ambient-machine": {
+    "source": "https://www.yurisuzuki.com/projects/the-ambient-machine",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-ambient-machine.png",
+        "page": "https://www.yurisuzuki.com/projects/the-ambient-machine",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Yuri Suzuki · The Ambient Machine",
+        "credit": "Yuri Suzuki · The Ambient Machine",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "dodeka-otto": {
+    "source": "https://tamlab.kunstuni-linz.at/projects/dodekaotto/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-dodeka-otto.png",
+        "page": "https://tamlab.kunstuni-linz.at/projects/dodekaotto/",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Tangible Music Lab · University of Arts Linz",
+        "credit": "Tangible Music Lab · University of Arts Linz",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "all-mirrors": {
+    "source": "https://yinggao.ca/interactifs/all-mirrors/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-all-mirrors.png",
+        "page": "https://yinggao.ca/interactifs/all-mirrors/",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Ying Gao · All Mirrors",
+        "credit": "Ying Gao · All Mirrors",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "flowing-water": {
+    "source": "https://yinggao.ca/interactifs/flowing-water-standing-time/",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-flowing-water.png",
+        "page": "https://yinggao.ca/interactifs/flowing-water-standing-time/",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Ying Gao · Flowing Water, Standing Time",
+        "credit": "Ying Gao · Flowing Water, Standing Time",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "metropolitan-symphony": {
+    "source": "https://www.yurisuzuki.com/projects/metropolitan-symphony",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-metropolitan-symphony.png",
+        "page": "https://www.yurisuzuki.com/projects/metropolitan-symphony",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Yuri Suzuki · Metropolitan Symphony",
+        "credit": "Yuri Suzuki · Metropolitan Symphony",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "onomatopia-suzuki": {
+    "source": "https://www.yurisuzuki.com/projects/onomatopia",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-onomatopia-suzuki.png",
+        "page": "https://www.yurisuzuki.com/projects/onomatopia",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · Yuri Suzuki · Onomatopia",
+        "credit": "Yuri Suzuki · Onomatopia",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
+  },
+  "modern-guru-kalmar": {
+    "source": "https://www.eness.com/temporary/modernguru-kalmar",
+    "visuals": [
+      {
+        "src": "https://montaneh.github.io/martini-daily/images/md-20270102-entry-modern-guru-kalmar.png",
+        "page": "https://www.eness.com/temporary/modernguru-kalmar",
+        "entryScreenshot": true,
+        "alt": "Original source title screenshot · ENESS · Modern Guru",
+        "credit": "ENESS · Modern Guru",
+        "license": "https://www.copyright.gov/circs/circ33.pdf"
+      }
+    ]
   }
 }
